@@ -10,7 +10,7 @@
 
 ![WKX2's MBTI](docs/assets/hero.png)
 
-> 在线版：访问 `https://wkkx2.github.io/WKX2-s-MBTI/`
+> 在线版：<https://wwkkx2.github.io/WKX2-s-MBTI/>（Pages 由 Actions 自动发布 `dist/`）
 > exe 版：[Releases](https://github.com/WWKKX2/WKX2-s-MBTI/releases/latest) 下载 `MBTI-16.exe`，双击即用
 
 ---

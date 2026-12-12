@@ -862,6 +862,9 @@ def build() -> list[Path]:
         dst = DIST / "assets" / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
+
+    # GitHub Pages 用：关掉 Jekyll，避免下划线开头的资源被吞；两种部署模式都兼容
+    (DIST / ".nojekyll").write_bytes(b"")
     return written
 
 

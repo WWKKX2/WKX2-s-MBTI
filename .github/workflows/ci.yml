@@ -21,21 +21,42 @@ jobs:
     defaults:
       run:
         shell: pwsh
+    env:
+      PYTHONUTF8: "1"
+      PYTHONIOENCODING: "utf-8"
 
     steps:
       - name: 检出
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
 
       - name: 准备 Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@v6
         with:
           python-version: "3.12"
 
       - name: 生成站点（内置自检：页数 / 禁用词 / 外链 / 死链 / 无 JS 可读性 / 计量）
-        run: python build/build.py
+        run: |
+          $out = & python build/build.py 2>&1 | ForEach-Object { "$_" }
+          $out | ForEach-Object { Write-Host $_ }
+          if ($LASTEXITCODE -ne 0) {
+            $tail = ($out | Select-Object -Last 20) -join " / "
+            $tail = $tail -replace "[\r\n]+", " "
+            if ($tail.Length -gt 900) { $tail = $tail.Substring(0, 900) }
+            Write-Host "::error title=build.py exited $LASTEXITCODE::$tail"
+            exit 1
+          }
 
       - name: 设计 token 自检（变量闭包 / 对比度 / 字号阶梯）
-        run: python build/check_css.py
+        run: |
+          $out = & python build/check_css.py 2>&1 | ForEach-Object { "$_" }
+          $out | ForEach-Object { Write-Host $_ }
+          if ($LASTEXITCODE -ne 0) {
+            $tail = ($out | Select-Object -Last 20) -join " / "
+            $tail = $tail -replace "[\r\n]+", " "
+            if ($tail.Length -gt 900) { $tail = $tail.Substring(0, 900) }
+            Write-Host "::error title=check_css.py exited $LASTEXITCODE::$tail"
+            exit 1
+          }
 
       - name: 校验 dist/ 与源码同步
         run: |

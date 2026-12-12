@@ -1,0 +1,463 @@
+{
+  "code": "ISFP",
+  "slug": "isfp",
+  "role": "explorers",
+  "nickname_en": "Adventurer",
+  "tagline_en": "ISFP-T Adventurers are flexible and charming, always ready to explore and experience something new.",
+  "intro_zh": {
+    "name": "冒险家",
+    "tagline": "冒险家灵动迷人，随时准备探索和体验新事物。",
+    "letters": {
+      "I": "内向",
+      "S": "求真务实",
+      "F": "情感细腻",
+      "P": "随机应变"
+    },
+    "source_file": "pages_ch/ch__isfp-人格.html",
+    "source_bytes": 81937,
+    "char_count": 1163,
+    "sections": [
+      {
+        "kind": "lead",
+        "heading": "",
+        "blocks": [
+          {
+            "type": "quote",
+            "text": "一日之间，我判若两人。晨起时我是一个模样，夜幕降临时，我确信自己已焕然一新。",
+            "by": "鲍勃·迪伦"
+          },
+          {
+            "type": "p",
+            "text": "ISFP 型人格（冒险家）堪称真正的艺术家 —— 尽管未必是传统意义上的。对他们而言，生活宛如自我表达的画布。从穿着打扮到闲暇时光的安排，他们的一举一动皆生动展现其独特个性。凭借探索精神与从日常生活中发现快乐的能力，ISFP 型人格堪称你可能遇见的最有趣的人之一。"
+          },
+          {
+            "type": "p",
+            "text": "受公平意识与开放心态驱使，ISFP 型人格以极具感染力的积极态度直面生活。他们热衷于激励身边人追寻热爱，自己也常以无拘无束的热情追逐个人兴趣。颇具讽刺意味的是，ISFP 型人格谦逊低调，往往觉得自己不过是 “做自己的事”，因而可能未意识到自身的出众之处。"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "heading": "开放心态之美",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "这类人秉持随机应变、随遇而安的生活态度。有些人格类型在严苛日程与常规生活中如鱼得水，ISFP 型人格却不然。他们更愿顺其自然，当下觉得合适就做。他们还特意在生活中预留充足空间，以应对意外之喜。因而，他们不少珍贵回忆源自一时兴起的外出与冒险，或独自前往，或与挚爱同行。"
+          },
+          {
+            "type": "p",
+            "text": "这种灵活的思维方式使他们如 “海纳百川” 般极具包容心，不轻易评判他人。他们由衷欣赏世界的多元性，接纳那些持有不同观点或践行独特生活方式之人。故而，他们鲜少试图说服他人改变自我或自身信仰，也就不足为奇了。"
+          },
+          {
+            "type": "pullquote",
+            "text": "ISFP 型人格期望生活在这样的世界里：自己与他人皆能自由地依心而活，不被评判。"
+          },
+          {
+            "type": "p",
+            "text": "话虽如此，他们随遇而安的心态亦存弊端。这类人格可能难以制定长期计划，坚持执行更是不易。由于这种难以制定和坚持长期计划的状况，ISFP 型人格有时对自身实现目标的能力颇为迷茫，还常忧心让他人失望。他们或许会发觉，为生活增添些许条理，既能让他们感觉自身能力与条理性大幅提升，又不致压抑其独立精神。"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "heading": "和谐生活",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "在人际交往中，ISFP 型人格热情友善、关怀备至，与亲朋好友相处时，总能全心全意享受其中。但需明确，与他人社交后，他们需要专门的独处时光来恢复精力。正是这段独处时光，助他们重拾自我认同感 —— 换言之，让他们重新回归真实的自我。"
+          },
+          {
+            "type": "p",
+            "text": "ISFP 型人格富有创造力，自由不羁，独辟蹊径。人们或许以为他们不太在意他人看法，然而事实往往并非如此。ISFP 型人格心思缜密、敏锐过人，能心领神会他人未言明的感受与想法。若感觉自己不被喜爱、认可或欣赏，他们可能会心生难过。他们情感细腻、生性敏感，这或许是他们往往格外包容、愿意原谅他人的部分原因。若论哪种人格类型最愿意给某事（或某人）第二次机会，那非 ISFP 型人格莫属。"
+          },
+          {
+            "type": "p",
+            "text": "尽管 ISFP 型人格因敏感可能面临种种挑战，但他们活在当下，深知不必为过往伤痛挫折所累。这类人不执着于空想事情本应如何，反而独具慧眼，能欣赏生活的本真之美。无论身处何方，他们总能发现那些被他人忽视的美好与乐趣 —— 这种独特视角，正是他们给予世界的珍贵礼物之一。"
+          }
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "key": "introduction",
+      "title_en": "Introduction",
+      "title_zh": "引言",
+      "lead_en": "People with the ISFP personality type (Adventurers) are true artists – although not necessarily in the conventional sense.",
+      "lead_zh": "具有 ISFP 人格类型（探险家）的人是真正的艺术家——尽管未必是通常意义上的那种。",
+      "char_count": 4066,
+      "source_file": "pages/isfp-personality.html",
+      "source_bytes": 116947,
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "I change during the course of a day. I wake and I’m one person, and when I go to sleep I know for certain I’m somebody else.",
+          "by": "Bob Dylan"
+        },
+        {
+          "type": "p",
+          "text": "People with the ISFP personality type (Adventurers) are true artists – although not necessarily in the conventional sense. For these types, life itself is a canvas for self-expression. From what they wear to how they spend their free time, they act in ways that vividly reflect who they are as unique individuals. With their exploratory spirit and their ability to find joy in everyday life, ISFPs can be among the most interesting people you’ll ever meet."
+        },
+        {
+          "type": "p",
+          "text": "Driven by their sense of fairness and their open-mindedness, people with this personality type move through life with an infectiously encouraging attitude. They love motivating those close to them to follow their passions and usually follow their own interests with the same unhindered enthusiasm. The only irony? Unassuming and humble, ISFPs tend to see themselves as “just doing their own thing,” so they may not even realize how remarkable they really are."
+        },
+        {
+          "type": "h2",
+          "text": "The Beauty of an Open Mind"
+        },
+        {
+          "type": "p",
+          "text": "These individuals embrace a flexible, adaptable approach to life. Some personalities thrive on strict schedules and routines – but not ISFPs. They prefer to take each day as it comes, doing what feels right to them in the moment. And they make sure to leave plenty of room in their lives for the unexpected – with the result that many of their most cherished memories are of spontaneous, spur-of-the-moment outings and adventures, whether by themselves or with their loved ones."
+        },
+        {
+          "type": "p",
+          "text": "This flexible mindset makes ISFP personalities remarkably tolerant and nonjudgmental. They genuinely appreciate the diverse nature of the world, embracing people who may hold different opinions or practice unique lifestyles. It’s no surprise, then, that they rarely try to convince people to change who they are or what they believe in."
+        },
+        {
+          "type": "pullquote",
+          "text": "ISFPs want to live in a world where they – and everyone else – have the freedom to live as they see fit, without judgment."
+        },
+        {
+          "type": "p",
+          "text": "That said, their go-with-the-flow mentality can have its downsides. People with this personality type may struggle to set long-term plans – let alone stick with them. As a result, ISFPs sometimes have a pretty cloudy view of their ability to achieve their goals, and they often worry about letting other people down. They may find that adding a little structure to their lives goes a long way toward helping them feel more capable and organized – without quashing their independent spirits."
+        },
+        {
+          "type": "h2",
+          "text": "Living in Harmony"
+        },
+        {
+          "type": "p",
+          "text": "In their relationships, ISFPs are warm, friendly, and caring, taking wholehearted enjoyment in the company of their nearest and dearest. But make no mistake: they need dedicated alone time to recharge their energy after socializing with others. This alone time is what allows these personalities to reestablish a sense of their own identity – in other words, to reconnect with who they truly are."
+        },
+        {
+          "type": "p",
+          "text": "Creative and free-spirited, people with this personality type march to the beat of their own drum. It would be easy to assume that they don’t particularly worry about what others think of them, but oftentimes, this isn’t the case. ISFPs are thoughtful and perceptive, able to pick up on people’s unspoken feelings and opinions, and it can upset them if they don’t feel liked, approved of, or appreciated. Their emotional receptivity and genuinely sensitive nature might be part of the reason why they tend to be so accepting and forgiving of others. If any personality type believes in giving something (or someone) a second chance, it’s ISFPs."
+        },
+        {
+          "type": "p",
+          "text": "Despite the challenges that they may face due to their sensitivity, ISFPs live in the present, and they know that they don’t need to dwell on past hurts or frustrations. Rather than focusing on how things could be different, people with this personality type have an incredible capacity for appreciating what’s right about life just as it is. Everywhere they look, they can find sources of beauty and enjoyment that others might miss – and this perspective is just one of the many gifts that they share with the world."
+        }
+      ],
+      "definition_en": "Who is the Adventurer personality type? ISFP (Adventurer) is a personality type with the Introverted, Observant, Feeling, and Prospecting traits. They tend to have open minds, approaching life, new experiences, and people with grounded warmth. Their ability to stay in the moment helps them uncover exciting potentials."
+    },
+    {
+      "key": "strengths",
+      "title_en": "Strengths & Weaknesses",
+      "title_zh": "优势与劣势",
+      "lead_en": "Charming – People with the ISFP personality type (Adventurers) are relaxed and warm, and their “live and let live” attitude naturally makes them likable and popular.",
+      "lead_zh": "有魅力——具有 ISFP 人格类型（探险家）的人松弛而温暖，那种“各活各的”的态度自然而然地让他们讨人喜欢、受欢迎。",
+      "char_count": 2552,
+      "source_file": "pages/isfp-strengths-and-weaknesses.html",
+      "source_bytes": 103119,
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "ISFP Strengths"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Charming – People with the ISFP personality type (Adventurers) are relaxed and warm, and their “live and let live” attitude naturally makes them likable and popular.",
+            "Sensitive to Others – ISFPs easily relate to others’ emotions, helping them establish harmony and goodwill and minimize conflict. Many people with this personality type are even able to perceive others’ emotions just by listening to their voices.",
+            "Kind and Encouraging – These individuals possess an innate kindness and fairness that fuels their understanding and empathy toward others and often helps them to create a safe space for others to express their thoughts and feelings. They generally adopt an encouraging disposition, always ready to cheer others on in the pursuit of their passions.",
+            "Imaginative – ISFPs use creativity and insight to craft bold ideas that speak to people’s hearts. While it’s hard to explain this quality on a resume, their vivid imagination and exploratory spirit help people with this personality type in unexpected ways.",
+            "Passionate – Beneath their quiet shyness beats an intensely feeling heart. When these personalities are caught up in something exciting and interesting, they can leave everything else in the dust."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "ISFP Weaknesses"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Difficulty with Structure – Freedom of expression is often ISFP personalities’ top priority. Anything that interferes with that, like traditions and hard rules, creates a sense of oppression. This can make more rigidly structured contexts a challenge.",
+            "Unpredictable – ISFPs dislike long-term commitments and plans. The tendency to actively avoid planning for the future can cause strain in their romantic relationships and financial hardship later in life.",
+            "Easily Stressed – People with the ISFP personality type live in the present, full of emotion. When situations get out of control, they can shut down, losing their characteristic charm and creativity in favor of gnashing teeth.",
+            "Difficulty with Technical Problem-Solving – ISFPs are not the type to build, repair, or try a hands-on approach when faced with technical issues. Their preference for observation over direct, practical involvement often holds them back from dealing effectively with mechanical or technical problem-solving.",
+            "Fluctuating Self-Esteem – It’s demanded that skills be quantified, but that’s hard to do with ISFP personalities’ strengths of sensitivity and exploration. Their efforts are too often dismissed, a hurtful and damaging blow, especially early in life. These individuals can start to believe the naysayers without strong support."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "relationships",
+      "title_en": "Romantic Relationships",
+      "title_zh": "恋爱关系",
+      "lead_en": "People with the ISFP personality type (Adventurers) can be quite mysterious and difficult to get to know.",
+      "lead_zh": "具有 ISFP 人格类型（探险家）的人可能相当神秘，不易被了解。",
+      "char_count": 3126,
+      "source_file": "pages/isfp-relationships-dating.html",
+      "source_bytes": 102577,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "People with the ISFP personality type (Adventurers) can be quite mysterious and difficult to get to know. While very emotional individuals, they guard this sensitive core carefully, preferring to listen than to express. They focus instead on their partner, with little interest in dictating the mood of a situation with their own feelings. While this can sometimes be frustrating, if they are accepted for who they are, ISFPs prove to be warm, enthusiastic partners."
+        },
+        {
+          "type": "pullquote",
+          "text": "Things are unlikely to ever grow stale – even the longest-term partner can be surprised by random acts of love and devotion that ISFPs never grow tired of giving."
+        },
+        {
+          "type": "p",
+          "text": "As their relationships blossom, their partners come to find vibrancy and spontaneity to be par for the course. This personality type may not be a great long-term planner, preferring to let their partner take the lead when it comes to logic and strategy, but they almost never run out of things to do in the present. Caring and loyal, ISFPs love finding ways to surprise their partner in fun little ways."
+        },
+        {
+          "type": "p",
+          "text": "There’s also a sense of practicality to their unpredictability – if anyone is going to cancel a planned trip to stay home with a partner who suddenly got the flu as a gesture of affection, it is ISFPs. Spending time with their partner is something that these personalities really enjoy, and they want their partner to know that they are cared for and special."
+        },
+        {
+          "type": "h2",
+          "text": "A Tender Heart"
+        },
+        {
+          "type": "p",
+          "text": "For ISFP personalities, it’s important for their partner to make it clear that their love and attention is valued. They are very unlikely to ask for a direct thank you, but it can really hurt their feelings if they don’t feel seen and appreciated. Such expressions don’t have to be verbal – ISFPs believe in actions more than words – but it’s crucial that they know their feelings are shared. On the other side of the spectrum, there are few types more vulnerable to criticism and conflict, and it’s necessary to provide a certain level of emotional support."
+        },
+        {
+          "type": "p",
+          "text": "If they do feel appreciated, they are more than happy to reciprocate in any way they know how. People with the ISFP personality type are very sensual. They may be shy in public, but alone with a partner they trust, the masks come off – few people get to see this side, and it’s always a pleasant surprise."
+        },
+        {
+          "type": "pullquote",
+          "text": "ISFPs truly appreciate depth and meaningful connections. Consequently, as they grow to know their partner better and better, their level of attraction tends to intensify quite dramatically."
+        },
+        {
+          "type": "h2",
+          "text": "Love from the Soul"
+        },
+        {
+          "type": "p",
+          "text": "Feelings and emotions underpin every aspect of their relationships, alongside not just a tendency toward, but a need for, fresh possibilities. ISFP personalities are not to be forced into anything, and rushing long-term commitments is a sure way to scare them off. If they can’t feel excited wondering, “What’s next?” every morning, they may find themselves wondering, “What’s the point?”"
+        },
+        {
+          "type": "p",
+          "text": "Still, developing some skill with planning can be a healthy area of growth for people with the ISFP personality type. Learning to be a little more comfortable with voicing their feelings and communicating more clearly is something their partner can also help with."
+        }
+      ]
+    },
+    {
+      "key": "friends",
+      "title_en": "Friendships",
+      "title_zh": "友谊",
+      "lead_en": "People with the ISFP personality type (Adventurers) approach their friendships much like they approach life – with curiosity, open-mindedness, and a keen appreciation for individuality.",
+      "lead_zh": "具有 ISFP 人格类型（探险家）的人对待友谊很像他们对待生活：带着好奇、开放的心态，以及对个体性的敏锐欣赏。",
+      "char_count": 2825,
+      "source_file": "pages/isfp-friends.html",
+      "source_bytes": 101336,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "People with the ISFP personality type (Adventurers) approach their friendships much like they approach life – with curiosity, open-mindedness, and a keen appreciation for individuality. They are the friends who are there to cheer you on during your highest highs and offer a shoulder during your lowest lows. Their adeptness at picking up on emotional cues and understanding feelings allows them to be highly empathetic friends who provide a reassuring presence and a listening ear in times of crisis or confusion."
+        },
+        {
+          "type": "p",
+          "text": "In friendship, ISFP personalities are some of the most laid-back, spontaneous people around. They won’t bog things down with arguments or structured long-term plans. The here and now is what’s important. They love spending time with their friends doing casual, fun activities."
+        },
+        {
+          "type": "h2",
+          "text": "Enjoying Life Together"
+        },
+        {
+          "type": "p",
+          "text": "ISFP personalities believe in actions, not words. This passion for action is a blessing for them, since it helps them get past their shyness in meeting new people. ISFPs are generally very reserved and sensitive – much more so than most. It takes time to build enough trust with new friends to the point where they feel comfortable opening up and being themselves."
+        },
+        {
+          "type": "p",
+          "text": "However, when they’re with friends they trust, they know how to relax, shedding rules, traditions, and expectations in favor of just enjoying themselves. People with the ISFP personality type are happy to get along with just about anyone, but potential friends need to ease up on being too judgmental or demanding. If new acquaintances start things out by explaining, “You’d do way better if…” it’s unlikely that they will ever be close – ISFPs just take these remarks too personally for comfort."
+        },
+        {
+          "type": "pullquote",
+          "text": "Being friends with ISFPs means signing up for a bond that is marked by understanding, empathy, adaptability, and a shared love for exploration."
+        },
+        {
+          "type": "p",
+          "text": "If their friends keep things supportive and easygoing, ISFPs are usually happy to return the favor with added warmth and laughter. They might even propose some spontaneous adventures along the way, making their friendships exciting and filled with unique shared experiences. Consequently, people who prefer safe, structured environments might end up struggling in these friendships – especially if they lecture these spontaneous personalities on how they’re living their lives. As with any criticism, those friends are free to do their own thing and to leave ISFPs to do theirs."
+        },
+        {
+          "type": "p",
+          "text": "Overall, lots of personal space and freedom are essential to people with the ISFP personality type. As much as they value the freedom to shape their own lives, they also respect their friends’ autonomy. They rarely impose their views on others, which contributes significantly to the comfortable space they form in their friendships. There’s really no better friend than ISFPs for dropping the pretenses and enjoying low-stress fun."
+        }
+      ]
+    },
+    {
+      "key": "parents",
+      "title_en": "Parenthood",
+      "title_zh": "为人父母",
+      "lead_en": "When it comes to parenting, people with the ISFP personality type (Adventurers) are likely to foster a nonjudgmental, safe space for their children to express themselves openly, believing that each child deserves the freedom to follow their unique path.",
+      "lead_zh": "在育儿上，具有 ISFP 人格类型（探险家）的人往往会为孩子营造一个不带评判、可以放心表达的安全空间，因为他们相信每个孩子都该有走自己那条路的自由。",
+      "char_count": 3071,
+      "source_file": "pages/isfp-parents.html",
+      "source_bytes": 101961,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "When it comes to parenting, people with the ISFP personality type (Adventurers) are likely to foster a nonjudgmental, safe space for their children to express themselves openly, believing that each child deserves the freedom to follow their unique path. While no one is ever completely prepared for the undertaking of becoming a parent, these types’ natural warmth, practicality, and relaxed nature help them to settle in quickly and appreciate every moment of joy and hardship that comes with raising a child."
+        },
+        {
+          "type": "h2",
+          "text": "Finding Joy in the Everyday"
+        },
+        {
+          "type": "p",
+          "text": "ISFPs’ greatest strength is arguably the joy they take in being with and helping their loved ones. Practical needs are taken care of from day one, and their children can always count on something exciting to do or to learn every day. ISFP parents might surprise their children with spontaneous camping trips or an unplanned arts and crafts session on a quiet afternoon. They are not restrictive when it comes to the things their children want to explore, believing that learning and growth often lie outside structured routines."
+        },
+        {
+          "type": "p",
+          "text": "Throughout parenthood, ISFP personalities love spending time with their kids and enjoy engaging in activities that center on quality time. Impromptu trips, home improvement projects like repainting bedrooms, or simply baking some treats together are all likely to become fond memories for their children."
+        },
+        {
+          "type": "p",
+          "text": "None of this is to say that ISFP parents are overbearing – in fact, they are one of the most relaxed personality types there is when it comes to parenting. They believe that the only way to really have their children grow up to be open-minded and well-balanced people is to let them explore and experience new things, make mistakes and learn from them, and to always know that they’ll be able to come home at the end of it."
+        },
+        {
+          "type": "pullquote",
+          "text": "Hardline rules just aren’t ISFPs’ style."
+        },
+        {
+          "type": "p",
+          "text": "The freedom that people with the ISFP personality type grant their children comes with risks too, since it demands a certain level of maturity from the children themselves. Some lessons are harder than others. These can also be hard lessons for ISFPs, since they are more sensitive than most when it comes to their lifestyles or parenting being criticized. For these individuals, nothing’s quite as unpleasant as an, “I told you so.”"
+        },
+        {
+          "type": "h2",
+          "text": "The Power of Love"
+        },
+        {
+          "type": "p",
+          "text": "As their children grow into adolescence, ISFPs might struggle to accept the sometimes-drastic changes that come with the teenage years. These personalities need to know that their work and effort are appreciated, something that teenagers aren’t well-known for expressing. Children typically make an effort to distance themselves at that age, and private individuals or not, ISFPs need to know that their loved ones are by their side."
+        },
+        {
+          "type": "p",
+          "text": "In the end though, ISFPs are so much less likely to create the kinds of divides that other, more rigid personality types sometimes build between themselves and their children. There’s always going to be some pushback from teens and tweens, but with such warm, caring parents, their children can always rest assured that they know where home and hearth are."
+        }
+      ]
+    },
+    {
+      "key": "careers",
+      "title_en": "Career Paths",
+      "title_zh": "职业路径",
+      "lead_en": "When it comes to the career world, people with the ISFP personality type (Adventurers) need more than just a job.",
+      "lead_zh": "在职业世界里，具有 ISFP 人格类型（探险家）的人需要的不只是一份工作。",
+      "char_count": 2850,
+      "source_file": "pages/isfp-careers.html",
+      "source_bytes": 101439,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "When it comes to the career world, people with the ISFP personality type (Adventurers) need more than just a job. Wealth, power, structure, advancement, and security, while all fine in their own right, are often second to their greatest need: creative freedom. ISFPs crave a tangible outlet for their imagination, a chance to express their idea of what works."
+        },
+        {
+          "type": "pullquote",
+          "text": "Those placing their emphasis on predictability and long-term planning find that attempts to push those views on ISFPs are more likely to smother their flame than guide it."
+        },
+        {
+          "type": "p",
+          "text": "While navigating their career path, ISFP personalities bring their distinctive blend of ingenuity, adaptability, and emotional intelligence to the table. Their preference for practical application of skills, coupled with their ability to think outside the box, tailor them for careers that appreciate innovation and spontaneity."
+        },
+        {
+          "type": "p",
+          "text": "With their unique perspective and simple desire to be themselves, ISFPs are natural artists, musicians, photographers, and trainers, as well as designers of all stripes. Setting up shop on websites like Etsy is far more alluring to these personalities than the confines of nine-to-five administrative work in some fluorescent cubicle."
+        },
+        {
+          "type": "h2",
+          "text": "Free Spirits at Work"
+        },
+        {
+          "type": "p",
+          "text": "People with the ISFP personality type loathe sitting idle in colorless, unchanging environments. They are free souls and need flexibility, opportunities for improvisation, and immersive work that engages the senses. Consistent with their open-mindedness, they are not afraid to change career tracks if their current path doesn’t feel right. They venture down unpaved paths and prefer to live in the moment, believing that the here and now is what matters most."
+        },
+        {
+          "type": "p",
+          "text": "That said, ISFP personalities may struggle with long-term planning and decision-making. This could make career progression a bit convoluted, as they tend to prioritize immediate experiences over distant outcomes. Moreover, ISFPs often feel that they have little control over processes like retirement planning – they can’t predict the future, so it does no good to worry about it now. Right?"
+        },
+        {
+          "type": "h2",
+          "text": "Looking to Tomorrow"
+        },
+        {
+          "type": "p",
+          "text": "This mindset can hold people with the ISFP personality type back from many good careers, such as coaching, counseling, and teaching, which require long-term planning and often extensive certifications to get started. It takes a great deal of energy for them to maintain focus on a single goal like that for so long, but it can make the day-to-day so much more rewarding for the rest of their lives."
+        },
+        {
+          "type": "p",
+          "text": "An easier route revolves around freelance and consulting work in just about any industry that these personalities enjoy. Whether organizing charity events, working with hospitals to make patients’ stays more pleasant, or creating their new craft, ISFPs always seem to find a way to make the world a little more joyful and beautiful – and to make a living in the process."
+        }
+      ]
+    },
+    {
+      "key": "work",
+      "title_en": "Workplace Habits",
+      "title_zh": "职场习惯",
+      "lead_en": "In the workplace, people with the ISFP personality type (Adventurers) seek out positions that give them enough freedom to express their zest for spontaneous actions and authentic emotional experiences.",
+      "lead_zh": "在职场中，具有 ISFP 人格类型（探险家）的人会寻找那些给他们足够自由、能表达对随性行动与真实情感体验之热忱的职位。",
+      "char_count": 3009,
+      "source_file": "pages/isfps-at-work.html",
+      "source_bytes": 101899,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In the workplace, people with the ISFP personality type (Adventurers) seek out positions that give them enough freedom to express their zest for spontaneous actions and authentic emotional experiences. Button-down environments that revolve around tightly held traditions and strictly enforced procedures are unlikely to appeal to them. Spontaneous, charming, and genuinely fun people to be around, ISFPs just want a chance to express those natural qualities and to know that their efforts are appreciated."
+        },
+        {
+          "type": "h2",
+          "text": "ISFP Subordinates"
+        },
+        {
+          "type": "p",
+          "text": "People with the ISFP personality type generally prefer to receive orders over dishing them out. They aren’t well-known for their long-term focus, but their spontaneity and creativity help them add color and novel perspectives to the tasks they take on. Moreover, they are usually open-minded and willing to incorporate feedback. In order for them to really thrive, they need clearly defined goals coupled with personal autonomy and a supportive work environment."
+        },
+        {
+          "type": "p",
+          "text": "If this balance can be made to work, ISFPs show themselves to be eager learners and passionate problem-solvers, especially if they get to deal one-on-one with other people or to tackle a problem solo. These personalities are humble, even shy, and unlikely to put themselves on the spot by volunteering their help. But they do love to feel appreciated, and if assigned a task, they work hard to earn that appreciation."
+        },
+        {
+          "type": "h2",
+          "text": "ISFP Colleagues"
+        },
+        {
+          "type": "p",
+          "text": "ISFPs feel most comfortable among their peers. Working with equals and giving some advice in order to solve practical problems is right where these personalities like to be. While they may exhaust themselves if their role requires an excessive amount of social interaction, they are otherwise quite charming and have excellent networking skills."
+        },
+        {
+          "type": "p",
+          "text": "ISFPs are tolerant and friendly and usually just do what needs to be done regardless of whether their colleagues pull their own weight. Their supportive and caring nature makes them a comforting presence in stressful times. At the end of the day, though, ISFP personalities are sensitive and need to know that these efforts are appreciated in one way or another. It’s important for peers and superiors to provide feedback in a constructive, considerate manner."
+        },
+        {
+          "type": "h2",
+          "text": "ISFP Managers"
+        },
+        {
+          "type": "p",
+          "text": "The position that feels most unnatural to people with the ISFP personality type is management. They are not a domineering type and take no real joy in exerting control over others, planning long-term goals, or disciplining unsatisfactory behavior. But just because it feels a little strange doesn’t mean that they aren’t good at it."
+        },
+        {
+          "type": "p",
+          "text": "Their sensitivity allows them to be great listeners, helping them to align their subordinates’ personal motivations with the task at hand. They also give their subordinates the freedom to do what needs to be done to solve what needs to be solved on any given day, and these personalities are likely to dig into that work right alongside them. This gives ISFP managers a marked style of inspiration and cooperation. They are usually well-liked."
+        }
+      ]
+    },
+    {
+      "key": "conclusion",
+      "title_en": "Conclusion",
+      "title_zh": "结语",
+      "lead_en": "Few personality types are as colorful and charming as ISFPs (Adventurers).",
+      "lead_zh": "很少有哪种人格类型像 ISFP（探险家）这样多彩又有魅力。",
+      "char_count": 668,
+      "source_file": "pages/isfp-conclusion.html",
+      "source_bytes": 100037,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Few personality types are as colorful and charming as ISFPs (Adventurers). Known for their kindness and artistic skills, they are great at finding exciting new things to explore and experience. ISFPs’ creativity and down-to-earth attitude are invaluable in many areas, including their own personal growth."
+        },
+        {
+          "type": "p",
+          "text": "Yet ISFPs can be easily tripped up in areas where their focus on practical matters is more of a liability than an asset. Whether it is finding (or keeping) a partner, reaching dazzling heights on the career ladder, or learning to plan ahead, people with this personality type need to put in a conscious effort to develop their weaker traits and additional skills."
+        }
+      ]
+    }
+  ]
+}

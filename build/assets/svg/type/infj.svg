@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" role="img" aria-label="INFJ 几何图形">
+  <g>
+    <defs><radialGradient id="core-infj"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="120" cy="120" r="64" fill="url(#core-infj)" stroke="none"/>
+    <circle cx="120.0" cy="120.0" r="104.0" stroke="currentColor" stroke-width="1.0" opacity="0.16"/>
+    <circle cx="120.0" cy="120.0" r="52.0" stroke="currentColor" stroke-width="1.6" opacity="0.5"/>
+    <path d="M39.2 90.6A86.0 86.0 0 0 1 185.9 64.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.48"/>
+    <path d="M200.8 149.4A86.0 86.0 0 0 1 54.1 175.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.48"/>
+    <circle cx="120.0" cy="120.0" r="32.0" stroke="currentColor" stroke-width="2.4" opacity="0.95"/>
+    <circle cx="120.0" cy="120.0" r="4.5" fill="currentColor" stroke="none" opacity="1.0"/>
+    <circle cx="216.0" cy="120.0" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/>
+    <circle cx="120.0" cy="216.0" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/>
+    <circle cx="24.0" cy="120.0" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/>
+    <circle cx="120.0" cy="24.0" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/>
+  </g>
+</svg>

@@ -1,0 +1,644 @@
+{
+  "code": "INTJ",
+  "slug": "intj",
+  "role": "analysts",
+  "nickname_en": "Architect",
+  "tagline_en": "INTJ-T Architects are imaginative and strategic thinkers, with a plan for everything.",
+  "intro_zh": {
+    "name": "架构师",
+    "tagline": "架构师富有想象力和战略性思维，一切皆在计划之中。",
+    "letters": {
+      "I": "内向",
+      "N": "天马行空",
+      "T": "理性思考",
+      "J": "运筹帷幄"
+    },
+    "source_file": "pages_ch/ch__intj-人格.html",
+    "source_bytes": 87150,
+    "char_count": 1800,
+    "sections": [
+      {
+        "kind": "lead",
+        "heading": "",
+        "blocks": [
+          {
+            "type": "quote",
+            "text": "思想铸就人类的伟大。人如芦苇，虽为自然界最脆弱之物，却因思考而卓然不群。",
+            "by": "布莱士·帕斯卡"
+          },
+          {
+            "type": "p",
+            "text": "INTJ 人格类型（架构师）的人对知识充满好奇，内心深处有着强烈的求知欲。他们往往重视巧妙的创意、清晰直接的理性思考和自我提升。他们不断努力提升思维能力，也常常迫切希望透彻掌握每一个让自己感兴趣的领域。"
+          },
+          {
+            "type": "p",
+            "text": "INTJ 逻辑清晰、思维敏捷，为自己的独立思考能力感到自豪，也有一眼看穿虚假与伪善的非凡本领。他们的头脑从不停歇，不断分析周围的一切，因此有时可能很难找到能跟上他们思路的人。但一旦遇到志同道合、欣赏他们思考时的投入和深度的人，INTJ 就会与对方建立深厚、能激发思考的关系，并格外珍惜。"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "heading": "开拓者精神",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "INTJ 会质疑大多数事物，将自己的信念建立在可靠的证据、推理和理性之上。许多人格类型的人信赖既有的做法，依靠普遍认可的观念和他人的专业知识来指引生活。但 INTJ 始终持怀疑态度，更愿意自己去探索。在寻找更好的做事方法时，他们不怕打破规则，也不怕招来反对——事实上，他们往往还乐在其中。"
+          },
+          {
+            "type": "p",
+            "text": "但正如任何 INTJ 都会告诉你的那样，新想法如果不能真正奏效，就毫无价值。他们追求成功，而不只是创新。他们全心投入工作，充分发挥自己的洞察力、逻辑思维和意志力。如果有人试图靠强制执行无意义的规则或提出考虑不周的批评来拖慢他们的进度，他们就没什么耐心——不过，敏锐的见解通常还是受欢迎的。"
+          },
+          {
+            "type": "pullquote",
+            "text": "INTJ 人格类型的人，独立不羁，渴望摆脱他人期待，追寻自己的理念。"
+          },
+          {
+            "type": "p",
+            "text": "INTJ 人格类型的人骨子里就很独立。他们不介意独自行动——事实上，大多数时候他们更喜欢独处——部分原因或许是他们不喜欢等别人跟上自己的步伐。对他们来说，不征求任何人的意见就作出决定，往往也不成问题。有时，这种独狼式的行为可能显得不够体贴，因为他们没有考虑到他人的想法、愿望和计划。"
+          },
+          {
+            "type": "p",
+            "text": "不过，如果认为 INTJ 人格类型的人冷漠，那就误解他们了。不管人们对他们冷静理性的头脑有什么刻板印象，他们的情感其实很深沉。当事情出错或他们伤害了别人时，他们内心也会深受触动，并花费大量时间和精力，试着弄清事情为什么会发展成这样。他们未必总把情感看作重要的决策工具，也很难理解那些跟着内心感受行事的人，但他们依然是真实而鲜活的人。"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "heading": "求知若渴",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "INTJ 可能既是最大胆的梦想家，又是怨气最重的悲观者。他们相信，凭借意志力和智慧，自己连最难的目标也能实现。他们坚信，无论在什么情况下，图省事都会阻碍人取得非凡成就。然而，说到人性，他们又可能愤世嫉俗，认为大多数人懒惰、缺乏想象力，或干脆注定平庸。"
+          },
+          {
+            "type": "p",
+            "text": "他们的自尊很大程度上来自自身的学识和敏锐的思维。学生时代，他们可能被人叫过“书呆子”或“极客”。但其中许多人并不把这些标签当作侮辱，反而乐于接受。他们知道，无论是编程、卡波耶拉还是古典音乐，只要自己感兴趣，就有能力通过自学来了解并掌握。"
+          },
+          {
+            "type": "pullquote",
+            "text": "INTJ 学习新事物，不只是为了炫耀，也真心享受拓宽知识面的乐趣。"
+          },
+          {
+            "type": "p",
+            "text": "INTJ 人格类型的人似乎始终在追求知识，有时会专注到对轻浮之事、干扰或无聊八卦都没什么耐心。不过，他们绝不乏味，也不缺幽默感。许多 INTJ 以不拘礼俗的机智谈吐著称，在严肃的外表下，他们往往有着犀利、带有讽刺意味又让人会心一笑的一面。"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "heading": "社交之困",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "INTJ 并不以温暖亲切著称。他们往往更看重理性和成功，而不是礼貌和客套——换句话说，对他们来说，正确比受欢迎更重要。由于他们重视真相和深度，闲聊、善意的谎言等许多常见的社交做法在他们看来可能毫无意义，甚至愚蠢透顶。因此，即便只是想诚实地表达，他们也可能无意间显得粗鲁，甚至让人觉得受到了冒犯。"
+          },
+          {
+            "type": "pullquote",
+            "text": "有时，INTJ 人格类型的人可能会想：和别人打交道，值得忍受随之而来的烦恼吗？"
+          },
+          {
+            "type": "p",
+            "text": "但和任何人格类型的人一样，INTJ 也确实渴望与人交往，只是更愿意和价值观一致、看重相同事情的人相处。他们往往只要做自己，就能做到这一点。当他们投入自己感兴趣的事情时，那份真诚可能会吸引他人——在职场、社交场合，甚至在感情上都是如此。"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "heading": "人生如棋",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "INTJ 人格类型的人充满矛盾：他们富有想象力却又果断，有雄心却不爱表露自己，充满好奇却又专注。旁人可能会觉得这些矛盾难以理解，但只要了解他们的思维方式，就会发现这一切完全说得通。"
+          },
+          {
+            "type": "p",
+            "text": "对他们来说，人生就像一场宏大的棋局。他们依靠策略，而不是运气，每走一步前都会仔细权衡利弊。他们始终坚信，只要有足够的才智和洞察力，无论途中遇到什么挑战，都能找到获胜的方法。"
+          }
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "key": "introduction",
+      "title_en": "Introduction",
+      "title_zh": "引言",
+      "lead_en": "People with the INTJ personality type (Architects) are intellectually curious individuals with a deep-seated thirst for knowledge.",
+      "lead_zh": "具有 INTJ 人格类型（建筑师）的人求知欲旺盛，对知识有一种根深蒂固的渴望。",
+      "char_count": 6091,
+      "source_file": "pages/intj-personality.html",
+      "source_bytes": 121712,
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "Thought constitutes the greatness of man. Man is a reed, the feeblest thing in nature, but he is a thinking reed.",
+          "by": "Blaise Pascal"
+        },
+        {
+          "type": "p",
+          "text": "People with the INTJ personality type (Architects) are intellectually curious individuals with a deep-seated thirst for knowledge. INTJs tend to value creative ingenuity, straightforward rationality, and self-improvement. They consistently work toward enhancing intellectual abilities and are often driven by an intense desire to master any and every topic that piques their interest."
+        },
+        {
+          "type": "p",
+          "text": "Logical and quick-witted, INTJs pride themselves on their ability to think for themselves, not to mention their uncanny knack for seeing right through phoniness and hypocrisy. Because their minds are never at rest, these personalities may sometimes struggle to find people who can keep up with their nonstop analysis of everything around them. But when they do find like-minded individuals who appreciate their intensity and depth of thought, INTJs form profound and intellectually stimulating relationships that they deeply treasure."
+        },
+        {
+          "type": "h2",
+          "text": "A Pioneering Spirit"
+        },
+        {
+          "type": "p",
+          "text": "INTJs question most things, basing their beliefs on solid evidence, reasoning, and rationality. Many personality types trust the status quo, relying on conventional wisdom and other people’s expertise to guide their lives. But ever-skeptical INTJ personalities prefer to make their own discoveries. In their quest to find better ways of doing things, they aren’t afraid to break the rules or risk disapproval – in fact, they often rather enjoy it."
+        },
+        {
+          "type": "p",
+          "text": "But as anyone with this personality type would tell you, a new idea isn’t worth anything unless it actually works. INTJs want to be successful, not just inventive. They bring a single-minded drive to their work, applying the full force of their insight, logic, and willpower. They have little patience for anyone who tries to slow them down by enforcing pointless rules or offering poorly thought-out criticism – though astute observations are generally welcome."
+        },
+        {
+          "type": "pullquote",
+          "text": "People with the INTJ personality type, independent to the core, want to shake off other people’s expectations and pursue their own ideas."
+        },
+        {
+          "type": "p",
+          "text": "This personality type comes with a strong independent streak. INTJs don’t mind acting alone – in fact, they prefer their own company most of the time – perhaps in part because they don’t like waiting around for others to catch up with them. People with this personality type often have no problem making decisions without asking for anyone else’s input. At times, this lone-wolf behavior can come across as insensitive, as it fails to take into consideration others’ thoughts, desires, and plans."
+        },
+        {
+          "type": "p",
+          "text": "It would be a mistake, however, to view INTJ personalities as uncaring. Whatever the stereotypes about their stoic intellect, they feel deeply. When things go wrong or when they hurt others, they are personally affected and spend much time and energy trying to figure out why things happened the way that they did. These personalities may not always value emotion as a decision-making tool, and they have a very hard time relating to people who lead with their hearts, but they are still authentically human."
+        },
+        {
+          "type": "h2",
+          "text": "A Thirst for Knowledge"
+        },
+        {
+          "type": "p",
+          "text": "INTJs can be both the boldest of dreamers and the bitterest of pessimists. They believe that, through willpower and intelligence, they can achieve even the most challenging goals. They are firm believers that taking the easy way out in any given situation prevents people from achieving greatness. But these personalities may be cynical about human nature more generally, assuming that most people are lazy, unimaginative, or simply doomed to mediocrity."
+        },
+        {
+          "type": "p",
+          "text": "People with the INTJ personality type derive much of their self-esteem from their knowledge and mental acuity. In school, they may have been called “bookworms” or “nerds.” But rather than taking these labels as insults, many people with this type embrace them. They recognize their own ability to teach themselves about – and master – any topic that interests them, whether that’s coding or capoeira or classical music."
+        },
+        {
+          "type": "pullquote",
+          "text": "INTJs don’t just learn new things for show – they genuinely enjoy expanding the limits of their knowledge."
+        },
+        {
+          "type": "p",
+          "text": "In their seemingly constant pursuit of knowledge, people with this personality type can sometimes be single-minded, with little patience for frivolity, distractions, or idle gossip. That said, they’re far from dull or humorless. Many INTJ personalities are known for their irreverent wit, and beneath their serious exteriors, they often have a sharp, delightfully sarcastic sense of humor."
+        },
+        {
+          "type": "h2",
+          "text": "Social Frustrations"
+        },
+        {
+          "type": "p",
+          "text": "INTJs aren’t known for being warm and fuzzy. They tend to prioritize rationality and success over politeness and pleasantries – in other words, they’d rather be right than popular. And because these personalities value truth and depth, many common social practices – from small talk to white lies – may seem pointless or downright stupid to them. As a result, they may inadvertently come across as rude or even offensive when they’re only trying to be honest."
+        },
+        {
+          "type": "pullquote",
+          "text": "At times, people with the INTJ personality type may wonder whether dealing with other people is even worth the frustration."
+        },
+        {
+          "type": "p",
+          "text": "But like any personality type, INTJs do crave social interaction – they’d just prefer to surround themselves with people who share their values and priorities. Often, they can achieve this just by being themselves. When they pursue their interests, their authenticity can draw people to them – professionally, socially, and even romantically."
+        },
+        {
+          "type": "h2",
+          "text": "The Chess Game of Life"
+        },
+        {
+          "type": "p",
+          "text": "People with the INTJ personality type are full of contradictions. They are imaginative yet decisive, ambitious yet private, and curious yet focused. From the outside, these contradictions may seem baffling, but they make perfect sense once you understand the inner workings of this personality type’s mind."
+        },
+        {
+          "type": "p",
+          "text": "For these personalities, life is like a giant game of chess. Relying on strategy rather than chance, INTJs contemplate the strengths and weaknesses of each move before they make it. And they never lose faith that, with enough ingenuity and insight, they can find a way to win – no matter what challenges might arise along the way."
+        }
+      ],
+      "definition_en": "Who is the Architect personality type? INTJ (Architect) is a personality type with the Introverted, Intuitive, Thinking, and Judging traits. These thoughtful tacticians love perfecting the details of life, applying creativity and rationality to everything they do. Their inner world is often a private, complex one."
+    },
+    {
+      "key": "strengths",
+      "title_en": "Strengths & Weaknesses",
+      "title_zh": "优势与劣势",
+      "lead_en": "Rational – People with the INTJ personality type (Architects) pride themselves on the power of their mind.",
+      "lead_zh": "理性——具有 INTJ 人格类型（建筑师）的人以自己头脑的力量为荣。",
+      "char_count": 3828,
+      "source_file": "pages/intj-strengths-and-weaknesses.html",
+      "source_bytes": 108884,
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "INTJ Strengths"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Rational – People with the INTJ personality type (Architects) pride themselves on the power of their mind. They can reframe nearly any challenge as an opportunity to hone their rational thinking skills and expand their knowledge – and with this mindset, they can devise inventive solutions to even the most arduous of problems.",
+            "Informed – Few personality types are as devoted as INTJs to developing rational, correct, and evidence-based opinions. Rather than hunches or half-baked assumptions, they base their conclusions on research and analysis. This gives them the conviction that they need to stand up for their ideas, even in the face of disagreement.",
+            "Independent – For people with this personality type, conformity is more or less synonymous with mediocrity. Creative and self-motivated, INTJs strive to do things their own way. They can imagine few things more frustrating than allowing arbitrary rules or conventions to stand in the way of their success. Moreover, they are happy to make decisions without outside input or opinions. These individuals prefer to take matters into their own hands.",
+            "Determined – This personality type is known for being ambitious and goal-oriented. INTJs won’t rest until they’ve achieved their own definition of success – which usually entails mastering the subjects and pursuits that matter to them. They are not known for taking the easy way out. They feel that the only way to achieve greatness is to face challenges head on.",
+            "Curious – INTJs are open to new ideas – as long as those ideas are rational and evidence based, that is. Skeptical by nature, people with this personality type are especially drawn to offbeat or contrarian points of view. And if the facts prove them wrong, these types are generally happy to revise their opinions.",
+            "Original – Without INTJs, the world would be a far less interesting place. This personality type’s rebellious streak is responsible for some of history’s most unconventional ideas and inventions. Even in their everyday lives, these personalities force the people around them to consider new (and sometimes surprising) ways of looking at things."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "INTJ Weaknesses"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Arrogant – INTJs might be knowledgeable, but they’re not infallible. Their self-assurance can blind them to useful input from other people – especially anyone they deem to be intellectually inferior. These personalities can also come across as needlessly harsh or single-minded in trying to prove others wrong.",
+            "Dismissive of Emotions – For this type, rationality is king. But emotional context often matters more than people with this personality type care to admit. INTJs can get impatient with anyone who seems to value feelings more than facts. Unfortunately, ignoring emotion is its own type of bias – one that can cloud this personality type’s judgment.",
+            "Overly Critical – These personalities tend to have a great deal of self-control, particularly when it comes to thoughts and feelings. When the people in their lives fail to match their level of restraint, INTJs can appear scathingly critical. But this criticism can be unfair – based on arbitrary standards rather than a full understanding of human nature.",
+            "Combative – People with this personality type hate blindly following anything without understanding why. This includes restrictions and the authority figures who impose them. INTJs can get caught up in arguing about useless rules and regulations – but sometimes these battles are distractions from more important matters.",
+            "Socially Clueless – INTJs’ relentless rationality can lead to frustration in their social lives. Their efforts to defy expectations may leave them feeling isolated or disconnected from other people. At times, these personalities may become cynical about the value of relationships altogether, questioning the importance of love and connection."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "relationships",
+      "title_en": "Romantic Relationships",
+      "title_zh": "恋爱关系",
+      "lead_en": "People with the INTJ personality type (Architects) approach romance the way they do most challenges: strategically, with clear goals and a plan for achieving them.",
+      "lead_zh": "具有 INTJ 人格类型（建筑师）的人对待感情如同对待大多数挑战：讲策略，目标明确，并有实现目标的计划。",
+      "char_count": 4341,
+      "source_file": "pages/intj-relationships-dating.html",
+      "source_bytes": 106706,
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "Of all forms of caution, caution in love is perhaps the most fatal to true happiness.",
+          "by": "Bertrand Russell"
+        },
+        {
+          "type": "p",
+          "text": "People with the INTJ personality type (Architects) approach romance the way they do most challenges: strategically, with clear goals and a plan for achieving them. In a purely rational world, this approach would be foolproof, but matters of love are rarely rational. Consequently, they are at risk of overlooking or misinterpreting the unpredictability of human nature and affection."
+        },
+        {
+          "type": "p",
+          "text": "For these personalities, finding a compatible partner can be a particular challenge. Being innately logical, INTJs seek not just companionship but also intellectual stimulation from their partner – an uncommon quest offering its own unique rewards and challenges. Moreover, they are rarely satisfied. They can’t help but imagine how the world could be better than it already is – and they often bring this same mindset to the realm of love. Unfortunately, if they apply a relentlessly critical eye to every potential partner, people with the INTJ personality type may find themselves constantly dissatisfied."
+        },
+        {
+          "type": "h2",
+          "text": "The Woes of Dating"
+        },
+        {
+          "type": "p",
+          "text": "INTJs value depth, intelligence, and unmitigated honesty. For them, a relationship that isn’t founded on these values simply isn’t worth pursuing. They would much rather stay single than force a false connection just for the sake of being with someone. It might not come as a surprise, then, that the unspoken rules and social niceties of the dating world can seem useless or even insulting to these personalities."
+        },
+        {
+          "type": "p",
+          "text": "The good news is that INTJs’ honesty and refusal to play games can be a breath of fresh air when it comes to dating. The bad news? Many romantic conventions exist for a reason – often because they make people feel comfortable or special or intrigued. And when people with this personality type refuse to play along, they may find dating difficult, if not impossible."
+        },
+        {
+          "type": "pullquote",
+          "text": "As INTJ personalities often learn, the ways of love are hard to describe in a spreadsheet."
+        },
+        {
+          "type": "p",
+          "text": "As they mature and gain experience, many people with the INTJ personality type eventually come to understand the purpose of romantic rituals. Until that point, however, they may decide that dating is too irrational or beneath them. Some INTJs might claim to be above the “silliness” of dating in an effort to demonstrate their intellectual superiority. Obviously, this mindset is unlikely to help these personalities find or connect with a partner."
+        },
+        {
+          "type": "p",
+          "text": "Sometimes the best strategy for someone with this personality type is to focus on what they enjoy rather than struggle against the rules of dating. INTJs are often most attractive when they aren’t caught up in trying to be something they are not. Just doing what they do best – pursuing the interests that light them up – can help them connect with like-minded people and find a potential partner."
+        },
+        {
+          "type": "h2",
+          "text": "Emotion Sickness"
+        },
+        {
+          "type": "p",
+          "text": "The INTJ personality type isn’t known for conventional shows of romance, such as sending flowers or writing mushy notes. Most people with this type spend more time thinking about love than expressing it. But when they believe that a relationship has potential, INTJs are more than capable of giving it their all, even if that takes them out of their comfort zone."
+        },
+        {
+          "type": "p",
+          "text": "And a healthy, long-term relationship is pretty much guaranteed to take these personalities out of their comfort zone at some point. In particular, emotions can feel like a second language. When their partner shares strong feelings, INTJs often default to shutting down or to analyzing the situation rather than simply listening and offering support. And when it’s time for them to share the inner workings of their own heart, INTJs may feel uncomfortable and exposed. For these personalities, becoming comfortable with their partner’s emotions – and their own – can take more than a little practice."
+        },
+        {
+          "type": "pullquote",
+          "text": "INTJs aren’t always ready to share their feelings, but it would be a mistake to think that they don’t have feelings – or that those feelings don’t run deep."
+        },
+        {
+          "type": "p",
+          "text": "Love is rarely easy, but it’s a challenge that can help people with the INTJ personality type grow. Through their relationships, they can learn to focus on the present, get in touch with their emotions, remain involved with other people, and stay open to things that they’re not used to. For a personality type so intent on self-development, these opportunities can make love even more satisfying."
+        }
+      ]
+    },
+    {
+      "key": "friends",
+      "title_en": "Friendships",
+      "title_zh": "友谊",
+      "lead_en": "Sharp-witted and darkly funny, people with the INTJ personality type (Architects) aren’t everyone’s cup of tea – and they’re okay with that.",
+      "lead_zh": "具有 INTJ 人格类型（建筑师）的人才思敏捷、幽默里带点黑色，并不是人人都受用——而他们对此并不介意。",
+      "char_count": 4127,
+      "source_file": "pages/intj-friends.html",
+      "source_bytes": 105336,
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "A friend to all is a friend to none.",
+          "by": "Aristotle"
+        },
+        {
+          "type": "p",
+          "text": "Sharp-witted and darkly funny, people with the INTJ personality type (Architects) aren’t everyone’s cup of tea – and they’re okay with that. For the most part, they don’t really care about being considered “cool.” And they don’t spend their time and energy on just anyone. Instead, these personalities save themselves for friends who can match their intellectual curiosity and keep pace with their fast-moving mind."
+        },
+        {
+          "type": "p",
+          "text": "INTJs might have a reputation for being difficult to get to know, but it would be a mistake to label this personality type as antisocial or unfriendly. They do enjoy the pleasure of their own company and their own mind, but they also crave meaningful connections with friends. In fact, few things are more exhilarating to INTJ personalities than the spark that they feel when they’re immersed in conversation with someone who really gets them."
+        },
+        {
+          "type": "h2",
+          "text": "An Intellectual Match"
+        },
+        {
+          "type": "p",
+          "text": "It’s not always easy to befriend someone with this personality type. These individuals have little patience for social rules or expectations, and they’d rather spend time alone than with someone who bores or irritates them. INTJs tend to have a clear idea of what they expect from their social lives and their friends, and they don’t want to waste too much time on anyone who doesn’t seem to meet these expectations."
+        },
+        {
+          "type": "pullquote",
+          "text": "INTJ personalities care about depth and quality. They’d rather have just a few good friends than a large circle of acquaintances."
+        },
+        {
+          "type": "p",
+          "text": "From the outside, this might sound dismissive, but the truth is that many INTJs have a knack for finding friends in seemingly unlikely places. These personalities aren’t particularly swayed by appearances or social status, so they aren’t afraid to befriend people who might be thought of as “outsiders” by the mainstream. In sizing up a potential friend, INTJs don’t particularly care how popular that person is – instead, they consider whether that person has values that are compatible with their own, such as intellect, honesty, self-improvement, or simply a different perspective."
+        },
+        {
+          "type": "p",
+          "text": "In friendship, INTJ personalities are looking for an intellectual match as much as anything else. They crave mental stimulation, and they tend to have the most fun among friends who can challenge their ideas, expose them to new concepts, and steer conversations in unexpected directions."
+        },
+        {
+          "type": "h2",
+          "text": "A Unique Friendship"
+        },
+        {
+          "type": "p",
+          "text": "In their friendships, as in other aspects of their lives, INTJs prize independence. Social obligations can feel stifling to people with this personality type. They don’t want to feel beholden to their friends, and they don’t want their friends to feel beholden to them. For INTJs, an ideal friendship is low maintenance, low drama, and based on true enjoyment of each other’s company rather than obligation."
+        },
+        {
+          "type": "p",
+          "text": "INTJ personalities are fiercely loyal and go out of their way to help the people they appreciate and respect. They will willingly offer their unparalleled problem-solving ability in service of a friend’s challenges, assisting not just with comforting reassurances but actionable, logical solutions and carefully crafted strategies. However, it’s essential to note that while INTJs are willing to help, they can be inadvertently dismissive of emotional troubles that defy rational solutions."
+        },
+        {
+          "type": "pullquote",
+          "text": "Even with their closest friends, people with the INTJ personality type may struggle to offer emotional comfort – or receive it."
+        },
+        {
+          "type": "p",
+          "text": "When sensitive or emotional situations arise, INTJs may feel out of their depth. These personalities are used to feeling knowledgeable and capable, so this sudden cluelessness can be disorienting for them. Many people with this type have to practice listening to their friends in a nonjudgmental, supportive way rather than jumping in immediately with solutions and advice."
+        },
+        {
+          "type": "p",
+          "text": "The good news is that, among friends they know and respect, INTJ personalities have no trouble relaxing and being themselves. Their sarcasm and witty banter may not be for everyone – especially people who struggle to read between the lines. But INTJs reward their true friends with candor and insight, along with an endless supply of fascinating stories, ideas, and conversations."
+        }
+      ]
+    },
+    {
+      "key": "parents",
+      "title_en": "Parenthood",
+      "title_zh": "为人父母",
+      "lead_en": "People with the INTJ personality type (Architects) are known for their rationality and self-control, and they may be bemused by anyone who doesn’t share these strengths – for example, children.",
+      "lead_zh": "具有 INTJ 人格类型（建筑师）的人以理性和自控著称，遇到不具备这两项长处的人——比如孩子——往往会感到困惑。",
+      "char_count": 3817,
+      "source_file": "pages/intj-parents.html",
+      "source_bytes": 104755,
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "Children must be taught how to think, not what to think.",
+          "by": "Margaret Mead"
+        },
+        {
+          "type": "p",
+          "text": "People with the INTJ personality type (Architects) are known for their rationality and self-control, and they may be bemused by anyone who doesn’t share these strengths – for example, children. For this type, parenting often requires mastering new skills and developing cognitive flexibility. Fortunately, INTJ personalities are pretty much always up for a challenge – and for those who have children, parenthood can be an especially meaningful challenge to take on."
+        },
+        {
+          "type": "p",
+          "text": "As parents, INTJs often approach the role with a sense of seriousness and commitment. They see themselves not just as caregivers but also as invaluable guides responsible for helping shape their children’s intellect, enforcing discipline, and stimulating their natural curiosity."
+        },
+        {
+          "type": "h2",
+          "text": "An Honest Connection"
+        },
+        {
+          "type": "p",
+          "text": "INTJ personalities want their children to grow up to be capable and self-reliant, with clear interests and strong critical-thinking skills. Rather than enforcing pointless rules, parents with this personality type look for age-appropriate ways to foster their children’s independence. That’s not to say that they are lenient – far from it. INTJs expect their children to use their freedom responsibly, and they aren’t the kind of parents who feel bad if they have to tell their kids no."
+        },
+        {
+          "type": "pullquote",
+          "text": "INTJ parents tend to treat their children the way that they want to be treated themselves – with candor and respect."
+        },
+        {
+          "type": "p",
+          "text": "Some personality types might shelter their children from difficult subjects, but INTJ parents believe that knowledge is far better than ignorance. For them, candor is a way of showing respect, and shielding their children from reality would be a disservice. Of course, the success of this approach depends on these parents’ ability to correctly gauge their children’s readiness for these hard truths."
+        },
+        {
+          "type": "h2",
+          "text": "The Chaos of Emotions"
+        },
+        {
+          "type": "p",
+          "text": "Compared to many other personality types, INTJs aren’t especially comfortable with displays of affection. Showering someone with love and praise can feel unnatural to them – even if that “someone” is their own child. But children need cuddling and approval and other expressions of love, particularly during their younger years. As a result, INTJ parents may need to expand their emotional comfort zone in order to show their children just how much they are loved."
+        },
+        {
+          "type": "p",
+          "text": "Another challenge for parents with this personality type is offering emotional support. INTJ personalities take pride in being in command of their feelings, and they might (consciously or unconsciously) expect their children to be able to do the same. But this expectation isn’t reasonable – emotions may be confusing and, at times, chaotic, but they’re perfectly normal, and children need validation and support in order to navigate them."
+        },
+        {
+          "type": "pullquote",
+          "text": "INTJs are at their best when they can develop a plan to solve a problem’s root cause. But sometimes the best solution to a kid’s problem is just sitting with them as they explore their feelings."
+        },
+        {
+          "type": "h2",
+          "text": "Preparing for Life’s Challenges"
+        },
+        {
+          "type": "p",
+          "text": "INTJ parents try to make sure that their children are prepared to deal with anything that life throws at them. Parents with this personality type have a talent for reframing challenges as learning opportunities – and in doing so, they can inspire their children to develop their own style of rational thinking and problem-solving. Over time, INTJs’ children can apply these skills to increasingly complex situations, building their confidence as they grow."
+        },
+        {
+          "type": "p",
+          "text": "Every parent has a different dream for their child’s future. For INTJ personalities, the dream is to raise a competent adult who knows their own mind and solves their own problems. They understand that this can’t happen if they protect their children from every difficult or unpleasant thing in life. But their hope is that, if they give their children the right tools, they won’t have to."
+        }
+      ]
+    },
+    {
+      "key": "careers",
+      "title_en": "Career Paths",
+      "title_zh": "职业路径",
+      "lead_en": "People with the INTJ personality type (Architects) are rarely satisfied by work that is too easy.",
+      "lead_zh": "太轻松的工作很少能让具有 INTJ 人格类型（建筑师）的人满意。",
+      "char_count": 4727,
+      "source_file": "pages/intj-careers.html",
+      "source_bytes": 106024,
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "One never notices what has been done; one can only see what remains to be done, and if one didn’t like the work, it would be very discouraging.",
+          "by": "Marie Skłodowska-Curie"
+        },
+        {
+          "type": "p",
+          "text": "People with the INTJ personality type (Architects) are rarely satisfied by work that is too easy. They want a career that fires up their curiosity and leverages their intellect, allowing them to expand their prowess as they tackle meaningful challenges and problems. If a job’s description makes the average person think, “Wow, that sounds hard,” then it might just be a good fit for an INTJ."
+        },
+        {
+          "type": "pullquote",
+          "text": "In the workplace, INTJ personalities are often known for competence and effectiveness."
+        },
+        {
+          "type": "h2",
+          "text": "The Early-Career Blues"
+        },
+        {
+          "type": "p",
+          "text": "Starting at the bottom of the career ladder can be frustrating for people with this personality type. Early in their professional lives, they may be saddled with easy, routine tasks that bore them half to death. INTJs brim with creative and outside-the-box ideas. But with their disdain for schmoozing and workplace politics, they may struggle to earn the favor of their bosses and colleagues."
+        },
+        {
+          "type": "p",
+          "text": "The good news is that, over time, many INTJs develop their abilities into a track record so good that it can’t be ignored. Even when everyone around them falls prey to groupthink, people with this personality type can cut through the noise and figure out the true cause of a problem – and then fix it. As long as they don’t alienate their coworkers, these personalities can advance in their careers and gain the leverage that they need to see their ideas through."
+        },
+        {
+          "type": "pullquote",
+          "text": "INTJs are not simply satisfied with doing a job. People with this personality type go a step further and continuously contemplate how to improve it, making them incredibly valuable assets in improving operational efficiency in organizations."
+        },
+        {
+          "type": "h2",
+          "text": "Finding Their Place"
+        },
+        {
+          "type": "p",
+          "text": "Some personality types are drawn to jobs that require nonstop teamwork and interaction, but INTJs tend to prefer positions that offer independence. By working alone or in small groups, they can make the most of their creativity without constant interruptions from curious coworkers or second-guessing supervisors. They really do believe that if they want something done right, they’d better do it themselves."
+        },
+        {
+          "type": "pullquote",
+          "text": "People with the INTJ personality type value resourcefulness, grit, insight, and commitment – in themselves and in others."
+        },
+        {
+          "type": "p",
+          "text": "The other side of that coin is that they have little respect for anyone who gets ahead based on networking or nepotism rather than merit. They believe that everyone should get their work done to the highest possible standards, and they generally believe that evidence, reason, and rationality should be the basis for all the important decisions made in the workplace. INTJs are not the ones to play favorites, jump to hasty conclusions, or act on impulses. Every move that they make is calculated and deeply thought out."
+        },
+        {
+          "type": "h2",
+          "text": "Ever Greater Challenges"
+        },
+        {
+          "type": "p",
+          "text": "INTJ personalities demand progress and evolution, and they love to explore new ideas. As their careers progress, they may be drawn to positions that allow them to influence a company’s or organization’s overall strategies. Many INTJs pursue low profile but influential roles as project managers, systems engineers, marketing strategists, systems analysts, management consultants, and military strategists."
+        },
+        {
+          "type": "p",
+          "text": "People with this personality type tend to be happiest in careers that allow them to innovate and experiment in ways both large and small. It’s no surprise, then, that jobs in engineering, research, science, and technology are common choices for INTJs – but creative fields, from architecture to musical composition to video game design, can also gratify their innovative streak. And INTJs’ relentless desire to get to the bottom of things can lead them to careers as auditors, cybersecurity specialists, or business analysts."
+        },
+        {
+          "type": "pullquote",
+          "text": "INTJs view a combination of rational analysis and hard work as the foundation of their success."
+        },
+        {
+          "type": "p",
+          "text": "The truth is that people with the INTJ personality type can apply their strengths to just about any role. In a retail setting, for example, their insatiable curiosity might lead them to investigate what makes one front-of-store display more effective than another. Some careers with strong social components, such as sales or human resources, might not seem like obvious fits – but fortunately, INTJs know how to look beyond the obvious."
+        },
+        {
+          "type": "p",
+          "text": "Creative and visionary, INTJ personalities want to find a career that takes advantage of their unique gifts. Few personality types, if any, can match their ability to transform complex ideas into clear, actionable strategies. These individuals know how much they can offer the world through their work – and their priority is to ensure that their position, whatever it may be, makes full use of their skills, knowledge, and intellect."
+        }
+      ]
+    },
+    {
+      "key": "work",
+      "title_en": "Workplace Habits",
+      "title_zh": "职场习惯",
+      "lead_en": "Wherever they may be on the career ladder, people with the INTJ personality type (Architects) want to pursue their professional goals according to their own standards.",
+      "lead_zh": "无论处在职业阶梯的哪一级，具有 INTJ 人格类型（建筑师）的人都希望按自己的标准去追求职业目标。",
+      "char_count": 4789,
+      "source_file": "pages/intjs-at-work.html",
+      "source_bytes": 105993,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Wherever they may be on the career ladder, people with the INTJ personality type (Architects) want to pursue their professional goals according to their own standards. And if any personality type has high standards for themselves, it’s almost certainly INTJs. They are innate problem-solvers who are always looking for better, more efficient ways to accomplish tasks."
+        },
+        {
+          "type": "p",
+          "text": "In theory, this attitude makes for a model employee and coworker. And in many ways, they are exactly that. But these personalities may be harsh or dismissive toward coworkers they don’t respect – and unfortunately, losing their respect can be all too easy. In particular, INTJs may struggle to work with colleagues who prioritize convenience over innovation or socializing over success."
+        },
+        {
+          "type": "h2",
+          "text": "INTJ Subordinates"
+        },
+        {
+          "type": "p",
+          "text": "People with the INTJ personality type are known for their independence. They are not at all shy about taking initiative, correcting errors, or making improvements even to the most minor elements of a work project. Their worst nightmare would be a micromanaging boss who monopolizes their time with pointless meetings, insists on useless rules, or appraises employees’ performance based on how likable they seem rather than their actual merits."
+        },
+        {
+          "type": "pullquote",
+          "text": "Even in entry-level jobs, INTJs may chafe at anyone who tries to limit their freedom."
+        },
+        {
+          "type": "p",
+          "text": "Titles mean little to someone with the INTJ personality type, and they often struggle to defer to a manager they consider less intelligent than themselves. They might find it difficult to restrain themselves from offering their bosses feedback and criticism – an approach that, depending on the boss, can backfire. In the real world, not all bosses will be as logical or open-minded as INTJs might prefer. But that doesn’t mean that these personalities should allow a less-than-ideal manager to hold them back."
+        },
+        {
+          "type": "p",
+          "text": "INTJs can use their creativity and ingenuity to expand their responsibilities and develop their expertise – even if they don’t have the independence that they crave. To do this, these personalities may need to prioritize building a productive and respectful relationship with their manager, no matter how far from perfect that person may be."
+        },
+        {
+          "type": "h2",
+          "text": "INTJ Colleagues"
+        },
+        {
+          "type": "p",
+          "text": "Few INTJs choose jobs that require constant teamwork or social interaction. To these individuals, most team-building techniques and group meetings are a waste of time. And chitchat, gossip, and office politics – well, those can be nothing short of workplace plagues. Even a brainstorming session, normally a delight for these sharp personalities, can become tedious if it just goes in circles without leading to clear action."
+        },
+        {
+          "type": "pullquote",
+          "text": "Most INTJs would rather work alone than be slowed down by a pleasant but unfocused coworker."
+        },
+        {
+          "type": "p",
+          "text": "Fortunately, their determination and focus often enable people with this personality type to produce effective results, even without the help of others. That’s not to say that INTJs can’t work with others – in fact, they may achieve some of their greatest successes this way. Relentlessly curious and capable, they can make for excellent collaborators. These personalities may never enjoy pairing up with just anyone, but if they look more closely, they often find that many of their coworkers deserve their respect. And in the company of trusted colleagues, INTJs’ brainstorming sessions can become even more electric."
+        },
+        {
+          "type": "h2",
+          "text": "INTJ Managers"
+        },
+        {
+          "type": "p",
+          "text": "Though they may be surprised to hear it, INTJs can make great leaders. With their strategic mindsets, these personalities habitually orchestrate and administrate their tasks to perfection. Additionally, they rarely throw around their authority just to prove that they’re in charge. Instead, they look for ways to promote innovation and effectiveness – even if that means breaking with established hierarchies."
+        },
+        {
+          "type": "pullquote",
+          "text": "Some managers might enjoy being pandered to, but people with the INTJ personality type would rather be successful than constantly validated."
+        },
+        {
+          "type": "p",
+          "text": "Generally speaking, INTJs prefer to treat those who work for them as equals. Rather than micromanaging, these personalities aim to direct broader strategies while letting other people handle day-to-day activities. That’s not to say they’re completely hands-off, however. INTJ bosses want to know exactly what’s going on and when, and they’re always ready to sit down and go over every tiny detail with their employees."
+        },
+        {
+          "type": "p",
+          "text": "INTJ managers respect and reward proactive behavior, delegating responsibilities to employees with the strongest critical-thinking skills. But this independence isn’t just granted – it’s required. Employees who struggle to direct themselves – who just want to be told what to do – may have a hard time meeting these managers’ standards. And anyone who tries to cover up bad results with flattery or excuses is likely to be disappointed, as those strategies almost never fool people with this personality type."
+        }
+      ]
+    },
+    {
+      "key": "conclusion",
+      "title_en": "Conclusion",
+      "title_zh": "结语",
+      "lead_en": "Armed with powerful intellects and strategic minds, people with the INTJ personality type (Architects) can outmaneuver obstacles that seem unbeatable to most.",
+      "lead_zh": "凭借强大的智力和战略头脑，具有 INTJ 人格类型（建筑师）的人能绕过在多数人看来无法逾越的障碍。",
+      "char_count": 276,
+      "source_file": "pages/intj-conclusion.html",
+      "source_bytes": 99060,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Armed with powerful intellects and strategic minds, people with the INTJ personality type (Architects) can outmaneuver obstacles that seem unbeatable to most. But these strengths, when misunderstood, can turn into weaknesses – and keep them from reaching their full potential."
+        }
+      ]
+    }
+  ]
+}

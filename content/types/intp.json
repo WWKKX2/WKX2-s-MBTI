@@ -1,0 +1,621 @@
+{
+  "code": "INTP",
+  "slug": "intp",
+  "role": "analysts",
+  "nickname_en": "Logician",
+  "tagline_en": "INTP-T Logicians are innovative inventors with an unquenchable thirst for knowledge.",
+  "intro_zh": {
+    "name": "逻辑学家",
+    "tagline": "逻辑学家是富有创造力的发明家，对知识有着不可抑制的渴望。",
+    "letters": {
+      "I": "内向",
+      "N": "天马行空",
+      "T": "理性思考",
+      "P": "随机应变"
+    },
+    "source_file": "pages_ch/ch__intp-人格.html",
+    "source_bytes": 82271,
+    "char_count": 1163,
+    "sections": [
+      {
+        "kind": "lead",
+        "heading": "",
+        "blocks": [
+          {
+            "type": "quote",
+            "text": "重要的是不要停止质疑。好奇心自有其存在的意义。",
+            "by": "阿尔伯特·爱因斯坦"
+          },
+          {
+            "type": "p",
+            "text": "INTP 人格类型（逻辑学家）以独特视角与过人的才智为傲。他们总忍不住思考宇宙之谜——或许正因如此，历史上许多最具影响力的哲学家与科学家皆为 INTP。他们偏爱独处，因独处时易沉浸于思考之中。他们极富创造力与发明精神，敢于表达新颖思维，不惧与众不同。"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "heading": "心灵生活",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "INTP 常迷失于思考中——这未必是坏事。他们几乎从未停止思考，从醒来的那一刻起，脑海中便充斥着想法、问题与洞见。有时，他们甚至会在脑海中展开一场完整的辩论。对话中走神对他们而言并不罕见，只因他们的思维总绕道至未知领域，新想法不断涌现。"
+          },
+          {
+            "type": "pullquote",
+            "text": "INTP 富有想象力与好奇心，常沉醉于自己思维的奇妙世界。"
+          },
+          {
+            "type": "p",
+            "text": "表面看来，INTP 似乎总沉浸于白日梦中。他们以沉思、超然与略显内敛著称。然而，一旦他们将全部思维能量集中于当下或眼前之人，便会展现出截然不同的一面。无论何种状态，INTP 作为内向者，常因过度社交而疲惫。漫长一天后，他们渴望独处，与自己的思绪对话。"
+          },
+          {
+            "type": "p",
+            "text": "INTP 珍视独立，常在夜深人静时最为高效。然而，若以为他们冷漠或拘谨，便大错特错。当遇到思维能量相当之人，INTP 会瞬间活跃，思绪跳跃，灵感迸发。对他们而言，与志同道合者交流想法或激烈辩论，是最能让他们振奋的事情之一。"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "heading": "思维迷宫中的福尔摩斯",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "INTP 热衷于分析模式，虽未必自知，却常如福尔摩斯般敏锐，能洞察差异与异常。换言之，对 INTP 撒谎，绝非明智之举。"
+          },
+          {
+            "type": "p",
+            "text": "讽刺的是，他们的话未必可信。INTP 虽非有意欺瞒，但因思维活跃，常涌现未及深思的想法与理论。他们可能从周末计划到道德原则皆会改变主意，却浑然不觉自己曾看似下定决心。此外，他们常乐于扮演“魔鬼代言人”，只为让讨论持续有趣。"
+          },
+          {
+            "type": "pullquote",
+            "text": "对 INTP 而言，最棒的对话如同头脑风暴，充满非常规思维与天马行空的假设。"
+          },
+          {
+            "type": "p",
+            "text": "INTP 常沉浸于思考各种想法与可能性，甚至乐此不疲。然而，将想法付诸实践的日常琐事却未必能吸引他们的兴趣。所幸，在剖析复杂问题并提出创造性解决方案时，INTP 的创造力与潜力鲜有人及。"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "heading": "宇宙之谜",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "INTP 渴望理解宇宙万物，却常为人性所困。正如其名，逻辑学家在理性领域如鱼得水，却对情感与情绪影响行为（包括自身行为）的非逻辑方式感到困惑。"
+          },
+          {
+            "type": "p",
+            "text": "这并非意味着 INTP 冷漠无情。他们通常希望为亲友提供情感支持，却不知如何下手。因无法确定最佳、最有效的支持方式，他们可能选择沉默或无所作为。"
+          },
+          {
+            "type": "p",
+            "text": "这种“分析瘫痪”可能影响 INTP 生活的方方面面。他们常过度思考，甚至对微小决定也犹豫不决，有时因此感到效率低下、停滞不前，被无尽的思绪耗尽精力，难以完成任务。"
+          },
+          {
+            "type": "p",
+            "text": "所幸，他们无需长久困于停滞。他们独特的优势足以助其摆脱偶尔的困境。凭借创造力与开放心态，INTP 人格类型的人能充分发挥潜力——无论是作为思考者，还是作为快乐而全面发展的个体。"
+          }
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "key": "introduction",
+      "title_en": "Introduction",
+      "title_zh": "引言",
+      "lead_en": "People with the INTP personality type (Logicians) pride themselves on their unique perspective and vigorous intellect.",
+      "lead_zh": "具有 INTP 人格类型（逻辑学家）的人以自己的独特视角和旺盛的智力为傲。",
+      "char_count": 5051,
+      "source_file": "pages/intp-personality.html",
+      "source_bytes": 119149,
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "The important thing is not to stop questioning. Curiosity has its own reason for existence.",
+          "by": "Albert Einstein"
+        },
+        {
+          "type": "p",
+          "text": "People with the INTP personality type (Logicians) pride themselves on their unique perspective and vigorous intellect. They can’t help but puzzle over the mysteries of the universe – which may explain why some of the most influential philosophers and scientists of all time have been INTPs. People with this personality type tend to prefer solitude, as they can easily become immersed in their thoughts when they are left to their own devices. They are also incredibly creative and inventive, and they are not afraid to express their novel ways of thinking or to stand out from the crowd."
+        },
+        {
+          "type": "h2",
+          "text": "The Life of the Mind"
+        },
+        {
+          "type": "p",
+          "text": "INTP personalities often lose themselves in thought – which isn’t necessarily a bad thing. People with this personality type hardly ever stop thinking. From the moment they wake up, their mind buzzes with ideas, questions, and insights. At times, they may even find themselves conducting full-fledged debates in their own heads. And it’s not uncommon for them to drift off during conversations. Their mind simply executes a detour to uncharted territories of thought where new ideas are constantly being born."
+        },
+        {
+          "type": "pullquote",
+          "text": "Imaginative and curious, people with the INTP personality type can find endless fascination in the workings of their own mind."
+        },
+        {
+          "type": "p",
+          "text": "From the outside, INTPs may seem to live in a never-ending daydream. They have a reputation for being pensive, detached, and a bit reserved. That is, until they actively try to direct all of their mental energy on the moment or the person at hand. But regardless of which mode they’re in, INTPs are Introverts and tend to get tired out by extensive socializing. After a long day, they crave time alone to consult their own thoughts."
+        },
+        {
+          "type": "p",
+          "text": "INTPs cherish their independence and often find themselves most productive during the late evening hours when distractions are kept to a minimum. Even so, it would be a mistake to think that these personalities are unfriendly or uptight. When they connect with someone who can match their mental energy, INTPs absolutely light up, leaping from one thought to another. Few things energize them like the opportunity to swap ideas or enjoy a lively debate with another curious, inquiring soul."
+        },
+        {
+          "type": "h2",
+          "text": "Elementary, My Dear Logician"
+        },
+        {
+          "type": "p",
+          "text": "People with the INTP personality type love to analyze patterns. Without necessarily knowing how they do it, they often have a Sherlock Holmes-like knack for spotting discrepancies and irregularities. In other words, it might be a bad idea to lie to someone with this type."
+        },
+        {
+          "type": "p",
+          "text": "Ironically, they shouldn’t always be held at their word. INTPs rarely mean to be dishonest, but with their active mind, they sometimes overflow with ideas and theories that they haven’t thought through all the way. These personalities may change their mind on anything from their weekend plans to a fundamental moral principle without ever realizing that they’d appeared to have made up their mind in the first place. In addition, they are often happy to play devil’s advocate in order to keep an interesting discussion humming along."
+        },
+        {
+          "type": "pullquote",
+          "text": "For people with the INTP personality type, the best conversations are like brainstorming sessions, with plenty of room for unconventional thoughts and off-the-wall what-ifs."
+        },
+        {
+          "type": "p",
+          "text": "INTPs could spend all day musing about ideas and possibilities – and they often do. That said, the practical, everyday work of turning those ideas into reality doesn’t always hold their interest. Fortunately, when it comes to dissecting a tricky, multilayered problem and coming up with a creative solution, few personality types can match INTPs’ creative genius and potential."
+        },
+        {
+          "type": "h2",
+          "text": "Mysteries of the Universe"
+        },
+        {
+          "type": "p",
+          "text": "People with this personality type want to understand everything in the universe, but one area in particular tends to mystify them: human nature. As their name suggests, INTPs (a.k.a Logicians) feel most at home in the realm of logic and rationality. As a result, they can find themselves baffled by the illogical, irrational ways that feelings and emotions influence people’s behavior – including their own."
+        },
+        {
+          "type": "p",
+          "text": "This doesn’t mean that INTPs are unfeeling. These personalities generally want to offer emotional support to their friends and loved ones, but they don’t necessarily know how. And because they can’t decide on the best, most efficient way to offer support, they may hold off on doing or saying anything at all."
+        },
+        {
+          "type": "p",
+          "text": "This “analysis paralysis” can affect multiple areas of INTPs’ lives. People with this personality type can overthink even the smallest of decisions. This sometimes makes them feel ineffective and stuck, so exhausted by the endless parade of thoughts in their mind that they struggle to get things done."
+        },
+        {
+          "type": "p",
+          "text": "The good news is that they don’t have to stay stuck for long. Their unique strengths include everything that they need to pull themselves out of the ruts that they occasionally fall into. By leveraging their creativity and their open-mindedness, people with the INTP personality type can reach their full potential – both as thinkers and as happy, well-rounded people."
+        }
+      ],
+      "definition_en": "Who is the Logician personality type? INTP (Logician) is a personality type with the Introverted, Intuitive, Thinking, and Prospecting traits. These flexible thinkers enjoy taking an unconventional approach to many aspects of life. They often seek out unlikely paths, mixing willingness to experiment with personal creativity."
+    },
+    {
+      "key": "strengths",
+      "title_en": "Strengths & Weaknesses",
+      "title_zh": "优势与劣势",
+      "lead_en": "Analytical – People with the INTP personality type (Logicians) analyze everything that they come across.",
+      "lead_zh": "善于分析——具有 INTP 人格类型（逻辑学家）的人会分析自己遇到的一切。",
+      "char_count": 3334,
+      "source_file": "pages/intp-strengths-and-weaknesses.html",
+      "source_bytes": 104484,
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "INTP Strengths"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Analytical – People with the INTP personality type (Logicians) analyze everything that they come across. This gives them a knack for spotting unexpected patterns and connections that other personalities might overlook.",
+            "Original – Thanks to their unrelenting imagination, these personalities can come up with creative, counterintuitive ideas that wouldn’t occur to most people. Not all of these ideas are feasible, of course, but INTPs’ willingness to think outside the box can produce remarkable innovations.",
+            "Open-Minded – INTPs are driven by curiosity and an intense desire to learn. As they learn, they’re rarely afraid to shift their perspective – even in matters of politics, religion, and philosophy. People with this personality type tend to be receptive to new ideas, as long as those ideas are something that they connect with on an intellectual level.",
+            "Curious – These personalities are always casting about for new things to learn about. One week, they might be obsessed with geophysics, and the next, they might lose themselves in videos about guitar building. When inspiration strikes, INTPs go all in on their newfound interest, learning everything that they can.",
+            "Honest – INTPs care about the truth. Rather than taking comfort in ideology or received ideas, they want to understand what’s really going on beneath the surface of things. As a result, they can be relied upon to combat bias and misinformation even when it isn’t easy to do so – and they expect other people to be honest with them in return."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "INTP Weaknesses"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Disconnected – INTP personalities can get lost in their own train of thought even when they’re with other people. After finally resurfacing with something to say, they may find that the conversation has moved on without them. This can cause people with this personality type to feel disconnected from others, especially in large social gatherings.",
+            "Insensitive – INTPs see rationality as the key to a better, happier world. At times, they may underestimate the importance of such irrational values as emotion, compassion, etiquette, and tradition. As a result, these personalities may inadvertently come across as insensitive or unkind even though their intentions are generally good.",
+            "Dissatisfied – People with this personality type can’t help but imagine how things could be better than they already are. INTPs are constantly on the lookout for problems to solve, topics to learn, and new ways to approach things. Taken too far, this mindset can become overwhelming, with these personalities constantly trying to reinvent the wheel rather than reliably addressing their needs and responsibilities.",
+            "Overthinkers – INTPs’ minds are ceaselessly active, toiling away even when they’re not consciously thinking. While their rapid-fire thoughts can be beneficial at times, they can also cause them to overthink and fall prey to analysis paralysis. When this occurs, INTPs can struggle to reach a decision or take action because they’re too caught up in considering every possible outcome or angle.",
+            "Impatient – INTP personalities take pride in their knowledge and in sharing their ideas. When it comes to explaining their rationale, however, they aren’t always patient. If their conversation partner doesn’t follow along or seem sufficiently interested, they may give up with a dismissive “never mind.”"
+          ]
+        }
+      ]
+    },
+    {
+      "key": "relationships",
+      "title_en": "Romantic Relationships",
+      "title_zh": "恋爱关系",
+      "lead_en": "People with the INTP personality type (Logicians) have an unusual combination of traits that often comes as a pleasant surprise to their romantic partner.",
+      "lead_zh": "具有 INTP 人格类型（逻辑学家）的人身上有一种不寻常的特质组合，常常让伴侣感到惊喜。",
+      "char_count": 4871,
+      "source_file": "pages/intp-relationships-dating.html",
+      "source_bytes": 106265,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "People with the INTP personality type (Logicians) have an unusual combination of traits that often comes as a pleasant surprise to their romantic partner. INTPs may seem cerebral and reserved, but once they let their guard down, they have a playful, creative side as well."
+        },
+        {
+          "type": "pullquote",
+          "text": "In their relationships, INTP personalities can use their ingenuity to keep things fresh and come up with clever, unexpected ways to make their partner feel special."
+        },
+        {
+          "type": "p",
+          "text": "As Introverts, INTPs appreciate alone time, but that doesn’t mean that they don’t crave companionship. For people with this personality type, the ideal romantic partner isn’t just someone to pass the time with but an equal who can challenge their ideas. They want to spend their life in pursuit of learning and growth. They hope that the person they love will not just share this mission but also actively encourage it."
+        },
+        {
+          "type": "p",
+          "text": "Finding a relationship that meets these standards isn’t always easy for these personalities. INTPs may drag their feet when it comes to going out into the world and meeting new people. And even when they do have an interest in someone, it can take them a while to work up the will to risk rejection and ask that person out. Being the center of attention in an emotionally delicate situation isn’t easy for anyone, but especially not for INTPs."
+        },
+        {
+          "type": "h2",
+          "text": "A Genuine Connection"
+        },
+        {
+          "type": "p",
+          "text": "Navigating the world of romance can be a puzzling and unpredictable endeavor for people with this personality type. INTP personalities approach their romantic relationships much like they approach intellectual problems – with analysis, curiosity, and a desire to understand the underlying mechanisms. For them, a partner is not just a romantic interest but also a fascinating subject of study, an enigma full of complexities waiting to be unraveled."
+        },
+        {
+          "type": "p",
+          "text": "INTPs take their romantic relationships seriously, but they don’t tend to stress about traditional labels and other dating formalities. When they finally meet a partner who they connect with on a real level – someone whose mind they respect and whose company they enjoy – these personalities move forward at their own pace and in their own unique style."
+        },
+        {
+          "type": "p",
+          "text": "Even early in the dating phase, INTPs are unusually direct and honest. They don’t see the point of playing games, and while they can be quiet, they aren’t coy. People with this personality type rarely filter their opinions, and they encourage their partner to be frank with them as well. For many of these individuals, being up front isn’t a sign of rudeness or bad manners – instead, it’s a point of pride, not to mention a way to avoid misunderstandings."
+        },
+        {
+          "type": "p",
+          "text": "As their relationships progress, their daily needs prove simple. Gifts, surprises, complex social plans, and elaborate date nights are all fairly unimportant to INTPs. Unfortunately, if their partner does want these things, it may not even occur to people with this type to plan them out."
+        },
+        {
+          "type": "p",
+          "text": "These personalities may need to put special effort and attention into learning how to express their affection in a way that resonates with their significant other. Otherwise, their partner may feel ignored, underappreciated, or even unloved. On the plus side, INTPs can turn this situation into an opportunity to put their trademark ingenuity to good use."
+        },
+        {
+          "type": "h2",
+          "text": "Navigating Conflict"
+        },
+        {
+          "type": "p",
+          "text": "Few people love conflict, but INTPs are especially prone to shutting down when emotional disagreements arise. Rather than slowing down and really listening, they may use their powers of logic to try to prove their partner wrong. Alternatively, they might offer easy, rational solutions, not wanting to delve into the messiness of deeper issues and feelings."
+        },
+        {
+          "type": "pullquote",
+          "text": "When it comes to conflict, people with the INTP personality type can be guilty of a certain willful ignorance. They may be tempted to set aside their partner’s feelings, and their own, for far too long."
+        },
+        {
+          "type": "p",
+          "text": "As they mature, INTPs often learn that people’s emotional needs (including their own) are real and valid. For a personality type that loves rationality, this isn’t always the easiest of lessons. But this awareness can help them rise to the challenges that all long-term relationships encounter. Talking about feelings may not come naturally to them, but these personalities can learn to find emotional common ground with their partner, even in moments of disagreement."
+        },
+        {
+          "type": "h2",
+          "text": "The Irrationality of Joy"
+        },
+        {
+          "type": "p",
+          "text": "People with the INTP personality type tend to live in a world of thought. Romantic relationships can help break them out of their own mind, allowing them to experience the fullness of joy and pleasure in the present moment."
+        },
+        {
+          "type": "p",
+          "text": "This experience can be transformational, revealing strengths, traits, and desires that they hadn’t known lay within them. With their creative, vivid imagination, INTP personalities can make for surprisingly enthusiastic and passionate partners, capable of expanding their horizons in ways that serve their relationship without ever losing their sense of self."
+        }
+      ]
+    },
+    {
+      "key": "friends",
+      "title_en": "Friendships",
+      "title_zh": "友谊",
+      "lead_en": "Like anyone, people with the INTP personality type (Logicians) look to their friends for companionship and support.",
+      "lead_zh": "和所有人一样，具有 INTP 人格类型（逻辑学家）的人也向朋友寻求陪伴与支持。",
+      "char_count": 3255,
+      "source_file": "pages/intp-friends.html",
+      "source_bytes": 102292,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Like anyone, people with the INTP personality type (Logicians) look to their friends for companionship and support. But they prize something else as well: intellectual depth. Not everyone will meet their standards for a potential friend, but when someone does, the connection can spark instantly, surprising everyone who thought they had this seemingly distant personality type pegged."
+        },
+        {
+          "type": "h2",
+          "text": "Choosy or Selective?"
+        },
+        {
+          "type": "p",
+          "text": "Perhaps because they don’t mind the company of their own thoughts, they don’t surround themselves with people just for the sake of it. As a result, it’s not always easy to become close friends with these personalities. But when INTPs do open up, they can be lively, imaginative friends who always have something interesting or unexpected to say."
+        },
+        {
+          "type": "p",
+          "text": "INTPs’ best friends tend to share their passion for new ideas, riddles, and solutions. But that doesn’t mean that people with this personality type only seek out friends who agree with them. INTPs don’t mind having their ideas challenged – in fact, they have a great deal of respect for people who make them rethink their assumptions and keep them on their toes."
+        },
+        {
+          "type": "p",
+          "text": "INTP friendships are knowledge based, buoyed by the exchange of ideas, theories, and concepts. To this personality type, there’s nothing more exhilarating than a mind-bending conversation that stretches till the wee hours of the morning. People who aren’t able to keep up or who have sharply differing tastes (don’t talk to them about celebrities) may find themselves feeling ignored or brushed off. These friends reserve conversation for topics that they find meaningful or for people they already like enough to stick it out."
+        },
+        {
+          "type": "pullquote",
+          "text": "INTPs’ intellectual style isn’t for everyone, but that’s okay. Most people with this personality type prefer to have a small circle of good friends."
+        },
+        {
+          "type": "h2",
+          "text": "The Meaning of Friendship"
+        },
+        {
+          "type": "p",
+          "text": "When friends come to them with problems and dilemmas, INTPs are generally excited to help. These personalities can be counted on to offer logical advice and rational solutions, turning even the messiest of situations into a pros and cons list."
+        },
+        {
+          "type": "p",
+          "text": "But when it comes to emotional support or matters of the heart, people with this personality type may feel a bit out of their depth. For INTPs, one of the greatest (and most difficult) lessons of friendship is that sometimes people don’t need advice on how to solve their problems – they just need someone they can count on to be by their side."
+        },
+        {
+          "type": "pullquote",
+          "text": "People with the INTP personality type tend to believe that their greatest strength lies in their mind. But the experience of friendship can help them realize that they have more to offer the world than their ideas, no matter how original or groundbreaking those ideas may be."
+        },
+        {
+          "type": "p",
+          "text": "With INTPs, friends can expect thought-provoking conversations, uninhibited honesty, and unique perspectives on a wide variety of topics. Their friendships, though few, are deeply cherished and cultivated with a lot of thought and care. People with the INTP personality type have an uncanny ability to see past superficial trappings, such as social status or how someone dresses, and appreciate the full potential of the person inside. In a world obsessed with fitting in, these individuals can inspire their friends to buck convention, ignore trends, and find their unique voices."
+        }
+      ]
+    },
+    {
+      "key": "parents",
+      "title_en": "Parenthood",
+      "title_zh": "为人父母",
+      "lead_en": "In parenting, as with many social roles, people with the INTP personality type (Logicians) face a robust but healthy challenge.",
+      "lead_zh": "在育儿这件事上，如同在许多社会角色里一样，具有 INTP 人格类型（逻辑学家）的人面对的是一场艰巨但健康的挑战。",
+      "char_count": 4619,
+      "source_file": "pages/intp-parents.html",
+      "source_bytes": 105544,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In parenting, as with many social roles, people with the INTP personality type (Logicians) face a robust but healthy challenge. At times, they may be baffled by their children’s messy, irrational, and ever-changing – but completely natural – emotions. After all, children have yet to develop the sort of agency and logic that INTPs take for granted."
+        },
+        {
+          "type": "p",
+          "text": "Still, parenthood can be extremely meaningful. Tolerant and open minded, INTP personalities encourage their children to think independently, seek out new knowledge, and voice and defend their own opinions. They view the experience as a dynamic avenue of learning through which they are not just imparting wisdom but also continuously gaining insight from the process."
+        },
+        {
+          "type": "h2",
+          "text": "To Thine Own Self Be True"
+        },
+        {
+          "type": "p",
+          "text": "Parents with the INTP personality type usually don’t fret too much about social expectations. In other words, they rarely obsess over parenting advice or other people’s ideas of how their children should behave. They’re also unlikely to push their children toward a traditional life of school &gt; career &gt; marriage &gt; house &gt; kids &gt; retirement (and in that order, thank you very much)."
+        },
+        {
+          "type": "pullquote",
+          "text": "INTP parents allow their children to form their own principles and opinions – though they may also share their own perspectives and ideas, just in case."
+        },
+        {
+          "type": "p",
+          "text": "This isn’t to say that INTP parents don’t have expectations of their children – they do. These personalities expect their children to be self-motivated and independent. They hope that, when their children are old enough, they’ll have the critical-thinking abilities necessary to decide on their own life path and figure out how to go after it."
+        },
+        {
+          "type": "h2",
+          "text": "The Gift of Freedom"
+        },
+        {
+          "type": "p",
+          "text": "People with the INTP personality type encourage their children’s curiosity, giving them the freedom to acquire knowledge and expand their horizons. These parents generally take a relaxed, intellectual approach toward their children. Rather than imposing needless rules or strict schedules, they aim to create a home environment that encourages exploration and independence."
+        },
+        {
+          "type": "p",
+          "text": "INTPs also greatly value the intellectual growth of their children. They encourage their children to be independent thinkers and to question everything. These parents are more likely to respond to a child’s query with a “What do you think?” rather than providing direct answers."
+        },
+        {
+          "type": "p",
+          "text": "For INTP personalities, honoring their children’s independence is a sign of respect. But for many children (and even young adults), this level of personal freedom can be daunting. If their home life doesn’t include reasonable boundaries and parental guidance, these children may find themselves unfocused or adrift, convinced that they need to figure out the world on their own – a tall order indeed."
+        },
+        {
+          "type": "pullquote",
+          "text": "Paradoxically, a stable home base of caring rules and parental validation can be exactly what INTPs’ children need in order to blossom into their unique, independent selves."
+        },
+        {
+          "type": "p",
+          "text": "Fortunately, INTPs have the mental flexibility to understand that they can encourage their children’s independence without being too hands-off. Parents with this personality type can reestablish balance by making sure that they’re available to offer advice and support whenever their children need it. They can also set clear, common-sense boundaries and establish reasonable consequences for bad behavior so that their children can navigate daily life without relying entirely on their own burgeoning self-control."
+        },
+        {
+          "type": "h2",
+          "text": "A Worthy Challenge"
+        },
+        {
+          "type": "p",
+          "text": "Offering emotional support may not be easy for INTP parents – in fact, along with establishing rules and boundaries, it may be among their greatest challenges. The good news is that these personalities are more than capable of meeting this challenge, although it can take some effort."
+        },
+        {
+          "type": "p",
+          "text": "INTPs want to empower their children to solve their own problems and meet their own needs. This is a worthy goal, but children need a steady foundation of validation and support – along with the aforementioned rules and boundaries – before they can tackle the world on their own. To help create this foundation, these parents need to express the love, affection, and admiration that they feel for their children."
+        },
+        {
+          "type": "pullquote",
+          "text": "Outpourings of affection may seem awkward or over-the-top to rational-minded INTP personalities, but these words and actions go a long way toward helping children feel loved, accepted, and secure."
+        },
+        {
+          "type": "p",
+          "text": "INTPs want nothing more than for their children to grow up smart and independent. As long as parents with this personality type teach empathy alongside rationality, their children can grow into confident adults who know how to ask questions, use their minds, and take care of themselves no matter what comes their way."
+        }
+      ]
+    },
+    {
+      "key": "careers",
+      "title_en": "Career Paths",
+      "title_zh": "职业路径",
+      "lead_en": "Freethinking and eccentric, people with the INTP personality type (Logicians) may struggle to find jobs and career paths that really suit them.",
+      "lead_zh": "具有 INTP 人格类型（逻辑学家）的人思想自由、行事古怪，可能很难找到真正适合自己的工作和职业路径。",
+      "char_count": 5171,
+      "source_file": "pages/intp-careers.html",
+      "source_bytes": 106594,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Freethinking and eccentric, people with the INTP personality type (Logicians) may struggle to find jobs and career paths that really suit them. They are quirky personalities with unique perspectives on the world, and few work environments are designed with them in mind."
+        },
+        {
+          "type": "p",
+          "text": "But with a little ingenuity, INTPs can find work that takes full advantage of their strengths – including creativity, a passion for ideas, and an innovative spirit. These qualities, like so many things about this personality type, are rare. As a result, they can – with a little effort – find ways to stand out in a wide range of fields."
+        },
+        {
+          "type": "h2",
+          "text": "Called to Explore"
+        },
+        {
+          "type": "p",
+          "text": "INTPs long for exploration, but not in any conventional way. They find themselves drawn to the realms of theories and ideas, eager to delve beneath the surface of everyday life and investigate the mysteries of the universe."
+        },
+        {
+          "type": "pullquote",
+          "text": "Working on a new concept or solving a complex problem is the equivalent of a career high for people with the INTP personality type, as are roles that allow them the freedom to work independently and flexibly – often at unusual hours."
+        },
+        {
+          "type": "p",
+          "text": "With their curious spirits, these individuals can find the beauty in concepts that might make others’ eyes glaze over. The INTP personality type is well represented among mathematicians, analysts, researchers, and scientists, particularly in more abstract fields such as physics. Jobs in engineering and technology can also be a match, especially if they allow room for creativity – INTPs would much rather pioneer new approaches than spend their days implementing someone else’s work."
+        },
+        {
+          "type": "p",
+          "text": "That said, the best jobs for these personalities aren’t limited to technical fields. INTPs’ talent for analysis and research can be invaluable in pretty much any line of work – and they have the flexibility to shine even in careers that might not seem like an obvious match. Any job that allows these individuals to invent or experiment with new processes – from teaching to management to merchandising – can give them endless gratification."
+        },
+        {
+          "type": "h2",
+          "text": "Deeper Motivations"
+        },
+        {
+          "type": "p",
+          "text": "At times, these personalities may be difficult for their colleagues to understand. Unlike many personality types, INTPs aren’t motivated by a desire to impress their boss, be accepted by their coworkers, or get a fancy new job title. In fact, they’re often turned off by things that motivate other workers, such as team-building exercises, watercooler chitchat, check-in meetings, or motivational speeches from managers."
+        },
+        {
+          "type": "p",
+          "text": "Instead, people with this personality type are driven by their own curiosity and their own high standards for themselves. For INTPs, “good enough” is rarely good enough, and they’d hate to be called average or (even worse) mediocre. But they aren’t hardworking just for the sake of it, and not every task captures their attention equally. At times, these personalities might ignore routine or administrative work in favor of pursuits that they consider more engaging or important."
+        },
+        {
+          "type": "pullquote",
+          "text": "All INTPs really want is to immerse themselves in an interesting project, and they tend to get annoyed by anything that interrupts this focus."
+        },
+        {
+          "type": "p",
+          "text": "Few things frustrate these personalities more than dealing with overbearing bosses or waiting around for other people’s input. As a result, INTPs typically shy away from heavily structured, rigid environments or jobs that require a lot of social interaction or strict adherence to hierarchy. They prefer to work on their own terms."
+        },
+        {
+          "type": "p",
+          "text": "Consequently, laboratories can be an excellent match for someone with this personality type, as can pretty much any environment that allows them to carry out tasks and explore ideas without too many people looking over their shoulder. Alternatively, many INTPs maintain a sense of flexibility and independence by going the self-employed route, offering their services as consultants and freelancers."
+        },
+        {
+          "type": "h2",
+          "text": "Social Cues"
+        },
+        {
+          "type": "p",
+          "text": "Nearly every job posting these days requests candidates with strong people skills. INTPs might argue that people skills are overrated – and given how many fields are being revolutionized by AI, data, and automation, they may have a point. Increasingly, employers need people like INTPs who can understand complex systems and think critically."
+        },
+        {
+          "type": "p",
+          "text": "Where INTPs rarely thrive is in workplaces that require them to provide a high degree of emotional satisfaction. That said, people with this personality type are nothing if not adaptable, and they can absolutely succeed in people-oriented positions. In these roles, they may need to keep their mind engaged by experimenting with new, more effective ways of serving their customers."
+        },
+        {
+          "type": "pullquote",
+          "text": "INTP personalities may be tempted to steer clear of careers that involve social interaction, but they often find that success in any field requires at least some amount of collaborating with other people."
+        },
+        {
+          "type": "p",
+          "text": "If people with this personality type tell themselves that they can’t handle jobs with a social element, then they’re selling themselves short. As problem-solvers and forward thinkers, they are invaluable in any roles where clear, innovative thinking is needed. So long as INTP personalities manage to smile and shake hands just long enough to prove their skills, they often find that their incisiveness and creativity are in high demand."
+        }
+      ]
+    },
+    {
+      "key": "work",
+      "title_en": "Workplace Habits",
+      "title_zh": "职场习惯",
+      "lead_en": "For people with the INTP personality type (Logicians), the ingredients for workplace satisfaction are fairly simple, at least on paper.",
+      "lead_zh": "对具有 INTP 人格类型（逻辑学家）的人来说，职场满意度所需的成分相当简单——至少在纸面上如此。",
+      "char_count": 4700,
+      "source_file": "pages/intps-at-work.html",
+      "source_bytes": 105546,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For people with the INTP personality type (Logicians), the ingredients for workplace satisfaction are fairly simple, at least on paper. INTPs crave intellectual stimulation, freedom to pursue their ideas, and opportunities to solve challenging puzzles. And if they can fulfill these needs with minimal social obligations and humdrum administrative tasks, even better!"
+        },
+        {
+          "type": "p",
+          "text": "Though some people with this personality type may scoff at the notion, they often do their best work in collaboration with others. INTPs tend to live in their heads, coming up with thoughts and insights faster than they know what to do with them. They may sometimes feel irritated when managers or coworkers force them to slow down and figure out how to implement their ideas – but in the long term, such colleagues can be the secret to INTPs’ success."
+        },
+        {
+          "type": "h2",
+          "text": "INTP Subordinates"
+        },
+        {
+          "type": "p",
+          "text": "Under the right conditions, INTP employees are innovative and resourceful, easily wrapping their mind around whatever complex problems are placed in front of them. Their distinct ability to immerse themselves in tasks and their knack for conceptualizing innovative solutions can make them invaluable assets to their workplace. However, their preference for solitary work and their sometimes forgetfulness of routine tasks or details can occasionally be seen as a drawback."
+        },
+        {
+          "type": "pullquote",
+          "text": "In work environments that limit their independence or force them to do “grunt work,” people with the INTP personality type may lose motivation quickly."
+        },
+        {
+          "type": "p",
+          "text": "INTPs are often tempted to put off tasks that seem boring or beneath them, but until they “pay their dues” by doing these tasks, their bosses probably won’t grant them the freedom and latitude that they crave. Although people with this personality type might wish that they could just skip ahead to the interesting stuff, they need to prove themselves to their managers first."
+        },
+        {
+          "type": "p",
+          "text": "There’s good news, though: Their time at the bottom of the job ladder can actually help them build new skills and habits that will help them succeed later on. These personalities have many strengths, but completing projects doesn’t tend to be one of them. INTPs can chafe at the oversight and limitations that they encounter early in their careers – or they can use the additional accountability and structure to their advantage, learning to become more effective at turning their ideas into reality."
+        },
+        {
+          "type": "h2",
+          "text": "INTP Colleagues"
+        },
+        {
+          "type": "p",
+          "text": "At times, INTPs may see their colleagues not as a group of people to socialize and work with but rather as a series of potential distractions who sometimes provide useful knowledge. This isn’t to say that these personalities never enjoy their coworkers’ company, but the prospect of watercooler chitchat isn’t going to get them out of bed in the morning."
+        },
+        {
+          "type": "p",
+          "text": "That said, they can benefit from their colleagues more than they might realize. By surrounding themselves with people who challenge them, INTP personalities can make sure that they’re actually doing their best work. And although they aren’t exactly social butterflies, they often find that the workday goes by a little faster when they have a chance to bounce their ideas off of coworkers they respect."
+        },
+        {
+          "type": "pullquote",
+          "text": "People with the INTP personality type may find it difficult to navigate workplace politics or to push for promotions or recognition, often feeling more comfortable letting their work speak for itself."
+        },
+        {
+          "type": "p",
+          "text": "INTPs who build positive relationships are more likely to get asked to contribute their ideas and expertise to new projects. If they want to stay on the cutting edge of the most interesting new things happening at their workplace, these personalities would do well to establish themselves as helpful collaborators, not lone wolves."
+        },
+        {
+          "type": "h2",
+          "text": "INTP Managers"
+        },
+        {
+          "type": "p",
+          "text": "INTPs generally don’t care about having power over others, but they often enjoy management positions. When they’re in charge, people with this personality type can delegate the administrative tasks that make their eyes glaze over and focus on the good stuff: coming up with new ideas."
+        },
+        {
+          "type": "p",
+          "text": "As managers, INTPs tend to be tolerant and flexible. They’re open to suggestions (as long as those suggestions are logical, of course), and they allow their employees a fair amount of freedom. But this freedom comes at a cost – INTP managers have high standards, and they expect others to grasp their insights instantly and provide their own in equal measure."
+        },
+        {
+          "type": "p",
+          "text": "Bosses with this personality type can have a reputation for being exacting. They quickly pick up on discrepancies in their employees’ work, and they may not hold back when it comes to doling out negative feedback. As they gain experience, INTP managers often discover that balancing criticism with praise and encouragement allows their team to enjoy higher morale – and, just as importantly, better results."
+        }
+      ]
+    },
+    {
+      "key": "conclusion",
+      "title_en": "Conclusion",
+      "title_zh": "结语",
+      "lead_en": "INTPs’ gifts include rationality, innovation, and the ability to envision a better future – but they don’t just want to hear what makes them great.",
+      "lead_zh": "INTP 的天赋包括理性、创新，以及勾勒更美好未来的能力——但他们并不只想听别人夸自己有多出色。",
+      "char_count": 271,
+      "source_file": "pages/intp-conclusion.html",
+      "source_bytes": 98679,
+      "blocks": [
+        {
+          "type": "pullquote",
+          "text": "INTPs’ gifts include rationality, innovation, and the ability to envision a better future – but they don’t just want to hear what makes them great. This personality type wants to find real, meaningful answers to seemingly impossible problems that haunt their imagination."
+        }
+      ]
+    }
+  ]
+}

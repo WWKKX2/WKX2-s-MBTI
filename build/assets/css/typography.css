@@ -1,0 +1,330 @@
+/* ============================================================================
+   typography.css — 基础重置 + 字阶应用 + 长文排版
+   依据：design-audit.md §3.4（模板四项排版缺陷）、wireframe.md §5（详情页）
+   本文件只负责"文字怎么排"，不负责组件外观（组件 CSS 在 P6）。
+   所有颜色一律引用 tokens.css，无硬编码。
+   ========================================================================== */
+
+/* ── 重置 ───────────────────────────────────────────────────────────────
+   模板原本把 h1..ol 的 margin 全部清零、列表符号全部去掉，那是落地页的
+   做法。这里保留清零（便于组件精确控距），但在 .prose 内逐项恢复。      */
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  /* 底色不再是纯黑：从星云同源深蓝黑过渡到页面黑，再微微回蓝，
+     全页由 .page-bg 的辉光/星点补足氛围（components.css） */
+  background-color: var(--ds-color-bg-page);
+  background-image: linear-gradient(180deg,
+    color-mix(in srgb, var(--ds-nebula-2) 70%, var(--ds-color-bg-page)) 0%,
+    var(--ds-color-bg-page) 40%,
+    color-mix(in srgb, var(--ds-nebula-1) 55%, var(--ds-color-bg-page)) 100%);
+  color: var(--ds-color-text-primary);
+  font-family: var(--ds-font-body);
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-leading-body);
+  font-weight: var(--ds-weight-regular);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+h1, h2, h3, h4, h5, h6, p, figure, blockquote, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+img, svg, canvas { display: block; max-width: 100%; }
+button, input, select, textarea { font: inherit; color: inherit; }
+
+::selection {
+  background: var(--ds-color-brand);
+  color: var(--ds-btn-primary-text);
+}
+
+/* ── 无障碍基础设施（模板完全缺失）───────────────────────────────────── */
+:focus-visible {
+  outline: var(--ds-focus-width) solid var(--ds-focus-ring);
+  outline-offset: var(--ds-focus-offset);
+  border-radius: var(--ds-radius-badge);
+}
+
+/* 只在键盘聚焦时出现，鼠标点击不触发 */
+:focus:not(:focus-visible) { outline: none; }
+
+.skip-link {
+  position: absolute;
+  left: var(--ds-space-4);
+  top: calc(var(--ds-header-h) * -1);
+  z-index: var(--ds-z-header);
+  padding: var(--ds-space-2) var(--ds-space-4);
+  background: var(--ds-btn-primary-bg);
+  color: var(--ds-btn-primary-text);
+  border-radius: var(--ds-radius-sm);
+  text-decoration: none;
+  transition: top var(--ds-dur-fast) var(--ds-ease);
+}
+.skip-link:focus { top: var(--ds-space-3); }
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* ── 字阶（类名沿用模板语义，值改接 token）───────────────────────────── */
+.ds-text-mega {
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-text-mega);
+  line-height: var(--ds-leading-mega);
+  letter-spacing: var(--ds-tracking-tight);
+  font-weight: var(--ds-weight-semibold);
+}
+.ds-text-hero,
+.ds-text-heading1 {
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-text-h1);
+  line-height: var(--ds-leading-h1);
+  letter-spacing: var(--ds-tracking-tight);
+  font-weight: var(--ds-weight-semibold);
+}
+.ds-text-heading2 {
+  font-family: var(--ds-font-display);
+  font-size: var(--ds-text-h2);
+  line-height: var(--ds-leading-h2);
+  letter-spacing: var(--ds-tracking-tight);
+  font-weight: var(--ds-weight-semibold);
+}
+.ds-text-heading3 {
+  font-size: var(--ds-text-h3);
+  line-height: var(--ds-leading-h3);
+  letter-spacing: var(--ds-tracking-snug);
+  font-weight: var(--ds-weight-medium);
+}
+.ds-text-subtitle,
+.ds-text-lead {
+  font-size: var(--ds-text-lead);
+  line-height: var(--ds-leading-lead);
+  color: var(--ds-color-text-secondary);
+}
+.ds-text-body {
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-leading-body);
+}
+.ds-text-body-sm,
+.ds-text-caption {
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-leading-caption);
+  color: var(--ds-color-text-description);
+}
+.ds-text-sm {
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+  color: var(--ds-color-text-description);
+}
+.ds-text-xs {
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+  color: var(--ds-color-text-description);
+}
+.ds-text-label {
+  font-size: var(--ds-text-xs);
+  line-height: var(--ds-leading-xs);
+  letter-spacing: var(--ds-tracking-widest);
+  text-transform: uppercase;
+  font-weight: var(--ds-weight-medium);
+  color: var(--ds-color-text-badge);
+}
+.ds-text-mono {
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-sm);
+  letter-spacing: var(--ds-tracking-normal);
+}
+
+/* ── 长文排版 .prose ────────────────────────────────────────────────────
+   详情页 8 板块与方法论正文共用。宽度锁 68ch，靠左不居中（P3 定稿）。
+   存档只有 5 种内容块：p / h2 / list / quote / pullquote。              */
+.prose {
+  max-width: var(--ds-measure);
+  font-size: var(--ds-text-prose);
+  line-height: var(--ds-leading-prose);
+  color: var(--ds-color-text-secondary);
+}
+
+.prose > * + * { margin-top: var(--ds-space-5); }
+
+.prose p { margin: 0; }
+.prose p + p { margin-top: var(--ds-space-4); }
+
+.prose strong { font-weight: var(--ds-weight-bold); color: var(--ds-color-text-primary); }
+.prose em { font-style: italic; }
+
+/* 存档的 h2 在页面里降一级为 h3（H1=类型名，H2=板块名）*/
+.prose h3 {
+  margin-top: var(--ds-space-7);
+  font-size: var(--ds-text-h3);
+  line-height: var(--ds-leading-h3);
+  letter-spacing: var(--ds-tracking-snug);
+  font-weight: var(--ds-weight-semibold);
+  color: var(--ds-color-text-primary);
+}
+.prose h3 + p { margin-top: var(--ds-space-3); }
+
+/* 模板把列表符号全清了，这里必须显式恢复 */
+.prose ul,
+.prose ol {
+  padding-left: var(--ds-space-5);
+  margin-top: var(--ds-space-4);
+}
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li { margin-top: var(--ds-space-3); }
+.prose li::marker { color: var(--ds-color-text-description); }
+.prose li > ul,
+.prose li > ol { margin-top: var(--ds-space-2); }
+
+/* 名人引语：存档 25 处，带 by 字段 */
+.prose blockquote {
+  margin-top: var(--ds-space-6);
+  padding-left: var(--ds-space-5);
+  border-left: 2px solid var(--ds-color-border-strong);
+  font-size: var(--ds-text-lead);
+  line-height: var(--ds-leading-lead);
+  color: var(--ds-color-text-primary);
+  font-style: italic;
+}
+.prose blockquote cite {
+  display: block;
+  margin-top: var(--ds-space-3);
+  font-size: var(--ds-text-caption);
+  line-height: var(--ds-leading-caption);
+  font-style: normal;
+  color: var(--ds-color-text-description);
+}
+.prose blockquote cite::before { content: "— "; }
+
+/* 编者提点：存档 184 处。用角色色左条，颜色由页面通过 --prose-accent 注入 */
+.prose .pullquote {
+  margin-top: var(--ds-space-6);
+  padding: var(--ds-space-5);
+  border-left: 3px solid var(--prose-accent);
+  border-radius: 0 var(--ds-radius-panel) var(--ds-radius-panel) 0;
+  background: var(--ds-color-bg-surface-3);
+  font-size: var(--ds-text-lead);
+  line-height: var(--ds-leading-lead);
+  color: var(--ds-color-text-primary);
+}
+
+.prose a {
+  color: var(--ds-color-brand);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: color var(--ds-dur-fast) var(--ds-ease);
+}
+.prose a:hover { color: var(--ds-color-brand-light); }
+
+.prose hr {
+  margin: var(--ds-space-7) 0;
+  border: 0;
+  border-top: 1px solid var(--ds-color-border-subtle);
+}
+
+.prose code {
+  font-family: var(--ds-font-mono);
+  font-size: .92em;
+  padding: .1em .4em;
+  border-radius: var(--ds-radius-badge);
+  background: var(--ds-color-bg-code);
+  color: var(--ds-code-string);
+}
+
+.prose pre {
+  margin-top: var(--ds-space-5);
+  padding: var(--ds-space-4) var(--ds-space-5);
+  border-radius: var(--ds-radius-panel);
+  border: 1px solid var(--ds-color-border-subtle);
+  background: var(--ds-color-bg-code);
+  overflow-x: auto;
+}
+.prose pre code {
+  padding: 0;
+  background: none;
+  color: var(--ds-color-text-secondary);
+  font-size: var(--ds-text-sm);
+  line-height: var(--ds-leading-sm);
+}
+
+/* 中文导语卡：每个板块顶部一句 lead_zh（P3 新增组件的文字部分）*/
+.prose-lead {
+  padding: var(--ds-space-4) var(--ds-space-5);
+  border-radius: var(--ds-radius-panel);
+  border: 1px solid var(--ds-color-border-subtle);
+  background: var(--ds-color-bg-surface-2);
+  font-size: var(--ds-text-body);
+  line-height: var(--ds-leading-body);
+  color: var(--ds-color-text-secondary);
+}
+.prose-lead::before {
+  content: "中文导读";
+  display: block;
+  margin-bottom: var(--ds-space-2);
+  font-size: var(--ds-text-xs);
+  letter-spacing: var(--ds-tracking-widest);
+  color: var(--ds-color-text-badge);
+}
+
+/* 中文速览模式：JS 开启后只显示中文层，英文正文收起（默认关闭）*/
+.prose[data-zh-only="true"] > .prose-en { display: none; }
+
+/* ── 动效偏好 ─────────────────────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .15s !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── 打印基线（P6 再补组件级打印规则）────────────────────────────────── */
+@media print {
+  body {
+    background: none;
+    color: var(--ds-color-absolute-black);
+  }
+  .prose {
+    max-width: none;
+    color: var(--ds-color-absolute-black);
+    font-size: 11pt;
+    line-height: 1.6;
+  }
+  .prose h3,
+  .prose strong,
+  .prose blockquote,
+  .prose blockquote cite,
+  .prose .pullquote,
+  .prose code,
+  .prose pre code { color: var(--ds-color-absolute-black); }
+  .prose .pullquote,
+  .prose-lead,
+  .prose pre {
+    background: none;
+    border: 1px solid var(--ds-color-absolute-black);
+    border-radius: 0;
+  }
+  .prose li::marker { color: var(--ds-color-absolute-black); }
+  .prose a { color: var(--ds-color-absolute-black); }
+}

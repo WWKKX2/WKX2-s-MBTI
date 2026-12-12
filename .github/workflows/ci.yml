@@ -1,0 +1,42 @@
+name: Build check
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - "docs/**"
+      - "**.md"
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: 重建站点并自检
+    runs-on: ubuntu-latest
+    steps:
+      - name: 检出
+        uses: actions/checkout@v4
+
+      - name: 准备 Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 生成站点（内置 6 项自检：页数 / 禁用词 / 外链 / 死链 / 无 JS 可读性 / 计量）
+        run: python build/build.py
+
+      - name: 设计 token 自检（变量闭包 / 对比度 / 字号阶梯）
+        run: python build/check_css.py
+
+      - name: 校验 dist/ 与源码同步
+        run: |
+          if ! git diff --quiet -- dist; then
+            echo "::error::dist/ 与 content/ build/ 不同步，请在本地执行 python build/build.py 后提交"
+            git diff --stat -- dist
+            exit 1
+          fi
+          echo "dist/ 与源码一致 ✅"

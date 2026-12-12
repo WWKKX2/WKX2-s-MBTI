@@ -1,0 +1,449 @@
+{
+  "code": "ESTP",
+  "slug": "estp",
+  "role": "explorers",
+  "nickname_en": "Entrepreneur",
+  "tagline_en": "ESTP-T Entrepreneurs are savvy, energetic, and very perceptive people who truly enjoy living on the edge.",
+  "intro_zh": {
+    "name": "企业家",
+    "tagline": "企业家精明、精力旺盛且洞察力极强，真正享受冒险刺激的生活。",
+    "letters": {
+      "E": "外向",
+      "S": "求真务实",
+      "T": "理性思考",
+      "P": "随机应变"
+    },
+    "source_file": "pages_ch/ch__estp-人格.html",
+    "source_bytes": 82173,
+    "char_count": 1160,
+    "sections": [
+      {
+        "kind": "lead",
+        "heading": "",
+        "blocks": [
+          {
+            "type": "quote",
+            "text": "人生若非一场勇敢的冒险，便毫无意义。",
+            "by": "海伦·凯勒"
+          },
+          {
+            "type": "p",
+            "text": "ESTP 型人格（企业家）朝气蓬勃，洋溢着热情与自发的活力。他们往往有较强的竞争意识，常视竞争心态为生活成功之必要。凭借积极进取、注重行动的态度，他们极少浪费时间 回想过去。事实上，他们极擅将注意力聚焦当下，以至于一整天里，鲜少特意留意时间。"
+          },
+          {
+            "type": "p",
+            "text": "理论、抽象概念，以及有关全球性问题及其影响的冗长探讨，皆难以让 ESTP 型人格保持长久兴趣。他们更倾向于关注实际情况 —— 或者更妙的是，直接付诸行动。他们惯于先行动后思考，在行动过程中修正错误，而非按兵不动，预先准备应急预案与免责条款。他们使对话活力四溢，智慧充盈，但更热衷于谈论实际情形，而非停留于抽象理论。"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "heading": "即刻投身",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "ESTP 型人格勇往直前，不惧风险，敢于率性而为。他们活在当下，以开放心态与外露自信投身行动。这类人格钟情于戏剧性、激情与愉悦，并非为了情感上的刺激，而是因其能极大地激发自身思维。他们常基于事实与当下现实，在迅速而理性地回应刺激的过程中做出关键决断。"
+          },
+          {
+            "type": "p",
+            "text": "这使得学校及其他组织性极强的环境，对 ESTP 型人格而言犹如一道道关卡。这绝非因其才智欠缺，他们在其中亦能表现出色，然而正规教育刻板的授课方式，与他们钟爱的实践式学习可谓天差地别。需具备相当的成熟心智，方能将这一过程视作达成目的的必经之路 —— 一条能开启更多精彩机遇的通途。"
+          },
+          {
+            "type": "p",
+            "text": "ESTP 型人格不仅在观察方面独具天赋，在对待规则的态度上，也有着自己独特的见解。对他们而言，遵循自身的道德准则远比遵循他人的更为合理，他们坚信规则就是用来打破的。然而，这种观点鲜为学校教师或企业主管所认同，毕竟这种对规则的大胆态度，可能会扰乱既定秩序，引发管理上的困难，所以容易给这类人格带来诸如 “叛逆” 之类特定的名声。但倘若他们收敛惹是生非之举，驾驭自身活力，并专注应对枯燥事务，ESTP 型人格便不可小觑。"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "heading": "不走寻常路",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "ESTP 型人格堪称独具明察秋毫之能，视角敏锐且直接，在察觉细微变化方面天赋异禀。无论是面部表情的微妙变动、全新的着装风格，还是原有习惯的改变，多数人能捕捉到具体信息便已幸运，而他们却能洞悉其中深藏的想法与动机。他们即刻便会利用这些观察所得，直言变化并抛出疑问，即便这会令他人不适。ESTP 型人格就是这般直截了当。"
+          },
+          {
+            "type": "pullquote",
+            "text": "有时，ESTP 型人格当机立断、即刻行动的特质，在某些企业环境中，尤其是在紧急状况下，显得尤为关键。这是因为在这些场景中，迅速的观察与行动能够及时解决问题、把控局势，避免情况恶化。"
+          },
+          {
+            "type": "p",
+            "text": "ESTP 型人格激情活力充沛，头脑理性，只是偶有分心。他们富有感染力、说服力与鲜明个性，天生便是团队中的 “一马当先” 者，引领众人踏上别样之路，所到之处，生机活力四溢。然而，尽管他们具备这些出色的特质，如何将其用于富有建设性且能带来回报的目标，才是他们真正面临的挑战。"
+          }
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "key": "introduction",
+      "title_en": "Introduction",
+      "title_zh": "引言",
+      "lead_en": "People with the ESTP personality type (Entrepreneurs) are vibrant individuals brimming with an enthusiastic and spontaneous energy.",
+      "lead_zh": "具有 ESTP 人格类型（企业家）的人是充满活力的人，浑身上下都是热情而随性的能量。",
+      "char_count": 3405,
+      "source_file": "pages/estp-personality.html",
+      "source_bytes": 115784,
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "Life is either a daring adventure or nothing at all.",
+          "by": "Helen Keller"
+        },
+        {
+          "type": "p",
+          "text": "People with the ESTP personality type (Entrepreneurs) are vibrant individuals brimming with an enthusiastic and spontaneous energy. They tend to be on the competitive side, often assuming that a competitive mindset is a necessity in order to achieve success in life. With their driven, action-oriented attitudes, they rarely waste time thinking about the past. In fact, they excel at keeping their attention rooted in their present – so much so that they rarely find themselves fixated on the time throughout the day."
+        },
+        {
+          "type": "p",
+          "text": "Theory, abstract concepts, and plodding discussions about global issues and their implications don’t keep ESTP personalities interested for long. They keep their conversations energetic, with a good dose of intelligence, but they like to talk about what is – or better yet, to just go out and do it. They often leap before they look, fixing their mistakes as they go rather than sitting idle and preparing contingencies and escape clauses."
+        },
+        {
+          "type": "h2",
+          "text": "Diving Right In"
+        },
+        {
+          "type": "p",
+          "text": "ESTPs are a bold and brave bunch who are not afraid to take chances or act on their impulses. They live in the moment and dive into the action with an open mind and outward confidence. People with this personality type enjoy drama, passion, and pleasure, not for emotional thrills but because it’s so stimulating to their minds. They tend to make critical decisions based on factual, immediate reality in a process of rapid-fire rational stimulus responses."
+        },
+        {
+          "type": "p",
+          "text": "This makes school and other highly organized environments a challenge for ESTPs. It certainly isn’t because they aren’t smart, and they can do well there, but the regimented, lecturing approach of formal education is just so far from the hands-on learning that these personalities typically enjoy. It takes a great deal of maturity to see this process as a necessary means to an end – something that creates more exciting opportunities."
+        },
+        {
+          "type": "p",
+          "text": "Also challenging is that to ESTPs, it makes more sense to use their own moral compass than someone else’s. Rules were made to be broken. This is a sentiment that few school instructors or corporate supervisors are likely to share, and it can earn these personalities a certain reputation. But if they minimize the troublemaking, harness their energy, and focus through the boring stuff, ESTPs are a force to be reckoned with."
+        },
+        {
+          "type": "h2",
+          "text": "The Path Less Traveled"
+        },
+        {
+          "type": "p",
+          "text": "With perhaps the most perceptive, unfiltered view of any type, ESTPs have a unique skill in noticing small changes. Whether a shift in facial expression, a new clothing style, or a broken habit, people with this personality type pick up on hidden thoughts and motives where most types would be lucky to pick up anything specific at all. They use these observations immediately, calling out the change and asking questions even if it makes other people uncomfortable. ESTPs are as direct and straightforward as they come."
+        },
+        {
+          "type": "pullquote",
+          "text": "Sometimes ESTPs’ instantaneous observation and action is just what’s required, as in some corporate environments, and especially in emergencies."
+        },
+        {
+          "type": "p",
+          "text": "People with the ESTP personality type are full of passion and energy, complemented by a rational, if sometimes distracted, mind. Inspiring, convincing, and colorful, they are natural group leaders, pulling everyone along the path less traveled, bringing life and excitement everywhere they go. Putting these qualities to a constructive and rewarding end is their true challenge."
+        }
+      ],
+      "definition_en": "Who is the Entrepreneur personality type? ESTP (Entrepreneur) is a personality type with the Extraverted, Observant, Thinking, and Prospecting traits. They tend to be energetic and action-oriented, deftly navigating whatever is in front of them. They love uncovering life’s opportunities, whether socializing with others or in more personal pursuits."
+    },
+    {
+      "key": "strengths",
+      "title_en": "Strengths & Weaknesses",
+      "title_zh": "优势与劣势",
+      "lead_en": "Bold – People with the ESTP personality type (Entrepreneurs) are full of life and energy.",
+      "lead_zh": "大胆——具有 ESTP 人格类型（企业家）的人充满生命力与能量。",
+      "char_count": 3202,
+      "source_file": "pages/estp-strengths-and-weaknesses.html",
+      "source_bytes": 104732,
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "ESTP Strengths"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Bold – People with the ESTP personality type (Entrepreneurs) are full of life and energy. There is no greater joy for them than pushing boundaries and discovering and applying new tools and ideas.",
+            "Rational and Practical – These personalities love knowledge and philosophy, but not for their own sake. What’s fun for ESTPs is finding ideas that are actionable and drilling into the details so they can put them to use. If a discussion is completely arbitrary, there are better uses for their time.",
+            "Original – Combining their boldness and practicality, ESTP personalities love to experiment with new ideas and solutions. They put things together in ways that no one else would think to.",
+            "Perceptive – Their originality is helped by their ability to notice when things change – and when they need to change! Small shifts in habits and appearances stick out to ESTPs, and they use these observations to help create connections with others.",
+            "Direct – ESTPs’ perceptiveness isn’t used for mind games – they prefer to communicate clearly, with direct and factual questions and answers. What you see is what you get with this personality type.",
+            "Sociable – All these qualities pull together to make ESTP personalities natural group leaders. This isn’t something that they actively seek – they just have a knack for making excellent use of social interactions and networking opportunities."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "ESTP Weaknesses"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Insensitive – Feelings and emotions come second to facts and pragmatism for people with the ESTP personality type. Emotionally charged situations are awkward, uncomfortable affairs, and blunt honesty doesn’t help here. They often have a lot of trouble acknowledging and expressing their own feelings as well, preferring not to dwell on heavy topics or the past for too long.",
+            "Impatient – ESTPs move at their own pace to keep themselves entertained. Slowing down because someone else “doesn’t get it” or having to stay focused on a single detail for too long is extremely challenging for them.",
+            "Impulsive – Impatience can lead ESTPs to push into uncharted territory without thinking of the long-term consequences. These personalities sometimes intentionally combat boredom with extra risk.",
+            "Unstructured – ESTPs see an opportunity – to fix a problem, to advance, to have fun – and seize the moment, often ignoring rules and social expectations in the process. This can result in them getting things done, but it can also create unexpected social fallout if it rubs more traditional personality types the wrong way.",
+            "May Miss the Bigger Picture – Living in the moment can cause ESTPs to miss the forest for the trees. People with this personality type love to solve problems here and now – perhaps too much. All parts of a project can be perfect, but the project will still fail if those parts do not fit together.",
+            "Defiant – This type won’t be boxed in. Repetition, hardline rules, and sitting quietly while being lectured at are things that ESTP personalities don’t normally enjoy. They are action oriented and hands-on. Environments like school and much entry-level work can be so tedious that they’re intolerable, requiring extraordinary effort from ESTPs to stay focused long enough to get to freer positions."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "relationships",
+      "title_en": "Romantic Relationships",
+      "title_zh": "恋爱关系",
+      "lead_en": "When it comes to romantic relationships, people with the ESTP personality type (Entrepreneurs) can hardly be said to be pining away for their wedding day.",
+      "lead_zh": "说到恋爱关系，很难说具有 ESTP 人格类型（企业家）的人会苦苦盼着结婚那天。",
+      "char_count": 2620,
+      "source_file": "pages/estp-relationships-dating.html",
+      "source_bytes": 101535,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "When it comes to romantic relationships, people with the ESTP personality type (Entrepreneurs) can hardly be said to be pining away for their wedding day. Life is fun and full of surprises (something that they have particular skill in delivering), and they enjoy it all in the here and now."
+        },
+        {
+          "type": "p",
+          "text": "ESTP personalities may not spend a lot of time planning for “someday,” but this doesn’t mean that they’re afraid of falling in love. They just don’t usually place too much value in labeling their relationships, and they tend to go with the flow when it comes to their love lives, making ESTPs truly thrilling dating partners."
+        },
+        {
+          "type": "pullquote",
+          "text": "ESTPs’ relationships are far from boring. Their improvisational style creates a seemingly never-ending list of activities and hobbies to be involved in, and they fully encourage their partner to partake."
+        },
+        {
+          "type": "p",
+          "text": "These personalities love new ideas and the occasional philosophical discussion – but they need to be topics that can be explored through action together, not just idle talk. There’s musing about the causes and effects of epidemic obesity, and there’s training for a marathon together to promote healthy living."
+        },
+        {
+          "type": "h2",
+          "text": "The Challenge of Intimacy"
+        },
+        {
+          "type": "p",
+          "text": "In the early stages of a relationship, individuals with the ESTP personality type embody a sense of spontaneity and excitement. They are bold in their courting attempts, rarely hesitating to flirt openly even when others are present. Their natural charm and popularity often make them a magnet for potential partners. When coupled with their general indifference toward rejection, ESTPs tend to have an acute sense of self-assuredness that helps them seamlessly navigate the uncertainties of dating."
+        },
+        {
+          "type": "p",
+          "text": "As time passes, it can be challenging for them to move their relationships to deeper, more emotionally intimate levels. Easily bored, ESTP personalities seek constant excitement – sometimes even intentionally exposing themselves to risk if they feel stuck. If their partner isn’t able to keep up, ESTPs may need to establish a more independent relationship dynamic that allows them more freedom. With the right mindset, this can pair beautifully with a deeper commitment to a long-term partner."
+        },
+        {
+          "type": "h2",
+          "text": "Loving without Inhibition"
+        },
+        {
+          "type": "p",
+          "text": "As with any relationship, it takes work and patience. Not every day can be a thrill a minute. But people with the ESTP personality type are adaptable, curious individuals, which certainly helps to keep the flame burning. Maintaining healthy relationships is the ultimate chance for them to exercise their talents in perceiving every change in their partner’s mood and behavior while also using their problem-solving abilities to address their needs."
+        }
+      ]
+    },
+    {
+      "key": "friends",
+      "title_en": "Friendships",
+      "title_zh": "友谊",
+      "lead_en": "People with the ESTP personality type (Entrepreneurs) can bring practically any party to life with their vibrant disposition – the best way to spot them is to look for the whirling eddy of people flitting about them as they move from group to group.",
+      "lead_zh": "凭着鲜活的气质，具有 ESTP 人格类型（企业家）的人几乎能让任何聚会热闹起来——要认出他们，最容易的办法就是找那个人群绕着打转、自己在一群群人之间穿行的漩涡。",
+      "char_count": 2501,
+      "source_file": "pages/estp-friends.html",
+      "source_bytes": 100974,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "People with the ESTP personality type (Entrepreneurs) can bring practically any party to life with their vibrant disposition – the best way to spot them is to look for the whirling eddy of people flitting about them as they move from group to group. Laughing and entertaining with a blunt and earthy humor, they love to be the center of attention."
+        },
+        {
+          "type": "p",
+          "text": "ESTP personalities have an enviable imagination and an invigorating sense of spontaneity that tends to keep people on their toes. They love exploring interesting ideas, both in discussion and by going out and seeing for themselves, which means that ESTPs always seem to have some fun activity hidden up their sleeves. At the same time, they are easygoing, tolerant, and charming, making them naturally quite popular."
+        },
+        {
+          "type": "pullquote",
+          "text": "ESTPs are usually the life of any social gathering. Their charismatic storytelling and exhilaration for life create a contagious energy that most find hard to resist."
+        },
+        {
+          "type": "h2",
+          "text": "A Zest for Life"
+        },
+        {
+          "type": "p",
+          "text": "Hands-on, energetic activities like team sports and concerts are ESTPs’ idea of fun, and these environments give them plenty of chances to make new friends. There is little difficulty for them here – they seem to get along with just about everyone and to make new friends wherever they go. ESTPs live in the moment, and as a naturally confident personality type, they don’t worry much about what others think of them. This attracts friends who share their attitude and zest for life."
+        },
+        {
+          "type": "p",
+          "text": "While not opposed to long philosophical discussions, and often enjoying the intellectual exercise, ESTPs are unlikely to develop friendships based solely around one-on-one discussions about global economic challenges or the role of religion in politics. Straightforward to the point of being blunt, people with this personality type call it like they see it, and an honest opinion in debate is a sure thing. But at their heart, ESTPs are people of action, preferring to do what can be done than to talk about what might someday be."
+        },
+        {
+          "type": "h2",
+          "text": "Adventure Awaits"
+        },
+        {
+          "type": "pullquote",
+          "text": "Sitting idle, especially in boredom, is the bane of ESTPs’ existence."
+        },
+        {
+          "type": "p",
+          "text": "Exploration, excitement, adrenaline, and risk – ESTPs’ friends should be prepared for all of these things. Often enough they are happy to perform for the crowd, but they also tend to encourage their friends to join in. Most personality types might take “thanks but no thanks” personally, but ESTPs are comfortable with who they are, and they are more likely to just shrug their shoulders and move on with the friends in their life who are game for adventure."
+        }
+      ]
+    },
+    {
+      "key": "parents",
+      "title_en": "Parenthood",
+      "title_zh": "为人父母",
+      "lead_en": "In a lot of ways, people with the ESTP personality type (Entrepreneurs) are what many children would consider to be the perfect parent.",
+      "lead_zh": "在很多方面，具有 ESTP 人格类型（企业家）的人就是许多孩子心目中的完美父母。",
+      "char_count": 2650,
+      "source_file": "pages/estp-parents.html",
+      "source_bytes": 101255,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In a lot of ways, people with the ESTP personality type (Entrepreneurs) are what many children would consider to be the perfect parent. Fun-loving and playful, flexible and understanding, ESTPs genuinely enjoy spending time with their children, and they know how to make sure that everyone is having fun. They have a natural curiosity and spontaneity that is perfectly matched to the wonder and insatiable desire to learn that young children have."
+        },
+        {
+          "type": "pullquote",
+          "text": "ESTPs tend to say that their parenting styles are more easygoing than those of their own parents."
+        },
+        {
+          "type": "h2",
+          "text": "Freedom to Explore"
+        },
+        {
+          "type": "p",
+          "text": "ESTPs love hands-on activities. This means that their children usually don’t have to stand around waiting for someone to play catch with them or to help them build a model for school. Sports, hiking, and other practical, hands-on hobbies are all welcomed and encouraged. At the same time, given their aversion to rules and schedules themselves, ESTP personalities aren’t likely to forcibly enter their children into different kinds of clubs and teams. If their kids want to play softball, great – if not, well, they’ll just find something else to do."
+        },
+        {
+          "type": "p",
+          "text": "ESTPs give their children freedom. They encourage them to use their own judgment (especially with the minor stuff) and to follow their hearts – to heck with what other people think. These personalities keep a close enough eye on their kids, using that knack for picking up on even the slightest changes in others’ moods and habits, that they can step in with extra guidance when things start to go wrong."
+        },
+        {
+          "type": "pullquote",
+          "text": "Maybe the greatest thing about ESTP parents is that they see their children as equal members of the family."
+        },
+        {
+          "type": "p",
+          "text": "ESTP personalities do have one significant parental challenge though: Feelings tend to be seen as a bit of an irrational distraction, rather than a tool for expression and connection. If their children happen to be more sensitive, this can be a source of tension between these parents and their children. Frank honesty isn’t always the best solution to a child’s temper tantrum or a teenager’s relationship problem."
+        },
+        {
+          "type": "h2",
+          "text": "Focusing on Connection"
+        },
+        {
+          "type": "p",
+          "text": "Still, ESTPs often find that parenthood gives them all the motivation that they need to work on their sensitivity and emotional attunement. Through shared activities and experiences, these parents can create healthy, genuine bonds with their children, gaining a deeper knowledge of their children’s unique needs and dreams and ways of being in the world. People with the ESTP personality type have the added benefit of direct and understanding relationships – their children won’t feel so much like they have to hide their mistakes and challenges, the paragon of parent-child communication."
+        }
+      ]
+    },
+    {
+      "key": "careers",
+      "title_en": "Career Paths",
+      "title_zh": "职业路径",
+      "lead_en": "When it comes to career options for people with the ESTP personality type (Entrepreneurs), “action” is the word of the day.",
+      "lead_zh": "说到具有 ESTP 人格类型（企业家）的人的职业选项，“行动”就是关键词。",
+      "char_count": 2827,
+      "source_file": "pages/estp-careers.html",
+      "source_bytes": 101406,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "When it comes to career options for people with the ESTP personality type (Entrepreneurs), “action” is the word of the day. They think on their feet and are great at making quick decisions in the heat of the moment. At the same time, they’re affable individuals who always seem to make friends and connections wherever they go. Popularity and solid networking can be huge assets in the working world, and ESTPs have no problem using these people skills to their advantage."
+        },
+        {
+          "type": "p",
+          "text": "This social intelligence, combined with their natural boldness and improvisational skill, makes sales, business negotiations, marketing, and even acting – any tense, competitive environment – a great fit for ESTPs. These personalities trust themselves to make the right call. Risks, big and small, are a part of life, and they don’t sit around waiting for some boss at the top to tell them what to do. This can get ESTPs into trouble, but often enough it’s exactly what’s needed and can boost them up the career ladder just as well."
+        },
+        {
+          "type": "pullquote",
+          "text": "It’s hard to imagine ESTPs choosing secure but boring jobs over less stable but more exciting careers."
+        },
+        {
+          "type": "p",
+          "text": "Restrictions, rules, highly structured environments – these are great ways to drive people with this personality type crazy. ESTPs live life on their own terms, and this makes them brilliant businesspeople and freelancers. These roles also allow them to delegate the more tedious aspects of work – the accounting, meticulous research, and so forth – to those better suited. But even though ESTPs prefer positions that give them the freedom to make their own schedule decisions, they are not likely to enjoy working from home every single day. They much prefer to be out in the world surrounded by others in any work that they do."
+        },
+        {
+          "type": "p",
+          "text": "ESTPs are curious, energetic people with a taste for action. There are those who analyze and manage the logistics of public safety resource distribution, and there are those who drive the ambulances, patrol the streets, and save lives with their own two hands – they are the latter. They are highly observant yet impatient, enabling them to take in the whole of a situation at a glance and then act. Any emergency response role is great for ESTP personalities, whether it be as paramedics, police officers, or soldiers."
+        },
+        {
+          "type": "h2",
+          "text": "The Thrill of the Game"
+        },
+        {
+          "type": "p",
+          "text": "This quality of living in the moment and craving immediate results for their efforts translates well into another field: sports. The thrill of competition, of pushing themselves to the physical limit to rack up just one more point for the win can have no comparison for ESTPs. Whether they are on the field as athletes themselves, coaching from the sidelines, or commentating from high above, people with the ESTP personality type revel in well-honed team effort and a well-executed plan, and any of these positions makes a fine line of work for them."
+        }
+      ]
+    },
+    {
+      "key": "work",
+      "title_en": "Workplace Habits",
+      "title_zh": "职场习惯",
+      "lead_en": "In just about any environment, the workplace included, it’s pretty easy to spot people with the ESTP personality type (Entrepreneurs).",
+      "lead_zh": "几乎在任何环境里，包括职场，都很容易认出具有 ESTP 人格类型（企业家）的人。",
+      "char_count": 3268,
+      "source_file": "pages/estps-at-work.html",
+      "source_bytes": 103071,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In just about any environment, the workplace included, it’s pretty easy to spot people with the ESTP personality type (Entrepreneurs). Boisterous and spontaneous, fun-loving and sometimes a little crass, ESTPs love tackling problems as they arise and telling great stories about their solutions afterwards. Naturally, some positions work better with these qualities than others, but these are adaptable individuals who can find a way to make just about any situation a little more interesting."
+        },
+        {
+          "type": "h2",
+          "text": "ESTP Subordinates"
+        },
+        {
+          "type": "p",
+          "text": "Their most challenging position is the one that most people have to start out in: as subordinates. While perfectly capable of exercising restraint on their own terms, ESTP personalities hate having others’ rules and regulations foisted upon them. They are known for their experimentation, improvisation, and quick thinking – if they’re not allowed to use these qualities and have to check in with a supervisor for every little thing, they’ll be bored and frustrated."
+        },
+        {
+          "type": "pullquote",
+          "text": "It is not uncommon for ESTPs to feel that their occupation sometimes requires them to repress certain facets of their personality."
+        },
+        {
+          "type": "p",
+          "text": "ESTPs know well that risk equals reward, and they’ll gladly skirt more mundane tasks in favor of something a little more exciting in the hope that it catches someone’s attention. A plaque and a bonus go a long way for people with this personality type. Getting ahead by the tenets of staid reliability, quiet helpfulness, or mere seniority isn’t their way – ESTPs move forward by sheer force of personality in a well-handled crisis."
+        },
+        {
+          "type": "h2",
+          "text": "ESTP Colleagues"
+        },
+        {
+          "type": "p",
+          "text": "As colleagues, people with the ESTP personality type have a work hard, play hard mentality – as long as everyone else is pulling their weight, they’ll gladly pull their own and have a great time doing it. Charming and popular individuals that they are, networking comes naturally to ESTPs, and these qualities make it easy for them to get along with just about anyone."
+        },
+        {
+          "type": "pullquote",
+          "text": "At work, ESTPs are focused on action, results, and efficiency, and they usually expect the same of their colleagues."
+        },
+        {
+          "type": "p",
+          "text": "At the same time, if they see a colleague as incompetent or, worse, lazy, they usually don’t hesitate to let them know. Emotional sensitivity is not their strong suit. ESTP personalities are very observant and well tuned to changes in their colleagues’ habits and moods – unless they themselves are the cause of distress."
+        },
+        {
+          "type": "h2",
+          "text": "ESTP Managers"
+        },
+        {
+          "type": "p",
+          "text": "Management positions are where ESTPs are usually most comfortable, as they often give them the most flexibility. Rules and traditions are a bother for people with this personality type – they’d rather try a bunch of new ideas with a chance of getting things done faster or better than have to pay attention to “the way things have always been done” or subordinates’ comfort with experimentation."
+        },
+        {
+          "type": "pullquote",
+          "text": "As managers, ESTPs are practical, with a focus on what does, or could, work best."
+        },
+        {
+          "type": "p",
+          "text": "This can make for a chaotic environment, but their inspiring and enthusiastic personality makes them well-suited to handling such a thing. ESTPs enjoy living in the moment. Rather than some broad, intangible future accomplishment like “making customers happy,” they set clear, measurable, and attainable goals that keep things on track day-to-day. They keep their eyes on the finish line, but they get there step by step."
+        }
+      ]
+    },
+    {
+      "key": "conclusion",
+      "title_en": "Conclusion",
+      "title_zh": "结语",
+      "lead_en": "Few personality types are as charming and attractive as ESTPs (Entrepreneurs).",
+      "lead_zh": "很少有哪种人格类型像 ESTP（企业家）这样有魅力、有吸引力。",
+      "char_count": 690,
+      "source_file": "pages/estp-conclusion.html",
+      "source_bytes": 100173,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Few personality types are as charming and attractive as ESTPs (Entrepreneurs). Known for their ability to improvise and focus completely on the present, they are great at finding exciting new things to explore and experience. ESTPs’ creativity and down-to-earth attitude are invaluable in many areas, including their own personal growth."
+        },
+        {
+          "type": "p",
+          "text": "Yet ESTP personalities can be easily tripped up in situations where their focus on practical matters is more of a liability than an asset. Whether it is finding (or keeping) a partner, reaching dazzling heights on the career ladder, or learning to plan ahead, ESTPs need to put in a conscious effort to develop their weaker traits and additional skills."
+        }
+      ]
+    }
+  ]
+}

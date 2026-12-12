@@ -1,0 +1,461 @@
+{
+  "code": "ENTJ",
+  "slug": "entj",
+  "role": "analysts",
+  "nickname_en": "Commander",
+  "tagline_en": "ENTJ-T Commanders are bold, imaginative, and strong-willed, always finding a way – or making one.",
+  "intro_zh": {
+    "name": "指挥官",
+    "tagline": "指挥官敢作敢为，富有想象力且意志坚定，总能找到出路，或自己开辟新路。",
+    "letters": {
+      "E": "外向",
+      "N": "天马行空",
+      "T": "理性思考",
+      "J": "运筹帷幄"
+    },
+    "source_file": "pages_ch/ch__entj-人格.html",
+    "source_bytes": 80814,
+    "char_count": 896,
+    "sections": [
+      {
+        "kind": "lead",
+        "heading": "",
+        "blocks": [
+          {
+            "type": "quote",
+            "text": "生命有限，莫为他人而活。",
+            "by": "史蒂夫·乔布斯"
+          },
+          {
+            "type": "p",
+            "text": "ENTJ 人格类型（指挥官）是天生的领导者，兼具魅力与自信，善于凝聚众人之力，共赴同一目标。然而，他们亦以近乎无情的理性著称，凭借动力、决心与敏锐头脑，达成既定目标。其强势作风或令人不适，但 ENTJ 以职业道德与高度自律为傲。"
+          },
+          {
+            "type": "pullquote",
+            "text": "ENTJ 自认为对他人有很大的积极影响。"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "heading": "追求卓越",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "ENTJ 热爱挑战，无论大小，坚信只要有足够时间与资源，便能达成任何目标。这种特质使其成为杰出企业家，其战略思维与长期专注力，加之执行计划时的决心与精准，令他们成为杰出的商业领袖。"
+          },
+          {
+            "type": "p",
+            "text": "这种决心往往能让预想成真：ENTJ 凭借纯粹意志力推动目标实现，而他人或已放弃。他们常带动他人一同前行，最终取得惊人成果。"
+          },
+          {
+            "type": "p",
+            "text": "在谈判桌上，无论企业环境还是购车场景，ENTJ 都强势、无情且不屈不挠。这并非因为他们冷酷或恶毒，而是他们真正享受挑战、智力较量与机智对答。若对方跟不上节奏，他们也不会因此放弃对最终胜利的追求。"
+          },
+          {
+            "type": "pullquote",
+            "text": "ENTJ 心中或暗想：“我不在乎你是否称我冷酷无情，只要我高效如故。”"
+          },
+          {
+            "type": "p",
+            "text": "ENTJ 尊重那些智力相当、行动精准且质量上乘之人。他们善于识人，这有助于团队建设（毕竟，再聪明的人也难独揽全局）。然而，他们也擅长以冷酷无情的方式指出他人失败，这正是他们麻烦的开始。"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "heading": "值得一试的挑战",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "情感表达并非分析家（NT）类型的强项，而 ENTJ 的情感疏离尤为明显，且影响范围更广。尤其在职场中，他们可能无意忽视那些被他们视为低效或懒惰者的情感敏感性。对 ENTJ 而言，情感流露往往是软弱的表现，这种态度易树敌。他们需谨记，一个高效团队不仅是实现目标的关键，更是获得认可与反馈的源泉——有趣的是，他们对后者异常敏感。"
+          },
+          {
+            "type": "p",
+            "text": "ENTJ 人格类型的人堪称强者，常塑造出超凡脱俗的形象——且往往名副其实。但他们需要记住，自己的地位不仅仅来自个人行动，也来自支撑他们的团队的努力。他们有必要认识到支持网络（尤其是情感层面）所作的贡献、才干以及需求。即使有时不得不采用“成功，从假装开始”的方式，只要 ENTJ 能把对情感健康的关注与他们的诸多优点结合起来，他们就能收获深厚、令人满足的人际关系，并且在迎接一次次严峻挑战的过程中取得胜利。"
+          }
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "key": "introduction",
+      "title_en": "Introduction",
+      "title_zh": "引言",
+      "lead_en": "People with the ENTJ personality type (Commanders) are natural-born leaders.",
+      "lead_zh": "具有 ENTJ 人格类型（指挥官）的人是天生的领导者。",
+      "char_count": 3991,
+      "source_file": "pages/entj-personality.html",
+      "source_bytes": 116942,
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "Your time is limited, so don’t waste it living someone else’s life.",
+          "by": "Steve Jobs"
+        },
+        {
+          "type": "p",
+          "text": "People with the ENTJ personality type (Commanders) are natural-born leaders. Embodying the gifts of charisma and confidence, ENTJs project authority in a way that draws crowds together behind a common goal. However, these personalities are also characterized by an often ruthless level of rationality, using their drive, determination, and sharp mind to achieve whatever objectives they’ve set for themselves. Their intensity might sometimes rub people the wrong way, but ultimately, ENTJs take pride in both their work ethic and their impressive level of self-discipline."
+        },
+        {
+          "type": "pullquote",
+          "text": "ENTJ personalities perceive themselves to be a strong positive influence on others."
+        },
+        {
+          "type": "h2",
+          "text": "Striving for Greatness"
+        },
+        {
+          "type": "p",
+          "text": "If there’s anything that people with this personality type love, it’s a good challenge, big or small, and they firmly believe that, given enough time and resources, they can achieve any goal. This quality makes ENTJs brilliant entrepreneurs, and their ability to think strategically and hold a long-term focus while executing each step of their plans with determination and precision makes them powerful business leaders."
+        },
+        {
+          "type": "p",
+          "text": "This determination is often a self-fulfilling prophecy, as ENTJ personalities push their goals through with sheer willpower where others might give up and move on, and they are likely to push everyone else right along with them, achieving spectacular results in the process."
+        },
+        {
+          "type": "p",
+          "text": "At the negotiating table, be it in a corporate environment or buying a car, ENTJs are dominant, unforgiving, and unyielding. This isn’t because they are coldhearted or vicious per se – it’s more that these personalities genuinely enjoy the challenge, the battle of wits, and the repartee that comes from this environment. If the other side can’t keep up, that’s no reason for them to fold on their own core tenet of ultimate victory."
+        },
+        {
+          "type": "pullquote",
+          "text": "The underlying thought running through an ENTJ’s mind might be something like “I don’t care if you call me an insensitive b*****d, as long as I remain an efficient b*****d.”"
+        },
+        {
+          "type": "p",
+          "text": "ENTJs respect those who can match them intellectually and also display precision and quality in their actions, equal to their own. These personalities have a particular skill in recognizing the talents of others, and this helps in their team-building efforts (since no one, no matter how brilliant, can do everything alone). However, they also have a particular skill in calling out others’ failures with a chilling degree of insensitivity, and this is where they really start to run into trouble."
+        },
+        {
+          "type": "h2",
+          "text": "A Worthy Challenge"
+        },
+        {
+          "type": "p",
+          "text": "Emotional expression isn’t the strong suit of any Analyst (NT) type, but ENTJs’ distance from their emotions is especially public and felt directly by a much broader swath of people. Especially in a professional environment, these personalities may inadvertently overlook the emotional sensitivity of individuals who they perceive as inefficient or lazy. To people with this personality type, emotional displays are generally displays of weakness, and it’s easy to make enemies with this approach – ENTJs will do well to remember that they absolutely depend on having a functioning team, not just to achieve their goals but for their validation and feedback as well, something that they are, curiously, very sensitive to."
+        },
+        {
+          "type": "p",
+          "text": "ENTJ personalities are true powerhouses, and they cultivate an image of being larger than life – and often enough they are. They need to remember, though, that their stature comes not just from their own actions but from the actions of the team that props them up. It’s important for them to recognize the contributions, talents, and needs of their support network – especially from an emotional standpoint. Even if they have to adopt a “fake it 'til you make it” mentality, if people with the ENTJ personality type are able to combine an emotionally healthy focus alongside their many strengths, they will be rewarded with deep, satisfying relationships and all the challenging victories that they can handle."
+        }
+      ],
+      "definition_en": "Who is the Commander personality type? ENTJ (Commander) is a personality type with the Extraverted, Intuitive, Thinking, and Judging traits. They are decisive people who love momentum and accomplishment. They gather information to construct their creative visions but rarely hesitate for long before acting on them."
+    },
+    {
+      "key": "strengths",
+      "title_en": "Strengths & Weaknesses",
+      "title_zh": "优势与劣势",
+      "lead_en": "Efficient – People with the ENTJ personality type (Commanders) see inefficiency not just as a problem in its own right but as something that pulls time and energy away from all their future goals, an elaborate sabotage consisting of irrationality and laziness.",
+      "lead_zh": "高效——具有 ENTJ 人格类型（指挥官）的人不只把低效本身看作问题，更把它视为一种从未来所有目标那里抽走时间与精力的东西，一场由不理性与懒惰合谋的破坏。",
+      "char_count": 3393,
+      "source_file": "pages/entj-strengths-and-weaknesses.html",
+      "source_bytes": 105003,
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "ENTJ Strengths"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Efficient – People with the ENTJ personality type (Commanders) see inefficiency not just as a problem in its own right but as something that pulls time and energy away from all their future goals, an elaborate sabotage consisting of irrationality and laziness. They will root out such behavior wherever they go.",
+            "Energetic – ENTJ personalities approach their responsibilities with vigor and drive. This is not a type to shy away from busy schedules or complex challenges. In fact, the more they are able to accomplish throughout the day, the more energized they feel, and they will happily share this infectious enthusiasm for productivity with the people around them.",
+            "Self-Confident – ENTJs generally make their opinions known, trust in their abilities to get things done, and believe in their capacities as leaders. They are the most likely personality type to say they feel confident facing life’s day-to-day challenges.",
+            "Strong-Willed – People with the ENTJ personality type don’t give up when the going gets tough. Instead, they relentlessly strive to achieve their goals. Nothing is quite as satisfying to them as accomplishing something that they’ve set their mind to.",
+            "Strategic Thinkers – ENTJ personalities exemplify the difference between moment-to-moment crisis management and navigating the challenges and steps of a bigger plan. They are known for examining every angle of a problem and not just resolving momentary issues but moving the whole project forward with their solutions.",
+            "Charismatic and Inspiring – All of the strengths listed above combine to create individuals who are able to inspire and invigorate others, and this in turn helps ENTJs to accomplish their most ambitious goals, which could never be finished alone."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "ENTJ Weaknesses"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Stubborn and Dominant – Sometimes all this confidence and willpower can go too far. ENTJ personalities are all too capable of digging in their heels, trying to win every single debate, and only pushing for their vision without considering the input of others.",
+            "Intolerant – “It’s my way or the highway” – People with the ENTJ personality type are notoriously unsupportive of ideas that distract from their primary goals and even more so of ideas based on emotional considerations. They won’t hesitate to make that fact clear to those around them.",
+            "Impatient – Some people need more time to think than others – an intolerable delay to quick-thinking ENTJ personalities. They may misinterpret contemplation as stupidity or disinterest in their haste – a terrible mistake to make.",
+            "Arrogant – ENTJs respect quick thoughts and firm convictions and may look down on those who don’t match up. This is a challenge for most other personality types, who are perhaps not timid in their own right but will seem so beside this sometimes overbearing type.",
+            "Poor Handling of Emotions – At times, ENTJ personalities can be distant from their own emotional expression and sometimes downright scornful of others’. People with this personality type often trample others’ feelings, inadvertently hurting their partners and friends, especially in emotionally charged situations.",
+            "Cold and Ruthless – Their obsession with efficiency and unwavering belief in the merits of rationalism, especially professionally, make ENTJs fairly insensitive in pursuing their goals, dismissing personal circumstances, sensitivities, and preferences as irrational or irrelevant."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "relationships",
+      "title_en": "Romantic Relationships",
+      "title_zh": "恋爱关系",
+      "lead_en": "People with the ENTJ personality type (Commanders) tend to approach dating and relationships with a set of goals and a plan to achieve them, and they proceed to do so with impressive energy and enthusiasm.",
+      "lead_zh": "具有 ENTJ 人格类型（指挥官）的人往往带着一套目标和实现计划去谈恋爱，并以令人印象深刻的精力与热情推进。",
+      "char_count": 3594,
+      "source_file": "pages/entj-relationships-dating.html",
+      "source_bytes": 103456,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "People with the ENTJ personality type (Commanders) tend to approach dating and relationships with a set of goals and a plan to achieve them, and they proceed to do so with impressive energy and enthusiasm. These personalities are in it to win and will gladly take leading roles in relationships from the start, assuming personal responsibility for how smoothly things go and working actively to ensure a mutually rewarding experience. Romantic relationships are a serious business, and ENTJs are in it for the long haul."
+        },
+        {
+          "type": "h2",
+          "text": "Taking the Lead"
+        },
+        {
+          "type": "p",
+          "text": "This sense of personal responsibility means that they put a lot of energy into their relationships, and they show their creativity by always having something new on the agenda to keep things interesting, especially in the dating phase. At the same time though, ENTJ personalities keep their eyes on the long term, and if they determine that a relationship is heading toward a dead end, they perhaps too easily cut their losses and move on in what will seem to their partner an abrupt end to the attention they had been receiving."
+        },
+        {
+          "type": "p",
+          "text": "This occasional ruthlessness with personal relationships is ENTJs’ primary weakness, and if these personalities aren’t careful, they can develop quite the reputation. Sensing others’ feelings and emotions will never be a comfortable skill for them, but it is critical that they work consciously to develop it, both for their partner’s sake and for their own healthy emotional expression. If they don’t, they risk dominating and overruling their partner, and this insensitivity can easily break a relationship, especially early on."
+        },
+        {
+          "type": "h2",
+          "text": "Loving Boldly"
+        },
+        {
+          "type": "p",
+          "text": "But if all goes well in the dating phase and a future is deemed viable, people with the ENTJ personality type continue to impress with their creativity and energy. They are known to bring out the best in their partner, pushing them to achieve their dreams and aspirations. Their ambitious nature often fuels their partner’s ambitions as well, creating a power-couple dynamic."
+        },
+        {
+          "type": "p",
+          "text": "Being extremely growth-oriented themselves, ENTJs also love to improve and evolve in their relationships. They tend to listen to and act on their partner’s criticisms, so long as they are logical ones, and they are always striving to become the best version of themselves – for both their own good and the good of their partner. It can be surprising to these personalities – and perhaps bad news for their relationship – if their partner doesn’t share this desire to grow."
+        },
+        {
+          "type": "p",
+          "text": "That being said, people with this personality type would do well to remember that their approach is just one angle of a multifaceted spectrum of alternatives. While they may view criticism as the most efficient route (and they’re often right), they should bear in mind that their partner may be more interested in a more emotional form of support and growth, an area of self-improvement that ENTJs themselves too often avoid."
+        },
+        {
+          "type": "pullquote",
+          "text": "As with most things, balance is key, and people with the ENTJ personality type should strive to meet their partner halfway, whatever their needs – be it through honest criticisms or steady emotional support and praise."
+        },
+        {
+          "type": "p",
+          "text": "Mature ENTJs are able to recognize and adapt to the needs of their partner and know that even the most rational individuals still have emotional needs that must be met. Fortunately, the same logic that dismisses emotions is also able to recognize that a conciliatory attitude can be the best tool to get the job done. With their strong senses of responsibility and dedication, people with the ENTJ personality type are sure to make this effort, resulting in long-lasting, satisfying relationships."
+        }
+      ]
+    },
+    {
+      "key": "friends",
+      "title_en": "Friendships",
+      "title_zh": "友谊",
+      "lead_en": "In friendship, people with the ENTJ personality type (Commanders) seek personal growth and inspiration, and they often have a plan for how to accomplish it.",
+      "lead_zh": "在友谊中，具有 ENTJ 人格类型（指挥官）的人追求个人成长与启发，而且常常连怎么实现都有计划。",
+      "char_count": 2774,
+      "source_file": "pages/entj-friends.html",
+      "source_bytes": 101378,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In friendship, people with the ENTJ personality type (Commanders) seek personal growth and inspiration, and they often have a plan for how to accomplish it. Friendships of circumstance, built on things like shared routines, are not this personality type’s preferred method. ENTJs prefer to seek out individuals who share their passion for deep, meaningful discussions and who enjoy learning and development as much as they do."
+        },
+        {
+          "type": "p",
+          "text": "It is not always easy to be friends with ENTJs, as they demand a lot from these relationships. But they pay a great deal of attention to their friendships and will work hard to make sure that they are fulfilling, inspiring, and, most of all, conduits for mutual self-improvement."
+        },
+        {
+          "type": "h2",
+          "text": "Always up for a Challenge"
+        },
+        {
+          "type": "p",
+          "text": "ENTJ friendships are built on ideas and respect. Consequently, much of what they find enjoyable is the repartee of putting thoughts forward and defending them from assault from every angle. People with the ENTJ personality type value intelligence and are highly critical. They won’t back down if they are put on the defensive – in fact, there’s no better way to earn their admiration."
+        },
+        {
+          "type": "pullquote",
+          "text": "ENTJ personalities can sometimes come off as too dominating or impatient in friendships. However, they are usually well-intentioned, wanting only the best for their friends and for plans to run smoothly and efficiently."
+        },
+        {
+          "type": "p",
+          "text": "Many different kinds of people can form strong friendships with these bold personalities, although more sensitive personality types might struggle from time to time if their ENTJ friend places too much emphasis on what is rational instead of trying to understand how they might be feeling. This lack of sensitivity is one of these personalities’ greatest weaknesses."
+        },
+        {
+          "type": "p",
+          "text": "Their tendency to challenge their friends, question their conclusions, and dismiss emotional arguments as irrelevant may occasionally rub people the wrong way. However, once any problems are brought to their attention, people with the ENTJ personality type can be very curious about and open to trying to understand other people’s emotional perspectives."
+        },
+        {
+          "type": "h2",
+          "text": "Bridging the Gap"
+        },
+        {
+          "type": "p",
+          "text": "More enlightened ENTJs recognize that if there ever was an area where they could learn from others and improve themselves, it is in the realm of emotional sensitivity – to dismiss any aspect of personal growth borders on hypocrisy. Still, the bulk of their friends will likely share some passion for logical, far-reaching ideas and critical debate."
+        },
+        {
+          "type": "p",
+          "text": "Anyone who can match ENTJs’ ability to brainstorm and theorize will find an honest and dedicated friend. Anyone who can’t or won’t, as with many more down-to-earth personality types who often question the point of such discussions, might find themselves being challenged with new ways of thinking – perhaps a situation that everyone involved can learn from."
+        }
+      ]
+    },
+    {
+      "key": "parents",
+      "title_en": "Parenthood",
+      "title_zh": "为人父母",
+      "lead_en": "As parents, most people with the ENTJ personality type (Commanders) are highly adept at spotting their children’s latent talents and nurturing these strengths.",
+      "lead_zh": "作为父母，多数具有 ENTJ 人格类型（指挥官）的人很擅长发现孩子潜在的天赋并培养这些长处。",
+      "char_count": 2942,
+      "source_file": "pages/entj-parents.html",
+      "source_bytes": 101670,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "As parents, most people with the ENTJ personality type (Commanders) are highly adept at spotting their children’s latent talents and nurturing these strengths. But they must, at times, temper their strong-willed, hyper-logical approach to life in order to make room for their children’s needs and feelings as they help them grow. This is simply to say that their relationships with children, who are typically more sensitive and less able to conduct truly rational analysis, require much more emotional tact and personal liberty than ENTJs are accustomed to giving."
+        },
+        {
+          "type": "p",
+          "text": "But these resolute personalities are always up for a challenge. ENTJs take their roles as parents seriously and approach the task with the utmost sense of personal responsibility. Holding themselves to a higher standard than most, ENTJ parents see the success of their children as a reflection of those personal standards. They want nothing more than to see their kids grow into smart, independent people who strive to achieve their goals. Establishing specific moral values is less important to them than the cultivation of intellect and independent, rational thought."
+        },
+        {
+          "type": "pullquote",
+          "text": "ENTJ parents persistently motivate their children to meet, and often exceed, their potential, providing them with diverse opportunities to learn and grow."
+        },
+        {
+          "type": "h2",
+          "text": "Building Emotional Tolerance"
+        },
+        {
+          "type": "p",
+          "text": "ENTJ personalities welcome differences of opinion, and this is true with their children as well. But even though they will gladly have rational, well-thought-out discussions, at the end of the day, people with this personality type expect their authority to be respected. A disagreement is no excuse for shirking established responsibilities. ENTJ parents can be uncompromising in maintaining both structure and discipline. From time to time, this strictness can be a source of tension in the household. It would benefit these parents to remember that a little flexibility can go a long way."
+        },
+        {
+          "type": "p",
+          "text": "That said, where ENTJ parents really run into trouble is when debates with their kids devolve into emotional appeals. Their weakness with emotional tolerance makes dealing with growing children a significant challenge. These personalities should strive to strengthen this skill, as young children don’t have the words to express their needs rationally, and adolescents often don’t have the patience for it."
+        },
+        {
+          "type": "pullquote",
+          "text": "By learning to listen to emotional expression as a valid form of communication and responding in kind, ENTJ parents can help to minimize emotional conflicts with their children and build trust."
+        },
+        {
+          "type": "h2",
+          "text": "Fostering Independence"
+        },
+        {
+          "type": "p",
+          "text": "These parents can strive to remember that a part of developing that necessary sense of independence is being able to chart one’s own destiny. Mature ENTJ personalities are able to take a deep breath and adapt their structures as their children grow. This often helps their children move beyond assigned activities and into the longer goal of becoming capable and intelligent young adults who can direct themselves."
+        }
+      ]
+    },
+    {
+      "key": "careers",
+      "title_en": "Career Paths",
+      "title_zh": "职业路径",
+      "lead_en": "It is in the world of careers that people with the ENTJ personality type (Commanders) shine.",
+      "lead_zh": "正是在职业领域，具有 ENTJ 人格类型（指挥官）的人才最为出彩。",
+      "char_count": 2801,
+      "source_file": "pages/entj-careers.html",
+      "source_bytes": 101380,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "It is in the world of careers that people with the ENTJ personality type (Commanders) shine. Here, their boldness and drive are truly at their best. No other personality type quite enjoys the hustle and grind of moving up the career ladder quite like they do. Their level of self-determination is unmatched. Combining their vision, intelligence, and willpower to push ideas through to completion no matter the obstacles, ENTJ personalities are a force to be reckoned with."
+        },
+        {
+          "type": "h2",
+          "text": "A Singular Vision"
+        },
+        {
+          "type": "p",
+          "text": "In the world of business, the sometimes overbearing level of self-confidence that ENTJs sometimes mishandle in their personal relationships is transformed into an admirable authority. They excel at keeping people on track and getting things done. Naturally, the careers that these driven personalities are often most drawn to make the fullest use of these qualities. Any position high enough that they can clearly see the horizon – like executive positions and careers in entrepreneurialism – tend to be valuable lines of work for people with this ambitious personality type."
+        },
+        {
+          "type": "pullquote",
+          "text": "For ENTJs, failure is not an option – they conceive a vision of the future, formulate a strategy to achieve that vision, and execute each step with ruthless precision."
+        },
+        {
+          "type": "p",
+          "text": "Structure and order are key, and if someone gets sloppy or holds things back with incompetence, laziness, or inefficiency, these types may come down hard. ENTJ personalities pursue their goals with singular vision and have strict standards for themselves and others that are designed to be effective above all else. This makes ENTJs excellent corporate strategists, and their objectivity and clarity of thought make them respected lawyers and judges."
+        },
+        {
+          "type": "p",
+          "text": "None of this could work if no one could understand what people with this personality type were thinking. Fortunately, ENTJ personalities are often clear and concise communicators, especially in person, making business administration a comfortable fit – so long as their tasks don’t stray too far into routine maintenance and upkeep. ENTJs also have a thirst for knowledge, and they aren’t afraid to use a principle once they’ve grasped its underlying mechanisms. Combining this with their leadership makes these personalities trying, but effective, university professors."
+        },
+        {
+          "type": "h2",
+          "text": "Great Expectations"
+        },
+        {
+          "type": "p",
+          "text": "The only problem is that it takes time for their skills to be recognized, and stagnating as low-level employees will have them bouncing off the walls and feeling deeply unhappy. People with the ENTJ personality type crave responsibility, growth, and opportunity, and they genuinely enjoy managing others to get a job done. These personalities are visionaries and leaders, not grunts or day-to-day administrators – at least in their own eyes. Getting that to be recognized is not always easy, but they are definitely up to the task."
+        }
+      ]
+    },
+    {
+      "key": "work",
+      "title_en": "Workplace Habits",
+      "title_zh": "职场习惯",
+      "lead_en": "For people with the ENTJ personality type (Commanders), the workplace is a natural habitat.",
+      "lead_zh": "对具有 ENTJ 人格类型（指挥官）的人来说，职场是天然的栖息地。",
+      "char_count": 4310,
+      "source_file": "pages/entjs-at-work.html",
+      "source_bytes": 104739,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For people with the ENTJ personality type (Commanders), the workplace is a natural habitat. ENTJs’ efficiency and clear communication are valued, their leadership is admired, and their ability to simply get things done is unrivaled. That being said, some situations are more appropriate for these bold personalities than others, as they prefer having the freedom to get their work done in a way that makes sense to them without being micromanaged. This can make work in any lower positions where they do not have personal autonomy a big challenge."
+        },
+        {
+          "type": "pullquote",
+          "text": "People with the ENTJ personality type are able to adapt themselves to just about any work hierarchy by doing what they do best: taking initiative, asserting their opinions, and accomplishing seemingly impossible feats."
+        },
+        {
+          "type": "h2",
+          "text": "ENTJ Subordinates"
+        },
+        {
+          "type": "p",
+          "text": "Subordinate positions can be challenging for these personalities, and it takes active management to ensure their satisfaction and engagement. Ever the high achievers, ENTJ subordinates set out to learn new skills and to seek out new challenges and responsibilities, eager to prove that nothing is impossible with a little hard work. If things get a little slow, they may make an effort to create work and make unnecessary changes, but when they feel involved in the projects around them, they prove well organized and well prioritized."
+        },
+        {
+          "type": "p",
+          "text": "People with the ENTJ personality type hold themselves to very high standards, but a lot of what sets this tone is feedback from their environment – namely, criticism from their managers. Objective, rational statements about what is done right and what can be done better are helpful to this learning-oriented type, and far from resenting such criticisms, they appreciate them. Opportunities for growth keep ENTJ personalities engaged and productive, and so long as their managers recognize this as their primary responsibility, it will very likely be a fruitful and satisfying relationship."
+        },
+        {
+          "type": "h2",
+          "text": "ENTJ Colleagues"
+        },
+        {
+          "type": "p",
+          "text": "Among colleagues, ENTJs are sociable and greatly enjoy sharing ideas and critiques in their frequent brainstorming sessions. These ambitious personalities tend to insert themselves into positions of power in the workplace, considering their objectivity and charisma the perfect qualities for these roles. They will be the first to volunteer to lead a project or represent the team. But even though they love to be at the helm of the ship, people with the ENTJ personality type also enjoy working with those who have demonstrated that they too share a strong work ethic. On the other hand, anyone who they view as being less competent or driven will likely be met with a skeptical attitude."
+        },
+        {
+          "type": "p",
+          "text": "ENTJ personalities are strong-willed, even dominant, and though they enjoy inspiring and tutoring others, the energy that they bring to the process can sometimes seem overbearing. When these roles are reversed, their mentors should bear in mind that their students are very rational and respect firm confidence – hand-holding, emotional appeals, or wavering indecision will likely weaken their ties."
+        },
+        {
+          "type": "pullquote",
+          "text": "In a work partnership, ENTJs feel that what is best is what is most effective, and time wasted sugarcoating reality is just that – time wasted."
+        },
+        {
+          "type": "h2",
+          "text": "ENTJ Managers"
+        },
+        {
+          "type": "p",
+          "text": "ENTJ managers are confident, charismatic communicators, and they communicate just one vision: to get the job done as efficiently as possible and to the highest standard of quality. All else is subordinate to that objective. And as the astute individuals that they are, people with the ENTJ personality type have an innate ability to identify the strengths of each member of their team and incorporate those abilities into their plan so that each individual fills a unique and important role."
+        },
+        {
+          "type": "p",
+          "text": "While these efforts often boost morale and satisfaction among their like-minded subordinates, they are still crafted to achieve that ultimate goal of timely and exceptional work. Those who are seen as inefficient by their ENTJ managers or who demonstrate themselves to be lazy or to produce shoddy work will know in no uncertain terms of their failure to impress. That being said, these dedicated personalities don’t easily give up on any of their team members. They will work tirelessly to ensure that everyone can succeed in the responsibilities that they’ve been given, even if it means putting in some extra hours to get to the heart of any problem."
+        }
+      ]
+    },
+    {
+      "key": "conclusion",
+      "title_en": "Conclusion",
+      "title_zh": "结语",
+      "lead_en": "Armed with a powerful intellect and strategic thinking, people with the ENTJ personality type (Commanders) can overcome or outmaneuver obstacles that seem unbeatable to most.",
+      "lead_zh": "凭借强大的智力与战略思维，具有 ENTJ 人格类型（指挥官）的人能克服或绕过在多数人看来无法战胜的障碍。",
+      "char_count": 284,
+      "source_file": "pages/entj-conclusion.html",
+      "source_bytes": 99607,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Armed with a powerful intellect and strategic thinking, people with the ENTJ personality type (Commanders) can overcome or outmaneuver obstacles that seem unbeatable to most. At the same time, their many quirks, such as often unconstrained rationalism, lead to many misunderstandings."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+# 统一换行：仓库内存 LF，Windows 脚本在检出时保持 CRLF
+* text=auto eol=lf
+
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# 明确文本类型，避免被误判为二进制（影响 diff / 统计）
+*.py    text
+*.html  text
+*.css   text
+*.js    text
+*.json  text diff=json
+*.md    text
+*.svg   text
+*.go    text
+*.mod   text
+*.sum   text
+
+# 二进制资产
+*.png   binary
+*.jpg   binary
+*.webp  binary
+*.ico   binary
+*.woff2 binary
+*.exe   binary
+*.syso  binary
+
+# 生成物在 GitHub 上折叠语言统计，避免 dist/ 掩盖真实代码比例
+/dist/** linguist-generated=true
+/docs/reference/** linguist-vendored=true
+/build/assets/js/vendor/** linguist-vendored=true

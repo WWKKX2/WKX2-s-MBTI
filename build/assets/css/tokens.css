@@ -1,0 +1,293 @@
+/* ============================================================================
+   tokens.css — WKX2's MBTI 设计令牌
+   来源：MBTI人格网站模板.html 的 :root（57 个变量，原样保留，值不改）
+        + P2 审计新增（字面量颜色、字阶、动效、布局、16 型代号色）
+   依据：design-audit.md（P2）、wireframe.md（P3）
+   规则：站点其余 CSS 一律引用本文件的变量，不得出现硬编码颜色。
+   主题：本期只做暗色。变量默认即暗色，不跟随系统 prefers-color-scheme；
+        文件末尾的 [data-theme="light"] 为预留块，未启用、未接入任何切换。
+   ========================================================================== */
+
+:root {
+  /* ── 品牌 ───────────────────────────────────────────────────────────── */
+  --ds-color-brand: #6799fe;
+  --ds-color-brand-deep: #fff;            /* 模板原命名：实为主按钮白色填充 */
+
+  /* ── 文字 ───────────────────────────────────────────────────────────── */
+  --ds-color-text-primary: #fff;                            /* 19.80:1 */
+  --ds-color-text-secondary: hsla(0, 0%, 100%, .8);         /* 12.58:1 */
+  --ds-color-text-description: hsla(0, 0%, 100%, .5);       /*  5.29:1 */
+  --ds-color-text-placeholder: hsla(0, 0%, 100%, .3);       /*  2.61:1 仅占位提示 */
+
+  /* ── 背景 ───────────────────────────────────────────────────────────── */
+  --ds-color-bg-page: #0a0a0a;
+  --ds-color-bg-surface-1: hsla(0, 0%, 100%, .06);
+  --ds-color-bg-surface-2: hsla(0, 0%, 100%, .04);
+  --ds-color-bg-surface-3: hsla(0, 0%, 100%, .02);
+  --ds-color-bg-surface-raised: hsla(0, 0%, 100%, .25);
+  --ds-color-bg-overlay: #262626;
+  --ds-color-bg-code: rgba(0, 0, 0, .35);
+  --ds-color-bg-hover: hsla(0, 0%, 100%, .06);
+
+  /* ── 边框 ───────────────────────────────────────────────────────────── */
+  --ds-color-border-subtle: hsla(0, 0%, 100%, .08);
+  --ds-color-border-default: hsla(0, 0%, 100%, .06);
+  --ds-color-border-divider: hsla(0, 0%, 100%, .25);
+  --ds-color-border-hover: hsla(0, 0%, 100%, .2);
+  --ds-color-border-strong: hsla(0, 0%, 100%, .24);
+
+  /* ── 按钮 ───────────────────────────────────────────────────────────── */
+  --ds-btn-primary-bg: #fff;
+  --ds-btn-primary-text: #0a0a0a;
+  --ds-btn-primary-hover-bg: rgba(0, 0, 0, .2);   /* 全站唯一"反相"态 */
+  --ds-btn-secondary-bg: var(--ds-color-bg-surface-1);
+  --ds-btn-secondary-text: #fff;
+  --ds-btn-secondary-border: hsla(0, 0%, 100%, .15);
+  --ds-btn-secondary-hover-bg: hsla(0, 0%, 100%, .2);
+  --ds-btn-secondary-hover-border: hsla(0, 0%, 100%, .6);
+  --ds-btn-ghost-hover-bg: hsla(0, 0%, 100%, .08);
+  --ds-btn-ghost-hover-border: hsla(0, 0%, 100%, .2);
+
+  /* ── 圆角 ───────────────────────────────────────────────────────────── */
+  --ds-radius-pill: 100px;
+  --ds-radius-card: 24px;
+  --ds-radius-panel: 16px;
+  --ds-radius-media: 12px;
+  --ds-radius-input: 10px;
+  --ds-radius-sm: 8px;
+
+  /* ── 间距（4 → 200px，12 步）───────────────────────────────────────── */
+  --ds-space-1: 4px;
+  --ds-space-2: 8px;
+  --ds-space-3: 12px;
+  --ds-space-4: 16px;
+  --ds-space-5: 24px;
+  --ds-space-6: 32px;
+  --ds-space-7: 40px;
+  --ds-space-8: 56px;
+  --ds-space-9: 80px;
+  --ds-space-10: 120px;
+  --ds-space-11: 160px;
+  --ds-space-12: 200px;
+
+  /* ── 玻璃与阴影 ─────────────────────────────────────────────────────── */
+  --ds-blur-glass: 12px;
+  --ds-blur-card: 16px;                /* 卡片玻璃：背后星空被糊成柔光 */
+  --ds-blur-window: 20px;              /* Hero 窗口玻璃：银河透过来一层 */
+  --ds-glass-boost: brightness(1.18) saturate(130%);  /* 暗底玻璃的提亮，让「透过一层」看得出来 */
+  --ds-surface-glass: hsla(0, 0%, 100%, .045);      /* 卡片玻璃底色 */
+  --ds-surface-glass-hover: hsla(0, 0%, 100%, .075); /* 悬停时抬起一层 */
+  --ds-window-glass: rgba(16, 16, 18, .68);          /* 窗口玻璃底色（带一点暗，保代码对比度） */
+  --ds-shadow-card: hsla(0, 0%, 100%, .12) 0 1px 0 0 inset;  /* 顶部高光，非投影 */
+
+  /* ── 字体栈（中文走系统栈，不下载中文字体）─────────────────────────── */
+  --ds-font-body: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --ds-font-display: "Host Grotesk", "Montserrat", var(--ds-font-body);
+  --ds-font-mono: "Fragment Mono", "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --ds-font-sans: var(--ds-font-body);
+
+  /* ── 角色色（模板注释：内容层唯一彩色来源）─────────────────────────── */
+  --role-analysts: #88619a;    /* 3.98:1 ⚠ 仅图形/大字 */
+  --role-diplomats: #33a474;   /* 6.32:1 */
+  --role-sentinels: #4298b4;   /* 6.02:1 */
+  --role-explorers: #e4ae3a;   /* 9.82:1 */
+
+  /* ════════════════════════════════════════════════════════════════════
+     以下为 P2 审计新增。模板里这些值以字面量散落在规则体中（共 92 处 /
+     49 种取值），此处集中命名，P6 的组件 CSS 只允许引用变量。
+     ════════════════════════════════════════════════════════════════════ */
+
+  /* ── 遮罩与纯黑（原 #000 ×6、#000000fc ×2、#000000e8 ×2）───────────── */
+  --ds-color-absolute-black: #000;
+  --ds-color-mask-soft: #0000006b;     /* Hero 遮罩上段：42% —— 上淡下浓，星云透出来 */
+  --ds-color-mask-strong: #000000eb;   /* Hero 遮罩下段：92% —— 收进页面底色不露边 */
+
+  /* ── 星云渐变 7 阶（深 → 亮，仅用于背景光斑层）─────────────────────── */
+  --ds-nebula-1: #0a0f1a;
+  --ds-nebula-2: #0d1524;
+  --ds-nebula-3: #1a3870;
+  --ds-nebula-4: #274a75;
+  --ds-nebula-5: #2d5f9e;
+  --ds-nebula-6: #35618f;
+  --ds-nebula-7: #4a8ac4;
+  --ds-color-nebula-halo: rgba(120, 160, 220, .25);
+
+  /* ── 品牌浅色与品牌字色 ─────────────────────────────────────────────── */
+  --ds-color-brand-light: #8fb4ff;     /* 维度条渐变末端 */
+  --ds-color-text-brand: #f9fafb;      /* 品牌字与徽标字，比纯白略暖 */
+
+  /* ── Hero 预览窗（拟物，仅首页使用）─────────────────────────────────── */
+  --ds-window-bg: #101012;
+  --ds-window-main-bg: #0d0d0f;
+  --ds-window-sidebar-bg: hsla(0, 0%, 100%, .045);
+  --ds-shadow-window: rgba(0, 0, 0, .55);
+  --ds-traffic-red: #ff5f57;
+  --ds-traffic-yellow: #febc2e;
+  --ds-traffic-green: #28c840;
+
+  /* ── 代码高亮（仅方法论页的计分方程）───────────────────────────────── */
+  --ds-code-string: #7fd6a4;                       /* 11.37:1 */
+  --ds-code-number: #e4ae3a;                       /* 与角色色同值，语义独立 */
+  --ds-code-key: var(--ds-color-brand-light);
+
+  /* ── 零散透明层（按实际语境命名，不做无意义的编号）─────────────────── */
+  --ds-color-grid-line: hsla(0, 0%, 100%, .035);        /* CTA 网格线 */
+  --ds-color-bg-header-scrolled: hsla(0, 0%, 100%, .14);/* 顶栏滚动态底 */
+  --ds-color-border-chip: hsla(0, 0%, 100%, .35);       /* 品牌徽标描边 */
+  --ds-color-text-badge: hsla(0, 0%, 100%, .52);        /* 小徽标文字。模板原值 .45
+                                                          实测仅 4.48:1，未过 AA，
+                                                          上调到 .52 → 5.66:1 */
+
+  /* ── 长文强调色（由页面按角色注入，默认品牌蓝）─────────────────────── */
+  --prose-accent: var(--ds-color-brand);
+
+  /* ── 组件私有圆角（模板里未 token 化的 4 个）───────────────────────── */
+  --ds-radius-window: 18px;
+  --ds-radius-bubble: 14px;
+  --ds-radius-tile: 9px;
+  --ds-radius-badge: 5px;
+
+  /* ── 字阶（替代模板 15 档硬编码 + 2 个 clamp）──────────────────────── */
+  --ds-text-xs: 11px;
+  --ds-text-sm: 12.5px;
+  --ds-text-caption: 13.5px;
+  --ds-text-body: 15px;
+  --ds-text-prose: 16px;          /* 详情页/方法论长文正文（P3 定稿） */
+  --ds-text-lead: 19px;
+  --ds-text-h3: 20px;
+  --ds-text-h2: clamp(26px, 3.4vw, 36px);
+  --ds-text-h1: clamp(34px, 5vw, 44px);
+  --ds-text-mega: clamp(56px, 9vw, 96px);   /* 类型代码大字，仅详情页 Hero */
+
+  /* ── 行高（与字阶一一对应，不另开二维组合）─────────────────────────── */
+  --ds-leading-xs: 1.45;
+  --ds-leading-sm: 1.55;
+  --ds-leading-caption: 1.6;
+  --ds-leading-body: 1.65;
+  --ds-leading-prose: 1.75;
+  --ds-leading-lead: 1.6;
+  --ds-leading-h3: 1.4;
+  --ds-leading-h2: 1.25;
+  --ds-leading-h1: 1.15;
+  --ds-leading-mega: 1;
+
+  /* ── 字距 ───────────────────────────────────────────────────────────── */
+  --ds-tracking-tight: -.02em;
+  --ds-tracking-snug: -.01em;
+  --ds-tracking-normal: 0;
+  --ds-tracking-wide: .14em;
+  --ds-tracking-wider: .18em;
+  --ds-tracking-widest: .22em;
+
+  /* ── 字重（模板只用 400/500/600；700 供 <strong> 使用）─────────────── */
+  --ds-weight-regular: 400;
+  --ds-weight-medium: 500;
+  --ds-weight-semibold: 600;
+  --ds-weight-bold: 700;
+
+  /* ── 动效（模板时长收敛为 3 档，缓动收敛为 2 条）───────────────────── */
+  --ds-dur-fast: .2s;      /* 微交互：hover、选中、回显 */
+  --ds-dur-base: .32s;     /* 面板展开、切题 */
+  --ds-dur-enter: .9s;     /* 入场上浮 + 渐清 */
+  --ds-dur-quiz: .32s;     /* 一题一屏：选中后停留再切题 */
+  --ds-dur-press: .08s;    /* 按下立即生效（松开弹回走 --ds-dur-fast） */
+  --ds-dur-radial: .36s;   /* 按钮径向扩散（模板原值 .36s ease-out） */
+  --ds-ease: cubic-bezier(.22, .61, .36, 1);   /* 模板签名曲线 */
+  --ds-ease-out: ease-out;                     /* 径向扩散专用（模板原样） */
+  --ds-ease-spring: cubic-bezier(.34, 1.4, .64, 1);  /* 小物件落位过冲（卡片/圆点） */
+  --ds-ease-linear: linear;                    /* 仅渐变与粒子 */
+  --ds-enter-y: 24px;      /* 入场位移基准（模板区间 16–40px） */
+  --ds-enter-blur: 10px;   /* 入场模糊基准（模板区间 8–12px） */
+
+  /* ── 指针交互（3D 卡片 / 磁吸按钮 / 背景视差）───────────────────────── */
+  --ds-tilt-max: 6deg;         /* 卡片最大倾角：轻微、不晕 */
+  --ds-tilt-perspective: 800px;
+  --ds-magnet-range: 5px;      /* 主按钮磁吸位移上限 */
+  --ds-parallax-bg: 14px;      /* 背景辉光随指针的最大偏移 */
+  --ds-parallax-hero: 10px;    /* Hero 前景随指针的最大偏移 */
+
+  /* ── 全页背景层（让长页面不空、不满黑）─────────────────────────────── */
+  --ds-bg-glow-blue: rgba(45, 95, 158, .16);    /* 主辉光：星云同源蓝 */
+  --ds-bg-glow-deep: rgba(26, 56, 112, .2);     /* 深辉光：星云核心蓝 */
+  --ds-bg-glow-gold: rgba(228, 174, 58, .05);   /* 金辉光：探险家金，呼应"蓝金" */
+  --ds-bg-vignette: rgba(0, 0, 0, .42);         /* 四角收暗，保住正文对比度 */
+  --ds-glare: rgba(255, 255, 255, .07);         /* 3D 卡片眩光峰值 */
+  --ds-star: rgba(190, 214, 255, 1);            /* 星点光晕基色（Canvas 里再乘透明度） */
+  --ds-star-core: rgba(233, 242, 255, 1);       /* 星点核心：接近白，保证「亮」 */
+  --ds-color-mask-side: #00000073;     /* Hero 左侧横向压暗：45%，护住标题对比度 */
+
+  /* ── 布局（P3 线框定稿的版式约定）──────────────────────────────────── */
+  --ds-container: 1200px;
+  --ds-container-wide: 1280px;
+  --ds-container-narrow: 1020px;
+  --ds-header-h: 64px;
+  --ds-header-h-mobile: 56px;
+  --ds-sidebar-w: 240px;
+  --ds-sidebar-w-tablet: 200px;
+  --ds-measure: 68ch;          /* 长文阅读栏 */
+  --ds-quiz-card-w: 720px;     /* 一题一屏题卡 */
+  --ds-gutter: 24px;
+  --ds-gutter-mobile: 20px;
+  --ds-actionbar-h: 72px;      /* 移动端底部操作条安全区 */
+  --ds-touch-min: 44px;        /* 最小触点 */
+
+  /* ── 层级（模板只用 -1/0/10/50，此处补齐语义命名）─────────────────── */
+  --ds-z-behind: -1;
+  --ds-z-base: 0;
+  --ds-z-sticky: 10;
+  --ds-z-header: 50;
+
+  /* ── 焦点环（模板缺失，P2 审计列为必修项）─────────────────────────── */
+  --ds-focus-ring: var(--ds-color-brand);
+  --ds-focus-width: 2px;
+  --ds-focus-offset: 2px;
+
+  /* ── 16 型代号色：同角色内按"向白混合 0/8/16/24%"拉开明度 ────────────
+     色相与饱和度不动，跨角色一眼可分组。
+     ⚠ INTJ #88619a 对底色仅 3.98:1，代号色只用于描边/圆点/≥18px 标题；
+       ≤14px 的类型码文字一律用 --ds-color-text-primary。            */
+  --type-intj: #88619a;
+  --type-intp: #926ea2;
+  --type-entj: #9b7aaa;
+  --type-entp: #a587b2;
+  --type-infj: #33a474;
+  --type-infp: #43ab7f;
+  --type-enfj: #54b38a;
+  --type-enfp: #64ba95;
+  --type-istj: #4298b4;
+  --type-isfj: #51a0ba;
+  --type-estj: #60a8c0;
+  --type-esfj: #6fb1c6;
+  --type-istp: #e4ae3a;
+  --type-isfp: #e6b44a;
+  --type-estp: #e8bb5a;
+  --type-esfp: #eac169;
+
+  /* 分析家组小字兜底色（4.69:1，达 AA）*/
+  --role-analysts-ink: #9674a6;
+}
+
+/* ============================================================================
+   浅色预留块 —— 本期不启用。
+   没有任何页面设置 data-theme="light"，也没有切换控件；
+   站点不跟随系统 prefers-color-scheme，因此系统浅色下不会破版。
+   保留此块是为了将来接入时只改这一处，不必回头翻组件。
+   ========================================================================== */
+/*
+[data-theme="light"] {
+  --ds-color-bg-page: #f7f8fa;
+  --ds-color-bg-surface-1: hsla(220, 20%, 20%, .05);
+  --ds-color-bg-surface-2: hsla(220, 20%, 20%, .035);
+  --ds-color-bg-surface-3: hsla(220, 20%, 20%, .02);
+  --ds-color-bg-surface-raised: hsla(220, 20%, 20%, .12);
+  --ds-color-text-primary: #14161a;
+  --ds-color-text-secondary: hsla(220, 12%, 12%, .78);
+  --ds-color-text-description: hsla(220, 12%, 12%, .58);
+  --ds-color-text-placeholder: hsla(220, 12%, 12%, .4);
+  --ds-color-border-subtle: hsla(220, 20%, 20%, .1);
+  --ds-color-border-default: hsla(220, 20%, 20%, .08);
+  --ds-color-border-hover: hsla(220, 20%, 20%, .22);
+  --ds-btn-primary-bg: #14161a;
+  --ds-btn-primary-text: #fff;
+}
+*/

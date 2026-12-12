@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" role="img" aria-label="ENFP 几何图形">
+  <g>
+    <defs><radialGradient id="core-enfp"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="120" cy="120" r="64" fill="url(#core-enfp)" stroke="none"/>
+    <circle cx="120.0" cy="120.0" r="104.0" stroke="currentColor" stroke-width="1.0" opacity="0.16"/>
+    <path d="M173.6 142.2L201.3 153.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+    <path d="M127.6 177.5L131.5 207.2" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+    <path d="M74.0 155.3L50.2 173.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+    <path d="M66.4 97.8L38.7 86.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+    <path d="M112.4 62.5L108.5 32.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+    <path d="M166.0 84.7L189.8 66.4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+    <path d="M56.6 61.9A86.0 86.0 0 0 1 202.0 94.1" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.48"/>
+    <path d="M183.4 178.1A86.0 86.0 0 0 1 38.0 145.9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.48"/>
+    <circle cx="126.0" cy="116.0" r="32.0" stroke="currentColor" stroke-width="2.4" opacity="0.95"/>
+    <circle cx="126.0" cy="116.0" r="4.5" fill="currentColor" stroke="none" opacity="1.0"/>
+    <circle cx="196.2" cy="178.4" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/>
+    <circle cx="34.8" cy="164.3" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/>
+    <circle cx="124.2" cy="24.1" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/>
+  </g>
+</svg>

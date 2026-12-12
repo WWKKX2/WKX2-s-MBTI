@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>断点自检｜375 / 768 / 1440</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #14161a; color: #c9cdd4; font: 13px/1.6 system-ui, "Segoe UI", "Microsoft YaHei", sans-serif; }
+  h1 { font-size: 14px; font-weight: 600; margin: 16px 20px 4px; color: #eef1f5; }
+  p.hint { margin: 0 20px 14px; color: #7c838f; }
+  .row { display: flex; gap: 20px; padding: 0 20px 32px; align-items: flex-start; }
+  .col { flex: none; }
+  .col h2 { font-size: 12px; font-weight: 500; margin: 0 0 6px; color: #9aa1ad; letter-spacing: .04em; }
+  .frame { border: 1px solid #2a2f38; border-radius: 8px; overflow: hidden; background: #0a0a0a; }
+  iframe { display: block; border: 0; }
+  .w375 iframe { width: 375px; height: 900px; }
+  .w768 iframe { width: 768px; height: 900px; }
+  .w1440 iframe { width: 1440px; height: 900px; }
+</style>
+</head>
+<body>
+<h1>断点自检（iframe 各自独立视口，媒体查询按 iframe 宽度生效）</h1>
+<p class="hint">用法：本文件留在 build/ 下，不进 dist。把 ?p= 换成要看的页面，如 ?p=type/intj.html。</p>
+<div class="row">
+  <div class="col w375"><h2>375 / 手机</h2><div class="frame"><iframe id="f375" src="../dist/index.html"></iframe></div></div>
+  <div class="col w768"><h2>768 / 平板</h2><div class="frame"><iframe id="f768" src="../dist/index.html"></iframe></div></div>
+  <div class="col w1440"><h2>1440 / 桌面</h2><div class="frame"><iframe id="f1440" src="../dist/index.html"></iframe></div></div>
+</div>
+<script>
+  var p = new URLSearchParams(location.search).get('p');
+  var w = new URLSearchParams(location.search).get('w');
+  if (p) {
+    ['f375', 'f768', 'f1440'].forEach(function (id) {
+      document.getElementById(id).src = '../dist/' + p;
+    });
+  }
+  if (w) {
+    [['375', '.w375'], ['768', '.w768'], ['1440', '.w1440']].forEach(function (pair) {
+      if (pair[0] !== w) { document.querySelector(pair[1]).remove(); }
+    });
+  }
+</script>
+</body>
+</html>

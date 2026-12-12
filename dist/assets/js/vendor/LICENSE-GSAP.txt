@@ -1,0 +1,34 @@
+GSAP 3.13.0 + ScrollTrigger 3.13.0 — 许可说明
+================================================
+
+本目录的 gsap.min.js 与 ScrollTrigger.min.js 为 GreenSock（现属 Webflow）
+的 GSAP 动画库，版本 3.13.0，于构建期从官方 npm 分发渠道下载、原样保存，
+未做任何修改。文件头的版权与许可注释按许可要求原样保留。
+
+文件头声明（两个文件一致）：
+  Copyright 2025, GreenSock. All rights reserved.
+  Subject to the terms at https://gsap.com/standard-license.
+  Author: Jack Doyle, jack@greensock.com
+
+适用许可：Standard "No Charge" GSAP License
+官方全文：https://gsap.com/standard-license/
+（生效日期 2025-04-30，最后修订 2025-05-30。以下为要点摘录，
+ 以官方页面原文为准。）
+
+要点摘录
+--------
+1. 授权：Webflow 授予非独占、全球范围的许可，允许在任何网站、Web 应用
+   或数字界面中免费使用、复制、展示与实现 GSAP 产品（含商用），
+   包括此前仅向会员开放的插件。
+2. 禁止用途：不得将 GSAP 用于「与 Webflow 的可视化动画搭建能力构成竞争」
+   的无代码可视化动画搭建工具；不得为制造此类竞品而逆向工程；
+   不得移除或更改 GSAP 产品中的版权/品牌声明。
+3. 所有权：GSAP 的全部知识产权归 Webflow 所有，本许可不转让所有权。
+4. 终止：违反条款时 Webflow 可终止许可。
+5. 其他：本许可受 Webflow 服务条款约束；条款冲突时以本许可为准。
+
+本站的使用方式
+--------------
+本站是一个静态内容网站，仅将 GSAP/ScrollTrigger 用于页面自身的
+装饰性动效（入场、滚动叙事、指针交互），属于明确允许的 Permitted Use，
+不涉及任何 Prohibited Use。两个文件随站点本地分发，运行时不发起网络请求。

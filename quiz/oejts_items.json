@@ -1,0 +1,74 @@
+{
+  "instrument": "Open Extended Jungian Type Scales",
+  "abbrev": "OEJTS",
+  "version": "1.2",
+  "released": "2015-03-03",
+  "author": "Eric Jorgenson (personality-testing.info), hosted by Open Psychometrics Project",
+  "official_url": "https://openpsychometrics.org/tests/OJTS/development/OEJTS1.2.pdf",
+  "development_url": "https://openpsychometrics.org/tests/OJTS/development/",
+  "license": "CC BY-NC-SA 4.0",
+  "license_note": "Items licensed CC BY-NC-SA 4.0: attribution required, non-commercial only, derivative works must carry the same license. The instrument's own text states it comes with no guarantees of reliability or accuracy.",
+  "answer_scale": {
+    "min": 1,
+    "max": 5,
+    "description": "1 = fully the left description; 3 = halfway; 5 = fully the right description"
+  },
+  "translation": {
+    "zh": "non-official translation prepared for this kit; not cross-culturally validated",
+    "note": "English wording is authoritative. Item Q25 appears as 'improves' in the PDF text layer due to a rendering artifact; the live questionnaire page and the development appendix both read 'improvises'."
+  },
+  "scoring": {
+    "formula_source": "OEJTS 1.2 scoring page (PDF p.3)",
+    "axes": {
+      "EI": { "constant": 30, "high_pole": "E", "low_pole": "I", "name_zh": "能量方向" },
+      "SN": { "constant": 12, "high_pole": "N", "low_pole": "S", "name_zh": "信息获取" },
+      "TF": { "constant": 30, "high_pole": "T", "low_pole": "F", "name_zh": "决策方式" },
+      "JP": { "constant": 18, "high_pole": "P", "low_pole": "J", "name_zh": "生活方式" }
+    },
+    "equations": {
+      "EI": "30 - Q3 - Q7 - Q11 + Q15 - Q19 + Q23 + Q27 - Q31",
+      "SN": "12 + Q4 + Q8 + Q12 + Q16 + Q20 - Q24 - Q28 + Q32",
+      "TF": "30 - Q2 + Q6 + Q10 - Q14 - Q18 + Q22 - Q26 - Q30",
+      "JP": "18 + Q1 + Q5 - Q9 + Q13 - Q17 + Q21 - Q25 + Q29"
+    },
+    "range": [8, 40],
+    "midpoint": 24,
+    "cut_rule": "score > 24 -> high pole; score <= 24 -> low pole (official wording: 'more than 24')",
+    "percent_formula": "high_pole_percent = (raw - 8) / 32 * 100; low_pole_percent = 100 - high_pole_percent",
+    "percent_note": "The OEJTS PDF does not define percentages. This linear conversion matches the formula published by openjung.org's scoring spec; treat it as a scale position, not a probability."
+  },
+  "items": [
+    { "id": "Q1",  "axis": "JP", "left_en": "makes lists", "right_en": "relies on memory", "left_zh": "做事爱列清单", "right_zh": "靠记性", "pole_at_5": "P", "coefficient": 1 },
+    { "id": "Q2",  "axis": "TF", "left_en": "sceptical", "right_en": "wants to believe", "left_zh": "习惯怀疑", "right_zh": "愿意相信", "pole_at_5": "F", "coefficient": -1 },
+    { "id": "Q3",  "axis": "EI", "left_en": "bored by time alone", "right_en": "needs time alone", "left_zh": "独处久了会无聊", "right_zh": "需要独处的时间", "pole_at_5": "I", "coefficient": -1 },
+    { "id": "Q4",  "axis": "SN", "left_en": "accepts things as they are", "right_en": "unsatisfied with the ways things are", "left_zh": "接受事物本来的样子", "right_zh": "对现状不满", "pole_at_5": "N", "coefficient": 1 },
+    { "id": "Q5",  "axis": "JP", "left_en": "keeps a clean room", "right_en": "just puts stuff where ever", "left_zh": "房间保持干净", "right_zh": "东西随手乱放", "pole_at_5": "P", "coefficient": 1 },
+    { "id": "Q6",  "axis": "TF", "left_en": "thinks \"robotic\" is an insult", "right_en": "strives to have a mechanical mind", "left_zh": "觉得被说“像机器人”是侮辱", "right_zh": "努力让自己像机器一样思考", "pole_at_5": "T", "coefficient": 1 },
+    { "id": "Q7",  "axis": "EI", "left_en": "energetic", "right_en": "mellow", "left_zh": "精力充沛", "right_zh": "平和沉静", "pole_at_5": "I", "coefficient": -1 },
+    { "id": "Q8",  "axis": "SN", "left_en": "prefer to take multiple choice test", "right_en": "prefer essay answers", "left_zh": "更愿意做选择题", "right_zh": "更愿意写论述题", "pole_at_5": "N", "coefficient": 1 },
+    { "id": "Q9",  "axis": "JP", "left_en": "chaotic", "right_en": "organized", "left_zh": "混乱无序", "right_zh": "井井有条", "pole_at_5": "J", "coefficient": -1 },
+    { "id": "Q10", "axis": "TF", "left_en": "easily hurt", "right_en": "thick-skinned", "left_zh": "容易被伤到", "right_zh": "不容易被伤到", "pole_at_5": "T", "coefficient": 1 },
+    { "id": "Q11", "axis": "EI", "left_en": "works best in groups", "right_en": "works best alone", "left_zh": "在团队里状态最好", "right_zh": "独自做事状态最好", "pole_at_5": "I", "coefficient": -1 },
+    { "id": "Q12", "axis": "SN", "left_en": "focused on the present", "right_en": "focused on the future", "left_zh": "关注当下", "right_zh": "关注未来", "pole_at_5": "N", "coefficient": 1 },
+    { "id": "Q13", "axis": "JP", "left_en": "plans far ahead", "right_en": "plans at the last minute", "left_zh": "提前很久做计划", "right_zh": "到最后一刻才做计划", "pole_at_5": "P", "coefficient": 1 },
+    { "id": "Q14", "axis": "TF", "left_en": "wants people's respect", "right_en": "wants their love", "left_zh": "想要别人的尊重", "right_zh": "想要别人的喜爱", "pole_at_5": "F", "coefficient": -1 },
+    { "id": "Q15", "axis": "EI", "left_en": "gets worn out by parties", "right_en": "gets fired up by parties", "left_zh": "聚完会精疲力尽", "right_zh": "聚会让我来劲", "pole_at_5": "E", "coefficient": 1 },
+    { "id": "Q16", "axis": "SN", "left_en": "fits in", "right_en": "stands out", "left_zh": "融入群体", "right_zh": "显得突出", "pole_at_5": "N", "coefficient": 1 },
+    { "id": "Q17", "axis": "JP", "left_en": "keeps options open", "right_en": "commits", "left_zh": "保持选项开放", "right_zh": "尽早定下来", "pole_at_5": "J", "coefficient": -1 },
+    { "id": "Q18", "axis": "TF", "left_en": "wants to be good at fixing things", "right_en": "wants to be good at fixing people", "left_zh": "想擅长修东西", "right_zh": "想擅长解决人的问题", "pole_at_5": "F", "coefficient": -1 },
+    { "id": "Q19", "axis": "EI", "left_en": "talks more", "right_en": "listens more", "left_zh": "说得更多", "right_zh": "听得更多", "pole_at_5": "I", "coefficient": -1 },
+    { "id": "Q20", "axis": "SN", "left_en": "when describing an event, will tell people what happened", "right_en": "when describing an event, will tell people what it meant", "left_zh": "讲一件事时，多说“发生了什么”", "right_zh": "讲一件事时，多说“这意味着什么”", "pole_at_5": "N", "coefficient": 1 },
+    { "id": "Q21", "axis": "JP", "left_en": "gets work done right away", "right_en": "procrastinates", "left_zh": "立刻把事做完", "right_zh": "习惯拖延", "pole_at_5": "P", "coefficient": 1 },
+    { "id": "Q22", "axis": "TF", "left_en": "follows the heart", "right_en": "follows the head", "left_zh": "跟着心走", "right_zh": "跟着脑子走", "pole_at_5": "T", "coefficient": 1 },
+    { "id": "Q23", "axis": "EI", "left_en": "stays at home", "right_en": "goes out on the town", "left_zh": "待在家里", "right_zh": "出门去玩", "pole_at_5": "E", "coefficient": 1 },
+    { "id": "Q24", "axis": "SN", "left_en": "wants the big picture", "right_en": "wants the details", "left_zh": "想要整体轮廓", "right_zh": "想要具体细节", "pole_at_5": "S", "coefficient": -1 },
+    { "id": "Q25", "axis": "JP", "left_en": "improvises", "right_en": "prepares", "left_zh": "临场发挥", "right_zh": "事先准备", "pole_at_5": "J", "coefficient": -1 },
+    { "id": "Q26", "axis": "TF", "left_en": "bases morality on justice", "right_en": "bases morality on compassion", "left_zh": "判断对错看是否公正", "right_zh": "判断对错看是否体谅", "pole_at_5": "F", "coefficient": -1 },
+    { "id": "Q27", "axis": "EI", "left_en": "finds it difficult to yell very loudly", "right_en": "yelling to others when they are far away comes naturally", "left_zh": "很难扯着嗓子大声喊", "right_zh": "隔着老远喊人很自然", "pole_at_5": "E", "coefficient": 1 },
+    { "id": "Q28", "axis": "SN", "left_en": "theoretical", "right_en": "empirical", "left_zh": "偏理论", "right_zh": "偏实际经验", "pole_at_5": "S", "coefficient": -1 },
+    { "id": "Q29", "axis": "JP", "left_en": "works hard", "right_en": "plays hard", "left_zh": "拼命干活", "right_zh": "拼命玩", "pole_at_5": "P", "coefficient": 1 },
+    { "id": "Q30", "axis": "TF", "left_en": "uncomfortable with emotions", "right_en": "values emotions", "left_zh": "面对情绪不自在", "right_zh": "看重情绪", "pole_at_5": "F", "coefficient": -1 },
+    { "id": "Q31", "axis": "EI", "left_en": "likes to perform in front of other people", "right_en": "avoids public speaking", "left_zh": "喜欢在人前表现", "right_zh": "回避当众讲话", "pole_at_5": "I", "coefficient": -1 },
+    { "id": "Q32", "axis": "SN", "left_en": "likes to know \"who?\", \"what?\", \"when?\"", "right_en": "likes to know \"why?\"", "left_zh": "想知道“谁、什么、什么时候”", "right_zh": "想知道“为什么”", "pole_at_5": "N", "coefficient": 1 }
+  ]
+}

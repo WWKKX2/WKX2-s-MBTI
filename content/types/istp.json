@@ -1,0 +1,473 @@
+{
+  "code": "ISTP",
+  "slug": "istp",
+  "role": "explorers",
+  "nickname_en": "Virtuoso",
+  "tagline_en": "ISTP-T Virtuosos are innovative and practical experimenters, masters of all kinds of tools.",
+  "intro_zh": {
+    "name": "鉴赏家",
+    "tagline": "鉴赏家是善于创新、注重实际的实验者，精通各种工具的使用。",
+    "letters": {
+      "I": "内向",
+      "S": "求真务实",
+      "T": "理性思考",
+      "P": "随机应变"
+    },
+    "source_file": "pages_ch/ch__istp-人格.html",
+    "source_bytes": 83693,
+    "char_count": 1365,
+    "sections": [
+      {
+        "kind": "lead",
+        "heading": "",
+        "blocks": [
+          {
+            "type": "quote",
+            "text": "我渴望开启别样人生旅程，不愿每日在同一地点徘徊，与同样的人打交道，重复千篇一律的工作。我一心向往充满趣味与挑战的生活。",
+            "by": "哈里森·福特"
+          },
+          {
+            "type": "p",
+            "text": "ISTP 型人格（鉴赏家）热衷于凭借双手与双眼探索世界，以令人钦佩的勤勉、纯粹的好奇心以及恰到好处的怀疑态度，去触摸、审视周围的一切。他们堪称天生的创造者，在不同项目间自如切换，出于兴趣，既打造实用之物，也制造看似多余却别具乐趣的物件，并在这一过程中从周围环境中不断汲取知识。对他们而言，没有什么比亲手拆解并重新组装物品，让其比先前更臻完善，更能带来莫大的快乐。"
+          },
+          {
+            "type": "p",
+            "text": "ISTP 型人格解决问题时，向来秉持单刀直入的风格，相较于繁琐复杂的故障排查手段，他们更乐于寻觅直截了当的解决方案。这类人在将想法付诸实践、推进项目开展的过程中，高度依赖亲身经历与反复试错。并且，他们做事时往往倾向于依照自己的节奏，以自己的方式稳步推进，不希望受到无端干扰。"
+          },
+          {
+            "type": "p",
+            "text": "ISTP 型人格为达成目标，若非必要，极少涉足社交。事实上，他们大多觉得日常社交颇为劳神。当他们决意与人相聚，几乎总是青睐小而精的交流场合，注重深度互动，而非浮于表面的社交应酬。"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "heading": "直截了当与果断决然",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "尽管常被冠以神秘之名，但这类人实则坦率直白，表里如一。他们直率内敛，平日沉着冷静，却会冷不丁展现出强烈的冲动性。他们勤勉专注，始终将精力倾注于自身要事。即便亲朋好友，也时常难以预判他们的行为。他们或许会在一段时期内显得沉稳持重，但往往暗自积聚冲动能量，继而突如其来地爆发，引领兴趣转向大胆新奇的方向。"
+          },
+          {
+            "type": "pullquote",
+            "text": "ISTP 型人格只要萌生新兴趣，便会立刻付诸行动，随后才去探究其是否可行。"
+          },
+          {
+            "type": "p",
+            "text": "ISTP 型人格做出决策，大多源于理性思维以及当下对实用性的判断，但这并不意味着他们不会偶尔为激情所左右。一旦热情被点燃，他们便会以惊人的专注和投入，全身心地投入其中，直至出现另一个同样引人入胜，或许更能带来满足感的机会。一旦这种情况出现，他们会毫不犹豫地放弃那些看似毫无成效或潜力殆尽的项目或处境。"
+          },
+          {
+            "type": "p",
+            "text": "他们很可能遭遇的一大困境是，行事往往风风火火，这有时难免会冒犯他人。ISTP 型人格向来不爱粉饰自己的观点与感受，沟通风格直截了当。这种风格常被误解为生硬或不够体贴，然而这恰恰是他们率真性情的自然流露。ISTP 型人格既无意于讨好他人，也不愿在不必要的社交客套上浪费时间。与他们相处，无需揣测，其动机一目了然。"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "heading": "挑战常规",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "ISTP 型人格的确与众不同。他们骨子里坚持真实自我，特立独行，绝不盲目遵循社会规范与规则。他们秉持机会主义的观点，以直截了当的态度面对生活，如此一来，为自己编织出了一幅丰富多元的经历与互动画卷 —— 其中，既有令人懊恼万分的时刻，也不乏让人深感满足的瞬间。"
+          },
+          {
+            "type": "p",
+            "text": "ISTP 型人格以自身知识与现有证据为依托，凭借直觉与灵感在生活中稳步前行，常常挣脱预设常规的束缚，跟随内心的指引。他们不受传统习俗的禁锢，无论何事，皆更倾向于独树一帜，开辟属于自己的道路。"
+          },
+          {
+            "type": "p",
+            "text": "从本质上讲，ISTP 型人格一心追求自由，以自己独特的方式拥抱生活，将个人自主权奉为圭臬。他们穿梭于社会期望的重重框架之间，却总能另辟蹊径，打破常规的枷锁。他们的人生之旅或许与大众所认同的轨迹背道而驰，但这正是他们独特视角所蕴含的强大力量与迷人魅力。倘若能置身于一个周围人皆理解其对自由、空间及变化需求的环境之中，他们必将在岁月里尽享欢愉。"
+          }
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "key": "introduction",
+      "title_en": "Introduction",
+      "title_zh": "引言",
+      "lead_en": "People with the ISTP personality type (Virtuosos) love to explore with their hands and their eyes, touching and examining the world around them with an impressive diligence, a casual curiosity, and a healthy dose of skepticism.",
+      "lead_zh": "具有 ISTP 人格类型（鉴赏家）的人喜欢用手和眼睛去探索，以令人印象深刻的勤勉、随性的好奇和恰到好处的怀疑去触碰、检视身边的世界。",
+      "char_count": 4320,
+      "source_file": "pages/istp-personality.html",
+      "source_bytes": 117547,
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "I wanted to live the life, a different life. I didn’t want to go to the same place every day and see the same people and do the same job. I wanted interesting challenges.",
+          "by": "Harrison Ford"
+        },
+        {
+          "type": "p",
+          "text": "People with the ISTP personality type (Virtuosos) love to explore with their hands and their eyes, touching and examining the world around them with an impressive diligence, a casual curiosity, and a healthy dose of skepticism. They are natural makers, moving from project to project, building the useful and the superfluous for the fun of it and learning from their environment as they go. They find no greater joy than in getting their hands dirty pulling things apart and putting them back together, leaving them just a little bit better than they were before."
+        },
+        {
+          "type": "p",
+          "text": "ISTPs prefer to approach problems directly, seeking straightforward solutions over convoluted troubleshooting methods. People with this personality type rely heavily on firsthand experience and trial and error as they execute their ideas and projects. And as they do so, they usually prefer to work at their own pace, on their own terms, and without unnecessary interruptions."
+        },
+        {
+          "type": "p",
+          "text": "This is not a type who is inclined to socialize beyond what is necessary as they try to accomplish their goals. In fact, ISTP personalities generally find regular socializing to be taxing. And when they do decide to get together with people, they will almost always choose smaller, more meaningful interactions over superficial networking."
+        },
+        {
+          "type": "h2",
+          "text": "Direct & Decisive"
+        },
+        {
+          "type": "p",
+          "text": "For all the mysteriousness heaped on them, with this type, what you see is what you get. Direct but reserved, calm but suddenly spontaneous, industrious but focused on their own priorities, people with the ISTP personality type can be a challenge to predict, even by their friends and loved ones. They can seem very steady for a while, but they tend to build up a store of impulsive energy that explodes without warning, taking their interests in bold new directions."
+        },
+        {
+          "type": "pullquote",
+          "text": "ISTPs act spontaneously on a new interest, exploring its viability after they’ve shifted gears."
+        },
+        {
+          "type": "p",
+          "text": "Decisions made by ISTPs may largely stem from their rational nature and their sense of what feels practical for them at any given moment, but that doesn’t mean that they don’t get swept away by their passions from time to time. Once their flame is lit, they tend to commit their time and energy with an impressive intensity until another equally compelling, or perhaps more gratifying, opportunity arises. And when it does, people with this personality type have no qualms about walking away from projects or situations that seem unfruitful or drained of potential."
+        },
+        {
+          "type": "p",
+          "text": "One of the biggest issues that they are likely to face is that, because they often act out of haste, they might rub people the wrong way sometimes. ISTPs are not the type to sugarcoat their opinions or feelings. They tend to have a very straightforward communication style that is often misinterpreted as bluntness or a lack of sensitivity, but it is simply the way these genuine souls operate. ISTP personalities have no time for people-pleasing or unnecessary social niceties. With them, there is little need to question their motives."
+        },
+        {
+          "type": "h2",
+          "text": "Defying the Rules"
+        },
+        {
+          "type": "p",
+          "text": "ISTP personalities are truly a unique bunch. At their core, they are authentic individuals who march to the beat of their own drum rather than adhering to societal norms and rules. Their opportunistic outlook and direct approach to life tend to create a rich tapestry of experiences and interactions for people with this personality type – some incredibly frustrating and others extremely gratifying."
+        },
+        {
+          "type": "p",
+          "text": "Guided by their knowledge and the evidence at their disposal, ISTPs navigate life by feel and inspiration, often stepping away from predefined routines to follow their instincts. They are unbound by convention, preferring to chart their own course in all that they do."
+        },
+        {
+          "type": "p",
+          "text": "In essence, people with the ISTP personality type live life freely on their own terms, valuing personal autonomy above most things. Weaving their way through social expectations, they still find a way to color outside the lines. Their journey might not align with broader norms, but therein lies the strength and beauty of their unique perspective. Finding an environment where they can coexist with people who understand their need for freedom, space, and unpredictability will give them many happy years."
+        }
+      ],
+      "definition_en": "Who is the Virtuoso personality type? ISTP (Virtuoso) is a personality type with the Introverted, Observant, Thinking, and Prospecting traits. They tend to have an individualistic mindset, pursuing goals without needing much external connection. They engage in life with inquisitiveness and personal skill, varying their approach as needed."
+    },
+    {
+      "key": "strengths",
+      "title_en": "Strengths & Weaknesses",
+      "title_zh": "优势与劣势",
+      "lead_en": "Diligent and Observant – People with the ISTP personality type (Virtuosos) are usually up to their elbows in some project or another.",
+      "lead_zh": "勤勉而敏锐——具有 ISTP 人格类型（鉴赏家）的人通常正埋头在某个项目里。",
+      "char_count": 3202,
+      "source_file": "pages/istp-strengths-and-weaknesses.html",
+      "source_bytes": 104547,
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "ISTP Strengths"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Diligent and Observant – People with the ISTP personality type (Virtuosos) are usually up to their elbows in some project or another. As hands-on individuals, they love readily engaging with their environment and transforming their observations into practical solutions.",
+            "Handy and Resourceful – This personality type is very imaginative when it comes to practical things, mechanics, crafts, and skills. Novel ideas come easily to ISTPs, and they love using their hands to put them into action.",
+            "Spontaneous – They are generally able to go with the flow and think on their feet. This flexibility comes with some unpredictability, but ISTPs are able to store their spontaneity for a rainy day, releasing their energy just when it’s needed most.",
+            "Direct and Authentic – ISTPs value straightforward and honest communication. They speak their mind without sugarcoating, reflecting their authenticity. This directness often fosters clarity in their relationships and helps them advocate for their wants and needs.",
+            "Independent – Very self-reliant individuals, ISTPs thrive on regularly undertaking tasks alone, which helps them foster their creativity along with strong problem-solving abilities.",
+            "Grounded – ISTPs have the uncanny ability to stay rooted in the present moment. With a keen focus on what’s happening now, this personality type is less likely to get swept up in hypothetical future scenarios or past regrets."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "ISTP Weaknesses"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Unapologetic – As easily as ISTPs go with the flow, people with this personality type can also ignore it entirely and move in another direction with little consideration for others’ preferences. If someone tries to propose a different direction, ISTPs can become quite blunt in their irritation.",
+            "Insensitive – ISTPs rely on logic, and even when they try to meet others halfway with empathy and emotional sensitivity, it rarely seems to come out quite right, if anything is even said at all.",
+            "Private and Reserved – This personality type is notoriously difficult to get to know. They keep their personal matters to themselves and often just prefer silence to small talk.",
+            "Easily Bored – ISTPs enjoy novelty, which makes them excellent tinkerers, but they are much less reliable when it comes to focusing on things as novelty wanes. Once something is understood, they tend to simply move on to something new and more interesting.",
+            "Independent – While also listed as a strength, ISTP personalities’ independence can be a challenge in their social relationships, including in romance. Having someone else’s schedule – especially a social calendar – imposed on them is unlikely to sit well for long. Their tolerance can be quite low for having others take their time away from what they’d prefer to be doing.",
+            "Overly Skeptical – ISTPs’ generally skeptical outlook can help them avoid unfounded assumptions, but unchecked skepticism may lead them to dismiss more subjective truths or unquantifiable aspects of the human experience. It can also lead to missed opportunities – they may not take risks or explore unfamiliar concepts due to a lack of definitive proof. Similarly, excessive skepticism may also strain social relationships due to perceived negativity and lack of trust."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "relationships",
+      "title_en": "Romantic Relationships",
+      "title_zh": "恋爱关系",
+      "lead_en": "Dating people with the ISTP personality type (Virtuosos) is a tango, complex and interesting, with alternating detachment and genuine care, some frank conversation, and plenty of spontaneity and enjoyment of the moment.",
+      "lead_zh": "与具有 ISTP 人格类型（鉴赏家）的人谈恋爱像跳一支探戈，复杂而有趣：时而疏离、时而真切关心，有话直说，还有大量随性与对当下的享受。",
+      "char_count": 2616,
+      "source_file": "pages/istp-relationships-dating.html",
+      "source_bytes": 101470,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Dating people with the ISTP personality type (Virtuosos) is a tango, complex and interesting, with alternating detachment and genuine care, some frank conversation, and plenty of spontaneity and enjoyment of the moment. Nothing can be forced in ISTP relationships, but so long as they are given the space they need to be themselves, they will gladly enjoy the comforts of a steady partner."
+        },
+        {
+          "type": "h2",
+          "text": "An Independent Heart"
+        },
+        {
+          "type": "p",
+          "text": "Early in dating, these individuals can be especially difficult to get to know. They live in the present, and they generally prefer partners who are also more focused on the practices of the present than the hypotheticals of the future or feelings of the past."
+        },
+        {
+          "type": "p",
+          "text": "If a potential partner doesn’t measure up, these personalities may simply walk away. They also need a great deal of personal space, both physically and mentally, and any attempts to control them or forcibly schedule their activities only heightens the risk of their departure."
+        },
+        {
+          "type": "p",
+          "text": "As their relationships progress, ISTPs’ partners tend to find that intimacy is one of the more accessible avenues to open emotional expression. It’s not that they don’t have feelings – they actually run quite deep and strong. They just conceal and protect those feelings partly because they are unsure of how to deal with and express them and partly because they tend to think people should deal with their emotional baggage privately."
+        },
+        {
+          "type": "h2",
+          "text": "The Subtle Art of Communication"
+        },
+        {
+          "type": "p",
+          "text": "People with the ISTP personality type often leave things unsaid that they think are mutually understood. Attempts to push understood arrangements, even the relationships themselves, into open discussion in order to secure commitment, especially early on, are often met with something close to panic or disdain. Nothing is so acutely terrifying to them as knowing that there’s no way out. Every day is a new day, and ISTPs review their obligations from moment to moment."
+        },
+        {
+          "type": "pullquote",
+          "text": "If ISTPs are to be lifelong partners, it must happen as a natural progression of day-to-day decisions made on their own time."
+        },
+        {
+          "type": "p",
+          "text": "None of this should be taken too personally by their partners – it’s just how ISTPs’ minds work. People with this personality type live in the present, in a world of physical activities that engage the senses, and they just need to know that they have the freedom to be passionate about something one day and indifferent the next without being grilled on when they’re going to finish something or why they’ve “suddenly changed their mind.”"
+        },
+        {
+          "type": "p",
+          "text": "That said, being a little more expressive and a little more comfortable with the idea of consistency and follow-through can go a long way in rounding out ISTP personalities."
+        }
+      ]
+    },
+    {
+      "key": "friends",
+      "title_en": "Friendships",
+      "title_zh": "友谊",
+      "lead_en": "When it comes to how people with the ISTP personality type (Virtuosos) navigate their friendships, their social playbooks might seem a little quirky compared to the norm.",
+      "lead_zh": "说到具有 ISTP 人格类型（鉴赏家）的人怎么经营友谊，他们的社交打法比起常规来可能显得有点古怪。",
+      "char_count": 2518,
+      "source_file": "pages/istp-friends.html",
+      "source_bytes": 100673,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "When it comes to how people with the ISTP personality type (Virtuosos) navigate their friendships, their social playbooks might seem a little quirky compared to the norm. ISTPs cherish alone time and personal autonomy much more than the average person does. Consequently, when they do decide to participate in some mingling, they can be very selective about who they engage with. They are like a well-kept secret – not everyone gets the privilege of being their friend."
+        },
+        {
+          "type": "h2",
+          "text": "Keeping It Spontaneous"
+        },
+        {
+          "type": "p",
+          "text": "A lot of this selectivity comes down to them simply not wanting to be bound to any particular person or activity. Forcing them to constantly commit to scheduled activities is probably the quickest way to end a friendship with someone with the ISTP personality type. As long as everyone keeps things relaxed and flexible, though, their friendships can be rich and rewarding."
+        },
+        {
+          "type": "p",
+          "text": "ISTP personalities live in the present, enjoying whatever life brings, and feel no real obligation to shift course on account of others’ plans. If friends don’t want to do what ISTPs are doing, then they are free to go do their own thing, and they’ll hang out some other time. Sometimes their shifts in attitude can catch their friends flat-footed, but they are generally very direct about how they do and don’t want to spend their time."
+        },
+        {
+          "type": "p",
+          "text": "People with this personality type are talented when it comes to using their abilities, and they usually enjoy a little competition. This makes their hobbies, especially the more hands-on activities, especially enjoyable with a little company, and these are usually the basis for their friendships."
+        },
+        {
+          "type": "p",
+          "text": "They are also thoughtful, rational people. Being fairly creative individuals themselves, they often enjoy putting a new spin on their interests with people who they feel close to – but in the end, the point of sharing those ideas needs to be to take action. Musing and dreaming are well and good, but talk is cheap, and discussions on abstract or distant subjects can only hold ISTPs’ attention for so long before they decide to shift their focus to something they can do."
+        },
+        {
+          "type": "h2",
+          "text": "The Surprising Charm of Being Yourself"
+        },
+        {
+          "type": "p",
+          "text": "People with the ISTP personality type are unusually popular, almost in spite of themselves. Their interesting hobbies and sharply pragmatic nature are attractive to a remarkably broad range of people. It’s getting beneath the surface to become their true friend that is the real challenge. They may have a lot of goodwill and friendly faces to call on but only a few people who they feel truly understand them."
+        }
+      ]
+    },
+    {
+      "key": "parents",
+      "title_en": "Parenthood",
+      "title_zh": "为人父母",
+      "lead_en": "When it comes to parenting, people with the ISTP personality type (Virtuosos) give their children plenty of freedom and opportunity to do what they want – within sensible limits, of course.",
+      "lead_zh": "在育儿上，具有 ISTP 人格类型（鉴赏家）的人给孩子大量自由和机会去做自己想做的事——当然，在合理的界限之内。",
+      "char_count": 2406,
+      "source_file": "pages/istp-parents.html",
+      "source_bytes": 100495,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "When it comes to parenting, people with the ISTP personality type (Virtuosos) give their children plenty of freedom and opportunity to do what they want – within sensible limits, of course. They generally feel that kids should be able to express themselves, even if it disturbs others in the process."
+        },
+        {
+          "type": "p",
+          "text": "It’s a big world out there. From the point of view of ISTPs, it’s meant to be explored and experienced without anyone trying to exert too much control over what other people can and can’t do – even if they’re kids."
+        },
+        {
+          "type": "p",
+          "text": "While often permissive, open-minded, and flexible, ISTP personalities still expect their children to use their freedom wisely. Nothing would be quite as perplexing to these parents as their children using that freedom to sit inside and watch television all day."
+        },
+        {
+          "type": "h2",
+          "text": "The World Is Your Oyster"
+        },
+        {
+          "type": "p",
+          "text": "Early in life, this attitude is tremendously beneficial for their children. At this age, every little thing is a miracle to be explored with every sense. Blocks don’t just have distinct colors and shapes, but smells and tastes too, and this sort of sensory exploration is right up ISTP personalities’ alley."
+        },
+        {
+          "type": "p",
+          "text": "As their children develop their motor skills, ISTPs are happy to stack those blocks right along with them. And as their children grow and acquire more complex abilities, ISTPs find great joy in showing them how to use real tools to build real things."
+        },
+        {
+          "type": "p",
+          "text": "If these personalities’ growing children share their basic qualities of spontaneity and passion for hands-on activities, they are happy to accompany them on just about any adventure. None of this is anything that gets forced on their children, though. ISTPs see little need in imparting their principles and interests on their children, instead just enjoying that their children enjoy doing things."
+        },
+        {
+          "type": "pullquote",
+          "text": "Of course, there’s always a balance to be found. Ensuring that their children are responsible enough to not do anything life-changingly reckless in their teenage years can be a challenge for parents of this type."
+        },
+        {
+          "type": "p",
+          "text": "Where parents with the ISTP personality type struggle most, as with their other relationships, is in emotional bonding. Emotional control is something that children learn and adapt to over years, and comparatively unemotional ISTPs are often left at a loss for what to do in the meantime. It takes a great deal of conscious effort on their part to be able to provide the sort of emotional understanding and support that their children need."
+        }
+      ]
+    },
+    {
+      "key": "careers",
+      "title_en": "Career Paths",
+      "title_zh": "职业路径",
+      "lead_en": "People with the ISTP personality type (Virtuosos) are probably the hardest to pin down in many aspects of life, but especially in their career.",
+      "lead_zh": "在生活的许多方面，具有 ISTP 人格类型（鉴赏家）的人都可能是最难被框定的，职业上尤其如此。",
+      "char_count": 3091,
+      "source_file": "pages/istp-careers.html",
+      "source_bytes": 101902,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "People with the ISTP personality type (Virtuosos) are probably the hardest to pin down in many aspects of life, but especially in their career. They thrive on diversity and unpredictability, on wondering “What’s next?” every morning. This makes them one of the most mysterious personality types as well as one of the most versatile in the professional world."
+        },
+        {
+          "type": "p",
+          "text": "ISTP personalities are unique in that they have next to no time or patience when it comes to ideas or projects that cannot be applied sensibly in real time. They are born problem-solvers with an unwavering focus on practical solutions. No other type is quite as fascinated by how things work, how tools can be used, and how facts can be put together to create immediate and satisfying results."
+        },
+        {
+          "type": "p",
+          "text": "Their combination of curiosity and hands-on vigor makes people with the ISTP personality type excellent mechanics, equipment operators, data analysts, and forensic scientists – though they certainly aren’t limited to such professions."
+        },
+        {
+          "type": "pullquote",
+          "text": "Abstract theory and purely academic work that will never see the light of real use rarely hold interest for ISTPs."
+        },
+        {
+          "type": "p",
+          "text": "“Practical” is the word of the day. But it’s not the practicality of routine administration that ISTP personalities crave – they need work that holds their interest and gives them freedom. Highly structured environments leave these individuals bored and tired. Jobs that give them the space to work independently and according to their own timeline and that do not require too much schmoozing or public speaking are where they tend to thrive."
+        },
+        {
+          "type": "p",
+          "text": "Because they are usually firmly rooted in the present, ISTPs also tend to have a knack for crisis response positions, such as firefighters, paramedics, detectives, and pilots."
+        },
+        {
+          "type": "p",
+          "text": "Perhaps most important to ISTP personalities, though, is the feeling that they aren’t stuck. The freedom to wander, the freedom to declare their own schedule, their own responsibilities, their own environments – nearly every other consideration pales in comparison to the need to avoid inflexible commitments and stodgy colleagues."
+        },
+        {
+          "type": "p",
+          "text": "This need for freedom can be a significant hurdle to overcome in traditional employment opportunities and might cause them to consider entrepreneurship as an alternative option."
+        },
+        {
+          "type": "h2",
+          "text": "Embracing the Unpredictable"
+        },
+        {
+          "type": "p",
+          "text": "Nearly any creative or constructive skill or interest can be offered on a freelance basis or on a business owner’s own terms, be it blogging, systems analysis, athletics, or driving. People with the ISTP personality type may need to work on their less developed long-term planning abilities and preference for rapid results in order to make this path work, but livelihoods can be made selling bits and crafts in their free time. It’s also possible to find more traditional work to satisfy these needs, so long as they are able to maintain their autonomy in one way or another."
+        },
+        {
+          "type": "p",
+          "text": "ISTP personalities have a natural skill with troubleshooting and a results-oriented focus. They understand that risk often leads to reward, and as long as they can use that understanding with maturity, they are highly desirable in any dynamic field or environment."
+        }
+      ]
+    },
+    {
+      "key": "work",
+      "title_en": "Workplace Habits",
+      "title_zh": "职场习惯",
+      "lead_en": "When it comes to the workplace, people with the ISTP personality type (Virtuosos) don’t typically seek jobs that will take them too far out of their comfort zone (though what’s within their comfort zone can have a surprising range), and they prefer to work with as little social interaction as possible.",
+      "lead_zh": "在职场里，具有 ISTP 人格类型（鉴赏家）的人通常不会去找把自己推离舒适区太远的工作（不过他们的舒适区范围可能大得惊人），并且偏好尽量少社交的工作方式。",
+      "char_count": 2661,
+      "source_file": "pages/istps-at-work.html",
+      "source_bytes": 101226,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "When it comes to the workplace, people with the ISTP personality type (Virtuosos) don’t typically seek jobs that will take them too far out of their comfort zone (though what’s within their comfort zone can have a surprising range), and they prefer to work with as little social interaction as possible. But with some breathing room and a hands-on problem to solve, ISTPs can be some of the most productive people around."
+        },
+        {
+          "type": "p",
+          "text": "As with anyone, forcing people with this personality type into a mold that doesn’t fit just doesn’t work. Recognizing their unique perspective and gifts can lead to extraordinary results."
+        },
+        {
+          "type": "h2",
+          "text": "ISTP Subordinates"
+        },
+        {
+          "type": "p",
+          "text": "As subordinates, what ISTP personalities crave most is a little wiggle room. They are happy to stick around with surprising loyalty as long as their employers and their managers don’t try to force them to commit to anything that can’t be undone the next day. Strict rules, guidelines, and formal agreements make them feel cramped and bored. If their habits or methods come under criticism or are forced to change, they can also be surprisingly mulish."
+        },
+        {
+          "type": "p",
+          "text": "Something that’s likely to make their day is a random, manageable list of things that need to be fixed or dealt with. ISTP personalities have a talent for conserving their energy for just such an occasion and can tackle such a laundry list with efficiency and ease."
+        },
+        {
+          "type": "h2",
+          "text": "ISTP Colleagues"
+        },
+        {
+          "type": "p",
+          "text": "If you’re expecting people with the ISTP personality type to be the life of a party or the ones organizing social gatherings at work, you’ll be disappointed. Reserved but often bold, these individuals need space as they work. They generally prefer to keep to themselves and socialize only when necessary. That said, from time to time they enjoy peeking in on others’ work to see if there’s anything interesting going on."
+        },
+        {
+          "type": "p",
+          "text": "ISTP personalities are often much more liked by their colleagues than they would expect despite the fact that they are not naturally emotional or empathetic – or maybe because of this. However, they can still run into problems when their blunt way of communicating leads to misunderstandings or hurt feelings. Taking them at face value goes a long way."
+        },
+        {
+          "type": "h2",
+          "text": "ISTP Managers"
+        },
+        {
+          "type": "p",
+          "text": "ISTP managers treat their subordinates as they’d like to be treated: with minimal talking and fairly loose boundaries. People with this personality type aren’t big on chattiness or emotional expression, and more sensitive types may see them as cold and distant – effusive praise and backslapping just isn’t in their nature."
+        },
+        {
+          "type": "p",
+          "text": "In fact, there isn’t likely to be a lot of feedback at all from ISTP managers, good or bad. But when problems do arise, they are great listeners who devise practical, fair, and impartial solutions."
+        }
+      ]
+    },
+    {
+      "key": "conclusion",
+      "title_en": "Conclusion",
+      "title_zh": "结语",
+      "lead_en": "Few personality types are as bold and practical as ISTPs (Virtuosos).",
+      "lead_zh": "很少有哪种人格类型像 ISTP（鉴赏家）这样大胆又务实。",
+      "char_count": 703,
+      "source_file": "pages/istp-conclusion.html",
+      "source_bytes": 100048,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Few personality types are as bold and practical as ISTPs (Virtuosos). Known for their technical mastery and willingness to improvise, they are good at finding unique solutions to seemingly impossible challenges. ISTP personalities’ desire to explore and learn new things is invaluable in many areas, including their own personal growth."
+        },
+        {
+          "type": "p",
+          "text": "Yet ISTPs can be easily tripped up in areas where their focus on practical matters is more of a liability than an asset. Whether it is finding (or keeping) a partner, reaching dazzling heights on the career ladder, or learning to plan ahead, people with the ISTP personality type need to put in a conscious effort to develop their weaker traits and additional skills."
+        }
+      ]
+    }
+  ]
+}

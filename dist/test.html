@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>十六型简版测试｜WKX2's MBTI</title>
+<meta name="description" content="32 道五点量表题，约 6 分钟，本机计分。题目来自 OEJTS 1.2。">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主内容</a>
+<div class="page-bg" aria-hidden="true">
+  <div class="page-bg-parallax" data-bg-parallax>
+    <div class="page-bg-glow g1"></div>
+    <div class="page-bg-glow g2"></div>
+    <div class="page-bg-glow g3"></div>
+    <canvas class="page-bg-stars" data-stars></canvas>
+  </div>
+  <div class="page-bg-vignette"></div>
+</div>
+<div class="scroll-progress" data-progress aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="WKX2's MBTI 首页">
+  <img class="brand-mark" src="assets/svg/brand-mark.svg" alt="" width="26" height="26">
+  <span class="brand-word">WKX2's MBTI</span>
+  <span class="brand-chip">16</span>
+</a>
+    <nav class="nav" aria-label="主导航"><a href="types.html">十六型</a><a href="test.html" aria-current="page">测试</a><a href="method.html">方法论</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="test.html">开始测试</a>
+      <details class="menu">
+  <summary>菜单</summary>
+  <div class="menu-panel">
+    <a href="index.html">首页</a>
+    <a href="types.html">十六型</a>
+    <a href="test.html" aria-current="page">测试</a>
+    <a href="method.html">方法论</a>
+    <a class="btn btn-primary btn-sm" href="test.html">开始测试</a>
+  </div>
+</details>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="container">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">首页</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">测试</span></nav>
+  <div class="test-head">
+    <h1 class="ds-text-heading1">十六型简版测试</h1>
+    <div class="test-meta">
+      <span>32 题</span><span>五点量表</span><span>约 6 分钟</span><span>本机计分</span><span>本机保存，不上传</span>
+    </div>
+    <p class="test-note">题目来自 OEJTS 1.2（Open Extended Jungian Type Scales，CC BY-NC-SA 4.0）。每题给出一对短语，你只需选自己更接近的一端。这不是临床工具，不构成诊断，详见<a href="method.html">方法论</a>。</p>
+  </div>
+
+  <div class="start-card card" id="start-card">
+    <h2>准备好了就开始</h2>
+    <p>一次一题，选完自动进入下一题；想回改随时点上一题或下面的题号。</p>
+    <button class="btn btn-primary" type="button" id="btn-start">开始答题</button>
+    <a class="start-history" id="start-history" href="#history" hidden>查看测试历史（<span id="history-count">0</span> 条）</a>
+    <noscript><p class="ds-text-sm" style="margin-top:var(--ds-space-4)">你的浏览器禁用了 JavaScript：结果计算不可用，但下面 32 道题仍可正常阅读与作答。你也可以直接<a href="types.html">浏览十六型</a>。</p></noscript>
+  </div>
+
+  <div id="axis-progress" class="axis-progress" aria-live="polite"></div>
+
+  <div id="quiz-wrap">
+    <div class="quiz" id="quiz">
+      <fieldset class="q" id="q-Q1">
+  <div class="q-head"><span class="q-index">01 / 32</span><span class="q-axis" title="生活方式">JP</span></div>
+  
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">做事爱列清单</span><span class="en">makes lists</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">靠记性</span><span class="en">relies on memory</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q1" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q1" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q1" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q1" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q1" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q2">
+  <div class="q-head"><span class="q-index">02 / 32</span><span class="q-axis" title="决策方式">TF</span></div>
+  <legend class="visually-hidden">第 2 题：习惯怀疑 还是 愿意相信</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">习惯怀疑</span><span class="en">sceptical</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">愿意相信</span><span class="en">wants to believe</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q2" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q2" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q2" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q2" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q2" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q3">
+  <div class="q-head"><span class="q-index">03 / 32</span><span class="q-axis" title="能量方向">EI</span></div>
+  <legend class="visually-hidden">第 3 题：独处久了会无聊 还是 需要独处的时间</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">独处久了会无聊</span><span class="en">bored by time alone</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">需要独处的时间</span><span class="en">needs time alone</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q3" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q3" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q3" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q3" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q3" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q4">
+  <div class="q-head"><span class="q-index">04 / 32</span><span class="q-axis" title="信息获取">SN</span></div>
+  <legend class="visually-hidden">第 4 题：接受事物本来的样子 还是 对现状不满</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">接受事物本来的样子</span><span class="en">accepts things as they are</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">对现状不满</span><span class="en">unsatisfied with the ways things are</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q4" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q4" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q4" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q4" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q4" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q5">
+  <div class="q-head"><span class="q-index">05 / 32</span><span class="q-axis" title="生活方式">JP</span></div>
+  <legend class="visually-hidden">第 5 题：房间保持干净 还是 东西随手乱放</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">房间保持干净</span><span class="en">keeps a clean room</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">东西随手乱放</span><span class="en">just puts stuff where ever</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q5" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q5" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q5" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q5" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q5" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q6">
+  <div class="q-head"><span class="q-index">06 / 32</span><span class="q-axis" title="决策方式">TF</span></div>
+  <legend class="visually-hidden">第 6 题：觉得被说“像机器人”是侮辱 还是 努力让自己像机器一样思考</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">觉得被说“像机器人”是侮辱</span><span class="en">thinks "robotic" is an insult</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">努力让自己像机器一样思考</span><span class="en">strives to have a mechanical mind</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q6" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q6" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q6" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q6" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q6" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q7">
+  <div class="q-head"><span class="q-index">07 / 32</span><span class="q-axis" title="能量方向">EI</span></div>
+  <legend class="visually-hidden">第 7 题：精力充沛 还是 平和沉静</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">精力充沛</span><span class="en">energetic</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">平和沉静</span><span class="en">mellow</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q7" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q7" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q7" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q7" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q7" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q8">
+  <div class="q-head"><span class="q-index">08 / 32</span><span class="q-axis" title="信息获取">SN</span></div>
+  <legend class="visually-hidden">第 8 题：更愿意做选择题 还是 更愿意写论述题</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">更愿意做选择题</span><span class="en">prefer to take multiple choice test</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">更愿意写论述题</span><span class="en">prefer essay answers</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q8" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q8" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q8" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q8" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q8" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q9">
+  <div class="q-head"><span class="q-index">09 / 32</span><span class="q-axis" title="生活方式">JP</span></div>
+  <legend class="visually-hidden">第 9 题：混乱无序 还是 井井有条</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">混乱无序</span><span class="en">chaotic</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">井井有条</span><span class="en">organized</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q9" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q9" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q9" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q9" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q9" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q10">
+  <div class="q-head"><span class="q-index">10 / 32</span><span class="q-axis" title="决策方式">TF</span></div>
+  <legend class="visually-hidden">第 10 题：容易被伤到 还是 不容易被伤到</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">容易被伤到</span><span class="en">easily hurt</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">不容易被伤到</span><span class="en">thick-skinned</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q10" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q10" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q10" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q10" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q10" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q11">
+  <div class="q-head"><span class="q-index">11 / 32</span><span class="q-axis" title="能量方向">EI</span></div>
+  <legend class="visually-hidden">第 11 题：在团队里状态最好 还是 独自做事状态最好</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">在团队里状态最好</span><span class="en">works best in groups</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">独自做事状态最好</span><span class="en">works best alone</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q11" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q11" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q11" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q11" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q11" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q12">
+  <div class="q-head"><span class="q-index">12 / 32</span><span class="q-axis" title="信息获取">SN</span></div>
+  <legend class="visually-hidden">第 12 题：关注当下 还是 关注未来</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">关注当下</span><span class="en">focused on the present</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">关注未来</span><span class="en">focused on the future</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q12" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q12" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q12" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q12" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q12" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q13">
+  <div class="q-head"><span class="q-index">13 / 32</span><span class="q-axis" title="生活方式">JP</span></div>
+  <legend class="visually-hidden">第 13 题：提前很久做计划 还是 到最后一刻才做计划</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">提前很久做计划</span><span class="en">plans far ahead</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">到最后一刻才做计划</span><span class="en">plans at the last minute</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q13" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q13" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q13" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q13" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q13" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q14">
+  <div class="q-head"><span class="q-index">14 / 32</span><span class="q-axis" title="决策方式">TF</span></div>
+  <legend class="visually-hidden">第 14 题：想要别人的尊重 还是 想要别人的喜爱</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">想要别人的尊重</span><span class="en">wants people's respect</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">想要别人的喜爱</span><span class="en">wants their love</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q14" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q14" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q14" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q14" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q14" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q15">
+  <div class="q-head"><span class="q-index">15 / 32</span><span class="q-axis" title="能量方向">EI</span></div>
+  <legend class="visually-hidden">第 15 题：聚完会精疲力尽 还是 聚会让我来劲</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">聚完会精疲力尽</span><span class="en">gets worn out by parties</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">聚会让我来劲</span><span class="en">gets fired up by parties</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q15" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q15" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q15" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q15" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q15" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q16">
+  <div class="q-head"><span class="q-index">16 / 32</span><span class="q-axis" title="信息获取">SN</span></div>
+  <legend class="visually-hidden">第 16 题：融入群体 还是 显得突出</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">融入群体</span><span class="en">fits in</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">显得突出</span><span class="en">stands out</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q16" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q16" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q16" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q16" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q16" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q17">
+  <div class="q-head"><span class="q-index">17 / 32</span><span class="q-axis" title="生活方式">JP</span></div>
+  <legend class="visually-hidden">第 17 题：保持选项开放 还是 尽早定下来</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">保持选项开放</span><span class="en">keeps options open</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">尽早定下来</span><span class="en">commits</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q17" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q17" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q17" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q17" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q17" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q18">
+  <div class="q-head"><span class="q-index">18 / 32</span><span class="q-axis" title="决策方式">TF</span></div>
+  <legend class="visually-hidden">第 18 题：想擅长修东西 还是 想擅长解决人的问题</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">想擅长修东西</span><span class="en">wants to be good at fixing things</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">想擅长解决人的问题</span><span class="en">wants to be good at fixing people</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q18" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q18" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q18" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q18" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q18" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q19">
+  <div class="q-head"><span class="q-index">19 / 32</span><span class="q-axis" title="能量方向">EI</span></div>
+  <legend class="visually-hidden">第 19 题：说得更多 还是 听得更多</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">说得更多</span><span class="en">talks more</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">听得更多</span><span class="en">listens more</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q19" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q19" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q19" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q19" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q19" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q20">
+  <div class="q-head"><span class="q-index">20 / 32</span><span class="q-axis" title="信息获取">SN</span></div>
+  <legend class="visually-hidden">第 20 题：讲一件事时，多说“发生了什么” 还是 讲一件事时，多说“这意味着什么”</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">讲一件事时，多说“发生了什么”</span><span class="en">when describing an event, will tell people what happened</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">讲一件事时，多说“这意味着什么”</span><span class="en">when describing an event, will tell people what it meant</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q20" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q20" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q20" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q20" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q20" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q21">
+  <div class="q-head"><span class="q-index">21 / 32</span><span class="q-axis" title="生活方式">JP</span></div>
+  <legend class="visually-hidden">第 21 题：立刻把事做完 还是 习惯拖延</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">立刻把事做完</span><span class="en">gets work done right away</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">习惯拖延</span><span class="en">procrastinates</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q21" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q21" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q21" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q21" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q21" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q22">
+  <div class="q-head"><span class="q-index">22 / 32</span><span class="q-axis" title="决策方式">TF</span></div>
+  <legend class="visually-hidden">第 22 题：跟着心走 还是 跟着脑子走</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">跟着心走</span><span class="en">follows the heart</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">跟着脑子走</span><span class="en">follows the head</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q22" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q22" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q22" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q22" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q22" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q23">
+  <div class="q-head"><span class="q-index">23 / 32</span><span class="q-axis" title="能量方向">EI</span></div>
+  <legend class="visually-hidden">第 23 题：待在家里 还是 出门去玩</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">待在家里</span><span class="en">stays at home</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">出门去玩</span><span class="en">goes out on the town</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q23" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q23" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q23" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q23" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q23" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q24">
+  <div class="q-head"><span class="q-index">24 / 32</span><span class="q-axis" title="信息获取">SN</span></div>
+  <legend class="visually-hidden">第 24 题：想要整体轮廓 还是 想要具体细节</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">想要整体轮廓</span><span class="en">wants the big picture</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">想要具体细节</span><span class="en">wants the details</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q24" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q24" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q24" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q24" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q24" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q25">
+  <div class="q-head"><span class="q-index">25 / 32</span><span class="q-axis" title="生活方式">JP</span></div>
+  <legend class="visually-hidden">第 25 题：临场发挥 还是 事先准备</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">临场发挥</span><span class="en">improvises</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">事先准备</span><span class="en">prepares</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q25" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q25" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q25" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q25" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q25" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q26">
+  <div class="q-head"><span class="q-index">26 / 32</span><span class="q-axis" title="决策方式">TF</span></div>
+  <legend class="visually-hidden">第 26 题：判断对错看是否公正 还是 判断对错看是否体谅</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">判断对错看是否公正</span><span class="en">bases morality on justice</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">判断对错看是否体谅</span><span class="en">bases morality on compassion</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q26" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q26" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q26" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q26" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q26" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q27">
+  <div class="q-head"><span class="q-index">27 / 32</span><span class="q-axis" title="能量方向">EI</span></div>
+  <legend class="visually-hidden">第 27 题：很难扯着嗓子大声喊 还是 隔着老远喊人很自然</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">很难扯着嗓子大声喊</span><span class="en">finds it difficult to yell very loudly</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">隔着老远喊人很自然</span><span class="en">yelling to others when they are far away comes naturally</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q27" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q27" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q27" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q27" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q27" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q28">
+  <div class="q-head"><span class="q-index">28 / 32</span><span class="q-axis" title="信息获取">SN</span></div>
+  <legend class="visually-hidden">第 28 题：偏理论 还是 偏实际经验</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">偏理论</span><span class="en">theoretical</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">偏实际经验</span><span class="en">empirical</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q28" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q28" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q28" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q28" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q28" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q29">
+  <div class="q-head"><span class="q-index">29 / 32</span><span class="q-axis" title="生活方式">JP</span></div>
+  <legend class="visually-hidden">第 29 题：拼命干活 还是 拼命玩</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">拼命干活</span><span class="en">works hard</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">拼命玩</span><span class="en">plays hard</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q29" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q29" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q29" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q29" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q29" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q30">
+  <div class="q-head"><span class="q-index">30 / 32</span><span class="q-axis" title="决策方式">TF</span></div>
+  <legend class="visually-hidden">第 30 题：面对情绪不自在 还是 看重情绪</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">面对情绪不自在</span><span class="en">uncomfortable with emotions</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">看重情绪</span><span class="en">values emotions</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q30" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q30" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q30" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q30" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q30" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q31">
+  <div class="q-head"><span class="q-index">31 / 32</span><span class="q-axis" title="能量方向">EI</span></div>
+  <legend class="visually-hidden">第 31 题：喜欢在人前表现 还是 回避当众讲话</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">喜欢在人前表现</span><span class="en">likes to perform in front of other people</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">回避当众讲话</span><span class="en">avoids public speaking</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q31" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q31" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q31" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q31" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q31" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset><fieldset class="q" id="q-Q32">
+  <div class="q-head"><span class="q-index">32 / 32</span><span class="q-axis" title="信息获取">SN</span></div>
+  <legend class="visually-hidden">第 32 题：想知道“谁、什么、什么时候” 还是 想知道“为什么”</legend>
+  <div class="q-pair">
+    <div class="q-side"><span class="zh">想知道“谁、什么、什么时候”</span><span class="en">likes to know "who?", "what?", "when?"</span></div>
+    <span class="q-vs" aria-hidden="true">or</span>
+    <div class="q-side"><span class="zh">想知道“为什么”</span><span class="en">likes to know "why?"</span></div>
+  </div>
+  <div class="scale"><label><input type="radio" name="Q32" value="1" aria-label="完全偏左"><span class="dot"></span></label><label><input type="radio" name="Q32" value="2" aria-label="偏左"><span class="dot"></span></label><label><input type="radio" name="Q32" value="3" aria-label="两者皆可"><span class="dot"></span></label><label><input type="radio" name="Q32" value="4" aria-label="偏右"><span class="dot"></span></label><label><input type="radio" name="Q32" value="5" aria-label="完全偏右"><span class="dot"></span></label></div>
+  <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
+  <div class="q-echo"></div>
+</fieldset>
+    </div>
+    <div class="qbar">
+      <button class="btn btn-secondary btn-sm" type="button" id="btn-prev">← 上一题</button>
+      <span class="qbar-hint" id="qbar-hint"></span>
+      <span class="spacer"></span>
+      <button class="btn btn-primary btn-sm" type="button" id="btn-next">下一题 →</button>
+    </div>
+    <div class="jump" id="jump" role="group" aria-label="题号跳转"></div>
+  </div>
+
+  <div id="result" class="result" hidden></div>
+
+  <section class="history" id="history" aria-labelledby="history-title" hidden>
+    <div class="history-head">
+      <h2 id="history-title">测试历史</h2>
+      <span class="history-hint">最多留 20 条，只存在这台设备的浏览器里，不上传</span>
+    </div>
+    <ol class="history-list" id="history-list"></ol>
+    <p class="history-empty" id="history-empty" hidden>这个浏览器不允许本地存储（可能是隐私模式），所以历史记录不可用。测试本身照常可以做。</p>
+    <div class="history-foot" id="history-foot" hidden>
+      <button class="btn btn-ghost btn-sm" type="button" id="btn-clear-history">清除全部记录</button>
+    </div>
+  </section>
+</div>
+</main>
+<script type="application/json" id="quiz-data">{"items":[{"id":"Q1","axis":"JP","left_zh":"做事爱列清单","left_en":"makes lists","right_zh":"靠记性","right_en":"relies on memory"},{"id":"Q2","axis":"TF","left_zh":"习惯怀疑","left_en":"sceptical","right_zh":"愿意相信","right_en":"wants to believe"},{"id":"Q3","axis":"EI","left_zh":"独处久了会无聊","left_en":"bored by time alone","right_zh":"需要独处的时间","right_en":"needs time alone"},{"id":"Q4","axis":"SN","left_zh":"接受事物本来的样子","left_en":"accepts things as they are","right_zh":"对现状不满","right_en":"unsatisfied with the ways things are"},{"id":"Q5","axis":"JP","left_zh":"房间保持干净","left_en":"keeps a clean room","right_zh":"东西随手乱放","right_en":"just puts stuff where ever"},{"id":"Q6","axis":"TF","left_zh":"觉得被说“像机器人”是侮辱","left_en":"thinks \"robotic\" is an insult","right_zh":"努力让自己像机器一样思考","right_en":"strives to have a mechanical mind"},{"id":"Q7","axis":"EI","left_zh":"精力充沛","left_en":"energetic","right_zh":"平和沉静","right_en":"mellow"},{"id":"Q8","axis":"SN","left_zh":"更愿意做选择题","left_en":"prefer to take multiple choice test","right_zh":"更愿意写论述题","right_en":"prefer essay answers"},{"id":"Q9","axis":"JP","left_zh":"混乱无序","left_en":"chaotic","right_zh":"井井有条","right_en":"organized"},{"id":"Q10","axis":"TF","left_zh":"容易被伤到","left_en":"easily hurt","right_zh":"不容易被伤到","right_en":"thick-skinned"},{"id":"Q11","axis":"EI","left_zh":"在团队里状态最好","left_en":"works best in groups","right_zh":"独自做事状态最好","right_en":"works best alone"},{"id":"Q12","axis":"SN","left_zh":"关注当下","left_en":"focused on the present","right_zh":"关注未来","right_en":"focused on the future"},{"id":"Q13","axis":"JP","left_zh":"提前很久做计划","left_en":"plans far ahead","right_zh":"到最后一刻才做计划","right_en":"plans at the last minute"},{"id":"Q14","axis":"TF","left_zh":"想要别人的尊重","left_en":"wants people's respect","right_zh":"想要别人的喜爱","right_en":"wants their love"},{"id":"Q15","axis":"EI","left_zh":"聚完会精疲力尽","left_en":"gets worn out by parties","right_zh":"聚会让我来劲","right_en":"gets fired up by parties"},{"id":"Q16","axis":"SN","left_zh":"融入群体","left_en":"fits in","right_zh":"显得突出","right_en":"stands out"},{"id":"Q17","axis":"JP","left_zh":"保持选项开放","left_en":"keeps options open","right_zh":"尽早定下来","right_en":"commits"},{"id":"Q18","axis":"TF","left_zh":"想擅长修东西","left_en":"wants to be good at fixing things","right_zh":"想擅长解决人的问题","right_en":"wants to be good at fixing people"},{"id":"Q19","axis":"EI","left_zh":"说得更多","left_en":"talks more","right_zh":"听得更多","right_en":"listens more"},{"id":"Q20","axis":"SN","left_zh":"讲一件事时，多说“发生了什么”","left_en":"when describing an event, will tell people what happened","right_zh":"讲一件事时，多说“这意味着什么”","right_en":"when describing an event, will tell people what it meant"},{"id":"Q21","axis":"JP","left_zh":"立刻把事做完","left_en":"gets work done right away","right_zh":"习惯拖延","right_en":"procrastinates"},{"id":"Q22","axis":"TF","left_zh":"跟着心走","left_en":"follows the heart","right_zh":"跟着脑子走","right_en":"follows the head"},{"id":"Q23","axis":"EI","left_zh":"待在家里","left_en":"stays at home","right_zh":"出门去玩","right_en":"goes out on the town"},{"id":"Q24","axis":"SN","left_zh":"想要整体轮廓","left_en":"wants the big picture","right_zh":"想要具体细节","right_en":"wants the details"},{"id":"Q25","axis":"JP","left_zh":"临场发挥","left_en":"improvises","right_zh":"事先准备","right_en":"prepares"},{"id":"Q26","axis":"TF","left_zh":"判断对错看是否公正","left_en":"bases morality on justice","right_zh":"判断对错看是否体谅","right_en":"bases morality on compassion"},{"id":"Q27","axis":"EI","left_zh":"很难扯着嗓子大声喊","left_en":"finds it difficult to yell very loudly","right_zh":"隔着老远喊人很自然","right_en":"yelling to others when they are far away comes naturally"},{"id":"Q28","axis":"SN","left_zh":"偏理论","left_en":"theoretical","right_zh":"偏实际经验","right_en":"empirical"},{"id":"Q29","axis":"JP","left_zh":"拼命干活","left_en":"works hard","right_zh":"拼命玩","right_en":"plays hard"},{"id":"Q30","axis":"TF","left_zh":"面对情绪不自在","left_en":"uncomfortable with emotions","right_zh":"看重情绪","right_en":"values emotions"},{"id":"Q31","axis":"EI","left_zh":"喜欢在人前表现","left_en":"likes to perform in front of other people","right_zh":"回避当众讲话","right_en":"avoids public speaking"},{"id":"Q32","axis":"SN","left_zh":"想知道“谁、什么、什么时候”","left_en":"likes to know \"who?\", \"what?\", \"when?\"","right_zh":"想知道“为什么”","right_en":"likes to know \"why?\""}],"scoring":{"axes":{"EI":{"constant":30,"high_pole":"E","low_pole":"I","name_zh":"能量方向"},"SN":{"constant":12,"high_pole":"N","low_pole":"S","name_zh":"信息获取"},"TF":{"constant":30,"high_pole":"T","low_pole":"F","name_zh":"决策方式"},"JP":{"constant":18,"high_pole":"P","low_pole":"J","name_zh":"生活方式"}},"equations":{"EI":"30 - Q3 - Q7 - Q11 + Q15 - Q19 + Q23 + Q27 - Q31","SN":"12 + Q4 + Q8 + Q12 + Q16 + Q20 - Q24 - Q28 + Q32","TF":"30 - Q2 + Q6 + Q10 - Q14 - Q18 + Q22 - Q26 - Q30","JP":"18 + Q1 + Q5 - Q9 + Q13 - Q17 + Q21 - Q25 + Q29"},"range":[8,40],"midpoint":24},"types":{"INTJ":{"code":"INTJ","name_zh":"架构师","nickname_en":"Architect","role_name_zh":"分析家","tagline":"富有想象力和战略性思维，一切皆在计划之中。","accent":"--type-intj","href":"type/intj.html","glyph":"<svg aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" fill=\"none\"><g><defs><radialGradient id=\"core-intj\"><stop offset=\"0\" stop-color=\"currentColor\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"currentColor\" stop-opacity=\"0\"/></radialGradient></defs><circle cx=\"120\" cy=\"120\" r=\"64\" fill=\"url(#core-intj)\" stroke=\"none\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"104.0\" stroke=\"currentColor\" stroke-width=\"1.0\" opacity=\"0.16\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"52.0\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.5\"/><path d=\"M39.2 90.6A86.0 86.0 0 0 1 185.9 64.7\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\"0.48\"/><path d=\"M200.8 149.4A86.0 86.0 0 0 1 54.1 175.3\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\"0.48\"/><path d=\"M120.0 86.0L154.0 120.0\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M154.0 120.0L120.0 154.0\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M120.0 154.0L86.0 120.0\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M86.0 120.0L120.0 86.0\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"4.5\" fill=\"currentColor\" stroke=\"none\" opacity=\"1.0\"/><circle cx=\"216.0\" cy=\"120.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"120.0\" cy=\"216.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"24.0\" cy=\"120.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"120.0\" cy=\"24.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/></g></svg>"},"INTP":{"code":"INTP","name_zh":"逻辑学家","nickname_en":"Logician","role_name_zh":"分析家","tagline":"是富有创造力的发明家，对知识有着不可抑制的渴望。","accent":"--type-intp","href":"type/intp.html","glyph":"<svg aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" fill=\"none\"><g><defs><radialGradient id=\"core-intp\"><stop offset=\"0\" stop-color=\"currentColor\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"currentColor\" stop-opacity=\"0\"/></radialGradient></defs><circle cx=\"120\" cy=\"120\" r=\"64\" fill=\"url(#core-intp)\" stroke=\"none\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"104.0\" stroke=\"currentColor\" stroke-width=\"1.0\" opacity=\"0.16\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"52.0\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.5\"/><path d=\"M56.6 61.9A86.0 86.0 0 0 1 202.0 94.1\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\"0.48\"/><path d=\"M183.4 178.1A86.0 86.0 0 0 1 38.0 145.9\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\"0.48\"/><path d=\"M140.1 87.2L158.5 131.6\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M158.5 131.6L114.1 150.0\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M114.1 150.0L95.7 105.6\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M95.7 105.6L140.1 87.2\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"126.0\" cy=\"116.0\" r=\"4.5\" fill=\"currentColor\" stroke=\"none\" opacity=\"1.0\"/><circle cx=\"196.2\" cy=\"178.4\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"34.8\" cy=\"164.3\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"124.2\" cy=\"24.1\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/></g></svg>"},"ENTJ":{"code":"ENTJ","name_zh":"指挥官","nickname_en":"Commander","role_name_zh":"分析家","tagline":"敢作敢为，富有想象力且意志坚定，总能找到出路，或自己开辟新路。","accent":"--type-entj","href":"type/entj.html","glyph":"<svg aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" fill=\"none\"><g><defs><radialGradient id=\"core-entj\"><stop offset=\"0\" stop-color=\"currentColor\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"currentColor\" stop-opacity=\"0\"/></radialGradient></defs><circle cx=\"120\" cy=\"120\" r=\"64\" fill=\"url(#core-entj)\" stroke=\"none\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"104.0\" stroke=\"currentColor\" stroke-width=\"1.0\" opacity=\"0.16\"/><path d=\"M178.0 120.0L208.0 120.0\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M149.0 170.2L164.0 196.2\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M91.0 170.2L76.0 196.2\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M62.0 120.0L32.0 120.0\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M91.0 69.8L76.0 43.8\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M149.0 69.8L164.0 43.8\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M39.2 90.6A86.0 86.0 0 0 1 185.9 64.7\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\"0.48\"/><path d=\"M200.8 149.4A86.0 86.0 0 0 1 54.1 175.3\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\"0.48\"/><path d=\"M120.0 86.0L154.0 120.0\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M154.0 120.0L120.0 154.0\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M120.0 154.0L86.0 120.0\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M86.0 120.0L120.0 86.0\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"4.5\" fill=\"currentColor\" stroke=\"none\" opacity=\"1.0\"/><circle cx=\"216.0\" cy=\"120.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"120.0\" cy=\"216.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"24.0\" cy=\"120.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"120.0\" cy=\"24.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/></g></svg>"},"ENTP":{"code":"ENTP","name_zh":"辩论家","nickname_en":"Debater","role_name_zh":"分析家","tagline":"充满好奇心，思维灵活，无法抗拒智力挑战的吸引。","accent":"--type-entp","href":"type/entp.html","glyph":"<svg aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" fill=\"none\"><g><defs><radialGradient id=\"core-entp\"><stop offset=\"0\" stop-color=\"currentColor\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"currentColor\" stop-opacity=\"0\"/></radialGradient></defs><circle cx=\"120\" cy=\"120\" r=\"64\" fill=\"url(#core-entp)\" stroke=\"none\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"104.0\" stroke=\"currentColor\" stroke-width=\"1.0\" opacity=\"0.16\"/><path d=\"M173.6 142.2L201.3 153.7\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M127.6 177.5L131.5 207.2\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M74.0 155.3L50.2 173.6\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M66.4 97.8L38.7 86.3\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M112.4 62.5L108.5 32.8\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M166.0 84.7L189.8 66.4\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M56.6 61.9A86.0 86.0 0 0 1 202.0 94.1\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\"0.48\"/><path d=\"M183.4 178.1A86.0 86.0 0 0 1 38.0 145.9\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\"0.48\"/><path d=\"M140.1 87.2L158.5 131.6\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M158.5 131.6L114.1 150.0\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M114.1 150.0L95.7 105.6\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M95.7 105.6L140.1 87.2\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"126.0\" cy=\"116.0\" r=\"4.5\" fill=\"currentColor\" stroke=\"none\" opacity=\"1.0\"/><circle cx=\"196.2\" cy=\"178.4\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"34.8\" cy=\"164.3\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"124.2\" cy=\"24.1\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/></g></svg>"},"INFJ":{"code":"INFJ","name_zh":"提倡者","nickname_en":"Advocate","role_name_zh":"外交家","tagline":"是安静而有远见的人，常常也是鼓舞人心、不知疲倦的理想主义者。","accent":"--type-infj","href":"type/infj.html","glyph":"<svg aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" fill=\"none\"><g><defs><radialGradient id=\"core-infj\"><stop offset=\"0\" stop-color=\"currentColor\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"currentColor\" stop-opacity=\"0\"/></radialGradient></defs><circle cx=\"120\" cy=\"120\" r=\"64\" fill=\"url(#core-infj)\" stroke=\"none\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"104.0\" stroke=\"currentColor\" stroke-width=\"1.0\" opacity=\"0.16\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"52.0\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.5\"/><path d=\"M39.2 90.6A86.0 86.0 0 0 1 185.9 64.7\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\"0.48\"/><path d=\"M200.8 149.4A86.0 86.0 0 0 1 54.1 175.3\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\"0.48\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"32.0\" stroke=\"currentColor\" stroke-width=\"2.4\" opacity=\"0.95\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"4.5\" fill=\"currentColor\" stroke=\"none\" opacity=\"1.0\"/><circle cx=\"216.0\" cy=\"120.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"120.0\" cy=\"216.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"24.0\" cy=\"120.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"120.0\" cy=\"24.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/></g></svg>"},"INFP":{"code":"INFP","name_zh":"调停者","nickname_en":"Mediator","role_name_zh":"外交家","tagline":"是富有诗意、善良且无私的人，总是热衷于帮助正义事业。","accent":"--type-infp","href":"type/infp.html","glyph":"<svg aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" fill=\"none\"><g><defs><radialGradient id=\"core-infp\"><stop offset=\"0\" stop-color=\"currentColor\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"currentColor\" stop-opacity=\"0\"/></radialGradient></defs><circle cx=\"120\" cy=\"120\" r=\"64\" fill=\"url(#core-infp)\" stroke=\"none\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"104.0\" stroke=\"currentColor\" stroke-width=\"1.0\" opacity=\"0.16\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"52.0\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.5\"/><path d=\"M56.6 61.9A86.0 86.0 0 0 1 202.0 94.1\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\"0.48\"/><path d=\"M183.4 178.1A86.0 86.0 0 0 1 38.0 145.9\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\"0.48\"/><circle cx=\"126.0\" cy=\"116.0\" r=\"32.0\" stroke=\"currentColor\" stroke-width=\"2.4\" opacity=\"0.95\"/><circle cx=\"126.0\" cy=\"116.0\" r=\"4.5\" fill=\"currentColor\" stroke=\"none\" opacity=\"1.0\"/><circle cx=\"196.2\" cy=\"178.4\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"34.8\" cy=\"164.3\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"124.2\" cy=\"24.1\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/></g></svg>"},"ENFJ":{"code":"ENFJ","name_zh":"主人公","nickname_en":"Protagonist","role_name_zh":"外交家","tagline":"是鼓舞人心的乐观主义者，会积极采取行动，做自己认为正确的事。","accent":"--type-enfj","href":"type/enfj.html","glyph":"<svg aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" fill=\"none\"><g><defs><radialGradient id=\"core-enfj\"><stop offset=\"0\" stop-color=\"currentColor\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"currentColor\" stop-opacity=\"0\"/></radialGradient></defs><circle cx=\"120\" cy=\"120\" r=\"64\" fill=\"url(#core-enfj)\" stroke=\"none\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"104.0\" stroke=\"currentColor\" stroke-width=\"1.0\" opacity=\"0.16\"/><path d=\"M178.0 120.0L208.0 120.0\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M149.0 170.2L164.0 196.2\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M91.0 170.2L76.0 196.2\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M62.0 120.0L32.0 120.0\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M91.0 69.8L76.0 43.8\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M149.0 69.8L164.0 43.8\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M39.2 90.6A86.0 86.0 0 0 1 185.9 64.7\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\"0.48\"/><path d=\"M200.8 149.4A86.0 86.0 0 0 1 54.1 175.3\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\"0.48\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"32.0\" stroke=\"currentColor\" stroke-width=\"2.4\" opacity=\"0.95\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"4.5\" fill=\"currentColor\" stroke=\"none\" opacity=\"1.0\"/><circle cx=\"216.0\" cy=\"120.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"120.0\" cy=\"216.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"24.0\" cy=\"120.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"120.0\" cy=\"24.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/></g></svg>"},"ENFP":{"code":"ENFP","name_zh":"活动家","nickname_en":"Campaigner","role_name_zh":"外交家","tagline":"是充满热情、富有创意又喜欢社交的自由灵魂，总能找到微笑的理由。","accent":"--type-enfp","href":"type/enfp.html","glyph":"<svg aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" fill=\"none\"><g><defs><radialGradient id=\"core-enfp\"><stop offset=\"0\" stop-color=\"currentColor\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"currentColor\" stop-opacity=\"0\"/></radialGradient></defs><circle cx=\"120\" cy=\"120\" r=\"64\" fill=\"url(#core-enfp)\" stroke=\"none\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"104.0\" stroke=\"currentColor\" stroke-width=\"1.0\" opacity=\"0.16\"/><path d=\"M173.6 142.2L201.3 153.7\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M127.6 177.5L131.5 207.2\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M74.0 155.3L50.2 173.6\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M66.4 97.8L38.7 86.3\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M112.4 62.5L108.5 32.8\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M166.0 84.7L189.8 66.4\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M56.6 61.9A86.0 86.0 0 0 1 202.0 94.1\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\"0.48\"/><path d=\"M183.4 178.1A86.0 86.0 0 0 1 38.0 145.9\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" opacity=\"0.48\"/><circle cx=\"126.0\" cy=\"116.0\" r=\"32.0\" stroke=\"currentColor\" stroke-width=\"2.4\" opacity=\"0.95\"/><circle cx=\"126.0\" cy=\"116.0\" r=\"4.5\" fill=\"currentColor\" stroke=\"none\" opacity=\"1.0\"/><circle cx=\"196.2\" cy=\"178.4\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"34.8\" cy=\"164.3\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"124.2\" cy=\"24.1\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/></g></svg>"},"ISTJ":{"code":"ISTJ","name_zh":"物流师","nickname_en":"Logistician","role_name_zh":"守护者","tagline":"是脚踏实地、注重事实的人，可靠性毋庸置疑。","accent":"--type-istj","href":"type/istj.html","glyph":"<svg aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" fill=\"none\"><g><defs><radialGradient id=\"core-istj\"><stop offset=\"0\" stop-color=\"currentColor\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"currentColor\" stop-opacity=\"0\"/></radialGradient></defs><circle cx=\"120\" cy=\"120\" r=\"64\" fill=\"url(#core-istj)\" stroke=\"none\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"104.0\" stroke=\"currentColor\" stroke-width=\"1.0\" opacity=\"0.16\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"52.0\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.5\"/><path d=\"M54.0 54.0L186.0 54.0\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M186.0 54.0L186.0 186.0\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M186.0 186.0L54.0 186.0\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M54.0 186.0L54.0 54.0\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M120.0 86.0L154.0 120.0\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M154.0 120.0L120.0 154.0\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M120.0 154.0L86.0 120.0\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M86.0 120.0L120.0 86.0\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"4.5\" fill=\"currentColor\" stroke=\"none\" opacity=\"1.0\"/><circle cx=\"216.0\" cy=\"120.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"120.0\" cy=\"216.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"24.0\" cy=\"120.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"120.0\" cy=\"24.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/></g></svg>"},"ISFJ":{"code":"ISFJ","name_zh":"守护者","nickname_en":"Defender","role_name_zh":"守护者","tagline":"是非常忠诚且温暖的保护者，随时准备保护自己所爱的人。","accent":"--type-isfj","href":"type/isfj.html","glyph":"<svg aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" fill=\"none\"><g><defs><radialGradient id=\"core-isfj\"><stop offset=\"0\" stop-color=\"currentColor\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"currentColor\" stop-opacity=\"0\"/></radialGradient></defs><circle cx=\"120\" cy=\"120\" r=\"64\" fill=\"url(#core-isfj)\" stroke=\"none\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"104.0\" stroke=\"currentColor\" stroke-width=\"1.0\" opacity=\"0.16\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"52.0\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.5\"/><path d=\"M54.0 54.0L186.0 54.0\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M186.0 54.0L186.0 186.0\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M186.0 186.0L54.0 186.0\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M54.0 186.0L54.0 54.0\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"32.0\" stroke=\"currentColor\" stroke-width=\"2.4\" opacity=\"0.95\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"4.5\" fill=\"currentColor\" stroke=\"none\" opacity=\"1.0\"/><circle cx=\"216.0\" cy=\"120.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"120.0\" cy=\"216.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"24.0\" cy=\"120.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"120.0\" cy=\"24.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/></g></svg>"},"ESTJ":{"code":"ESTJ","name_zh":"管理者","nickname_en":"Executive","role_name_zh":"守护者","tagline":"是出色的组织人员，在管理事物或人方面无与伦比。","accent":"--type-estj","href":"type/estj.html","glyph":"<svg aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" fill=\"none\"><g><defs><radialGradient id=\"core-estj\"><stop offset=\"0\" stop-color=\"currentColor\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"currentColor\" stop-opacity=\"0\"/></radialGradient></defs><circle cx=\"120\" cy=\"120\" r=\"64\" fill=\"url(#core-estj)\" stroke=\"none\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"104.0\" stroke=\"currentColor\" stroke-width=\"1.0\" opacity=\"0.16\"/><path d=\"M178.0 120.0L208.0 120.0\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M149.0 170.2L164.0 196.2\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M91.0 170.2L76.0 196.2\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M62.0 120.0L32.0 120.0\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M91.0 69.8L76.0 43.8\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M149.0 69.8L164.0 43.8\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M54.0 54.0L186.0 54.0\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M186.0 54.0L186.0 186.0\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M186.0 186.0L54.0 186.0\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M54.0 186.0L54.0 54.0\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M120.0 86.0L154.0 120.0\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M154.0 120.0L120.0 154.0\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M120.0 154.0L86.0 120.0\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M86.0 120.0L120.0 86.0\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"4.5\" fill=\"currentColor\" stroke=\"none\" opacity=\"1.0\"/><circle cx=\"216.0\" cy=\"120.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"120.0\" cy=\"216.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"24.0\" cy=\"120.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"120.0\" cy=\"24.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/></g></svg>"},"ESFJ":{"code":"ESFJ","name_zh":"执政官","nickname_en":"Consul","role_name_zh":"守护者","tagline":"非常关心他人，喜欢社交，也关心集体，总是乐于助人。","accent":"--type-esfj","href":"type/esfj.html","glyph":"<svg aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" fill=\"none\"><g><defs><radialGradient id=\"core-esfj\"><stop offset=\"0\" stop-color=\"currentColor\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"currentColor\" stop-opacity=\"0\"/></radialGradient></defs><circle cx=\"120\" cy=\"120\" r=\"64\" fill=\"url(#core-esfj)\" stroke=\"none\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"104.0\" stroke=\"currentColor\" stroke-width=\"1.0\" opacity=\"0.16\"/><path d=\"M178.0 120.0L208.0 120.0\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M149.0 170.2L164.0 196.2\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M91.0 170.2L76.0 196.2\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M62.0 120.0L32.0 120.0\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M91.0 69.8L76.0 43.8\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M149.0 69.8L164.0 43.8\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M54.0 54.0L186.0 54.0\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M186.0 54.0L186.0 186.0\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M186.0 186.0L54.0 186.0\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M54.0 186.0L54.0 54.0\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"32.0\" stroke=\"currentColor\" stroke-width=\"2.4\" opacity=\"0.95\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"4.5\" fill=\"currentColor\" stroke=\"none\" opacity=\"1.0\"/><circle cx=\"216.0\" cy=\"120.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"120.0\" cy=\"216.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"24.0\" cy=\"120.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"120.0\" cy=\"24.0\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/></g></svg>"},"ISTP":{"code":"ISTP","name_zh":"鉴赏家","nickname_en":"Virtuoso","role_name_zh":"探险家","tagline":"是善于创新、注重实际的实验者，精通各种工具的使用。","accent":"--type-istp","href":"type/istp.html","glyph":"<svg aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" fill=\"none\"><g><defs><radialGradient id=\"core-istp\"><stop offset=\"0\" stop-color=\"currentColor\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"currentColor\" stop-opacity=\"0\"/></radialGradient></defs><circle cx=\"120\" cy=\"120\" r=\"64\" fill=\"url(#core-istp)\" stroke=\"none\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"104.0\" stroke=\"currentColor\" stroke-width=\"1.0\" opacity=\"0.16\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"52.0\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.5\"/><path d=\"M84.3 33.8L206.2 84.3\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M206.2 84.3L155.7 206.2\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M155.7 206.2L33.8 155.7\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M33.8 155.7L84.3 33.8\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M140.1 87.2L158.5 131.6\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M158.5 131.6L114.1 150.0\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M114.1 150.0L95.7 105.6\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M95.7 105.6L140.1 87.2\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"126.0\" cy=\"116.0\" r=\"4.5\" fill=\"currentColor\" stroke=\"none\" opacity=\"1.0\"/><circle cx=\"196.2\" cy=\"178.4\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"34.8\" cy=\"164.3\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"124.2\" cy=\"24.1\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/></g></svg>"},"ISFP":{"code":"ISFP","name_zh":"冒险家","nickname_en":"Adventurer","role_name_zh":"探险家","tagline":"灵动迷人，随时准备探索和体验新事物。","accent":"--type-isfp","href":"type/isfp.html","glyph":"<svg aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" fill=\"none\"><g><defs><radialGradient id=\"core-isfp\"><stop offset=\"0\" stop-color=\"currentColor\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"currentColor\" stop-opacity=\"0\"/></radialGradient></defs><circle cx=\"120\" cy=\"120\" r=\"64\" fill=\"url(#core-isfp)\" stroke=\"none\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"104.0\" stroke=\"currentColor\" stroke-width=\"1.0\" opacity=\"0.16\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"52.0\" stroke=\"currentColor\" stroke-width=\"1.6\" opacity=\"0.5\"/><path d=\"M84.3 33.8L206.2 84.3\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M206.2 84.3L155.7 206.2\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M155.7 206.2L33.8 155.7\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M33.8 155.7L84.3 33.8\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><circle cx=\"126.0\" cy=\"116.0\" r=\"32.0\" stroke=\"currentColor\" stroke-width=\"2.4\" opacity=\"0.95\"/><circle cx=\"126.0\" cy=\"116.0\" r=\"4.5\" fill=\"currentColor\" stroke=\"none\" opacity=\"1.0\"/><circle cx=\"196.2\" cy=\"178.4\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"34.8\" cy=\"164.3\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"124.2\" cy=\"24.1\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/></g></svg>"},"ESTP":{"code":"ESTP","name_zh":"企业家","nickname_en":"Entrepreneur","role_name_zh":"探险家","tagline":"精明、精力旺盛且洞察力极强，真正享受冒险刺激的生活。","accent":"--type-estp","href":"type/estp.html","glyph":"<svg aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" fill=\"none\"><g><defs><radialGradient id=\"core-estp\"><stop offset=\"0\" stop-color=\"currentColor\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"currentColor\" stop-opacity=\"0\"/></radialGradient></defs><circle cx=\"120\" cy=\"120\" r=\"64\" fill=\"url(#core-estp)\" stroke=\"none\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"104.0\" stroke=\"currentColor\" stroke-width=\"1.0\" opacity=\"0.16\"/><path d=\"M173.6 142.2L201.3 153.7\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M127.6 177.5L131.5 207.2\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M74.0 155.3L50.2 173.6\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M66.4 97.8L38.7 86.3\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M112.4 62.5L108.5 32.8\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M166.0 84.7L189.8 66.4\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M84.3 33.8L206.2 84.3\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M206.2 84.3L155.7 206.2\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M155.7 206.2L33.8 155.7\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M33.8 155.7L84.3 33.8\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M140.1 87.2L158.5 131.6\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M158.5 131.6L114.1 150.0\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M114.1 150.0L95.7 105.6\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><path d=\"M95.7 105.6L140.1 87.2\" stroke=\"currentColor\" stroke-width=\"2.4\" stroke-linecap=\"round\" opacity=\"0.95\"/><circle cx=\"126.0\" cy=\"116.0\" r=\"4.5\" fill=\"currentColor\" stroke=\"none\" opacity=\"1.0\"/><circle cx=\"196.2\" cy=\"178.4\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"34.8\" cy=\"164.3\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"124.2\" cy=\"24.1\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/></g></svg>"},"ESFP":{"code":"ESFP","name_zh":"表演者","nickname_en":"Entertainer","role_name_zh":"探险家","tagline":"随性、充满活力又热情洋溢。有他们相伴，生活从不无聊。","accent":"--type-esfp","href":"type/esfp.html","glyph":"<svg aria-hidden=\"true\" focusable=\"false\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 240 240\" fill=\"none\"><g><defs><radialGradient id=\"core-esfp\"><stop offset=\"0\" stop-color=\"currentColor\" stop-opacity=\".22\"/><stop offset=\"1\" stop-color=\"currentColor\" stop-opacity=\"0\"/></radialGradient></defs><circle cx=\"120\" cy=\"120\" r=\"64\" fill=\"url(#core-esfp)\" stroke=\"none\"/><circle cx=\"120.0\" cy=\"120.0\" r=\"104.0\" stroke=\"currentColor\" stroke-width=\"1.0\" opacity=\"0.16\"/><path d=\"M173.6 142.2L201.3 153.7\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M127.6 177.5L131.5 207.2\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M74.0 155.3L50.2 173.6\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M66.4 97.8L38.7 86.3\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M112.4 62.5L108.5 32.8\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M166.0 84.7L189.8 66.4\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" opacity=\"0.55\"/><path d=\"M84.3 33.8L206.2 84.3\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M206.2 84.3L155.7 206.2\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M155.7 206.2L33.8 155.7\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><path d=\"M33.8 155.7L84.3 33.8\" stroke=\"currentColor\" stroke-width=\"1.4\" stroke-linecap=\"round\" opacity=\"0.42\"/><circle cx=\"126.0\" cy=\"116.0\" r=\"32.0\" stroke=\"currentColor\" stroke-width=\"2.4\" opacity=\"0.95\"/><circle cx=\"126.0\" cy=\"116.0\" r=\"4.5\" fill=\"currentColor\" stroke=\"none\" opacity=\"1.0\"/><circle cx=\"196.2\" cy=\"178.4\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"34.8\" cy=\"164.3\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/><circle cx=\"124.2\" cy=\"24.1\" r=\"3.0\" fill=\"currentColor\" stroke=\"none\" opacity=\"0.55\"/></g></svg>"}},"letter_labels":{"I":"内向","N":"天马行空","T":"理性思考","J":"运筹帷幄","P":"随机应变","E":"外向","F":"情感细腻","S":"求真务实"},"site_name":"WKX2's MBTI"}</script>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="WKX2's MBTI 首页">
+  <img class="brand-mark" src="assets/svg/brand-mark.svg" alt="" width="26" height="26">
+  <span class="brand-word">WKX2's MBTI</span>
+  <span class="brand-chip">16</span>
+</a>
+        <p>一个能离线读完的十六型人格图鉴。类型描述取自公开存档，测试用公开量表，全站不联网。</p>
+      </div>
+      <div class="footer-col">
+        <h4>目录</h4>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="types.html">十六型</a></li>
+          <li><a href="test.html">测试</a></li>
+          <li><a href="method.html">方法论</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>关于</h4>
+        <ul>
+          <li><a href="method.html#origin">内容来源</a></li>
+          <li><a href="method.html#license">许可与署名</a></li>
+          <li><a href="method.html#limits">局限与免责</a></li>
+          <li><a href="method.html#tech">技术说明</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>许可</h4>
+        <ul>
+          <li><span>OEJTS 1.2 · CC BY-NC-SA 4.0</span></li>
+          <li><span>IPIP · 公有领域</span></li>
+          <li><span>字体 · SIL OFL 1.1</span></li>
+          <li><span>GSAP 3.13 · 标准许可</span></li>
+          <li><span>类型描述 · 非官方衍生</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>本站为非官方衍生作品。十六型人格的类型描述来自 16personalities.com（NERIS Analytics Limited），本站与其没有隶属关系，也未获得其授权或背书；不使用其商标、插画、动画与字体。</p>
+      <p>本站不提供心理诊断、医疗建议或人格评测服务。测试结果仅供自我探索参考，不构成任何专业意见。</p>
+      <p>全站离线运行：不发起网络请求、不采集任何数据、不使用 cookie。测试历史只写在你自己的浏览器里（localStorage），可以随时删除。© 2026 WKX2's MBTI</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/vendor/gsap.min.js" defer></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/quiz.js" defer></script>
+</body>
+</html>

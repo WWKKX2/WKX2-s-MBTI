@@ -1,0 +1,581 @@
+{
+  "code": "ENFJ",
+  "slug": "enfj",
+  "role": "diplomats",
+  "nickname_en": "Protagonist",
+  "tagline_en": "ENFJ-T Protagonists are inspiring optimists, readily taking action to do what they feel is right.",
+  "intro_zh": {
+    "name": "主人公",
+    "tagline": "主人公是鼓舞人心的乐观主义者，会积极采取行动，做自己认为正确的事。",
+    "letters": {
+      "E": "外向",
+      "N": "天马行空",
+      "F": "情感细腻",
+      "J": "运筹帷幄"
+    },
+    "source_file": "pages_ch/ch__enfj-人格.html",
+    "source_bytes": 83493,
+    "char_count": 1293,
+    "sections": [
+      {
+        "kind": "lead",
+        "heading": "",
+        "blocks": [
+          {
+            "type": "quote",
+            "text": "当举世皆寂，哪怕一声轻呼，亦能振聋发聩。",
+            "by": "马拉拉·尤萨夫扎伊"
+          },
+          {
+            "type": "p",
+            "text": "ENFJ 型人格（主人公型）自觉肩负着实现人生崇高目标的使命。他们心思细腻、理想远大，一心致力于为他人与周围世界带来积极改变。面对正义之举，这类人格者往往毫不犹豫、勇往直前，即便困难如荆棘般密布，也很少轻言退缩。"
+          },
+          {
+            "type": "p",
+            "text": "ENFJ 生来便是领导者，难怪众多声名显赫的政治家、教练以及教师之中，不乏这类人格者的身影。他们凭借满腔热情与独特魅力，不仅在职业生涯中激励他人奋勇前行，在生活的各个领域，乃至人际关系方面，都能如明灯般照亮众人。于 ENFJ 型人格之人而言，引领亲朋好友成长为最优秀的自己，所带来的喜悦与满足，无与伦比。"
+          },
+          {
+            "type": "pullquote",
+            "text": "ENFJ 型人格在困境面前，始终能坚守希望，时刻铭记生活中总有诸多值得感恩之处，心怀感恩，砥砺前行。"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "heading": "为正义发声",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "ENFJ 型人格往往直言不讳地宣扬自身所秉持的真实、利他等价值观。一旦遇到自己认为不公或错误的事情，定会毫不犹豫地仗义执言。然而，他们很少给人鲁莽或咄咄逼人的印象，凭借自身的细腻敏感与深刻洞察，能以恰到好处的方式表达观点，引发他人强烈共鸣。"
+          },
+          {
+            "type": "p",
+            "text": "ENFJ 型人格独具敏锐洞察力，既能精准洞悉他人潜藏心底的动机与信念，又能凭借察言观色，瞬间体悟他人的内心感受。有时，他们自己都诧异，为何能如此轻而易举地走进他人的心灵深处。这般灵光乍现的洞察力，使得 ENFJ 在与人沟通时，极具说服力与感召力，令人信服。"
+          },
+          {
+            "type": "pullquote",
+            "text": "ENFJ 型人格天生怀有正义感，面对他们眼中的错误，定会坚定不移地予以抵制。"
+          },
+          {
+            "type": "p",
+            "text": "此类型人格的独到之处，在于其纯粹的行事意图。一般来说，ENFJ 的行为源自真心为善的渴望，而非出于对他人的操控欲或权力欲。即便与他人意见相悖，他们也会努力寻求共同立场。如此一来，ENFJ 型人格在交流时，能做到言辞精妙、情感细腻，令人难以忽视，特别是在谈及内心珍视之事时，更是如此。"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "heading": "积极投身",
+        "blocks": [
+          {
+            "type": "pullquote",
+            "text": "ENFJ 型人格者真诚关爱他人，言出必行，表里如一。对他们而言，激励他人践行正道，便是莫大的快乐。"
+          },
+          {
+            "type": "p",
+            "text": "当 ENFJ 心系某人时，便想帮其解决问题，有时甚至不惜一切代价。值得欣慰的是，许多人对这份帮助与建议心存感激。毕竟，ENFJ 因助力他人改善生活而备受赞誉，绝非偶然。"
+          },
+          {
+            "type": "p",
+            "text": "但介入他人问题并非总是一帆风顺。ENFJ 对于人们为实现自我提升该做之事，往往有着清晰的认知，然而并非所有人都已做好改变的准备。倘若他们操之过急，身边的亲人挚友或许会心生不满，觉得受到了不公正的评判。虽说 ENFJ 以敏锐洞察见长，可即便是其中最为睿智之人，有时也会阴差阳错地误判形势，或是在不经意间给出欠佳的建议。"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "heading": "引领前行",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "这类人格的人堪称坚定的利他主义者，为捍卫心中笃信之人与理念，哪怕千夫所指，亦毫不退缩。这份矢志不渝的信念，极大地提升了 ENFJ 引领众人携手合作、共创更大福祉的能力。"
+          },
+          {
+            "type": "p",
+            "text": "但他们最为卓越的禀赋，或许便是以身作则。在日常的点点滴滴中，ENFJ 向人们展示了，即便看似平淡无奇的日常场景，也能用悲悯之心、奉献精神与悉心关怀去妥善应对。对于这类人格而言，哪怕是微不足道的日常抉择与行为，诸如周末如何度过，或是对身处困境的同事说些什么，都有可能成为引领众人迈向光明未来的宝贵契机。"
+          }
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "key": "introduction",
+      "title_en": "Introduction",
+      "title_zh": "引言",
+      "lead_en": "People with the ENFJ personality type (Protagonists) feel called to serve a greater purpose in life.",
+      "lead_zh": "具有 ENFJ 人格类型（主人公）的人感到自己被召唤去为人生中更宏大的目标服务。",
+      "char_count": 3918,
+      "source_file": "pages/enfj-personality.html",
+      "source_bytes": 117224,
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "When the whole world is silent, even one voice becomes powerful.",
+          "by": "Malala Yousafzai"
+        },
+        {
+          "type": "p",
+          "text": "People with the ENFJ personality type (Protagonists) feel called to serve a greater purpose in life. Thoughtful and idealistic, ENFJs strive to have a positive impact on other people and the world around them. These personalities rarely shy away from an opportunity to do the right thing, even when doing so is far from easy."
+        },
+        {
+          "type": "p",
+          "text": "ENFJs are born leaders, which explains why these personalities can be found among many notable politicians, coaches, and teachers. Their passion and charisma allow them to inspire others not just in their careers but in every arena of their lives, including their relationships. Few things bring people with the ENFJ personality type a deeper sense of joy and fulfillment than guiding friends and loved ones to grow into their best selves."
+        },
+        {
+          "type": "pullquote",
+          "text": "ENFJs possess the unique ability to remain hopeful in the face of difficulties, always remembering that there is something to be grateful for."
+        },
+        {
+          "type": "h2",
+          "text": "Speaking Up for What’s Right"
+        },
+        {
+          "type": "p",
+          "text": "ENFJs tend to be vocal about their values, including authenticity and altruism. When something strikes them as unjust or wrong, they speak up. But they rarely come across as brash or pushy, as their sensitivity and insight guide them to speak in ways that resonate with others."
+        },
+        {
+          "type": "p",
+          "text": "ENFJ personalities have not only an uncanny ability to pick up on people’s underlying motivations and beliefs but also a knack for understanding how others are feeling just by looking at them. At times, they may not even understand how they come to grasp another person’s mind and heart so quickly. These flashes of insight can make ENFJs incredibly persuasive and inspiring communicators."
+        },
+        {
+          "type": "pullquote",
+          "text": "ENFJ personalities possess an innate sense of justice and an unwavering commitment to standing up against what they perceive as wrong."
+        },
+        {
+          "type": "p",
+          "text": "This personality type’s secret weapon is their purity of intent. Generally speaking, ENFJs are motivated by a sincere wish to do the right thing rather than a desire to manipulate or have power over other people. Even when they disagree with someone, they search for common ground. The result is that people with the ENFJ personality type can communicate with an eloquence and sensitivity that are nearly impossible to ignore – particularly when they speak about matters that are close to their hearts."
+        },
+        {
+          "type": "h2",
+          "text": "Getting Involved"
+        },
+        {
+          "type": "pullquote",
+          "text": "ENFJ personalities are genuine, caring people who talk the talk and walk the walk. Nothing makes them happier than motivating others to do what’s right."
+        },
+        {
+          "type": "p",
+          "text": "When ENFJs care about someone, they want to help solve that person’s problems – sometimes at any cost. The good news is that many people are grateful for this assistance and advice. After all, there’s a reason that these personalities have a reputation for helping others improve their lives."
+        },
+        {
+          "type": "p",
+          "text": "But getting involved in other people’s problems isn’t always a recipe for success. ENFJs tend to have a clear vision of what people can or should do in order to better themselves, but not everyone is ready to make those changes. If they push too hard, their loved ones may feel resentful or unfairly judged. And while this personality type is known for being insightful, even the wisest ENFJs may sometimes misread a situation or unwittingly give bad advice."
+        },
+        {
+          "type": "h2",
+          "text": "Leading the Way"
+        },
+        {
+          "type": "p",
+          "text": "People with this personality type are devoted altruists, ready to face slings and arrows in order to stand up for the people and ideas that they believe in. This strength of conviction bolsters an ENFJ’s ability to guide others to work together in service of the greater good."
+        },
+        {
+          "type": "p",
+          "text": "But their greatest gift might actually be leading by example. In their day-to-day lives, ENFJs reveal how seemingly ordinary situations can be handled with compassion, dedication, and care. For these personalities, even the smallest daily choices and actions – from how they spend their weekend to what they say to a coworker who is struggling – can become an opportunity to lead the way to a brighter future."
+        }
+      ],
+      "definition_en": "Who is the Protagonist personality type? ENFJ (Protagonist) is a personality type with the Extraverted, Intuitive, Feeling, and Judging traits. These warm, forthright types love helping others, and they tend to have strong ideas and values. They back their perspective with the creative energy to achieve their goals."
+    },
+    {
+      "key": "strengths",
+      "title_en": "Strengths & Weaknesses",
+      "title_zh": "优势与劣势",
+      "lead_en": "Receptive – People with the ENFJ personality type (Protagonists) have strong opinions, but they’re far from closed-minded.",
+      "lead_zh": "善于接纳——具有 ENFJ 人格类型（主人公）的人有强烈的主见，但远非固步自封。",
+      "char_count": 3228,
+      "source_file": "pages/enfj-strengths-and-weaknesses.html",
+      "source_bytes": 104776,
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "ENFJ Strengths"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Receptive – People with the ENFJ personality type (Protagonists) have strong opinions, but they’re far from closed-minded. They recognize the importance of allowing others to express themselves fully. Even when they don’t agree with someone, they recognize that person’s right to voice their truth.",
+            "Reliable – Few things bother ENFJs more than the prospect of letting down a person or cause that they believe in. People with this personality type can be counted on to see their promises and responsibilities through – even when it’s difficult to do so.",
+            "Passionate – ENFJ personalities brim with interests, and they take great pleasure in pursuing their hobbies – whether that’s hiking, cooking, dancing, growing houseplants, or something else entirely. As a result, they rarely find themselves at a loss for something interesting to do.",
+            "Altruistic – ENFJs are known for harboring a deep desire to be a force for positive change in both their personal lives and their professional pursuits. Their unwavering inclination toward fairness often compels people with this personality type to advocate for those who are unable to do so for themselves. Their joy lies in seeing those around them thrive, making their altruism heartfelt and sincere.",
+            "Charismatic – Determined and inspiring, ENFJs often find their way into leadership roles. Whether they’re captain of their softball team or a leader on the world stage, they excel at engaging in conversation, captivating people’s attention, and rallying people together behind a common goal. ENFJ personalities also have a profound capacity for empathy that oftentimes causes the people they come across to feel truly seen and valued, further bolstering their natural allure."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "ENFJ Weaknesses"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Unrealistic – Many ENFJs put pressure on themselves to right every wrong that they encounter. But no matter how hard these personalities try, it just isn’t realistic for them to solve all of the world’s problems. If they aren’t careful, they can spread themselves too thin – and be left unable to help anyone.",
+            "Overly Idealistic – ENFJ personalities tend to have clear ideas about what’s right and what’s wrong. They often think that everyone shares these fundamental principles – or, at least, that everyone should share these principles. So it can come as a genuine shock to ENFJs when people violate their core values, such as truth or justice.",
+            "Condescending – People with this personality type enjoy teaching others, particularly about the causes and beliefs that matter so much to them. But at times, ENFJs’ attempts to “enlighten” others may come across as patronizing – not the most effective strategy for persuading other people, unfortunately.",
+            "Intense – When it comes to self-improvement, ENFJs are rarely short on energy or determination. But they may not recognize that not everyone shares these qualities. At times, these personalities may push others to make changes that they aren’t ready for – or simply aren’t interested in making in the first place.",
+            "Overly Empathetic – Compassion is among this personality type’s greatest strengths. But ENFJs have a tendency to take on other people’s problems as their own – a habit that can leave them emotionally and physically exhausted."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "relationships",
+      "title_en": "Romantic Relationships",
+      "title_zh": "恋爱关系",
+      "lead_en": "People with the ENFJ personality type (Protagonists) can be intense when it comes to matters of the heart – and they wouldn’t have it any other way.",
+      "lead_zh": "在感情这件事上，具有 ENFJ 人格类型（主人公）的人可以很浓烈——而他们也不愿是别的样子。",
+      "char_count": 4255,
+      "source_file": "pages/enfj-relationships-dating.html",
+      "source_bytes": 105489,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "People with the ENFJ personality type (Protagonists) can be intense when it comes to matters of the heart – and they wouldn’t have it any other way. As true optimists and embodiments of passion, ENFJs believe their soulmates are out there somewhere, and they won’t give up until they find them. These personalities rarely settle for anything that falls short of their ideals, and their romantic relationships are no exception."
+        },
+        {
+          "type": "p",
+          "text": "Although ENFJs may come across as outgoing or even a bit flirtatious, few of them are satisfied by fleeting attractions. Their standards are high, and they know it. In fact, this awareness might give people with the ENFJ personality type a deeper appreciation of just how rare and precious it is to feel a real spark with another person – and, in turn, just how rare and special it is when that spark grows into the steady flames of true, abiding love."
+        },
+        {
+          "type": "h2",
+          "text": "Moving Beyond the Dating Game"
+        },
+        {
+          "type": "p",
+          "text": "When they fall for someone, they tend to fall hard – and they’re not coy about it. ENFJs are among the personality types that most readily express how they feel, so they often find themselves making the first move rather than playing games or waiting for reassurance that the other person feels the same way."
+        },
+        {
+          "type": "p",
+          "text": "In the dating world, their willingness to put themselves out there can be refreshing and perhaps a little unusual. This, along with the intensity of their passion, is incredibly appealing to many people. That said, because ENFJ personalities often make the first move, they may encounter their share of rejection as they search for a kindred spirit."
+        },
+        {
+          "type": "pullquote",
+          "text": "Once ENFJs know who they want to be with, these hopeless romantics will move mountains in pursuit of the one they love."
+        },
+        {
+          "type": "h2",
+          "text": "Dreaming Together"
+        },
+        {
+          "type": "p",
+          "text": "From their first date to their 50th, these personalities don’t shy away from steering the conversation toward heavier topics. ENFJs don’t just want to find out what TV shows someone watches – they want to get a sense of their partner’s dreams and aspirations and the changes they hope to make to themselves and to the world. And if their relationship deepens to the level that these personalities truly seek, ENFJs take pride in supporting their partner to make good on these dreams."
+        },
+        {
+          "type": "pullquote",
+          "text": "For an ENFJ, one of life’s greatest joys is helping someone they care about reach their goals."
+        },
+        {
+          "type": "p",
+          "text": "Some people with the ENFJ personality type carry this forward-looking perspective a step further, taking on their partner’s goals as their own. This can be problematic, to say the least. If they become overinvested in helping their partner, they may end up neglecting their own self-care, hobbies, and friendships. ENFJ personalities may also be at risk of pushing their partner to change their life in ways that they simply aren’t ready for."
+        },
+        {
+          "type": "p",
+          "text": "When ENFJs carry this too far, they often find that the pressure they put on their partner to “better” themselves backfires in one of two ways. Their partner may become insecure, fearing that they aren’t good enough as they are, or they may become angry, feeling resentful of the implication that they need to change. Either way, ENFJs must learn to encourage their partner to grow without pushing too hard."
+        },
+        {
+          "type": "h2",
+          "text": "The Long Haul"
+        },
+        {
+          "type": "p",
+          "text": "Few personality types are keener than ENFJs to establish a loving commitment with their chosen partner. They take dating and relationships seriously. In fact, ENFJs are the most likely type to want to start a serious relationship with the person they fall in love with. Consequently, even in the earliest days of a relationship, these personalities tend to focus on long-term potential, and as the relationship matures, they want to do what it takes to bring that potential to fruition."
+        },
+        {
+          "type": "pullquote",
+          "text": "While ENFJs certainly know how to enjoy the moment, they also know that love isn’t all fun and games. People with this personality type are eager to prove their commitment, taking the time and effort to establish themselves as dependable, trustworthy partners."
+        },
+        {
+          "type": "p",
+          "text": "This can be a beautiful thing. ENFJs care about pleasing their partner, and their sensitivity helps them tune in to their partner’s shifting moods and desires. As long as they don’t lose track of their own needs, people with this personality type can enjoy incredibly rewarding relationships that are founded on trust, mutual support, and honesty – and, of course, love."
+        }
+      ]
+    },
+    {
+      "key": "friends",
+      "title_en": "Friendships",
+      "title_zh": "友谊",
+      "lead_en": "Connecting with others makes people with the ENFJ personality type (Protagonists) feel alive and purposeful.",
+      "lead_zh": "与他人建立联结，让具有 ENFJ 人格类型（主人公）的人感到活着、有意义。",
+      "char_count": 3832,
+      "source_file": "pages/enfj-friends.html",
+      "source_bytes": 104181,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Connecting with others makes people with the ENFJ personality type (Protagonists) feel alive and purposeful. It’s no surprise, then, that they are anything but apathetic about friendship. ENFJs put sincere, dedicated effort into staying close with their friends. For these personalities, friendships are far from expendable or insignificant – instead, they’re a key component of a life well lived."
+        },
+        {
+          "type": "h2",
+          "text": "A Wealth of Perspectives"
+        },
+        {
+          "type": "p",
+          "text": "Few personality types can match ENFJs’ sincere desire to get to know people. For these personalities, discovering someone’s quirks and opinions and hopes and follies is one of life’s purest pleasures. Most ENFJs can’t help but be fascinated by other worldviews, even those with which they wholeheartedly disagree. Encountering a wealth of perspectives is what keeps life interesting for these types."
+        },
+        {
+          "type": "p",
+          "text": "Consequently, ENFJs surround themselves with all sorts of friends and acquaintances. In fact, they are the most likely personality type to have more than one friend group for different aspects of their lives. From work friends to gym buddies to partying companions, ENFJs love to relax and unwind by spending time with friends, diving into a good conversation, and getting to know what makes their friends tick."
+        },
+        {
+          "type": "p",
+          "text": "That said, most ENFJ personalities find it difficult to respect anyone who takes shortcuts, disrespects others, or refuses to challenge the status quo. Instead, they find it easiest to connect with people who share their core ideals, particularly their commitment to doing the right thing and leaving the world better than they found it. It is with these closest friends that ENFJs truly open up, sharing their vulnerabilities and their most precious dreams for their lives."
+        },
+        {
+          "type": "pullquote",
+          "text": "ENFJ personalities’ passion for altruism often leads them to extend their circle of influence beyond their immediate group, offering assistance to others within their network and creating opportunities where none existed."
+        },
+        {
+          "type": "h2",
+          "text": "Through Thick and Thin"
+        },
+        {
+          "type": "p",
+          "text": "ENFJs can be among the best friends anyone could wish for. Kindhearted and trustworthy, people with this personality type dedicate incredible amounts of energy and attention to their friendships. They want their friends to feel not merely validated but supported, not merely heard but understood."
+        },
+        {
+          "type": "pullquote",
+          "text": "From their closest friends to their wide circle of acquaintances, ENFJ personalities approach relationships with a sense of purpose, creating bonds that are not easily broken."
+        },
+        {
+          "type": "p",
+          "text": "They can also be trusted to show up in ways both large and small – whether by taking time after a grueling day at work to help a friend spruce up their resume or by putting together a weekend-long destination birthday party for a friend who needs a boost. Nothing makes ENFJ personalities happier than seeing the people they care about doing well, and few things could stop them from trying to help make that happen."
+        },
+        {
+          "type": "h2",
+          "text": "Finding Balance"
+        },
+        {
+          "type": "p",
+          "text": "While ENFJs enjoy lending a helping hand, they aren’t always happy with the results. The truth is that some people don’t have the energy or the drive to take full advantage of their offers to help – or they simply might not want to. For example, their friend might ignore that resume advice, or they might decide to kick back and relax instead of using that new resume to send out job applications."
+        },
+        {
+          "type": "p",
+          "text": "When this happens, people with the ENFJ personality type may feel unappreciated, frustrated, or resentful. They may even become judgmental in an effort to push their friend forward – an approach that all too often backfires."
+        },
+        {
+          "type": "pullquote",
+          "text": "As they mature, many ENFJs learn to avoid taking their friends’ behavior personally."
+        },
+        {
+          "type": "p",
+          "text": "Paradoxically, having a more flexible attitude can guide these types to support the people they care about even more effectively. As many ENFJs discover, the most enduring friendships are based not only on mutual growth but also on acceptance, compassion, and genuine respect."
+        }
+      ]
+    },
+    {
+      "key": "parents",
+      "title_en": "Parenthood",
+      "title_zh": "为人父母",
+      "lead_en": "People with the ENFJ personality type (Protagonists) bring all of their gifts to raising children, including their compassion, their resolve, and even their leadership skills.",
+      "lead_zh": "具有 ENFJ 人格类型（主人公）的人把全部长处都用在养育孩子上，包括同理心、决心，甚至领导力。",
+      "char_count": 3833,
+      "source_file": "pages/enfj-parents.html",
+      "source_bytes": 104222,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "People with the ENFJ personality type (Protagonists) bring all of their gifts to raising children, including their compassion, their resolve, and even their leadership skills. As parents, they are guided by a deep sense of purpose. Specifically, ENFJs see it as their mission to help their children grow into their best, kindest, most capable selves."
+        },
+        {
+          "type": "p",
+          "text": "To do this, ENFJs strive to create a loving, encouraging, and supportive home life for their children. Parents with this personality type promote creativity and authenticity, freeing their children to speak their minds and be themselves. For them, one of the greatest rewards of parenthood is watching their children blossom into their unique personalities."
+        },
+        {
+          "type": "h2",
+          "text": "Life’s Most Important Lessons"
+        },
+        {
+          "type": "p",
+          "text": "But just because ENFJ personalities are compassionate and nurturing doesn’t mean that they adopt an “anything goes” mindset. Like all parents, these types occasionally pull rank and tell their children to do something “because I said so.” In their heart of hearts, however, ENFJs want to make sure that their children do the right thing out of understanding, not blind obedience."
+        },
+        {
+          "type": "p",
+          "text": "Fortunately, these idealistic, good-natured parents can explain the difference between right and wrong in ways that uplift and inspire their children. These types also tend to excel at setting clear, age-appropriate rules and boundaries so that their children understand the consequences of behavior that’s irresponsible or unkind. And just as importantly, ENFJ personalities teach by example, modeling the kinds of behaviors that they hope their children will emulate."
+        },
+        {
+          "type": "pullquote",
+          "text": "Even when ENFJ parents behave strictly, they do so out of love – in an effort to instill in their children strong values and a sense of personal responsibility."
+        },
+        {
+          "type": "p",
+          "text": "People with this personality type aren’t merely disciplinary figures. ENFJs are compassionate guides that embody the values that they hope their children uphold, including genuine authenticity, fairness, and respect for different people and perspectives. Their leading by example often results in their children growing up with a remarkable appreciation for the diversity in the world and a purpose-driven outlook on life."
+        },
+        {
+          "type": "h2",
+          "text": "Great Expectations"
+        },
+        {
+          "type": "p",
+          "text": "ENFJ parents have high standards for their children, and these expectations generally come with the best of intentions. They simply want to be sure that their children are on a path toward a meaningful, fulfilling life that makes good use of their potential."
+        },
+        {
+          "type": "pullquote",
+          "text": "ENFJ personalities pride themselves on their ability to see what each person brings to the world – a trait that helps them recognize all the ways in which their children are gifted and capable."
+        },
+        {
+          "type": "p",
+          "text": "At times, however, their expectations may seem overwhelming to their children. Children of ENFJ personalities may sometimes feel that they need to earn their parents’ love by meeting their standards – standards that might seem impossibly difficult to reach. In these situations, ENFJs may need to reassure their children that they are loved for who they are, not what they do."
+        },
+        {
+          "type": "h2",
+          "text": "A Bedrock of Support"
+        },
+        {
+          "type": "p",
+          "text": "Fortunately, ENFJs’ sensitivity helps them appreciate their children’s deeper needs, including the need for acceptance. Even as they urge their children to grow and learn and chase their dreams, parents with this personality type can offer a bedrock of emotional support that stays with their children for all their lives."
+        },
+        {
+          "type": "pullquote",
+          "text": "Whatever their children need in order to thrive, ENFJ parents dedicate the time and energy necessary to provide it."
+        },
+        {
+          "type": "p",
+          "text": "As they mature, ENFJs’ children rarely lose sight of the genuine warmth, care, love, and encouragement that they received from their parents. These children tend to grow up with a deep appreciation for the lessons that have been woven into the fabric of their character, including honesty, empathy, accountability, and the vital importance of doing the right thing."
+        }
+      ]
+    },
+    {
+      "key": "careers",
+      "title_en": "Career Paths",
+      "title_zh": "职业路径",
+      "lead_en": "When it comes to choosing a career, people with the ENFJ personality type (Protagonists) find fulfillment in doing what they love most – helping others.",
+      "lead_zh": "在职业选择上，具有 ENFJ 人格类型（主人公）的人从做自己最爱的事——帮助他人——中获得满足。",
+      "char_count": 3561,
+      "source_file": "pages/enfj-careers.html",
+      "source_bytes": 103429,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "When it comes to choosing a career, people with the ENFJ personality type (Protagonists) find fulfillment in doing what they love most – helping others. They also prefer careers where their charisma is an important factor for success. With their natural charm, creativity, and drive, ENFJs can find many different ways to serve and uplift others in nearly any work environment – whether they’re behind a gleaming table in a corporate boardroom or behind the counter at a beloved local coffee shop."
+        },
+        {
+          "type": "pullquote",
+          "text": "ENFJ personalities rarely run out of inspiration or opportunity in their search for meaningful work."
+        },
+        {
+          "type": "h2",
+          "text": "Earning Their Place"
+        },
+        {
+          "type": "p",
+          "text": "Thanks to their emotional intelligence and social skills, ENFJs can excel in nearly any people-oriented field, such as human resources, event management, recruiting, or public relations. That said, they tend to feel especially motivated in positions where they can guide others to learn, grow, and become more independent. Many people with the ENFJ personality type gravitate toward careers with an altruistic purpose, such as social work, teaching, counseling, coaching, health care, or public interest law."
+        },
+        {
+          "type": "pullquote",
+          "text": "ENFJ personalities prove that a desire to serve others can be more than compatible with big ambitions."
+        },
+        {
+          "type": "p",
+          "text": "Rather than fading into the background, people with this personality type are known for their leadership abilities, and they often find themselves in positions of influence. ENFJs can be found in public office and at the helm of all sorts of organizations – from nonprofits and religious groups to scrappy start-ups and corporate empires. ENFJs may also find themselves in jobs as consultants, advisors, and managers."
+        },
+        {
+          "type": "p",
+          "text": "Wherever they work, they rarely lose sight of their core mission: to improve people’s lives. These types intuitively pick up on the needs of their clients, customers, or employees, and then they draw on their creativity to meet these varied needs in innovative, unexpected ways. As a result, ENFJs are able to bring sincerity, integrity, and even idealism to jobs in sales, customer service, marketing, advertising, and product development."
+        },
+        {
+          "type": "h2",
+          "text": "Finding the Deeper Issues"
+        },
+        {
+          "type": "p",
+          "text": "Focused and driven, people with the ENFJ personality type are always up for a good challenge. That said, certain challenges motivate them more than others. Work that is repetitive, isolated, or otherwise constrained can be frustrating for them, as these roles don’t allow them to exercise their vibrant creativity or make contributions that feel meaningful. These personalities want to see the impact they’re having, not to plug away at tasks all on their own."
+        },
+        {
+          "type": "p",
+          "text": "ENFJs feel fulfilled and energized by work that allows them to step back and reflect on the big picture. For these types, leaving a positive legacy is a key priority. This doesn’t mean that they have to solve a problem as grand as world hunger (although, knowing them, they certainly would like to). But many ENFJ personalities do use their professional energy to resolve at least some of the deeper issues that the people in their community are facing."
+        },
+        {
+          "type": "pullquote",
+          "text": "In their heart of hearts, ENFJs want to witness the positive effects of their work – to feel and experience the gratitude and appreciation of the people they’ve helped."
+        },
+        {
+          "type": "p",
+          "text": "Versatile and insightful, ENFJs bring a wealth of strengths to their career. At times, they may feel stuck or bored, wishing that their daily tasks could make more of an obvious difference in the world. But with their altruistic, creative spirits, ENFJ personalities almost inevitably find ways to use their work – whatever it might be – to contribute to the greater good."
+        }
+      ]
+    },
+    {
+      "key": "work",
+      "title_en": "Workplace Habits",
+      "title_zh": "职场习惯",
+      "lead_en": "People with the ENFJ personality type (Protagonists) are warm, idealistic, charismatic, creative, and social.",
+      "lead_zh": "具有 ENFJ 人格类型（主人公）的人温暖、有理想、有魅力、有创造力，也乐于社交。",
+      "char_count": 3238,
+      "source_file": "pages/enfjs-at-work.html",
+      "source_bytes": 103083,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "People with the ENFJ personality type (Protagonists) are warm, idealistic, charismatic, creative, and social. With this wind at their backs, these types can thrive in many diverse roles, at any level of seniority. Moreover, ENFJs are generally likable and good-natured – qualities that can propel them to success whenever they have a chance to work with others."
+        },
+        {
+          "type": "h2",
+          "text": "ENFJ Subordinates"
+        },
+        {
+          "type": "p",
+          "text": "As employees, ENFJs are ambitious and organized. Not only do they push themselves to prove their merit and make a good impression on their managers but they also tend to strive to make a positive impact within their organization. Perceptive and dedicated, people with this personality type can take on multiple responsibilities with competence and good cheer."
+        },
+        {
+          "type": "p",
+          "text": "Unfortunately, some managers may take advantage of ENFJs’ work ethic by making too many requests or overburdening them with extra work. Although these personalities are more than capable of standing up for themselves, they may still accept all of these additional tasks in order to keep the peace and avoid letting others down."
+        },
+        {
+          "type": "pullquote",
+          "text": "ENFJ personalities are hardworking, reliable, and eager to help – but these strengths can sometimes become a double-edged sword."
+        },
+        {
+          "type": "h2",
+          "text": "ENFJ Colleagues"
+        },
+        {
+          "type": "p",
+          "text": "As colleagues, ENFJs stand out for their desire to collaborate. They are always on the lookout for opportunities to create win-win situations and help their coworkers reach their full potential. In fact, ENFJs are the most likely personality type to offer to help people in their network get jobs or make other beneficial connections. For these personalities, helping others succeed serves as a success in and of itself."
+        },
+        {
+          "type": "pullquote",
+          "text": "ENFJs’ tolerance and easy sociability make it easy for them to relate to their colleagues. They work hard to foster equitable team environments where everyone – whatever their job title – can feel comfortable expressing their opinions and ideas."
+        },
+        {
+          "type": "p",
+          "text": "That said, ENFJs’ tendency to take charge may sometimes ruffle their coworkers’ feathers. With their strong drive to lead, these personalities may sometimes be tempted to make decisions or suggest changes that go beyond the scope of their authority – leading their colleagues to ask, “Hang on, who put you in charge?”"
+        },
+        {
+          "type": "h2",
+          "text": "ENFJ Managers"
+        },
+        {
+          "type": "p",
+          "text": "Many ENFJs feel called to roles as managers and leaders. With their charisma, their insight, and their inspiring way of expressing themselves, people with this personality type often shine when given the opportunity to lead a team – and they make sure that their team shines as well."
+        },
+        {
+          "type": "pullquote",
+          "text": "As managers, ENFJs make the people who work for them feel not just motivated but also inspired."
+        },
+        {
+          "type": "p",
+          "text": "ENFJ managers tend to see each member of their team as a person with important gifts and unique potential. As a result, working for ENFJs can feel meaningful and exhilarating – it’s a chance to develop as a person and as an employee."
+        },
+        {
+          "type": "p",
+          "text": "That said, their idealism may prevent ENFJs from recognizing the real limitations of their employees. At times, managers with this personality type may give team members assignments that they simply aren’t ready for – an approach that all too often backfires. Fortunately, ENFJs can use their emotional intelligence and personal judgment to find a balance between encouraging their employees to grow and pushing them too far."
+        }
+      ]
+    },
+    {
+      "key": "conclusion",
+      "title_en": "Conclusion",
+      "title_zh": "结语",
+      "lead_en": "ENFJs’ gifts include idealism, determination, and the ability to envision a better future – but they don’t just want to hear what makes them great.",
+      "lead_zh": "ENFJ 的天赋包括理想主义、决心，以及勾勒更美好未来的能力——但他们并不只想听别人夸自己有多出色。",
+      "char_count": 239,
+      "source_file": "pages/enfj-conclusion.html",
+      "source_bytes": 99168,
+      "blocks": [
+        {
+          "type": "pullquote",
+          "text": "ENFJs’ gifts include idealism, determination, and the ability to envision a better future – but they don’t just want to hear what makes them great. These personalities are committed to actually using these gifts to serve a greater purpose."
+        }
+      ]
+    }
+  ]
+}

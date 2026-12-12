@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方法论与来源｜WKX2's MBTI</title>
+<meta name="description" content="这个站点是什么、内容从哪来、测试怎么算分、许可与免责。">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主内容</a>
+<div class="page-bg" aria-hidden="true">
+  <div class="page-bg-parallax" data-bg-parallax>
+    <div class="page-bg-glow g1"></div>
+    <div class="page-bg-glow g2"></div>
+    <div class="page-bg-glow g3"></div>
+    <canvas class="page-bg-stars" data-stars></canvas>
+  </div>
+  <div class="page-bg-vignette"></div>
+</div>
+<div class="scroll-progress" data-progress aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="WKX2's MBTI 首页">
+  <img class="brand-mark" src="assets/svg/brand-mark.svg" alt="" width="26" height="26">
+  <span class="brand-word">WKX2's MBTI</span>
+  <span class="brand-chip">16</span>
+</a>
+    <nav class="nav" aria-label="主导航"><a href="types.html">十六型</a><a href="test.html">测试</a><a href="method.html" aria-current="page">方法论</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="test.html">开始测试</a>
+      <details class="menu">
+  <summary>菜单</summary>
+  <div class="menu-panel">
+    <a href="index.html">首页</a>
+    <a href="types.html">十六型</a>
+    <a href="test.html">测试</a>
+    <a href="method.html" aria-current="page">方法论</a>
+    <a class="btn btn-primary btn-sm" href="test.html">开始测试</a>
+  </div>
+</details>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="container">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">首页</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">方法论</span></nav>
+  <div class="test-head">
+    <h1 class="ds-text-heading1">方法论与来源</h1>
+    <p class="hero-sub" style="margin-bottom:0">这个站点做什么、不做什么，内容与题目各从哪来，分数怎么算。</p>
+  </div>
+
+  <article class="doc-article" style="padding:var(--ds-space-6) 0 var(--ds-space-9)">
+    <h2 id="what">一、这个站点是什么</h2>
+    <div class="prose">
+      <p>这是一份十六型人格的图鉴：十六个类型，每一型八个板块，从引言、优势与劣势，一路写到恋爱、友谊、为人父母、职业路径、职场习惯和结语。它同时也带一个 32 题的简版测试，答完可以直接跳到对应类型的解读。</p>
+      <p>它不是一个账号系统，不是在线服务，也不是心理测量工具。整站是一个静态文件夹，双击就能打开；打包成 exe 之后同样离线运行，不发起任何网络请求。</p>
+      <p>它的目标很朴素：让你在不被广告和弹窗打断的情况下，把一种人格类型从头读到尾。</p>
+    </div>
+
+    <h2 id="origin">二、内容从哪来</h2>
+    <div class="prose">
+      <p>十六型的类型描述来自 16personalities.com（NERIS Analytics Limited）的公开页面。本站抓取并保存了英文站的类型页与八个子页，抽取正文后重新排版，删去了导航、广告与付费引导，保留全部实质内容。</p>
+      <p>中文部分只保留三样：类型名、中文标语、以及类型主页的中文引言四段——这些都来自对方的中文站原文。八个板块的中文标题与一句话要点是本项目自己译的，逐条对应英文正文的首句，不新增事实；正文一律保留英文原文，不做批量机器翻译。</p>
+      <p>这样处理的原因很简单：中文站本身只有类型主页的引言论，八个子页在中文站是空的。与其把四万字英文硬译成读起来别扭的中文，不如让中文承担"看懂大意"和"找到重点"，英文承担"读细节"。</p>
+    </div>
+
+    <h2 id="model">三、四个维度，与五维模型的关系</h2>
+    <div class="prose">
+      <p>本站用的是四组二分维度：能量方向（E/I）、信息获取（S/N）、决策方式（T/F）、生活方式（J/P）。十六型就是这四组二选一的组合。</p>
+      <p>需要说明的是，存档原文用的是五维模型，第五维是"身份"（Identity），表现为类型后面那个 -A 或 -T 后缀（Assertive 坚决型 / Turbulent 动荡型）。本站不测量这一维，因此页面上不呈现它，中文标语也不带这个后缀。</p>
+      <p>换句话说：这里讲的是"你是哪一型"，不讲"你有多坚决或多动荡"。少一维，换来的是页面干净、结论明确。</p>
+    </div>
+
+    <h2 id="score">四、测试怎么算分</h2>
+    <div class="prose">
+      <p>32 道题来自 OEJTS 1.2。每题给出一对短语，五个选项从"完全偏左"到"完全偏右"，中间是"两者皆可"，记 1 到 5 分。每道题只归入一个维度，四个维度各 8 题。</p>
+      <p>每个维度按官方给定的方程求和，正负号决定该题偏向哪一端：</p>
+      <pre><code>EI  30 - Q3 - Q7 - Q11 + Q15 - Q19 + Q23 + Q27 - Q31
+SN  12 + Q4 + Q8 + Q12 + Q16 + Q20 - Q24 - Q28 + Q32
+TF  30 - Q2 + Q6 + Q10 - Q14 - Q18 + Q22 - Q26 - Q30
+JP  18 + Q1 + Q5 - Q9 + Q13 - Q17 + Q21 - Q25 + Q29</code></pre>
+      <p>每个维度的原始分落在 8 到 40 之间，中点 24。高于 24 取该维度的高极，否则取低极——这正是官方"more than 24"的措辞。四个字母拼起来，就是你的类型码。全部 32 题都选"两者皆可"时，四个维度会精确落在 24，这是校验方程没有错位的方法。</p>
+      <p>计分在浏览器里完成，题目数据随页面一起下发，没有请求，也没有服务端。每次做完测试，结果会以 32 个作答值加四个维度分数的形式写进你浏览器的 localStorage（键名 <code>wkx2mbti.history.v1</code>，最多保留 20 条），用来支撑「测试历史」；它不离开这台设备，可以在测试页上逐条删除或一键清空。答题过程中的答案只活在内存里，刷新即清空。</p>
+    </div>
+
+    <h2 id="license">五、许可与署名</h2>
+    <div class="prose">
+      <p>本站使用的每一份外部材料都有明确许可，逐项列出：</p>
+    </div>
+    <dl>
+      <dt>OEJTS 1.2 题项</dt>
+      <dd>CC BY-NC-SA 4.0。要求署名、不得商用、衍生作品沿用同一许可。本站为非商业的个人项目，题目原样使用、未改措辞；中文译文为本项目新译。</dd>
+      <dt>IPIP / Mini-IPIP</dt>
+      <dd>公有领域，可自由复制、修改与商用。本站未使用该量表，仅在题库文档中保留备查。</dd>
+      <dt>字体（DM Sans / Host Grotesk / Fragment Mono / Montserrat）</dt>
+      <dd>SIL Open Font License 1.1，允许嵌入与再分发。四个字族的许可原文随站点一同提供，位于 assets/fonts/ 目录。</dd>
+      <dt>GSAP 3.13.0 + ScrollTrigger（动效库）</dt>
+      <dd>GreenSock 标准"无收费"许可：自 3.13 起（被 Webflow 收购后）包括 ScrollTrigger 在内的全部插件对任何项目免费，允许随站点再分发。许可以本地文件形式提供，位于 assets/js/vendor/LICENSE-GSAP.txt。本站未使用任何 Club 付费插件。</dd>
+      <dt>类型描述文本</dt>
+      <dd>来自 16personalities.com，版权归 NERIS Analytics Limited。本站为非官方衍生作品，与其没有隶属关系，未获授权或背书，不使用其商标、插画、动画与字体。若权利人提出异议，相关内容将下架。</dd>
+    </dl>
+
+    <h2 id="limits">六、局限与免责</h2>
+    <div class="prose">
+      <p>这不是心理诊断，也不是心理测量工具。OEJTS 的作者本人就写明不提供任何可靠性或准确性保证；MBTI 与"十六型人格"这套框架在学术界的效度也一直有争议。请把它当成一面镜子，而不是一张判决书。</p>
+      <p>类型描述是刻板印象的系统化整理：它描述某一群人的常见倾向，不能预测某一个具体的人。读到"不像自己"的段落，那很正常——十六型本来就只有十六个格子，装不下所有人。</p>
+      <p>如果你正在经历持续的情绪困扰，这个站点帮不上忙，请找专业人士。</p>
+    </div>
+
+    <h2 id="tech">七、技术说明</h2>
+    <div class="prose">
+      <p>全站 21 个 HTML 页面，由 Python 脚本从结构化数据生成，没有前端框架、没有打包器、没有前端路由。所有链接与资源都是相对路径，因此放在任何目录、用任何方式打开都能工作。</p>
+      <p>没有 CDN，没有远程字体，没有运行时请求，没有统计脚本。动效库 GSAP 与 ScrollTrigger 以本地文件形式随站点分发（assets/js/vendor/），同样不产生任何网络请求。禁用 JavaScript 之后，除"测试结果计算"与装饰性动效之外的一切功能照常可用：正文完整、目录可跳、菜单可开。</p>
+      <p>图形全部自制：类型图形是按四个字母分层生成的几何图形；首页星空底图由 AI 生成后经本地调色压缩为两档 WebP（2048 / 1024 宽，合计约 461 KB），随站点一同分发；页面背景的星点是 Canvas 实时绘制的。没有任何一张素材来自第三方图库，也没有任何远程图片请求。</p>
+    </div>
+  </article>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="WKX2's MBTI 首页">
+  <img class="brand-mark" src="assets/svg/brand-mark.svg" alt="" width="26" height="26">
+  <span class="brand-word">WKX2's MBTI</span>
+  <span class="brand-chip">16</span>
+</a>
+        <p>一个能离线读完的十六型人格图鉴。类型描述取自公开存档，测试用公开量表，全站不联网。</p>
+      </div>
+      <div class="footer-col">
+        <h4>目录</h4>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="types.html">十六型</a></li>
+          <li><a href="test.html">测试</a></li>
+          <li><a href="method.html">方法论</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>关于</h4>
+        <ul>
+          <li><a href="method.html#origin">内容来源</a></li>
+          <li><a href="method.html#license">许可与署名</a></li>
+          <li><a href="method.html#limits">局限与免责</a></li>
+          <li><a href="method.html#tech">技术说明</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>许可</h4>
+        <ul>
+          <li><span>OEJTS 1.2 · CC BY-NC-SA 4.0</span></li>
+          <li><span>IPIP · 公有领域</span></li>
+          <li><span>字体 · SIL OFL 1.1</span></li>
+          <li><span>GSAP 3.13 · 标准许可</span></li>
+          <li><span>类型描述 · 非官方衍生</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>本站为非官方衍生作品。十六型人格的类型描述来自 16personalities.com（NERIS Analytics Limited），本站与其没有隶属关系，也未获得其授权或背书；不使用其商标、插画、动画与字体。</p>
+      <p>本站不提供心理诊断、医疗建议或人格评测服务。测试结果仅供自我探索参考，不构成任何专业意见。</p>
+      <p>全站离线运行：不发起网络请求、不采集任何数据、不使用 cookie。测试历史只写在你自己的浏览器里（localStorage），可以随时删除。© 2026 WKX2's MBTI</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/vendor/gsap.min.js" defer></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

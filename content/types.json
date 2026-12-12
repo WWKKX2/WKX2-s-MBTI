@@ -1,0 +1,805 @@
+{
+  "schema_version": 1,
+  "generated_by": "content/extract.py",
+  "content_source": "16personalities_pages（NERIS Analytics Limited 站点存档，非官方衍生）",
+  "notes": {
+    "zh": "中文仅限：类型名/标语（存档中文站原文）、四段引言（存档原文）、板块中文名与中文要点（content/zh_overrides.json，本项目译文）。正文一律英文原文。",
+    "assets": "存档里的插画与动画节点在抽取阶段全部丢弃，站点图形一律自制。"
+  },
+  "axis_meta": [
+    {
+      "key": "EI",
+      "name_en": "Energy",
+      "name_zh": "能量方向"
+    },
+    {
+      "key": "SN",
+      "name_en": "Mind",
+      "name_zh": "信息获取"
+    },
+    {
+      "key": "TF",
+      "name_en": "Nature",
+      "name_zh": "决策方式"
+    },
+    {
+      "key": "JP",
+      "name_en": "Tactics",
+      "name_zh": "生活方式"
+    }
+  ],
+  "roles": [
+    {
+      "key": "analysts",
+      "name_en": "Analysts",
+      "name_zh": "分析家",
+      "color": "#88619a"
+    },
+    {
+      "key": "diplomats",
+      "name_en": "Diplomats",
+      "name_zh": "外交家",
+      "color": "#33a474"
+    },
+    {
+      "key": "sentinels",
+      "name_en": "Sentinels",
+      "name_zh": "守护者",
+      "color": "#4298b4"
+    },
+    {
+      "key": "explorers",
+      "name_en": "Explorers",
+      "name_zh": "探险家",
+      "color": "#e4ae3a"
+    }
+  ],
+  "sections": [
+    {
+      "key": "introduction",
+      "title_en": "Introduction",
+      "title_zh": "引言"
+    },
+    {
+      "key": "strengths",
+      "title_en": "Strengths & Weaknesses",
+      "title_zh": "优势与劣势"
+    },
+    {
+      "key": "relationships",
+      "title_en": "Romantic Relationships",
+      "title_zh": "恋爱关系"
+    },
+    {
+      "key": "friends",
+      "title_en": "Friendships",
+      "title_zh": "友谊"
+    },
+    {
+      "key": "parents",
+      "title_en": "Parenthood",
+      "title_zh": "为人父母"
+    },
+    {
+      "key": "careers",
+      "title_en": "Career Paths",
+      "title_zh": "职业路径"
+    },
+    {
+      "key": "work",
+      "title_en": "Workplace Habits",
+      "title_zh": "职场习惯"
+    },
+    {
+      "key": "conclusion",
+      "title_en": "Conclusion",
+      "title_zh": "结语"
+    }
+  ],
+  "types": [
+    {
+      "code": "INTJ",
+      "slug": "intj",
+      "role": "analysts",
+      "role_name_en": "Analysts",
+      "role_name_zh": "分析家",
+      "color": "#88619a",
+      "nickname_en": "Architect",
+      "name_zh": "架构师",
+      "tagline_en": "INTJ-T Architects are imaginative and strategic thinkers, with a plan for everything.",
+      "tagline_zh": "架构师富有想象力和战略性思维，一切皆在计划之中。",
+      "axes": {
+        "EI": "I",
+        "SN": "N",
+        "TF": "T",
+        "JP": "J"
+      },
+      "letters": [
+        {
+          "letter": "I",
+          "axis": "EI",
+          "label_en": "Introverted",
+          "label_zh": "内向"
+        },
+        {
+          "letter": "N",
+          "axis": "SN",
+          "label_en": "Intuitive",
+          "label_zh": "天马行空"
+        },
+        {
+          "letter": "T",
+          "axis": "TF",
+          "label_en": "Thinking",
+          "label_zh": "理性思考"
+        },
+        {
+          "letter": "J",
+          "axis": "JP",
+          "label_en": "Judging",
+          "label_zh": "运筹帷幄"
+        }
+      ]
+    },
+    {
+      "code": "INTP",
+      "slug": "intp",
+      "role": "analysts",
+      "role_name_en": "Analysts",
+      "role_name_zh": "分析家",
+      "color": "#88619a",
+      "nickname_en": "Logician",
+      "name_zh": "逻辑学家",
+      "tagline_en": "INTP-T Logicians are innovative inventors with an unquenchable thirst for knowledge.",
+      "tagline_zh": "逻辑学家是富有创造力的发明家，对知识有着不可抑制的渴望。",
+      "axes": {
+        "EI": "I",
+        "SN": "N",
+        "TF": "T",
+        "JP": "P"
+      },
+      "letters": [
+        {
+          "letter": "I",
+          "axis": "EI",
+          "label_en": "Introverted",
+          "label_zh": "内向"
+        },
+        {
+          "letter": "N",
+          "axis": "SN",
+          "label_en": "Intuitive",
+          "label_zh": "天马行空"
+        },
+        {
+          "letter": "T",
+          "axis": "TF",
+          "label_en": "Thinking",
+          "label_zh": "理性思考"
+        },
+        {
+          "letter": "P",
+          "axis": "JP",
+          "label_en": "Prospecting",
+          "label_zh": "随机应变"
+        }
+      ]
+    },
+    {
+      "code": "ENTJ",
+      "slug": "entj",
+      "role": "analysts",
+      "role_name_en": "Analysts",
+      "role_name_zh": "分析家",
+      "color": "#88619a",
+      "nickname_en": "Commander",
+      "name_zh": "指挥官",
+      "tagline_en": "ENTJ-T Commanders are bold, imaginative, and strong-willed, always finding a way – or making one.",
+      "tagline_zh": "指挥官敢作敢为，富有想象力且意志坚定，总能找到出路，或自己开辟新路。",
+      "axes": {
+        "EI": "E",
+        "SN": "N",
+        "TF": "T",
+        "JP": "J"
+      },
+      "letters": [
+        {
+          "letter": "E",
+          "axis": "EI",
+          "label_en": "Extraverted",
+          "label_zh": "外向"
+        },
+        {
+          "letter": "N",
+          "axis": "SN",
+          "label_en": "Intuitive",
+          "label_zh": "天马行空"
+        },
+        {
+          "letter": "T",
+          "axis": "TF",
+          "label_en": "Thinking",
+          "label_zh": "理性思考"
+        },
+        {
+          "letter": "J",
+          "axis": "JP",
+          "label_en": "Judging",
+          "label_zh": "运筹帷幄"
+        }
+      ]
+    },
+    {
+      "code": "ENTP",
+      "slug": "entp",
+      "role": "analysts",
+      "role_name_en": "Analysts",
+      "role_name_zh": "分析家",
+      "color": "#88619a",
+      "nickname_en": "Debater",
+      "name_zh": "辩论家",
+      "tagline_en": "ENTP-T Debaters are curious and flexible thinkers who cannot resist an intellectual challenge.",
+      "tagline_zh": "辩论家充满好奇心，思维灵活，无法抗拒智力挑战的吸引。",
+      "axes": {
+        "EI": "E",
+        "SN": "N",
+        "TF": "T",
+        "JP": "P"
+      },
+      "letters": [
+        {
+          "letter": "E",
+          "axis": "EI",
+          "label_en": "Extraverted",
+          "label_zh": "外向"
+        },
+        {
+          "letter": "N",
+          "axis": "SN",
+          "label_en": "Intuitive",
+          "label_zh": "天马行空"
+        },
+        {
+          "letter": "T",
+          "axis": "TF",
+          "label_en": "Thinking",
+          "label_zh": "理性思考"
+        },
+        {
+          "letter": "P",
+          "axis": "JP",
+          "label_en": "Prospecting",
+          "label_zh": "随机应变"
+        }
+      ]
+    },
+    {
+      "code": "INFJ",
+      "slug": "infj",
+      "role": "diplomats",
+      "role_name_en": "Diplomats",
+      "role_name_zh": "外交家",
+      "color": "#33a474",
+      "nickname_en": "Advocate",
+      "name_zh": "提倡者",
+      "tagline_en": "INFJ-T Advocates are quiet visionaries, often serving as inspiring and tireless idealists.",
+      "tagline_zh": "提倡者是安静而有远见的人，常常也是鼓舞人心、不知疲倦的理想主义者。",
+      "axes": {
+        "EI": "I",
+        "SN": "N",
+        "TF": "F",
+        "JP": "J"
+      },
+      "letters": [
+        {
+          "letter": "I",
+          "axis": "EI",
+          "label_en": "Introverted",
+          "label_zh": "内向"
+        },
+        {
+          "letter": "N",
+          "axis": "SN",
+          "label_en": "Intuitive",
+          "label_zh": "天马行空"
+        },
+        {
+          "letter": "F",
+          "axis": "TF",
+          "label_en": "Feeling",
+          "label_zh": "情感细腻"
+        },
+        {
+          "letter": "J",
+          "axis": "JP",
+          "label_en": "Judging",
+          "label_zh": "运筹帷幄"
+        }
+      ]
+    },
+    {
+      "code": "INFP",
+      "slug": "infp",
+      "role": "diplomats",
+      "role_name_en": "Diplomats",
+      "role_name_zh": "外交家",
+      "color": "#33a474",
+      "nickname_en": "Mediator",
+      "name_zh": "调停者",
+      "tagline_en": "INFP-T Mediators are poetic, kind, and altruistic people, always eager to help a good cause.",
+      "tagline_zh": "调停者是富有诗意、善良且无私的人，总是热衷于帮助正义事业。",
+      "axes": {
+        "EI": "I",
+        "SN": "N",
+        "TF": "F",
+        "JP": "P"
+      },
+      "letters": [
+        {
+          "letter": "I",
+          "axis": "EI",
+          "label_en": "Introverted",
+          "label_zh": "内向"
+        },
+        {
+          "letter": "N",
+          "axis": "SN",
+          "label_en": "Intuitive",
+          "label_zh": "天马行空"
+        },
+        {
+          "letter": "F",
+          "axis": "TF",
+          "label_en": "Feeling",
+          "label_zh": "情感细腻"
+        },
+        {
+          "letter": "P",
+          "axis": "JP",
+          "label_en": "Prospecting",
+          "label_zh": "随机应变"
+        }
+      ]
+    },
+    {
+      "code": "ENFJ",
+      "slug": "enfj",
+      "role": "diplomats",
+      "role_name_en": "Diplomats",
+      "role_name_zh": "外交家",
+      "color": "#33a474",
+      "nickname_en": "Protagonist",
+      "name_zh": "主人公",
+      "tagline_en": "ENFJ-T Protagonists are inspiring optimists, readily taking action to do what they feel is right.",
+      "tagline_zh": "主人公是鼓舞人心的乐观主义者，会积极采取行动，做自己认为正确的事。",
+      "axes": {
+        "EI": "E",
+        "SN": "N",
+        "TF": "F",
+        "JP": "J"
+      },
+      "letters": [
+        {
+          "letter": "E",
+          "axis": "EI",
+          "label_en": "Extraverted",
+          "label_zh": "外向"
+        },
+        {
+          "letter": "N",
+          "axis": "SN",
+          "label_en": "Intuitive",
+          "label_zh": "天马行空"
+        },
+        {
+          "letter": "F",
+          "axis": "TF",
+          "label_en": "Feeling",
+          "label_zh": "情感细腻"
+        },
+        {
+          "letter": "J",
+          "axis": "JP",
+          "label_en": "Judging",
+          "label_zh": "运筹帷幄"
+        }
+      ]
+    },
+    {
+      "code": "ENFP",
+      "slug": "enfp",
+      "role": "diplomats",
+      "role_name_en": "Diplomats",
+      "role_name_zh": "外交家",
+      "color": "#33a474",
+      "nickname_en": "Campaigner",
+      "name_zh": "活动家",
+      "tagline_en": "ENFP-T Campaigners are enthusiastic, creative, and sociable free spirits, who can always find a reason to smile.",
+      "tagline_zh": "活动家是充满热情、富有创意又喜欢社交的自由灵魂，总能找到微笑的理由。",
+      "axes": {
+        "EI": "E",
+        "SN": "N",
+        "TF": "F",
+        "JP": "P"
+      },
+      "letters": [
+        {
+          "letter": "E",
+          "axis": "EI",
+          "label_en": "Extraverted",
+          "label_zh": "外向"
+        },
+        {
+          "letter": "N",
+          "axis": "SN",
+          "label_en": "Intuitive",
+          "label_zh": "天马行空"
+        },
+        {
+          "letter": "F",
+          "axis": "TF",
+          "label_en": "Feeling",
+          "label_zh": "情感细腻"
+        },
+        {
+          "letter": "P",
+          "axis": "JP",
+          "label_en": "Prospecting",
+          "label_zh": "随机应变"
+        }
+      ]
+    },
+    {
+      "code": "ISTJ",
+      "slug": "istj",
+      "role": "sentinels",
+      "role_name_en": "Sentinels",
+      "role_name_zh": "守护者",
+      "color": "#4298b4",
+      "nickname_en": "Logistician",
+      "name_zh": "物流师",
+      "tagline_en": "ISTJ-T Logisticians are practical and fact-minded individuals, whose reliability cannot be doubted.",
+      "tagline_zh": "物流师是脚踏实地、注重事实的人，可靠性毋庸置疑。",
+      "axes": {
+        "EI": "I",
+        "SN": "S",
+        "TF": "T",
+        "JP": "J"
+      },
+      "letters": [
+        {
+          "letter": "I",
+          "axis": "EI",
+          "label_en": "Introverted",
+          "label_zh": "内向"
+        },
+        {
+          "letter": "S",
+          "axis": "SN",
+          "label_en": "Observant",
+          "label_zh": "求真务实"
+        },
+        {
+          "letter": "T",
+          "axis": "TF",
+          "label_en": "Thinking",
+          "label_zh": "理性思考"
+        },
+        {
+          "letter": "J",
+          "axis": "JP",
+          "label_en": "Judging",
+          "label_zh": "运筹帷幄"
+        }
+      ]
+    },
+    {
+      "code": "ISFJ",
+      "slug": "isfj",
+      "role": "sentinels",
+      "role_name_en": "Sentinels",
+      "role_name_zh": "守护者",
+      "color": "#4298b4",
+      "nickname_en": "Defender",
+      "name_zh": "守护者",
+      "tagline_en": "ISFJ-T Defenders are very dedicated and warm protectors, always ready to defend their loved ones.",
+      "tagline_zh": "守护者是非常忠诚且温暖的保护者，随时准备保护自己所爱的人。",
+      "axes": {
+        "EI": "I",
+        "SN": "S",
+        "TF": "F",
+        "JP": "J"
+      },
+      "letters": [
+        {
+          "letter": "I",
+          "axis": "EI",
+          "label_en": "Introverted",
+          "label_zh": "内向"
+        },
+        {
+          "letter": "S",
+          "axis": "SN",
+          "label_en": "Observant",
+          "label_zh": "求真务实"
+        },
+        {
+          "letter": "F",
+          "axis": "TF",
+          "label_en": "Feeling",
+          "label_zh": "情感细腻"
+        },
+        {
+          "letter": "J",
+          "axis": "JP",
+          "label_en": "Judging",
+          "label_zh": "运筹帷幄"
+        }
+      ]
+    },
+    {
+      "code": "ESTJ",
+      "slug": "estj",
+      "role": "sentinels",
+      "role_name_en": "Sentinels",
+      "role_name_zh": "守护者",
+      "color": "#4298b4",
+      "nickname_en": "Executive",
+      "name_zh": "管理者",
+      "tagline_en": "ESTJ-T Executives are excellent organizers, unsurpassed at managing things – or people.",
+      "tagline_zh": "管理者是出色的组织人员，在管理事物或人方面无与伦比。",
+      "axes": {
+        "EI": "E",
+        "SN": "S",
+        "TF": "T",
+        "JP": "J"
+      },
+      "letters": [
+        {
+          "letter": "E",
+          "axis": "EI",
+          "label_en": "Extraverted",
+          "label_zh": "外向"
+        },
+        {
+          "letter": "S",
+          "axis": "SN",
+          "label_en": "Observant",
+          "label_zh": "求真务实"
+        },
+        {
+          "letter": "T",
+          "axis": "TF",
+          "label_en": "Thinking",
+          "label_zh": "理性思考"
+        },
+        {
+          "letter": "J",
+          "axis": "JP",
+          "label_en": "Judging",
+          "label_zh": "运筹帷幄"
+        }
+      ]
+    },
+    {
+      "code": "ESFJ",
+      "slug": "esfj",
+      "role": "sentinels",
+      "role_name_en": "Sentinels",
+      "role_name_zh": "守护者",
+      "color": "#4298b4",
+      "nickname_en": "Consul",
+      "name_zh": "执政官",
+      "tagline_en": "ESFJ-T Consuls are very caring, social, community-minded people who are always eager to help.",
+      "tagline_zh": "执政官非常关心他人，喜欢社交，也关心集体，总是乐于助人。",
+      "axes": {
+        "EI": "E",
+        "SN": "S",
+        "TF": "F",
+        "JP": "J"
+      },
+      "letters": [
+        {
+          "letter": "E",
+          "axis": "EI",
+          "label_en": "Extraverted",
+          "label_zh": "外向"
+        },
+        {
+          "letter": "S",
+          "axis": "SN",
+          "label_en": "Observant",
+          "label_zh": "求真务实"
+        },
+        {
+          "letter": "F",
+          "axis": "TF",
+          "label_en": "Feeling",
+          "label_zh": "情感细腻"
+        },
+        {
+          "letter": "J",
+          "axis": "JP",
+          "label_en": "Judging",
+          "label_zh": "运筹帷幄"
+        }
+      ]
+    },
+    {
+      "code": "ISTP",
+      "slug": "istp",
+      "role": "explorers",
+      "role_name_en": "Explorers",
+      "role_name_zh": "探险家",
+      "color": "#e4ae3a",
+      "nickname_en": "Virtuoso",
+      "name_zh": "鉴赏家",
+      "tagline_en": "ISTP-T Virtuosos are innovative and practical experimenters, masters of all kinds of tools.",
+      "tagline_zh": "鉴赏家是善于创新、注重实际的实验者，精通各种工具的使用。",
+      "axes": {
+        "EI": "I",
+        "SN": "S",
+        "TF": "T",
+        "JP": "P"
+      },
+      "letters": [
+        {
+          "letter": "I",
+          "axis": "EI",
+          "label_en": "Introverted",
+          "label_zh": "内向"
+        },
+        {
+          "letter": "S",
+          "axis": "SN",
+          "label_en": "Observant",
+          "label_zh": "求真务实"
+        },
+        {
+          "letter": "T",
+          "axis": "TF",
+          "label_en": "Thinking",
+          "label_zh": "理性思考"
+        },
+        {
+          "letter": "P",
+          "axis": "JP",
+          "label_en": "Prospecting",
+          "label_zh": "随机应变"
+        }
+      ]
+    },
+    {
+      "code": "ISFP",
+      "slug": "isfp",
+      "role": "explorers",
+      "role_name_en": "Explorers",
+      "role_name_zh": "探险家",
+      "color": "#e4ae3a",
+      "nickname_en": "Adventurer",
+      "name_zh": "冒险家",
+      "tagline_en": "ISFP-T Adventurers are flexible and charming, always ready to explore and experience something new.",
+      "tagline_zh": "冒险家灵动迷人，随时准备探索和体验新事物。",
+      "axes": {
+        "EI": "I",
+        "SN": "S",
+        "TF": "F",
+        "JP": "P"
+      },
+      "letters": [
+        {
+          "letter": "I",
+          "axis": "EI",
+          "label_en": "Introverted",
+          "label_zh": "内向"
+        },
+        {
+          "letter": "S",
+          "axis": "SN",
+          "label_en": "Observant",
+          "label_zh": "求真务实"
+        },
+        {
+          "letter": "F",
+          "axis": "TF",
+          "label_en": "Feeling",
+          "label_zh": "情感细腻"
+        },
+        {
+          "letter": "P",
+          "axis": "JP",
+          "label_en": "Prospecting",
+          "label_zh": "随机应变"
+        }
+      ]
+    },
+    {
+      "code": "ESTP",
+      "slug": "estp",
+      "role": "explorers",
+      "role_name_en": "Explorers",
+      "role_name_zh": "探险家",
+      "color": "#e4ae3a",
+      "nickname_en": "Entrepreneur",
+      "name_zh": "企业家",
+      "tagline_en": "ESTP-T Entrepreneurs are savvy, energetic, and very perceptive people who truly enjoy living on the edge.",
+      "tagline_zh": "企业家精明、精力旺盛且洞察力极强，真正享受冒险刺激的生活。",
+      "axes": {
+        "EI": "E",
+        "SN": "S",
+        "TF": "T",
+        "JP": "P"
+      },
+      "letters": [
+        {
+          "letter": "E",
+          "axis": "EI",
+          "label_en": "Extraverted",
+          "label_zh": "外向"
+        },
+        {
+          "letter": "S",
+          "axis": "SN",
+          "label_en": "Observant",
+          "label_zh": "求真务实"
+        },
+        {
+          "letter": "T",
+          "axis": "TF",
+          "label_en": "Thinking",
+          "label_zh": "理性思考"
+        },
+        {
+          "letter": "P",
+          "axis": "JP",
+          "label_en": "Prospecting",
+          "label_zh": "随机应变"
+        }
+      ]
+    },
+    {
+      "code": "ESFP",
+      "slug": "esfp",
+      "role": "explorers",
+      "role_name_en": "Explorers",
+      "role_name_zh": "探险家",
+      "color": "#e4ae3a",
+      "nickname_en": "Entertainer",
+      "name_zh": "表演者",
+      "tagline_en": "ESFP-T Entertainers are spontaneous, energetic, and enthusiastic people – life is never boring around them.",
+      "tagline_zh": "表演者随性、充满活力又热情洋溢。有他们相伴，生活从不无聊。",
+      "axes": {
+        "EI": "E",
+        "SN": "S",
+        "TF": "F",
+        "JP": "P"
+      },
+      "letters": [
+        {
+          "letter": "E",
+          "axis": "EI",
+          "label_en": "Extraverted",
+          "label_zh": "外向"
+        },
+        {
+          "letter": "S",
+          "axis": "SN",
+          "label_en": "Observant",
+          "label_zh": "求真务实"
+        },
+        {
+          "letter": "F",
+          "axis": "TF",
+          "label_en": "Feeling",
+          "label_zh": "情感细腻"
+        },
+        {
+          "letter": "P",
+          "axis": "JP",
+          "label_en": "Prospecting",
+          "label_zh": "随机应变"
+        }
+      ]
+    }
+  ]
+}

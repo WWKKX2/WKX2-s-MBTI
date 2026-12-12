@@ -1,0 +1,52 @@
+{
+  "instrument": "Mini-IPIP",
+  "version": "20-item short form",
+  "source_paper": "Donnellan, M. B., Oswald, F. L., Baird, B. M., & Lucas, R. E. (2006). The Mini-IPIP scales: Tiny-yet-effective measures of the Big Five factors of personality. Psychological Assessment, 18(2), 192-203.",
+  "official_key_url": "https://ipip.ori.org/MiniIPIPKey.htm",
+  "license": "Public domain (IPIP items may be copied, edited, translated and used for any purpose without permission)",
+  "reported_alphas": { "E": 0.77, "A": 0.70, "C": 0.69, "N": 0.68, "O": 0.65, "note": "Values as printed on the IPIP official scoring-key page" },
+  "answer_scale": {
+    "min": 1,
+    "max": 5,
+    "labels_zh": ["1 非常不准确", "2 有些不准确", "3 说不准", "4 有些准确", "5 非常准确"]
+  },
+  "instructions_en": "Describe yourself as you generally are now, not as you wish to be in the future. Describe yourself as you honestly see yourself, in relation to other people you know of the same sex as you are, and roughly your same age.",
+  "translation": {
+    "source": "Traditional Chinese renderings from the IPIP page 'Chinese Translation of the IPIP 50-item Big-Five markers', provided by Sih-Ci Jhu (National Dong Hwa University); converted to Simplified Chinese for this kit without rewording.",
+    "note": "All 20 Mini-IPIP statements also appear in that official 50-item Chinese translation, so no new translation was authored for this part."
+  },
+  "scoring": {
+    "reverse_formula": "reverse_keyed_answer = 6 - answer",
+    "factor_total_range": [4, 20],
+    "midpoint": 12,
+    "factors": {
+      "E": "Extraversion 外向性",
+      "A": "Agreeableness 宜人性",
+      "C": "Conscientiousness 尽责性",
+      "N": "Neuroticism 神经质（低分=情绪稳定）",
+      "O": "Intellect/Imagination 开放性"
+    }
+  },
+  "items": [
+    { "id": "M1",  "factor": "E", "keyed": "+", "en": "Am the life of the party.", "zh": "我是派对中的灵魂人物。" },
+    { "id": "M2",  "factor": "A", "keyed": "+", "en": "Sympathize with others' feelings.", "zh": "我会同情他人的感受。" },
+    { "id": "M3",  "factor": "C", "keyed": "+", "en": "Get chores done right away.", "zh": "我会立即把日常家务做完。" },
+    { "id": "M4",  "factor": "N", "keyed": "+", "en": "Have frequent mood swings.", "zh": "我的心情时常起伏不定。" },
+    { "id": "M5",  "factor": "O", "keyed": "+", "en": "Have a vivid imagination.", "zh": "我有生动的想象力。" },
+    { "id": "M6",  "factor": "E", "keyed": "-", "en": "Don't talk a lot.", "zh": "我话不多。" },
+    { "id": "M7",  "factor": "A", "keyed": "-", "en": "Am not interested in other people's problems.", "zh": "我对别人的问题不感兴趣。" },
+    { "id": "M8",  "factor": "C", "keyed": "-", "en": "Often forget to put things back in their proper place.", "zh": "我常忘记物归原处。" },
+    { "id": "M9",  "factor": "N", "keyed": "-", "en": "Am relaxed most of the time.", "zh": "我大多时候是放松的。" },
+    { "id": "M10", "factor": "O", "keyed": "-", "en": "Am not interested in abstract ideas.", "zh": "我对抽象概念不感兴趣。" },
+    { "id": "M11", "factor": "E", "keyed": "+", "en": "Talk to a lot of different people at parties.", "zh": "在聚会中我会跟许多不同的人说话。" },
+    { "id": "M12", "factor": "A", "keyed": "+", "en": "Feel others' emotions.", "zh": "我能感受他人的情绪。" },
+    { "id": "M13", "factor": "C", "keyed": "+", "en": "Like order.", "zh": "我喜欢井然有序。" },
+    { "id": "M14", "factor": "N", "keyed": "+", "en": "Get upset easily.", "zh": "我容易感到闷闷不乐。" },
+    { "id": "M15", "factor": "O", "keyed": "-", "en": "Have difficulty understanding abstract ideas.", "zh": "我对于理解抽象概念有困难。" },
+    { "id": "M16", "factor": "E", "keyed": "-", "en": "Keep in the background.", "zh": "我是个低调的人。" },
+    { "id": "M17", "factor": "A", "keyed": "-", "en": "Am not really interested in others.", "zh": "我对别人没什么兴趣。" },
+    { "id": "M18", "factor": "C", "keyed": "-", "en": "Make a mess of things.", "zh": "我常把事情弄得一团糟。" },
+    { "id": "M19", "factor": "N", "keyed": "-", "en": "Seldom feel blue.", "zh": "我很少感到郁闷。" },
+    { "id": "M20", "factor": "O", "keyed": "-", "en": "Do not have a good imagination.", "zh": "我想象力欠佳。" }
+  ]
+}

@@ -1,0 +1,476 @@
+{
+  "code": "ISTJ",
+  "slug": "istj",
+  "role": "sentinels",
+  "nickname_en": "Logistician",
+  "tagline_en": "ISTJ-T Logisticians are practical and fact-minded individuals, whose reliability cannot be doubted.",
+  "intro_zh": {
+    "name": "物流师",
+    "tagline": "物流师是脚踏实地、注重事实的人，可靠性毋庸置疑。",
+    "letters": {
+      "I": "内向",
+      "S": "求真务实",
+      "T": "理性思考",
+      "J": "运筹帷幄"
+    },
+    "source_file": "pages_ch/ch__istj-人格.html",
+    "source_bytes": 81695,
+    "char_count": 1061,
+    "sections": [
+      {
+        "kind": "lead",
+        "heading": "",
+        "blocks": [
+          {
+            "type": "quote",
+            "text": "若不施展天赋才能，我定会深感惶恐；拖延与懒惰，更是令我畏惧。",
+            "by": "丹泽尔·华盛顿"
+          },
+          {
+            "type": "p",
+            "text": "ISTJ 型人格（物流师）说话真诚，心口如一，一旦承诺做某件事，就会确保做到。他们往往也十分尊重秩序与传统；考虑到他们有责任心、值得信赖的性格，这或许并不令人意外。他们常常被那些层级清晰、期望明确的组织、工作场所和教育环境吸引。"
+          },
+          {
+            "type": "p",
+            "text": "ISTJ 型人格或许不太张扬，也不太爱引人注目，但为了稳固社会的基础，他们所做的不止分内之事。他们为人可靠、务实，即使在压力最大的情况下也能立足现实、保持理性，因此常常在家庭和社区中赢得尊重。"
+          },
+          {
+            "type": "pullquote",
+            "text": "ISTJ 型人格天性沉稳、行事有条不紊，往往避免冲动行事。面对各类决策，他们更倾向于深思熟虑，权衡利弊。"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "heading": "正直人生",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "ISTJ 型人格相信，无论什么情况，都有正确的行事方式。如果有人假装并非如此，他们会认为，对方很可能是想为满足自己的愿望而曲解规则。因此，他们通常会毫不犹豫地为自己的行为和选择承担责任。一旦犯错，他们会很快承认，即使说出实情会让自己形象受损，或让他人感到不自在。对 ISTJ 型人格来说，诚实和坦率的沟通比作秀重要得多。他们宁愿问心无愧，也不愿靠说谎给别人留下好印象。"
+          },
+          {
+            "type": "pullquote",
+            "text": "不少人逃避责任，或是说些自己认为别人想听的话。相比之下，ISTJ 型人格以敬业、负责和诚实脱颖而出。"
+          },
+          {
+            "type": "p",
+            "text": "ISTJ 型人格也以尽责著称，无论遇到什么情况，都会努力履行自己的义务。他们常常难以理解那些不以同样标准要求自己的人。有时，他们会对那些没有像自己一样严格自律的人做出不公正的评判——怀疑对方偷懒或不诚实，而实际上，对方可能正在应对其他挑战。虽然这有时会让 ISTJ 型人格显得刻板或缺乏同理心，但他们的判断往往源于对可靠与秩序的坚定追求。"
+          }
+        ]
+      },
+      {
+        "kind": "section",
+        "heading": "替别人补位",
+        "blocks": [
+          {
+            "type": "p",
+            "text": "ISTJ 型人格的奉献精神令人钦佩，也推动他们取得了许多成就。但这也可能成为被他人利用的弱点。由于 ISTJ 型人格有很强的敬业精神和责任感，他们可能经常发现自己在承担别人的责任。要是别人总指望他们接手同事、朋友或所爱的人没完成的事，或是他们自己总主动揽下这些事，即使他们不抱怨，ISTJ 型人格最终也可能感到疲惫或灰心。"
+          },
+          {
+            "type": "pullquote",
+            "text": "ISTJ 型人格常常会发现，自己在替他人做事，却得不到应有的肯定。"
+          },
+          {
+            "type": "p",
+            "text": "ISTJ 型人格通常不轻易流露情绪，但在承担了超出自己分内的工作时，他们也会感到沮丧或心生怨气。如果他们未能确保人际关系既平衡，又能长久维系，最终可能会破坏自己觉得有责任守护的那份安稳。好在 ISTJ 型人格的人如果能学会设定合适的界限，并在负担过重时坦率地说出来，就能充分发挥思路清晰、忠诚、可靠等众多长处，为社会贡献力量。"
+          }
+        ]
+      }
+    ]
+  },
+  "sections": [
+    {
+      "key": "introduction",
+      "title_en": "Introduction",
+      "title_zh": "引言",
+      "lead_en": "People with the ISTJ personality type (Logisticians) mean what they say and say what they mean, and when they commit to doing something, they make sure to follow through.",
+      "lead_zh": "具有 ISTJ 人格类型（物流师）的人说话算话、言出必行，一旦承诺要做的事，就一定做到。",
+      "char_count": 3693,
+      "source_file": "pages/istj-personality.html",
+      "source_bytes": 116613,
+      "blocks": [
+        {
+          "type": "quote",
+          "text": "I’d be more frightened by not using whatever abilities I’d been given. I’d be more frightened by procrastination and laziness.",
+          "by": "Denzel Washington"
+        },
+        {
+          "type": "p",
+          "text": "People with the ISTJ personality type (Logisticians) mean what they say and say what they mean, and when they commit to doing something, they make sure to follow through. With their responsible and dependable nature, it might not be so surprising that ISTJ personalities also tend to have a deep respect for structure and tradition. They are often drawn to organizations, workplaces, and educational settings that offer clear hierarchies and expectations."
+        },
+        {
+          "type": "p",
+          "text": "While ISTJs may not be particularly flashy or attention seeking, they do more than their share to keep society on a sturdy, stable foundation. In their families and their communities, people with this personality type often earn respect for their reliability, their practicality, and their ability to stay grounded and logical in even the most stressful situations."
+        },
+        {
+          "type": "pullquote",
+          "text": "True to their methodical nature, ISTJs often steer clear of impulsive behaviors, instead favoring careful deliberation when it comes to decision-making of any kind."
+        },
+        {
+          "type": "h2",
+          "text": "A Life of Integrity"
+        },
+        {
+          "type": "p",
+          "text": "People with the ISTJ personality type believe that there is a right way to proceed in any situation – and that anyone who pretends otherwise is probably trying to bend the rules to suit their own desires. Consequently, they rarely hesitate to take responsibility for their actions and choices. They are quick to own up to their mistakes, admitting the truth even if it doesn’t make them look good or if it makes other people uncomfortable. To ISTJ personalities, honesty and straightforward communication are far more important than showmanship. They’d rather satisfy their own conscience than lie to impress someone else."
+        },
+        {
+          "type": "pullquote",
+          "text": "In a world where many people shirk their responsibilities or say what they think others want to hear, ISTJs stand out as dedicated, responsible, and honest."
+        },
+        {
+          "type": "p",
+          "text": "ISTJ personalities are also known for striving to meet their obligations no matter what. And they are often baffled by people who fail to hold themselves to the same standard. They can sometimes unfairly misjudge people who don’t match their rigorous self-control – suspecting that someone is being lazy or dishonest when that person might actually be coping with other challenges. While this can sometimes make ISTJ personalities appear rigid or unempathetic, their judgment often stems from their unwavering commitment to reliability and structure."
+        },
+        {
+          "type": "h2",
+          "text": "Picking Up the Slack"
+        },
+        {
+          "type": "p",
+          "text": "ISTJs’ dedication is an admirable quality, and it drives many of their accomplishments. But it can also become a weakness that other people take advantage of. With their strong work ethic and sense of duty, they may routinely find themselves shouldering other people’s responsibilities. Even if they don’t complain about the situation, ISTJ personalities can end up exhausted or discouraged if they’re constantly expected – or take it upon themselves – to pick up the slack for their colleagues, friends, or loved ones."
+        },
+        {
+          "type": "pullquote",
+          "text": "ISTJs may often find themselves doing others’ work – and not getting credit for it."
+        },
+        {
+          "type": "p",
+          "text": "ISTJ personalities aren’t known for expressing their emotions readily, but that doesn’t mean that they don’t feel frustration or resentment when they’re pulling more than their weight. And unless they make sure that their relationships are balanced and sustainable, they may end up compromising the very stability that they feel called to protect. The good news is that, by learning to set appropriate boundaries and speak up when they’re overstretched, people with the ISTJ personality type can offer the world the full benefit of their many gifts, including their clarity, their loyalty, and their dependability."
+        }
+      ],
+      "definition_en": "Who is the Logistician personality type? ISTJ (Logistician) is a personality type with the Introverted, Observant, Thinking, and Judging traits. These people tend to be reserved yet willful, with a rational outlook on life. They compose their actions carefully and carry them out with methodical purpose."
+    },
+    {
+      "key": "strengths",
+      "title_en": "Strengths & Weaknesses",
+      "title_zh": "优势与劣势",
+      "lead_en": "Honest and Direct – Integrity is at the heart of people with the ISTJ personality type (Logisticians).",
+      "lead_zh": "诚实直接——正直是 ISTJ 人格类型（物流师）的核心。",
+      "char_count": 3710,
+      "source_file": "pages/istj-strengths-and-weaknesses.html",
+      "source_bytes": 105680,
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "ISTJ Strengths"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Honest and Direct – Integrity is at the heart of people with the ISTJ personality type (Logisticians). Emotional manipulation, mind games, and lies of any kind all run counter to their preference for managing the reality of the situations that they encounter with plain and simple honesty.",
+            "Disciplined – ISTJs embody integrity through both their words and their actions. Patient and determined, people with this personality type meet their obligations and keep their promises, period. They value structure, follow rules strictly, and respect authority, showcasing their strong will and dutiful nature.",
+            "Very Responsible – ISTJs would rather power through and lose sleep than fail to deliver the results that they said they would. Loyal and reliable, they almost always fulfill their duties to the people and organizations that they’ve committed themselves to, and they do so on time and with strict adherence to whatever guidelines were set in place.",
+            "Calm and Practical – None of their promises would mean much if ISTJ personalities lost their tempers and broke down at every sign of hardship – they tend to keep their feet on the ground and make clear, rational decisions. Other people’s preferences might be taken into consideration in the process, but ultimately, their decisions are made with practicality in mind.",
+            "Organized and Effective – The primary goal of any ISTJ personality is to be effective in what they’ve chosen to do, and they believe that this is accomplished best when everyone involved knows exactly what is going on and why. Clear rules and regulations help people with this personality type maintain order and work in a productive manner.",
+            "Research-Oriented – ISTJs are proud repositories of knowledge, with an emphasis on procedures and techniques that enable reliable outcomes. This allows ISTJ personalities to apply themselves to a variety of situations with success, picking up and applying new data as needed to maintain functionality."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "ISTJ Weaknesses"
+        },
+        {
+          "type": "list",
+          "ordered": false,
+          "items": [
+            "Stubborn – The facts are the facts, and people with the ISTJ personality type tend to resist any new idea that isn’t supported by those facts. This factual decision-making process makes it difficult for them to accept that they were wrong about something – but anyone can miss a detail, even ISTJs.",
+            "Insensitive – While not intentionally harsh, ISTJs often hurt more sensitive types’ feelings by the simple mantra that honesty is the best policy. These personalities may take emotions into consideration, but really only so far as to determine the most effective way to say what needs to be said.",
+            "Always by the Book – ISTJs believe that things work best with clearly defined rules, but this makes them reluctant to bend those rules or try new things even when the downside is minimal. Truly unstructured environments tend to leave these personalities stressed and dissatisfied.",
+            "Judgmental – Because ISTJs tend to highly value facts and empirical evidence, they are unlikely to respect people who disagree with proven information – especially those who remain willfully ignorant. When others disregard concrete evidence and instead rely on assumptions or emotions, ISTJs can become judgmental, viewing these individuals as irrational or misguided.",
+            "Prone to Burnout – All this can combine to make people with the ISTJ personality type believe that they are the only ones who can see projects through reliably. As they load themselves with extra work and responsibilities, turning away good intentions and helpful ideas, they sooner or later hit a tipping point where they simply can’t deliver. Since they’ve heaped the responsibility on themselves, ISTJs may then believe that the responsibility for failure is theirs alone to bear."
+          ]
+        }
+      ]
+    },
+    {
+      "key": "relationships",
+      "title_en": "Romantic Relationships",
+      "title_zh": "恋爱关系",
+      "lead_en": "People with the ISTJ personality type (Logisticians) are dependable through and through, and this trait is clearly expressed when it comes to their romantic relationships.",
+      "lead_zh": "具有 ISTJ 人格类型（物流师）的人处处可靠，这一点在恋爱关系里表现得尤为清楚。",
+      "char_count": 3364,
+      "source_file": "pages/istj-relationships-dating.html",
+      "source_bytes": 103196,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "People with the ISTJ personality type (Logisticians) are dependable through and through, and this trait is clearly expressed when it comes to their romantic relationships. As creatures of habit, ISTJs tend to deeply respect the traditions that they were brought up with, and they hope to share their culture and their values with a partner who is open to exploring them together."
+        },
+        {
+          "type": "p",
+          "text": "While their reserved and structured nature can make dating ISTJs challenging, people with this personality type are truly dedicated partners, willing to devote tremendous thought and energy to ensure stable and mutually satisfying relationships."
+        },
+        {
+          "type": "h2",
+          "text": "Deeply Committed"
+        },
+        {
+          "type": "p",
+          "text": "Blind dates and random hookups are not the preferred methods that ISTJ personalities use for finding potential partners. The risk and unpredictability of these situations has their alarm bells ringing, and being dragged out for a night of dancing at the club isn’t going to happen without some serious reservations."
+        },
+        {
+          "type": "p",
+          "text": "ISTJs much prefer more responsible, conservative methods of dating, such as dinner with an interested coworker or, in their more adventurous moods, a setup organized through a mutual friend. Their ideal dates will almost always include something that is familiar to these personalities, like going out to eat at their favorite restaurant. Anything outside of what is expected can cause ISTJs to feel stressed or uncomfortable – two things that don’t tend to nurture romance."
+        },
+        {
+          "type": "p",
+          "text": "People with the ISTJ personality type approach relationships, as with most things, from a rational perspective, looking for compatibility and the mutual satisfaction of daily and long-term needs. This isn’t a process that they take lightly, and once commitments are established, they stick to their promises to the very end. ISTJ personalities establish foundations, fulfill their responsibilities, and keep their relationships functional and stable."
+        },
+        {
+          "type": "pullquote",
+          "text": "As their relationships transition into the long-term, ISTJs gladly see to the necessary daily tasks around the house, applying the same sense of duty to their home life that they do in the workplace."
+        },
+        {
+          "type": "p",
+          "text": "However, emotional satisfaction can be another matter. While ISTJs are able to provide surprisingly good emotional support, this only happens when they realize that it’s necessary. People with this personality type are not naturally receptive to others’ emotions, not unless they are stated clearly, and a partner usually only says “I’m angry” when it’s too late to address the initial grievance."
+        },
+        {
+          "type": "h2",
+          "text": "A Reliable Heart"
+        },
+        {
+          "type": "p",
+          "text": "ISTJ personalities can get so caught up in believing in their own correctness, in “winning” arguments that they thought were about facts, that they don’t realize that their partner may have viewed things from a perspective of consideration and sensitivity. Especially with more sensitive partners, this can be a huge challenge for their relationships. Ultimately though, ISTJs’ sense of responsibility and dedication set the tone, and they spare no effort in noting this distinction moving forward."
+        },
+        {
+          "type": "p",
+          "text": "While their staid approach may seem boring to some, there is an undeniable attractiveness to it. People with the ISTJ personality type embody a strong and quiet determination and reliability – traits that are rare among other personality types – that can benefit even the flightiest types, allowing them to stay connected to the real world while still exploring new territory."
+        }
+      ]
+    },
+    {
+      "key": "friends",
+      "title_en": "Friendships",
+      "title_zh": "友谊",
+      "lead_en": "People with the ISTJ personality type (Logisticians) are not spontaneous in their friendships.",
+      "lead_zh": "具有 ISTJ 人格类型（物流师）的人在友谊里并不随性而为。",
+      "char_count": 2724,
+      "source_file": "pages/istj-friends.html",
+      "source_bytes": 101573,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "People with the ISTJ personality type (Logisticians) are not spontaneous in their friendships. They are not talkative or particularly playful in their affection. What ISTJ friends are is loyal, trustworthy, honorable, and dependable. Others may come and go with the ups and downs of life, but ISTJ personalities stay by their friends’ sides no matter what, with a deepness of commitment that other types may not even believe is possible."
+        },
+        {
+          "type": "pullquote",
+          "text": "Navigating friendships, ISTJs display a sense of dedication, loyalty, and trustworthiness that make them reliable companions."
+        },
+        {
+          "type": "h2",
+          "text": "The Gift of Loyalty"
+        },
+        {
+          "type": "p",
+          "text": "ISTJs are a very methodical personality type, so their loyalty isn’t given away lightly. Often slow to make friends, these personalities usually end up with a smaller circle. But they promise to show up for the people in their circle, and their promises are not easily broken."
+        },
+        {
+          "type": "p",
+          "text": "Expressing emotional affection isn’t one of ISTJ personalities’ stronger skills, but they nevertheless find ways to show it. As Socrates said, “To be is to do,” and ISTJs’ follow-through – their willingness to take action as a show of support – stands in for their words."
+        },
+        {
+          "type": "pullquote",
+          "text": "ISTJs’ actions convey a sensitivity that many fail to see, but it is a quality that their friends come to admire and depend on in the long years of their friendships."
+        },
+        {
+          "type": "p",
+          "text": "But all of this sounds terribly somber, and indeed it only shows one side of this nuanced personality type and their approach to their friendships. The other side knows how to stop being quite so serious, and especially in the company of joyful and talkative friends, ISTJ personalities enjoy relaxing and having fun with a good discussion about work, life, and current events."
+        },
+        {
+          "type": "p",
+          "text": "People with this personality type don’t like conflict, and this applies to how they select their friends as well. Seeking out friends with similar principles and opinions, ISTJs most often befriend people who are likely to share their perspective and world vision. While they are unlikely to become friends with substantially different personalities – it simply takes too much energy to bridge the communication gap – ISTJs still recognize and appreciate others’ strengths and qualities."
+        },
+        {
+          "type": "h2",
+          "text": "Better Together"
+        },
+        {
+          "type": "p",
+          "text": "In fact, as if to prove the point, ISTJs do sometimes become friends with people who are more spontaneous and imaginative. These are very much relationships built not on mutual understanding but out of respect for their mutual differences. ISTJ personalities will happily marvel at other people’s breadth of thought, being very much in tune with their own intelligence, while they themselves are regularly admired for their realism and dependability – something that others are often hard-pressed to find. Knowledge, as always, is the great equalizer."
+        }
+      ]
+    },
+    {
+      "key": "parents",
+      "title_en": "Parenthood",
+      "title_zh": "为人父母",
+      "lead_en": "People with the ISTJ personality type (Logisticians) are often very comfortable taking on the role of being a parent and the responsibilities that come with it.",
+      "lead_zh": "具有 ISTJ 人格类型（物流师）的人往往很自然地承担起为人父母的角色和随之而来的责任。",
+      "char_count": 2715,
+      "source_file": "pages/istj-parents.html",
+      "source_bytes": 101133,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "People with the ISTJ personality type (Logisticians) are often very comfortable taking on the role of being a parent and the responsibilities that come with it. ISTJ personalities’ sense of discipline and honor blend well with a tradition that has been in place since time immemorial: to raise one’s children to be respected, contributing members of a home and society at large. As with most commitments, these personalities do not take being a parent lightly and will make it their work to ensure that this tradition is upheld to the highest standard."
+        },
+        {
+          "type": "p",
+          "text": "This doesn’t always come easily for their children though, as ISTJs tend to be strict, with high standards and expectations. These parents establish stable, clearly structured environments for their children, always with an eye on helping them to develop a sense of place in society and to fulfill useful roles."
+        },
+        {
+          "type": "pullquote",
+          "text": "ISTJs are the first to admit that their parenting style is definitely stricter and more structured than most other parents. They set out to ensure that their kids have an appropriate respect for authority."
+        },
+        {
+          "type": "p",
+          "text": "All this loyalty, devotion, and structure can fall short, though, when ISTJs’ children need the warmth of emotional support. While people with this personality type can be sensitive in their own way toward those they care about, it’s hard for children to recognize this tough love for the love that it is. Often these personalities need to work on developing more empathy and understanding as their children grow and evolve throughout the different stages of their lives. Specifically, ISTJs might try to strike a better balance between rational purpose and the more ethereal sense of emotional well-being."
+        },
+        {
+          "type": "h2",
+          "text": "Leading by Principle"
+        },
+        {
+          "type": "p",
+          "text": "ISTJ parents are strongly principled, valuing patience and hard work, qualities that children often struggle with. Nevertheless, their children are expected to meet these standards and share these values for their own good. This approach often bears its fruit in the long run, but people with this personality type must keep in mind that their approach creates natural barriers and distance that often leaves their children wondering if they’re on the same team."
+        },
+        {
+          "type": "p",
+          "text": "Taken too far or with mutual stubbornness, this may even set in as a permanent state in the relationship, something that both ISTJ parents and their children ultimately regret. It is best for them to embrace and hold to their own values – while also recognizing that each person has their own goals – and to meet their children halfway in attaining theirs. Combining their natural devotion and purpose with this flexibility in support of their children’s own vision leads to a sense of mutual respect and accomplishment that any ISTJ parent would be proud of."
+        }
+      ]
+    },
+    {
+      "key": "careers",
+      "title_en": "Career Paths",
+      "title_zh": "职业路径",
+      "lead_en": "While many personalities may be comfortable with flexible work as consultants and sole proprietors, people with the ISTJ personality type (Logisticians) are much more focused on building long-term, stable careers.",
+      "lead_zh": "许多人格类型或许能适应做顾问、单干这类灵活的工作，而具有 ISTJ 人格类型（物流师）的人更专注于建立长期稳定的职业生涯。",
+      "char_count": 3432,
+      "source_file": "pages/istj-careers.html",
+      "source_bytes": 102938,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "While many personalities may be comfortable with flexible work as consultants and sole proprietors, people with the ISTJ personality type (Logisticians) are much more focused on building long-term, stable careers. That’s not to say that ISTJs can’t do that sort of work – many find themselves thinking about what’s on the other side of those cubicle walls – but what they crave is dependability, and that is reflected in their choice of work perhaps more so than in any other part of their lives."
+        },
+        {
+          "type": "h2",
+          "text": "A Steadfast Mind"
+        },
+        {
+          "type": "p",
+          "text": "The facts support this, as the most common ISTJ careers revolve around institutions of respected tradition, authority, security, and established consistency. Careers as military officers, lawyers, judges, police officers, and detectives are all very popular among ISTJs. This makes sense, as they not only offer the stability that these personalities seek but are in line with their principles and their desire to be honorable in all that they do."
+        },
+        {
+          "type": "p",
+          "text": "ISTJs of course aren’t limited to these organizations – there are many other roles that utilize their reliability, objectivity, sharp eyes, and ability to maintain razor-sharp focus for long periods of time. When facts and logic are out of place, ISTJ personalities swoop in as the accountants, auditors, data analysts, financial managers, business administrators, and doctors that identify, report, and correct the issues at hand."
+        },
+        {
+          "type": "p",
+          "text": "Most of these careers have ISTJs working alone, which is usually their preference, but when teams are necessary, they are best defined by clearly outlined roles, responsibilities, and work environments. In fact, this personality type is the most likely to work best when they have specific instructions on how to complete a task."
+        },
+        {
+          "type": "pullquote",
+          "text": "Nothing is quite so challenging for ISTJ personalities as ongoing debates about who is responsible for what, resulting in work that’s shoddily assembled – or worse, incomplete."
+        },
+        {
+          "type": "p",
+          "text": "ISTJs have strong opinions about how things should be done, and if things are shuffled around too often, people with this personality type can become surprisingly vocal about their opposition. It’s important for them to remember that even the most traditional and stable career paths can and need to change as time goes by. It is much better to accept this with grace than to develop reputations as being enemies of new ideas."
+        },
+        {
+          "type": "h2",
+          "text": "The Backbone of Society"
+        },
+        {
+          "type": "p",
+          "text": "People with this personality type may also struggle with the increasingly open and social requirements of modern work life. Often being somewhat unpracticed at sensing others’ feelings, ISTJs’ “just the facts” attitude can be downright alienating when it comes to more sensitive personality types. This applies not just to coworkers but to customers as well – service positions like retail sales and waiting tables, as well as more emotionally demanding careers such as psychiatry, are, generally speaking, a more challenging fit."
+        },
+        {
+          "type": "p",
+          "text": "The best career paths for ISTJ personalities tend to feature a trend: they place facts above feelings and allow ISTJs to uphold the hard standards that are the backbone of society. Rules are the basis for everything that people take for granted about modern life, from the social contract that smooths relationships to the laws that protect peoples’ most basic safety to the constitutions and treaties that govern nations. People with this personality type take on roles as the defenders of these ideas, in big ways and small, and are rightfully proud of it."
+        }
+      ]
+    },
+    {
+      "key": "work",
+      "title_en": "Workplace Habits",
+      "title_zh": "职场习惯",
+      "lead_en": "When it comes to the workplace, people with the ISTJ personality type (Logisticians) are almost a stereotype for the classic hardworking, dutiful employee.",
+      "lead_zh": "在职场里，具有 ISTJ 人格类型（物流师）的人几乎就是那种经典勤奋、尽职尽责员工的代名词。",
+      "char_count": 4474,
+      "source_file": "pages/istjs-at-work.html",
+      "source_bytes": 105399,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "When it comes to the workplace, people with the ISTJ personality type (Logisticians) are almost a stereotype for the classic hardworking, dutiful employee. In all positions, ISTJ personalities seek structure, clearly defined rules, and respect for authority and hierarchy. Responsibilities aren’t burdens to them. Rather, they are a sense of trust that has been placed in them – an opportunity to prove once again that they are the right person for the job."
+        },
+        {
+          "type": "p",
+          "text": "On the other hand, the change that comes with assuming those new responsibilities or in losing old ones is often a significant struggle for ISTJ personalities. This presents itself differently in different positions of authority, but it is one of their most significant challenges to overcome. Insensitivity is an ISTJ weakness as well, and it is something that people with this personality type might benefit from working on, as interpersonal skills tend to be a pivotal component of both personal and professional development."
+        },
+        {
+          "type": "h2",
+          "text": "ISTJ Subordinates"
+        },
+        {
+          "type": "p",
+          "text": "ISTJs crave responsibility, which makes them the go-to subordinates for challenging tasks and unpopular projects. Often recognized for their impressive focus and attention to detail, these personalities can competently tackle any project that comes with a manual. On the other hand, this can make them reluctant to give up responsibilities even when they are overburdened or when there might be a better person for the job."
+        },
+        {
+          "type": "pullquote",
+          "text": "The seriousness in ISTJs’ approach to their work can make them surprisingly sensitive to criticism, leading to a sometimes vexing level of inflexibility."
+        },
+        {
+          "type": "p",
+          "text": "Their stubbornness aside, or perhaps because of it, people with the ISTJ personality type are quite possibly among the most productive of subordinates – they respect authority and hierarchy and have no problem following orders and instructions. Punctuality is unlikely to ever be an issue both in terms of showing up to work on time and in terms of meeting project deadlines. While ISTJs may need clearly set steps and well-defined responsibilities, they are exceptionally loyal, dedicated, meticulous, and patient in completing their work."
+        },
+        {
+          "type": "h2",
+          "text": "ISTJ Colleagues"
+        },
+        {
+          "type": "p",
+          "text": "Among colleagues, no one can be trusted more to ensure that projects are finished on time and by the book than ISTJ personalities. Quiet and methodical, they keep cool when the going gets tough – an approach that they generally expect their colleagues to share."
+        },
+        {
+          "type": "p",
+          "text": "Significantly different personality types, especially more emotional ones, baffle ISTJs with their need for emotional support and openness or their capacity for delivering something that appears to be half finished. To ISTJ personalities, either something’s been done right or it’s been done wrong, and sugarcoating it or walking away isn’t going to fix it."
+        },
+        {
+          "type": "p",
+          "text": "ISTJs value peace and security in the workplace, and the easiest way for this to happen is for them to simply work alone. Innovations, brainstorming, theories, and new ideas all disrupt this comfortable state, and it takes a great deal of respect on ISTJs’ part to acknowledge their validity. Once the details have been laid out and a plan of implementation established, though, people with this personality type are an indispensable part of the team in putting these ideas into practice."
+        },
+        {
+          "type": "pullquote",
+          "text": "ISTJ personalities would almost always prefer to eliminate any and all distractions while they are working, as they find uninterrupted work to be more enjoyable."
+        },
+        {
+          "type": "h2",
+          "text": "ISTJ Managers"
+        },
+        {
+          "type": "p",
+          "text": "ISTJs love responsibility and the power resulting from it. Pressing themselves hard to meet their obligations, people with this personality type regularly go above and beyond their duties, and they expect their subordinates to act with the same level of dedication. At the same time, ISTJs’ preference for doing things by the book, adherence to hierarchy, and general aversion to innovation makes their subordinates ride a very thin line when they do – stepping out of bounds must be backed up with solid facts and outstanding results."
+        },
+        {
+          "type": "p",
+          "text": "It is said that it is better to do first and ask permission later, but it’s difficult to say whether this applies to ISTJs, as they are very intolerant of their subordinates’ failures to meet their obligations – one of those obligations being sticking to the original plan. Believing that truth, at least as far as they see it, is more important than sensitivity, ISTJ personalities are capable of laying down hard criticism. And their willingness to make tough decisions can make perceived insubordination the final trespass."
+        }
+      ]
+    },
+    {
+      "key": "conclusion",
+      "title_en": "Conclusion",
+      "title_zh": "结语",
+      "lead_en": "Few personality types are as practical and dedicated as ISTJs (Logisticians).",
+      "lead_zh": "很少有哪种人格类型像 ISTJ（物流师）这样务实又投入。",
+      "char_count": 757,
+      "source_file": "pages/istj-conclusion.html",
+      "source_bytes": 100364,
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Few personality types are as practical and dedicated as ISTJs (Logisticians). Counting on key ISTJ strengths like reliability and hard work, these personalities are good at creating and maintaining a secure and stable environment for themselves and their loved ones. Their dedication is invaluable in many areas, including their own personal growth."
+        },
+        {
+          "type": "p",
+          "text": "Yet people with the ISTJ personality type can be easily tripped up in areas where their practical and methodical approach are more of a liability than an asset. Whether it is finding (or keeping) a partner, learning to relax or improvise, reaching dazzling heights on the career ladder, or managing their workload, ISTJs need to put in a conscious effort to develop their weaker traits and additional skills."
+        }
+      ]
+    }
+  ]
+}

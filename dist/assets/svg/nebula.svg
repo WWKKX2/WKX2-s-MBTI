@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="presentation">
+  <defs>
+    <linearGradient id="base" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1524"/>
+      <stop offset=".55" stop-color="#0a0f1a"/>
+      <stop offset="1" stop-color="#0a0a0a"/>
+    </linearGradient>
+    <radialGradient id="g1" cx=".22" cy=".18" r=".5">
+      <stop offset="0" stop-color="#35618f" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#35618f" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g2" cx=".74" cy=".12" r=".46">
+      <stop offset="0" stop-color="#274a75" stop-opacity=".8"/>
+      <stop offset="1" stop-color="#274a75" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g3" cx=".5" cy=".52" r=".58">
+      <stop offset="0" stop-color="#1a3870" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#1a3870" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g4" cx=".86" cy=".46" r=".34">
+      <stop offset="0" stop-color="#4a8ac4" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#4a8ac4" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="g5" cx=".1" cy=".6" r=".4">
+      <stop offset="0" stop-color="#2d5f9e" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#2d5f9e" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="halo" cx=".5" cy="0" r=".7">
+      <stop offset="0" stop-color="rgba(120, 160, 220, .25)"/>
+      <stop offset="1" stop-color="rgba(120, 160, 220, .25)" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#base)"/>
+  <rect width="1600" height="900" fill="url(#g3)"/>
+  <rect width="1600" height="900" fill="url(#g1)"/>
+  <rect width="1600" height="900" fill="url(#g2)"/>
+  <rect width="1600" height="900" fill="url(#g4)"/>
+  <rect width="1600" height="900" fill="url(#g5)"/>
+  <rect width="1600" height="900" fill="url(#halo)"/>
+</svg>

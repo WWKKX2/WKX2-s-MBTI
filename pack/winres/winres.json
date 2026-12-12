@@ -1,0 +1,34 @@
+{
+  "RT_GROUP_ICON": {
+    "#1": {
+      "0000": ["../../build/assets/ico/app-256.png"]
+    }
+  },
+  "RT_VERSION": {
+    "#1": {
+      "0000": {
+        "fixed": {
+          "file_version": "1.0.0.0",
+          "product_version": "1.0.0.0"
+        },
+        "info": {
+          "0409": {
+            "CompanyName": "WKX2",
+            "FileDescription": "WKX2's MBTI - 十六型人格图谱",
+            "FileVersion": "1.0.0",
+            "InternalName": "MBTI-16",
+            "LegalCopyright": "非商业性中文整理，原文与题目版权归 16Personalities 所有",
+            "OriginalFilename": "MBTI-16.exe",
+            "ProductName": "WKX2's MBTI",
+            "ProductVersion": "1.0.0"
+          }
+        }
+      }
+    }
+  },
+  "RT_MANIFEST": {
+    "#1": {
+      "0000": "manifest.xml"
+    }
+  }
+}

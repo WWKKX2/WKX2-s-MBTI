@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" role="img" aria-label="Ne 外倾直觉 几何图形">
+  <g>
+    <defs><radialGradient id="core-fn-ne"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="120" cy="120" r="64" fill="url(#core-fn-ne)" stroke="none"/>
+    <circle cx="120.0" cy="120.0" r="104.0" stroke="currentColor" stroke-width="1.0" opacity="0.16"/>
+    <circle cx="120.0" cy="120.0" r="6.0" fill="currentColor" stroke="none" opacity="1.0"/>
+    <path d="M120.0 96.0L120.0 48.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+    <circle cx="120.0" cy="48.0" r="5.0" fill="currentColor" stroke="none" opacity="0.9"/>
+    <path d="M120.0 48.0L108.5 29.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+    <circle cx="108.5" cy="29.2" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/>
+    <path d="M120.0 48.0L131.5 29.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+    <circle cx="131.5" cy="29.2" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/>
+    <path d="M140.8 108.0L182.4 84.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+    <circle cx="182.4" cy="84.0" r="5.0" fill="currentColor" stroke="none" opacity="0.9"/>
+    <path d="M182.4 84.0L192.8 64.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+    <circle cx="192.8" cy="64.7" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/>
+    <path d="M182.4 84.0L204.3 84.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+    <circle cx="204.3" cy="84.6" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/>
+    <path d="M140.8 132.0L182.4 156.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+    <circle cx="182.4" cy="156.0" r="5.0" fill="currentColor" stroke="none" opacity="0.9"/>
+    <path d="M182.4 156.0L204.3 155.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+    <circle cx="204.3" cy="155.4" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/>
+    <path d="M182.4 156.0L192.8 175.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+    <circle cx="192.8" cy="175.3" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/>
+    <path d="M120.0 144.0L120.0 192.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+    <circle cx="120.0" cy="192.0" r="5.0" fill="currentColor" stroke="none" opacity="0.9"/>
+    <path d="M120.0 192.0L131.5 210.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+    <circle cx="131.5" cy="210.8" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/>
+    <path d="M120.0 192.0L108.5 210.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+    <circle cx="108.5" cy="210.8" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/>
+    <path d="M99.2 132.0L57.6 156.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+    <circle cx="57.6" cy="156.0" r="5.0" fill="currentColor" stroke="none" opacity="0.9"/>
+    <path d="M57.6 156.0L47.2 175.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+    <circle cx="47.2" cy="175.3" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/>
+    <path d="M57.6 156.0L35.7 155.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+    <circle cx="35.7" cy="155.4" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/>
+    <path d="M99.2 108.0L57.6 84.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
+    <circle cx="57.6" cy="84.0" r="5.0" fill="currentColor" stroke="none" opacity="0.9"/>
+    <path d="M57.6 84.0L35.7 84.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+    <circle cx="35.7" cy="84.6" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/>
+    <path d="M57.6 84.0L47.2 64.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/>
+    <circle cx="47.2" cy="64.7" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/>
+  </g>
+</svg>

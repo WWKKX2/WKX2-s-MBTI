@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>荣格八维 · 认知功能图谱｜WKX2's MBTI</title>
+<meta name="description" content="荣格八维：Ni、Ne、Si、Se、Ti、Te、Fi、Fe 八种认知功能详解，以及十六型人格的功能栈与阴影功能。">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/fonts/fonts.css">
+<link rel="stylesheet" href="assets/css/tokens.css">
+<link rel="stylesheet" href="assets/css/typography.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+<a class="skip-link" href="#main">跳到主内容</a>
+<div class="page-bg" aria-hidden="true">
+  <div class="page-bg-parallax" data-bg-parallax>
+    <div class="page-bg-glow g1"></div>
+    <div class="page-bg-glow g2"></div>
+    <div class="page-bg-glow g3"></div>
+    <canvas class="page-bg-stars" data-stars></canvas>
+  </div>
+  <div class="page-bg-vignette"></div>
+</div>
+<div class="scroll-progress" data-progress aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="WKX2's MBTI 首页">
+  <img class="brand-mark" src="assets/svg/brand-mark.svg" alt="" width="26" height="26">
+  <span class="brand-word">WKX2's MBTI</span>
+  <span class="brand-chip">16</span>
+</a>
+    <nav class="nav" aria-label="主导航"><a href="types.html">十六型</a><a href="functions.html" aria-current="page">八维</a><a href="test.html">测试</a><a href="method.html">方法论</a></nav>
+    <div class="header-actions">
+      <a class="btn btn-primary btn-sm" href="test.html">开始测试</a>
+      <details class="menu">
+  <summary>菜单</summary>
+  <div class="menu-panel">
+    <a href="index.html">首页</a>
+    <a href="types.html">十六型</a>
+    <a href="functions.html" aria-current="page">八维</a>
+    <a href="test.html">测试</a>
+    <a href="method.html">方法论</a>
+    <a class="btn btn-primary btn-sm" href="test.html">开始测试</a>
+  </div>
+</details>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="container">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">首页</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">荣格八维</span></nav>
+  <div class="test-head">
+    <h1 class="ds-text-heading1">荣格八维</h1>
+    <p class="hero-sub">八种认知功能，十六型背后的另一条解释线：同一件事，我们怎样看见它，又怎样对它下判断。</p>
+    <div class="test-meta">
+      <span>8 项认知功能</span><span>4 感知 · 4 判断</span><span>2 种态度</span><span>16 型功能栈</span>
+    </div>
+    <p class="test-note">理论依据 C. G. Jung《心理类型》(1921) 与通行的八维认知功能模型；全部中文文案为本项目原创整理。页面中的「类型 → 功能栈」是按通行理论推导的对应关系，不是八维实测结果，详见<a href="method.html#functions">方法论</a>。</p>
+  </div>
+
+  <div class="fn-model-grid"><div class="card fn-model-card enter" data-tilt>
+      <h3>感知功能<span class="en">Perceiving</span></h3>
+      <p>负责接收与理解信息：我们如何看见世界——是抓住具体的现实，还是捕捉事物背后的可能与联系。</p>
+      <div class="chips"><a class="chip" href="#fn-ni" style="--fn-color: var(--ds-fn-ni)"><b>Ni</b>内倾直觉</a><a class="chip" href="#fn-ne" style="--fn-color: var(--ds-fn-ne)"><b>Ne</b>外倾直觉</a><a class="chip" href="#fn-si" style="--fn-color: var(--ds-fn-si)"><b>Si</b>内倾感觉</a><a class="chip" href="#fn-se" style="--fn-color: var(--ds-fn-se)"><b>Se</b>外倾感觉</a></div>
+    </div><div class="card fn-model-card enter" data-tilt>
+      <h3>判断功能<span class="en">Judging</span></h3>
+      <p>负责权衡与做决定：我们依据什么下判断——是客观的逻辑与效率，还是价值、感受与人际的和谐。</p>
+      <div class="chips"><a class="chip" href="#fn-ti" style="--fn-color: var(--ds-fn-ti)"><b>Ti</b>内倾思考</a><a class="chip" href="#fn-te" style="--fn-color: var(--ds-fn-te)"><b>Te</b>外倾思考</a><a class="chip" href="#fn-fi" style="--fn-color: var(--ds-fn-fi)"><b>Fi</b>内倾情感</a><a class="chip" href="#fn-fe" style="--fn-color: var(--ds-fn-fe)"><b>Fe</b>外倾情感</a></div>
+    </div></div>
+  <div class="fn-attitude-row"><div class="fn-attitude"><b>内倾</b><span>Introverted</span><p>能量与判断的立足点在内部：先与自己的经验、逻辑或价值对照，再决定如何回应外部。</p></div><div class="fn-attitude"><b>外倾</b><span>Extraverted</span><p>能量与判断的立足点在外部：直接面向环境、人群与客观对象，在互动中形成结论。</p></div></div>
+
+  <section class="section-tight" style="padding-top:0">
+    <div class="section-head">
+      <h2>八项功能</h2>
+      <span class="more">点击卡片跳到详解 ↓</span>
+    </div>
+    <div class="fn-grid" data-stagger><a class="fn-card enter" data-tilt href="#fn-ni" style="--fn-color: var(--ds-fn-ni)">
+      <span class="fn-glyph"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none"><g><defs><radialGradient id="core-fn-ni"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><circle cx="120" cy="120" r="64" fill="url(#core-fn-ni)" stroke="none"/><circle cx="120.0" cy="120.0" r="104.0" stroke="currentColor" stroke-width="1.0" opacity="0.16"/><path d="M43.9 84.5A84.0 84.0 0 0 1 196.1 84.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/><path d="M196.1 155.5A84.0 84.0 0 0 1 43.9 155.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/><path d="M120.0 54.0L120.0 96.0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/><path d="M120.0 144.0L120.0 186.0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/><circle cx="120.0" cy="120.0" r="34.0" stroke="currentColor" stroke-width="2.2" opacity="0.95"/><circle cx="120.0" cy="120.0" r="5.0" fill="currentColor" stroke="none" opacity="1.0"/></g></svg></span>
+      <span class="fn-code">Ni</span>
+      <span class="fn-zh">内倾直觉</span>
+      <span class="fn-en">Introverted Intuition</span>
+      <span class="fn-tag">把散落的印象收拢成一条主线，看见事情将要走向哪里。</span>
+      <span class="fn-kw">洞察 · 趋势 · 本质 · 远景</span>
+    </a><a class="fn-card enter" data-tilt href="#fn-ne" style="--fn-color: var(--ds-fn-ne)">
+      <span class="fn-glyph"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none"><g><defs><radialGradient id="core-fn-ne"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><circle cx="120" cy="120" r="64" fill="url(#core-fn-ne)" stroke="none"/><circle cx="120.0" cy="120.0" r="104.0" stroke="currentColor" stroke-width="1.0" opacity="0.16"/><circle cx="120.0" cy="120.0" r="6.0" fill="currentColor" stroke="none" opacity="1.0"/><path d="M120.0 96.0L120.0 48.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/><circle cx="120.0" cy="48.0" r="5.0" fill="currentColor" stroke="none" opacity="0.9"/><path d="M120.0 48.0L108.5 29.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="108.5" cy="29.2" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/><path d="M120.0 48.0L131.5 29.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="131.5" cy="29.2" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/><path d="M140.8 108.0L182.4 84.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/><circle cx="182.4" cy="84.0" r="5.0" fill="currentColor" stroke="none" opacity="0.9"/><path d="M182.4 84.0L192.8 64.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="192.8" cy="64.7" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/><path d="M182.4 84.0L204.3 84.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="204.3" cy="84.6" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/><path d="M140.8 132.0L182.4 156.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/><circle cx="182.4" cy="156.0" r="5.0" fill="currentColor" stroke="none" opacity="0.9"/><path d="M182.4 156.0L204.3 155.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="204.3" cy="155.4" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/><path d="M182.4 156.0L192.8 175.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="192.8" cy="175.3" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/><path d="M120.0 144.0L120.0 192.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/><circle cx="120.0" cy="192.0" r="5.0" fill="currentColor" stroke="none" opacity="0.9"/><path d="M120.0 192.0L131.5 210.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="131.5" cy="210.8" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/><path d="M120.0 192.0L108.5 210.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="108.5" cy="210.8" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/><path d="M99.2 132.0L57.6 156.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/><circle cx="57.6" cy="156.0" r="5.0" fill="currentColor" stroke="none" opacity="0.9"/><path d="M57.6 156.0L47.2 175.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="47.2" cy="175.3" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/><path d="M57.6 156.0L35.7 155.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="35.7" cy="155.4" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/><path d="M99.2 108.0L57.6 84.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/><circle cx="57.6" cy="84.0" r="5.0" fill="currentColor" stroke="none" opacity="0.9"/><path d="M57.6 84.0L35.7 84.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="35.7" cy="84.6" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/><path d="M57.6 84.0L47.2 64.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="47.2" cy="64.7" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/></g></svg></span>
+      <span class="fn-code">Ne</span>
+      <span class="fn-zh">外倾直觉</span>
+      <span class="fn-en">Extraverted Intuition</span>
+      <span class="fn-tag">从一个点向外弹开无数可能，把看似无关的事物连成新想法。</span>
+      <span class="fn-kw">联想 · 创意 · 可能性 · 发散</span>
+    </a><a class="fn-card enter" data-tilt href="#fn-si" style="--fn-color: var(--ds-fn-si)">
+      <span class="fn-glyph"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none"><g><defs><radialGradient id="core-fn-si"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><circle cx="120" cy="120" r="64" fill="url(#core-fn-si)" stroke="none"/><circle cx="120.0" cy="120.0" r="104.0" stroke="currentColor" stroke-width="1.0" opacity="0.16"/><path d="M66.0 74.0L174.0 74.0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.4"/><path d="M174.0 74.0L174.0 166.0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.4"/><path d="M174.0 166.0L66.0 166.0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.4"/><path d="M66.0 166.0L66.0 74.0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.4"/><path d="M84.0 94.0L150.0 94.0" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" opacity="0.85"/><path d="M84.0 114.0L162.0 114.0" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" opacity="0.85"/><path d="M84.0 134.0L154.0 134.0" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" opacity="0.85"/><path d="M84.0 154.0L142.0 154.0" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" opacity="0.85"/><circle cx="84.0" cy="94.0" r="3.5" fill="currentColor" stroke="none" opacity="0.9"/></g></svg></span>
+      <span class="fn-code">Si</span>
+      <span class="fn-zh">内倾感觉</span>
+      <span class="fn-en">Introverted Sensing</span>
+      <span class="fn-tag">用过去的真实印象作标尺，稳稳地认出现状里的相同与不同。</span>
+      <span class="fn-kw">经验 · 细节 · 稳定 · 记忆</span>
+    </a><a class="fn-card enter" data-tilt href="#fn-se" style="--fn-color: var(--ds-fn-se)">
+      <span class="fn-glyph"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none"><g><defs><radialGradient id="core-fn-se"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><circle cx="120" cy="120" r="64" fill="url(#core-fn-se)" stroke="none"/><circle cx="120.0" cy="120.0" r="104.0" stroke="currentColor" stroke-width="1.0" opacity="0.16"/><path d="M120.0 78.0L162.0 120.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/><path d="M162.0 120.0L120.0 162.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/><path d="M120.0 162.0L78.0 120.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/><path d="M78.0 120.0L120.0 78.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/><circle cx="120.0" cy="120.0" r="6.0" fill="currentColor" stroke="none" opacity="1.0"/><path d="M174.0 120.0L210.0 120.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/><path d="M155.4 155.4L172.3 172.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.38"/><path d="M120.0 174.0L120.0 210.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/><path d="M84.6 155.4L67.7 172.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.38"/><path d="M66.0 120.0L30.0 120.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/><path d="M84.6 84.6L67.7 67.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.38"/><path d="M120.0 66.0L120.0 30.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/><path d="M155.4 84.6L172.3 67.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.38"/></g></svg></span>
+      <span class="fn-code">Se</span>
+      <span class="fn-zh">外倾感觉</span>
+      <span class="fn-en">Extraverted Sensing</span>
+      <span class="fn-tag">全然地活在此刻，用眼睛、耳朵与行动接住眼前真实发生的一切。</span>
+      <span class="fn-kw">现场 · 行动 · 感官 · 即兴</span>
+    </a><a class="fn-card enter" data-tilt href="#fn-ti" style="--fn-color: var(--ds-fn-ti)">
+      <span class="fn-glyph"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none"><g><defs><radialGradient id="core-fn-ti"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><circle cx="120" cy="120" r="64" fill="url(#core-fn-ti)" stroke="none"/><circle cx="120.0" cy="120.0" r="104.0" stroke="currentColor" stroke-width="1.0" opacity="0.16"/><path d="M42.0 42.0L198.0 42.0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.42"/><path d="M198.0 42.0L198.0 198.0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.42"/><path d="M198.0 198.0L42.0 198.0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.42"/><path d="M42.0 198.0L42.0 42.0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.42"/><path d="M74.0 74.0L166.0 74.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/><path d="M166.0 74.0L166.0 166.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/><path d="M166.0 166.0L74.0 166.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/><path d="M74.0 166.0L74.0 74.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/><path d="M74.0 74.0L42.0 42.0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.32"/><path d="M74.0 166.0L42.0 198.0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.32"/><path d="M166.0 74.0L198.0 42.0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.32"/><path d="M166.0 166.0L198.0 198.0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.32"/><circle cx="120.0" cy="120.0" r="4.5" fill="currentColor" stroke="none" opacity="1.0"/></g></svg></span>
+      <span class="fn-code">Ti</span>
+      <span class="fn-zh">内倾思考</span>
+      <span class="fn-en">Introverted Thinking</span>
+      <span class="fn-tag">在内心搭一套严密的逻辑模型，弄清楚一件事究竟为什么成立。</span>
+      <span class="fn-kw">原理 · 自洽 · 拆解 · 独立判断</span>
+    </a><a class="fn-card enter" data-tilt href="#fn-te" style="--fn-color: var(--ds-fn-te)">
+      <span class="fn-glyph"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none"><g><defs><radialGradient id="core-fn-te"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><circle cx="120" cy="120" r="64" fill="url(#core-fn-te)" stroke="none"/><circle cx="120.0" cy="120.0" r="104.0" stroke="currentColor" stroke-width="1.0" opacity="0.16"/><path d="M70.0 82.0L70.0 158.0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/><path d="M70.0 92.0L150.0 92.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.88"/><path d="M140.0 85.0L150.0 92.0" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" opacity="0.88"/><path d="M140.0 99.0L150.0 92.0" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" opacity="0.88"/><path d="M70.0 120.0L172.0 120.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.88"/><path d="M162.0 113.0L172.0 120.0" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" opacity="0.88"/><path d="M162.0 127.0L172.0 120.0" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" opacity="0.88"/><path d="M70.0 148.0L136.0 148.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.88"/><path d="M126.0 141.0L136.0 148.0" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" opacity="0.88"/><path d="M126.0 155.0L136.0 148.0" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" opacity="0.88"/><circle cx="70.0" cy="120.0" r="4.5" fill="currentColor" stroke="none" opacity="0.95"/></g></svg></span>
+      <span class="fn-code">Te</span>
+      <span class="fn-zh">外倾思考</span>
+      <span class="fn-en">Extraverted Thinking</span>
+      <span class="fn-tag">把外部世界整理得井井有条，用清晰的目标、标准与流程推动事情发生。</span>
+      <span class="fn-kw">目标 · 效率 · 组织 · 执行</span>
+    </a><a class="fn-card enter" data-tilt href="#fn-fi" style="--fn-color: var(--ds-fn-fi)">
+      <span class="fn-glyph"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none"><g><defs><radialGradient id="core-fn-fi"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><circle cx="120" cy="120" r="64" fill="url(#core-fn-fi)" stroke="none"/><circle cx="120.0" cy="120.0" r="104.0" stroke="currentColor" stroke-width="1.0" opacity="0.16"/><circle cx="120.0" cy="120.0" r="46.0" stroke="currentColor" stroke-width="2.2" opacity="0.95"/><circle cx="120.0" cy="120.0" r="20.0" stroke="currentColor" stroke-width="1.6" opacity="0.6"/><circle cx="120.0" cy="120.0" r="4.5" fill="currentColor" stroke="none" opacity="1.0"/><circle cx="168.1" cy="168.1" r="4.0" fill="currentColor" stroke="none" opacity="0.55"/><circle cx="71.9" cy="168.1" r="4.0" fill="currentColor" stroke="none" opacity="0.55"/><circle cx="71.9" cy="71.9" r="4.0" fill="currentColor" stroke="none" opacity="0.55"/><circle cx="168.1" cy="71.9" r="4.0" fill="currentColor" stroke="none" opacity="0.55"/></g></svg></span>
+      <span class="fn-code">Fi</span>
+      <span class="fn-zh">内倾情感</span>
+      <span class="fn-en">Introverted Feeling</span>
+      <span class="fn-tag">向内确认什么对自己真正重要，并忠于这份独特的价值判断。</span>
+      <span class="fn-kw">价值 · 真诚 · 共情 · 意义</span>
+    </a><a class="fn-card enter" data-tilt href="#fn-fe" style="--fn-color: var(--ds-fn-fe)">
+      <span class="fn-glyph"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none"><g><defs><radialGradient id="core-fn-fe"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><circle cx="120" cy="120" r="64" fill="url(#core-fn-fe)" stroke="none"/><circle cx="120.0" cy="120.0" r="104.0" stroke="currentColor" stroke-width="1.0" opacity="0.16"/><circle cx="120.0" cy="90.0" r="34.0" stroke="currentColor" stroke-width="1.9" opacity="0.82"/><circle cx="92.0" cy="144.0" r="34.0" stroke="currentColor" stroke-width="1.9" opacity="0.82"/><circle cx="148.0" cy="144.0" r="34.0" stroke="currentColor" stroke-width="1.9" opacity="0.82"/><circle cx="120.0" cy="126.0" r="5.0" fill="currentColor" stroke="none" opacity="1.0"/></g></svg></span>
+      <span class="fn-code">Fe</span>
+      <span class="fn-zh">外倾情感</span>
+      <span class="fn-en">Extraverted Feeling</span>
+      <span class="fn-tag">敏锐地感知人与人之间的温度，并主动去营造和谐与联结。</span>
+      <span class="fn-kw">共情 · 和谐 · 关系 · 氛围</span>
+    </a></div>
+  </section>
+
+  <section class="section-tight" style="padding-top:0">
+    <div class="section-head"><h2>四对姊妹功能</h2></div>
+    <div class="axis-table" data-stagger><div class="axis-row">
+      <div class="axis-name"><span class="zh">直觉</span><span class="en">Intuition</span></div>
+      <div class="axis-poles"><span class="pole">Ni · 内倾直觉</span><span class="arrow" aria-hidden="true"></span><span class="pole">Ne · 外倾直觉</span></div>
+      <p class="axis-desc">同样关注「可能性」，Ni 向内收拢成一条主线与远景，Ne 向外发散成一串分岔与联想。</p>
+    </div><div class="axis-row">
+      <div class="axis-name"><span class="zh">感觉</span><span class="en">Sensing</span></div>
+      <div class="axis-poles"><span class="pole">Se · 外倾感觉</span><span class="arrow" aria-hidden="true"></span><span class="pole">Si · 内倾感觉</span></div>
+      <p class="axis-desc">同样关注「事实」，Se 抓住当下现场的真实感官，Si 调取过往经验的真实细节。</p>
+    </div><div class="axis-row">
+      <div class="axis-name"><span class="zh">思考</span><span class="en">Thinking</span></div>
+      <div class="axis-poles"><span class="pole">Te · 外倾思考</span><span class="arrow" aria-hidden="true"></span><span class="pole">Ti · 内倾思考</span></div>
+      <p class="axis-desc">同样讲求「逻辑」，Te 用外部标准与结果衡量效率，Ti 用内部框架追问是否自洽。</p>
+    </div><div class="axis-row">
+      <div class="axis-name"><span class="zh">情感</span><span class="en">Feeling</span></div>
+      <div class="axis-poles"><span class="pole">Fi · 内倾情感</span><span class="arrow" aria-hidden="true"></span><span class="pole">Fe · 外倾情感</span></div>
+      <p class="axis-desc">同样重视「价值」，Fi 向内确认个人标准与真诚，Fe 向外感知群体氛围与共同需要。</p>
+    </div></div>
+  </section>
+
+  <nav class="toc-chips" aria-label="功能跳转" data-toc-chips><ul><li><a href="#fn-ni">Ni</a></li><li><a href="#fn-ne">Ne</a></li><li><a href="#fn-si">Si</a></li><li><a href="#fn-se">Se</a></li><li><a href="#fn-ti">Ti</a></li><li><a href="#fn-te">Te</a></li><li><a href="#fn-fi">Fi</a></li><li><a href="#fn-fe">Fe</a></li><li><a href="#stack-matrix">功能栈总表</a></li></ul></nav>
+  <div class="doc-layout">
+    <nav class="toc" aria-label="本页目录" data-toc><div class="toc-inner"><div class="toc-title">本页目录</div><ol><li><a href="#fn-ni"><span class="num">01</span>Ni 内直</a></li><li><a href="#fn-ne"><span class="num">02</span>Ne 外直</a></li><li><a href="#fn-si"><span class="num">03</span>Si 内感</a></li><li><a href="#fn-se"><span class="num">04</span>Se 外感</a></li><li><a href="#fn-ti"><span class="num">05</span>Ti 内思</a></li><li><a href="#fn-te"><span class="num">06</span>Te 外思</a></li><li><a href="#fn-fi"><span class="num">07</span>Fi 内情</a></li><li><a href="#fn-fe"><span class="num">08</span>Fe 外情</a></li><li><a href="#stack-matrix"><span class="num">附</span>16 型功能栈</a></li></ol></div></nav>
+    <div class="doc-main">
+      <section class="sec fn-sec" id="fn-ni" style="--fn-color: var(--ds-fn-ni)">
+  <div class="fn-head">
+    <span class="fn-glyph"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none"><g><defs><radialGradient id="core-fn-ni"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><circle cx="120" cy="120" r="64" fill="url(#core-fn-ni)" stroke="none"/><circle cx="120.0" cy="120.0" r="104.0" stroke="currentColor" stroke-width="1.0" opacity="0.16"/><path d="M43.9 84.5A84.0 84.0 0 0 1 196.1 84.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/><path d="M196.1 155.5A84.0 84.0 0 0 1 43.9 155.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/><path d="M120.0 54.0L120.0 96.0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/><path d="M120.0 144.0L120.0 186.0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/><circle cx="120.0" cy="120.0" r="34.0" stroke="currentColor" stroke-width="2.2" opacity="0.95"/><circle cx="120.0" cy="120.0" r="5.0" fill="currentColor" stroke="none" opacity="1.0"/></g></svg></span>
+    <div class="fn-head-main">
+      <div class="fn-head-top">
+        <span class="fn-badge">感知功能 · 内倾</span>
+        <span class="fn-abbr">内直 · Introverted Intuition</span>
+      </div>
+      <h2 class="fn-title"><span class="fn-code-big">Ni</span><span class="zh">内倾直觉</span><span class="en">Introverted Intuition</span></h2>
+      <p class="fn-tagline">把散落的印象收拢成一条主线，看见事情将要走向哪里。</p>
+      <div class="fn-kws"><span class="chip">洞察</span><span class="chip">趋势</span><span class="chip">本质</span><span class="chip">远景</span></div>
+    </div>
+  </div>
+  <div class="fn-body">
+    <div class="fn-part"><h3>如何运作</h3><div class="prose"><p>直觉负责看见「可能」，内倾则意味着这份注意力朝向内部。Ni 不急着收集更多新信息，而是把已有的见闻、经验与零碎感受放进心里沉淀、反复咀嚼，直到它们自行拼合成一个完整的图景。这个过程往往说不清步骤，事后回望却像一条早就指向答案的暗线。</p>
+      <p>日常里，它可能表现为：读一本书时先抓住作者的底层假设，做计划时本能地推演三步之后的局面，或者在别人还在描述问题时，已经隐约知道症结在哪。</p>
+      <p>它关心的不是「事情现在是什么样」，而是「这一切意味着什么、接下来会怎样」。面对同样的线索，别人可能看到十个孤立的事件，Ni 更容易把它们读成一个模式：哪一环是关键，哪一步是转折，哪条路径最可能抵达终局。因此它常表现为一种先于证据的预感，或对未来的清晰想象。</p>
+      <aside class="pullquote">它看见的是轮廓而不是细节，是走向而不是此刻。</aside></div></div><div class="fn-part"><h3>擅长什么</h3><div class="prose"><ul><li>在信息不全时抓住核心矛盾，为复杂局面找到一句话的主线。</li><li>对长期趋势和潜在风险敏感，能在事情发生之前做准备。</li><li>善于提出愿景与方向，把零散的努力串成一个整体。</li><li>对符号、隐喻与深层含义有天然的兴趣和解读力。</li></ul>
+      <p>在需要「看清大局」的场合——制定长期计划、判断一个选择的连锁后果、理解一个难以名状的处境——Ni 往往是最先亮起来的那盏灯。</p></div></div><div class="fn-part"><h3>常见盲点</h3><div class="prose"><ul><li>容易对内在图景过度确信，把「我感觉会这样」当成「事实必然如此」。</li><li>忽略眼前的细节与现实反馈，等到落地时才发现地基没打好。</li><li>洞见难以言传，别人跟不上时容易选择沉默，显得高冷或神秘。</li><li>对当下的体验不够在场，总活在对「之后」的推演里。</li></ul></div></div><div class="fn-part"><h3>发展建议</h3><div class="prose"><ul><li>把预感翻译成可检验的假设，主动寻找反例和现实数据来校准。</li><li>在推演未来之前，先确认脚下的细节与当前的事实。</li><li>用故事、类比或时间线把内在图景讲出来，让他人有机会参与校正。</li><li>定期回到当下，给身体和感官留一点位置。</li></ul>
+      <p>成熟的 Ni 不是更笃定，而是既敢看见，也愿意被现实修正。</p></div></div>
+  </div>
+  <div class="fn-types"><span>阳面栈中带有 Ni 的类型：</span><a class="chip" href="type/intj.html"><b>INTJ</b>主导</a><a class="chip" href="type/entj.html"><b>ENTJ</b>辅助</a><a class="chip" href="type/infj.html"><b>INFJ</b>主导</a><a class="chip" href="type/enfj.html"><b>ENFJ</b>辅助</a><a class="chip" href="type/istp.html"><b>ISTP</b>第三</a><a class="chip" href="type/isfp.html"><b>ISFP</b>第三</a><a class="chip" href="type/estp.html"><b>ESTP</b>劣势</a><a class="chip" href="type/esfp.html"><b>ESFP</b>劣势</a></div>
+  <a class="sec-top" href="#main">↑ 回到目录</a>
+</section><section class="sec fn-sec" id="fn-ne" style="--fn-color: var(--ds-fn-ne)">
+  <div class="fn-head">
+    <span class="fn-glyph"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none"><g><defs><radialGradient id="core-fn-ne"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><circle cx="120" cy="120" r="64" fill="url(#core-fn-ne)" stroke="none"/><circle cx="120.0" cy="120.0" r="104.0" stroke="currentColor" stroke-width="1.0" opacity="0.16"/><circle cx="120.0" cy="120.0" r="6.0" fill="currentColor" stroke="none" opacity="1.0"/><path d="M120.0 96.0L120.0 48.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/><circle cx="120.0" cy="48.0" r="5.0" fill="currentColor" stroke="none" opacity="0.9"/><path d="M120.0 48.0L108.5 29.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="108.5" cy="29.2" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/><path d="M120.0 48.0L131.5 29.2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="131.5" cy="29.2" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/><path d="M140.8 108.0L182.4 84.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/><circle cx="182.4" cy="84.0" r="5.0" fill="currentColor" stroke="none" opacity="0.9"/><path d="M182.4 84.0L192.8 64.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="192.8" cy="64.7" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/><path d="M182.4 84.0L204.3 84.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="204.3" cy="84.6" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/><path d="M140.8 132.0L182.4 156.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/><circle cx="182.4" cy="156.0" r="5.0" fill="currentColor" stroke="none" opacity="0.9"/><path d="M182.4 156.0L204.3 155.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="204.3" cy="155.4" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/><path d="M182.4 156.0L192.8 175.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="192.8" cy="175.3" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/><path d="M120.0 144.0L120.0 192.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/><circle cx="120.0" cy="192.0" r="5.0" fill="currentColor" stroke="none" opacity="0.9"/><path d="M120.0 192.0L131.5 210.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="131.5" cy="210.8" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/><path d="M120.0 192.0L108.5 210.8" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="108.5" cy="210.8" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/><path d="M99.2 132.0L57.6 156.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/><circle cx="57.6" cy="156.0" r="5.0" fill="currentColor" stroke="none" opacity="0.9"/><path d="M57.6 156.0L47.2 175.3" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="47.2" cy="175.3" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/><path d="M57.6 156.0L35.7 155.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="35.7" cy="155.4" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/><path d="M99.2 108.0L57.6 84.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/><circle cx="57.6" cy="84.0" r="5.0" fill="currentColor" stroke="none" opacity="0.9"/><path d="M57.6 84.0L35.7 84.6" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="35.7" cy="84.6" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/><path d="M57.6 84.0L47.2 64.7" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" opacity="0.45"/><circle cx="47.2" cy="64.7" r="3.0" fill="currentColor" stroke="none" opacity="0.55"/></g></svg></span>
+    <div class="fn-head-main">
+      <div class="fn-head-top">
+        <span class="fn-badge">感知功能 · 外倾</span>
+        <span class="fn-abbr">外直 · Extraverted Intuition</span>
+      </div>
+      <h2 class="fn-title"><span class="fn-code-big">Ne</span><span class="zh">外倾直觉</span><span class="en">Extraverted Intuition</span></h2>
+      <p class="fn-tagline">从一个点向外弹开无数可能，把看似无关的事物连成新想法。</p>
+      <div class="fn-kws"><span class="chip">联想</span><span class="chip">创意</span><span class="chip">可能性</span><span class="chip">发散</span></div>
+    </div>
+  </div>
+  <div class="fn-body">
+    <div class="fn-part"><h3>如何运作</h3><div class="prose"><p>外倾直觉把注意力投向外部世界里的可能性。一个词、一个画面、一个偶然的念头，都可能触发一串跳跃的联想：还能怎样？有没有别的解释？这两件事是不是其实相通？Ne 享受的是连接与发散本身，而不是立刻收束成一个答案。</p>
+      <p>日常里，它可能表现为：聊天时不断冒出「换个角度呢」，开会时把两个风马牛不相及的项目联想到一起，或者刚对一样新事物着迷，很快又对下一样产生兴趣。</p>
+      <p>它天然抗拒单一答案和封闭结论。面对一个处境，Ne 首先看到的是选项的数量与分岔：换一种做法怎样？反过来想呢？如果资源不受限又会怎样？这种思维方式让它在变化与不确定中反而兴奋，因为每一个未知都意味着新的入口。</p>
+      <aside class="pullquote">它不急着回答「是哪一个」，它先问「还有没有别的」。</aside></div></div><div class="fn-part"><h3>擅长什么</h3><div class="prose"><ul><li>头脑风暴：能在很短时间里抛出一串彼此不同、却又暗含联系的想法。</li><li>跨领域迁移：把甲领域的做法带到乙领域，常常带来意想不到的突破。</li><li>发现机会：在别人只看到麻烦的地方看到可能性。</li><li>沟通与感染：用新奇的角度和类比把气氛点亮，帮团队跳出惯性。</li></ul>
+      <p>在需要打开局面、寻找新路的时刻，Ne 的价值不在给出标准答案，而在于让更多答案被看见。</p></div></div><div class="fn-part"><h3>常见盲点</h3><div class="prose"><ul><li>想法多而落地少，享受开启却厌倦收尾。</li><li>注意力容易被更新鲜的刺激带走，事情做到一半就跳去下一个。</li><li>在选项之间迟迟不决，觉得每一个都有道理。</li><li>对重复、流程和细节缺乏耐心，可能低估执行的难度。</li></ul></div></div><div class="fn-part"><h3>发展建议</h3><div class="prose"><ul><li>给发散设一个截止点：先广开思路，再强制收拢到少数几个可执行的方案。</li><li>把「有趣」翻译成「如何验证、谁来做、什么时候做完」。</li><li>找一位擅长收尾的伙伴互补，或者给自己建一份执行清单。</li><li>接受常规里也有价值，把重复当作打磨而不是消耗。</li></ul>
+      <p>成熟的 Ne 不是牺牲想象力，而是学会为想象力负责。</p></div></div>
+  </div>
+  <div class="fn-types"><span>阳面栈中带有 Ne 的类型：</span><a class="chip" href="type/intp.html"><b>INTP</b>辅助</a><a class="chip" href="type/entp.html"><b>ENTP</b>主导</a><a class="chip" href="type/infp.html"><b>INFP</b>辅助</a><a class="chip" href="type/enfp.html"><b>ENFP</b>主导</a><a class="chip" href="type/istj.html"><b>ISTJ</b>劣势</a><a class="chip" href="type/isfj.html"><b>ISFJ</b>劣势</a><a class="chip" href="type/estj.html"><b>ESTJ</b>第三</a><a class="chip" href="type/esfj.html"><b>ESFJ</b>第三</a></div>
+  <a class="sec-top" href="#main">↑ 回到目录</a>
+</section><section class="sec fn-sec" id="fn-si" style="--fn-color: var(--ds-fn-si)">
+  <div class="fn-head">
+    <span class="fn-glyph"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none"><g><defs><radialGradient id="core-fn-si"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><circle cx="120" cy="120" r="64" fill="url(#core-fn-si)" stroke="none"/><circle cx="120.0" cy="120.0" r="104.0" stroke="currentColor" stroke-width="1.0" opacity="0.16"/><path d="M66.0 74.0L174.0 74.0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.4"/><path d="M174.0 74.0L174.0 166.0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.4"/><path d="M174.0 166.0L66.0 166.0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.4"/><path d="M66.0 166.0L66.0 74.0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.4"/><path d="M84.0 94.0L150.0 94.0" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" opacity="0.85"/><path d="M84.0 114.0L162.0 114.0" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" opacity="0.85"/><path d="M84.0 134.0L154.0 134.0" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" opacity="0.85"/><path d="M84.0 154.0L142.0 154.0" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" opacity="0.85"/><circle cx="84.0" cy="94.0" r="3.5" fill="currentColor" stroke="none" opacity="0.9"/></g></svg></span>
+    <div class="fn-head-main">
+      <div class="fn-head-top">
+        <span class="fn-badge">感知功能 · 内倾</span>
+        <span class="fn-abbr">内感 · Introverted Sensing</span>
+      </div>
+      <h2 class="fn-title"><span class="fn-code-big">Si</span><span class="zh">内倾感觉</span><span class="en">Introverted Sensing</span></h2>
+      <p class="fn-tagline">用过去的真实印象作标尺，稳稳地认出现状里的相同与不同。</p>
+      <div class="fn-kws"><span class="chip">经验</span><span class="chip">细节</span><span class="chip">稳定</span><span class="chip">记忆</span></div>
+    </div>
+  </div>
+  <div class="fn-body">
+    <div class="fn-part"><h3>如何运作</h3><div class="prose"><p>感觉负责接收具体、实在的信息；内倾则让这份信息向内沉淀，与过往亲身经历留下的印象逐一比对。Si 记住的不是抽象概念，而是细节本身：上次的味道、某句话的语气、一条路走起来的脚感、某个流程曾经在哪里出过问题。它靠「这和之前一样吗」来理解世界。</p>
+      <p>日常里，它可能表现为：记得住某人上次说过的小事，熟悉一条路线的每个转弯，按固定顺序完成早晨的流程，或者在同样一道菜里立刻尝出少放的那味调料。</p>
+      <p>当眼前的信息进入，Si 会自动调出既往的档案：熟悉的模式意味着安全与可控，细微的偏差则会立刻引起警觉。这也是为什么 Si 对常规、节奏与仪式感有天然的需求——它们让世界保持可预期，让经验可以稳稳地累加。</p>
+      <aside class="pullquote">它不是保守，它只是记得：这件事以前是怎么发生的。</aside></div></div><div class="fn-part"><h3>擅长什么</h3><div class="prose"><ul><li>细节记忆与准确性：对具体数据、步骤、约定和过往情况有良好的保留能力。</li><li>稳定性与可靠性：一旦答应的事，会按着说好的方式持续做好。</li><li>察觉变化：熟悉的事物出现一点不同，往往第一时间被它注意到。</li><li>流程与照护：擅长把重复的事情做细、做久，照顾好日常运转。</li></ul>
+      <p>当一件事需要耐心、准确和长期一致，Si 是团队里最让人放心的那块基石。</p></div></div><div class="fn-part"><h3>常见盲点</h3><div class="prose"><ul><li>容易把「过去一直是这样」当成「现在也应该这样」，对新方法本能地抵触。</li><li>被过往印象绑架，用一次经验概括所有情况。</li><li>过度依赖可预期，面对突变时容易焦虑或僵住。</li><li>忽视大方向的变化，埋头把细节做到完美，却可能做偏了事情。</li></ul></div></div><div class="fn-part"><h3>发展建议</h3><div class="prose"><ul><li>把经验当参考而不是判决，定期问一句「这次和以前哪里不一样」。</li><li>给新事物设一个低成本的试用区，在不打乱整体的前提下尝试。</li><li>抬头看趋势与目标，确认自己守住的细节仍然服务于大方向。</li><li>把擅长的稳定能力整理成可以分享的方法，而不只是默默承担。</li></ul>
+      <p>成熟的 Si 不是拒绝变化，而是带着扎实的记忆去分辨哪些值得保留、哪些该更新。</p></div></div>
+  </div>
+  <div class="fn-types"><span>阳面栈中带有 Si 的类型：</span><a class="chip" href="type/intp.html"><b>INTP</b>第三</a><a class="chip" href="type/entp.html"><b>ENTP</b>劣势</a><a class="chip" href="type/infp.html"><b>INFP</b>第三</a><a class="chip" href="type/enfp.html"><b>ENFP</b>劣势</a><a class="chip" href="type/istj.html"><b>ISTJ</b>主导</a><a class="chip" href="type/isfj.html"><b>ISFJ</b>主导</a><a class="chip" href="type/estj.html"><b>ESTJ</b>辅助</a><a class="chip" href="type/esfj.html"><b>ESFJ</b>辅助</a></div>
+  <a class="sec-top" href="#main">↑ 回到目录</a>
+</section><section class="sec fn-sec" id="fn-se" style="--fn-color: var(--ds-fn-se)">
+  <div class="fn-head">
+    <span class="fn-glyph"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none"><g><defs><radialGradient id="core-fn-se"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><circle cx="120" cy="120" r="64" fill="url(#core-fn-se)" stroke="none"/><circle cx="120.0" cy="120.0" r="104.0" stroke="currentColor" stroke-width="1.0" opacity="0.16"/><path d="M120.0 78.0L162.0 120.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/><path d="M162.0 120.0L120.0 162.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/><path d="M120.0 162.0L78.0 120.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/><path d="M78.0 120.0L120.0 78.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/><circle cx="120.0" cy="120.0" r="6.0" fill="currentColor" stroke="none" opacity="1.0"/><path d="M174.0 120.0L210.0 120.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/><path d="M155.4 155.4L172.3 172.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.38"/><path d="M120.0 174.0L120.0 210.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/><path d="M84.6 155.4L67.7 172.3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.38"/><path d="M66.0 120.0L30.0 120.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/><path d="M84.6 84.6L67.7 67.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.38"/><path d="M120.0 66.0L120.0 30.0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.6"/><path d="M155.4 84.6L172.3 67.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.38"/></g></svg></span>
+    <div class="fn-head-main">
+      <div class="fn-head-top">
+        <span class="fn-badge">感知功能 · 外倾</span>
+        <span class="fn-abbr">外感 · Extraverted Sensing</span>
+      </div>
+      <h2 class="fn-title"><span class="fn-code-big">Se</span><span class="zh">外倾感觉</span><span class="en">Extraverted Sensing</span></h2>
+      <p class="fn-tagline">全然地活在此刻，用眼睛、耳朵与行动接住眼前真实发生的一切。</p>
+      <div class="fn-kws"><span class="chip">现场</span><span class="chip">行动</span><span class="chip">感官</span><span class="chip">即兴</span></div>
+    </div>
+  </div>
+  <div class="fn-body">
+    <div class="fn-part"><h3>如何运作</h3><div class="prose"><p>外倾感觉把全部注意力放在当下这个真实、具体、立即可感的世界：现场发生了什么，环境里有什么变化，手上的动作够不够准。它对抽象解释兴趣有限，更愿意直接体验、亲手试、立刻做。信息来得快，反应也快，身体往往先于头脑做出判断。</p>
+      <p>日常里，它可能表现为：进入一个新环境先留意光线、声音和摆设，运动中凭身体感觉迅速调整动作，面对突发状况第一反应是先动手处理而不是先讨论。</p>
+      <p>Se 对鲜活度高度敏感：新鲜的、强烈的、有质感的体验会让它瞬间投入。它擅长抓住一闪而过的机会窗口，在混乱现场保持行动力——别人还在讨论方案时，它已经开始做了，并在做的过程中根据实时反馈调整。</p>
+      <aside class="pullquote">它不预测风，它直接站到风里。</aside></div></div><div class="fn-part"><h3>擅长什么</h3><div class="prose"><ul><li>临场应变：突发状况中不慌乱，能迅速观察并采取当下最合适的动作。</li><li>动手与实践：学东西靠上手试，操作、体能、空间感与身体协调往往出色。</li><li>捕捉机会：对时机和现场气氛很敏感，敢于先迈出一步。</li><li>感官与审美：对颜色、质感、画面、身体感受有敏锐度，能把体验做到位。</li></ul>
+      <p>在需要立即行动、处理真实麻烦的场合，Se 是最能把「现在」变成结果的能力。</p></div></div><div class="fn-part"><h3>常见盲点</h3><div class="prose"><ul><li>冲动先行，事后才发现代价。</li><li>只看眼前，对长期后果与隐藏风险估计不足。</li><li>容易厌倦安静、重复和没有即时反馈的事。</li><li>压力大时可能借感官刺激逃避问题，比如暴食、熬夜、追逐更强的刺激。</li></ul></div></div><div class="fn-part"><h3>发展建议</h3><div class="prose"><ul><li>行动前给自己留三秒钟，问一句「然后呢、代价是什么」。</li><li>把节奏放慢一点，定期从现场抽身复盘。</li><li>为长期目标设置能立刻看到反馈的小动作，让 Se 也能享受积累。</li><li>保留对刺激的热爱，但选择更健康的出口，如运动、手工、户外。</li></ul>
+      <p>成熟的 Se 不是压抑行动，而是让行动既有速度，也有方向。</p></div></div>
+  </div>
+  <div class="fn-types"><span>阳面栈中带有 Se 的类型：</span><a class="chip" href="type/intj.html"><b>INTJ</b>劣势</a><a class="chip" href="type/entj.html"><b>ENTJ</b>第三</a><a class="chip" href="type/infj.html"><b>INFJ</b>劣势</a><a class="chip" href="type/enfj.html"><b>ENFJ</b>第三</a><a class="chip" href="type/istp.html"><b>ISTP</b>辅助</a><a class="chip" href="type/isfp.html"><b>ISFP</b>辅助</a><a class="chip" href="type/estp.html"><b>ESTP</b>主导</a><a class="chip" href="type/esfp.html"><b>ESFP</b>主导</a></div>
+  <a class="sec-top" href="#main">↑ 回到目录</a>
+</section><section class="sec fn-sec" id="fn-ti" style="--fn-color: var(--ds-fn-ti)">
+  <div class="fn-head">
+    <span class="fn-glyph"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none"><g><defs><radialGradient id="core-fn-ti"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><circle cx="120" cy="120" r="64" fill="url(#core-fn-ti)" stroke="none"/><circle cx="120.0" cy="120.0" r="104.0" stroke="currentColor" stroke-width="1.0" opacity="0.16"/><path d="M42.0 42.0L198.0 42.0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.42"/><path d="M198.0 42.0L198.0 198.0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.42"/><path d="M198.0 198.0L42.0 198.0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.42"/><path d="M42.0 198.0L42.0 42.0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.42"/><path d="M74.0 74.0L166.0 74.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/><path d="M166.0 74.0L166.0 166.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/><path d="M166.0 166.0L74.0 166.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/><path d="M74.0 166.0L74.0 74.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/><path d="M74.0 74.0L42.0 42.0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.32"/><path d="M74.0 166.0L42.0 198.0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.32"/><path d="M166.0 74.0L198.0 42.0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.32"/><path d="M166.0 166.0L198.0 198.0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.32"/><circle cx="120.0" cy="120.0" r="4.5" fill="currentColor" stroke="none" opacity="1.0"/></g></svg></span>
+    <div class="fn-head-main">
+      <div class="fn-head-top">
+        <span class="fn-badge">判断功能 · 内倾</span>
+        <span class="fn-abbr">内思 · Introverted Thinking</span>
+      </div>
+      <h2 class="fn-title"><span class="fn-code-big">Ti</span><span class="zh">内倾思考</span><span class="en">Introverted Thinking</span></h2>
+      <p class="fn-tagline">在内心搭一套严密的逻辑模型，弄清楚一件事究竟为什么成立。</p>
+      <div class="fn-kws"><span class="chip">原理</span><span class="chip">自洽</span><span class="chip">拆解</span><span class="chip">独立判断</span></div>
+    </div>
+  </div>
+  <div class="fn-body">
+    <div class="fn-part"><h3>如何运作</h3><div class="prose"><p>Ti 的思考向内部扎根：它追求的不是外部标准认可，而是「在我自己的逻辑里说得通吗」。遇到一件事，它习惯先拆开——概念怎么定义，前提是什么，推理哪一步有漏洞——再把零件重新装成一套自洽的框架。</p>
+      <p>日常里，它可能表现为：听到一个流行说法先在心里检查它是否成立，看到规则时追问问什么这么定，或者把一个别人觉得理所当然的概念重新定义一遍。</p>
+      <p>Ti 对精确有近乎强迫的执着：相近的概念要分清，模糊的说法要追问，矛盾之处不能放过。它不一定急着应用，也不在乎结论是否「有用」，更在意是否「正确」。因此常常显得冷静、独立，难以被权威或人流说服。</p>
+      <aside class="pullquote">它不是要赢过谁，它只是受不了那个地方说不通。</aside></div></div><div class="fn-part"><h3>擅长什么</h3><div class="prose"><ul><li>逻辑分析：能顺着链条逐层拆解问题，找出隐藏前提与关键漏洞。</li><li>概念清晰：善于给含糊的东西下定义、做区分，把复杂问题理出结构。</li><li>独立判断：不轻易被情绪、流行观点或权威带着走。</li><li>钻研能力：对感兴趣的问题能长时间沉浸，追根究底直到自己满意。</li></ul>
+      <p>当问题需要真正弄懂而不是糊弄过去，Ti 能把表面的说法一层层剥到原理本身。</p></div></div><div class="fn-part"><h3>常见盲点</h3><div class="prose"><ul><li>过度分析：一套模型可以无限打磨，却迟迟不肯做决定或交付。</li><li>难以表达：内部逻辑跑得很快，讲给别人听却显得跳跃或成串。</li><li>容易忽视人的感受与现实约束，只认「道理上应该」。</li><li>一旦认死理，会为了维持内部一致性而拒绝新证据。</li></ul></div></div><div class="fn-part"><h3>发展建议</h3><div class="prose"><ul><li>给分析设一个「够用就好」的停止条件，先拿出可用的版本再迭代。</li><li>练习把推理过程一步步讲清楚，接受他人的提问与反馈。</li><li>做决定时把人的因素与时间成本也算进模型。</li><li>主动寻找能证伪自己的现实数据，让逻辑与现实互相校正。</li></ul>
+      <p>成熟的 Ti 不是降低标准，而是明白最好的逻辑也要落在真实世界里才有意义。</p></div></div>
+  </div>
+  <div class="fn-types"><span>阳面栈中带有 Ti 的类型：</span><a class="chip" href="type/intp.html"><b>INTP</b>主导</a><a class="chip" href="type/entp.html"><b>ENTP</b>辅助</a><a class="chip" href="type/infj.html"><b>INFJ</b>第三</a><a class="chip" href="type/enfj.html"><b>ENFJ</b>劣势</a><a class="chip" href="type/isfj.html"><b>ISFJ</b>第三</a><a class="chip" href="type/esfj.html"><b>ESFJ</b>劣势</a><a class="chip" href="type/istp.html"><b>ISTP</b>主导</a><a class="chip" href="type/estp.html"><b>ESTP</b>辅助</a></div>
+  <a class="sec-top" href="#main">↑ 回到目录</a>
+</section><section class="sec fn-sec" id="fn-te" style="--fn-color: var(--ds-fn-te)">
+  <div class="fn-head">
+    <span class="fn-glyph"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none"><g><defs><radialGradient id="core-fn-te"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><circle cx="120" cy="120" r="64" fill="url(#core-fn-te)" stroke="none"/><circle cx="120.0" cy="120.0" r="104.0" stroke="currentColor" stroke-width="1.0" opacity="0.16"/><path d="M70.0 82.0L70.0 158.0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.5"/><path d="M70.0 92.0L150.0 92.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.88"/><path d="M140.0 85.0L150.0 92.0" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" opacity="0.88"/><path d="M140.0 99.0L150.0 92.0" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" opacity="0.88"/><path d="M70.0 120.0L172.0 120.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.88"/><path d="M162.0 113.0L172.0 120.0" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" opacity="0.88"/><path d="M162.0 127.0L172.0 120.0" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" opacity="0.88"/><path d="M70.0 148.0L136.0 148.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.88"/><path d="M126.0 141.0L136.0 148.0" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" opacity="0.88"/><path d="M126.0 155.0L136.0 148.0" stroke="currentColor" stroke-width="2.0" stroke-linecap="round" opacity="0.88"/><circle cx="70.0" cy="120.0" r="4.5" fill="currentColor" stroke="none" opacity="0.95"/></g></svg></span>
+    <div class="fn-head-main">
+      <div class="fn-head-top">
+        <span class="fn-badge">判断功能 · 外倾</span>
+        <span class="fn-abbr">外思 · Extraverted Thinking</span>
+      </div>
+      <h2 class="fn-title"><span class="fn-code-big">Te</span><span class="zh">外倾思考</span><span class="en">Extraverted Thinking</span></h2>
+      <p class="fn-tagline">把外部世界整理得井井有条，用清晰的目标、标准与流程推动事情发生。</p>
+      <div class="fn-kws"><span class="chip">目标</span><span class="chip">效率</span><span class="chip">组织</span><span class="chip">执行</span></div>
+    </div>
+  </div>
+  <div class="fn-body">
+    <div class="fn-part"><h3>如何运作</h3><div class="prose"><p>外倾思考把理性对准外部：如何让事情更高效地完成，如何把混乱变成可执行的安排。它关注结果、数据、效率与客观标准，遇到问题先问：目标是什么，谁负责，步骤怎么排，怎么衡量有没有做成。合适的工具、明确的规则和畅通的流程，会让它感到踏实。</p>
+      <p>日常里，它可能表现为：接到任务先列出步骤和截止时间，讨论偏题时把话题拉回目标，选方案时比较成本、收益与可执行性，并对拖延格外不耐烦。</p>
+      <p>与 Ti 向内求自洽不同，Te 的检验标准在外面——能不能跑通、有没有效果、投入产出是否合理。它不介意结论是否优雅，只在意是否管用。因此 Te 往往行动果断、表达直接，能把一群人的努力组织成看得见的产出。</p>
+      <aside class="pullquote">它不纠结「想得漂不漂亮」，它只问「做不做得成」。</aside></div></div><div class="fn-part"><h3>擅长什么</h3><div class="prose"><ul><li>组织与执行：把大目标拆成任务与时间表，调动资源推进落地。</li><li>标准与效率：建立可衡量的指标与流程，让协作有章可循。</li><li>果断决策：在信息有限时也敢拍板，并对结果负责。</li><li>外部借力：善于寻找工具、方法、专家与制度，把事情办成。</li></ul>
+      <p>当一件事需要有人拍板、排期、推进到底，Te 能把想法变成日程表上的进度。</p></div></div><div class="fn-part"><h3>常见盲点</h3><div class="prose"><ul><li>过分追求效率与结果，把过程中的感受、关系与公平当成「软东西」忽略。</li><li>容易显得强硬、控制，或者用指标压人。</li><li>急功近利，为了短期产出牺牲长期质量或信任。</li><li>对无法量化、无法立刻见效的事缺乏耐心。</li></ul></div></div><div class="fn-part"><h3>发展建议</h3><div class="prose"><ul><li>在定目标、定流程之前，先问一句「这对相关的人意味着什么」。</li><li>给计划留出弹性与调整空间，允许过程里有试错。</li><li>区分「效率高」与「方向对」，定期抬头校准目标本身。</li><li>学会欣赏那些暂时无法量化、却长期重要的投入。</li></ul>
+      <p>成熟的 Te 不是放松要求，而是把「事情做成」和「人也被照顾好」放进同一张清单。</p></div></div>
+  </div>
+  <div class="fn-types"><span>阳面栈中带有 Te 的类型：</span><a class="chip" href="type/intj.html"><b>INTJ</b>辅助</a><a class="chip" href="type/entj.html"><b>ENTJ</b>主导</a><a class="chip" href="type/infp.html"><b>INFP</b>劣势</a><a class="chip" href="type/enfp.html"><b>ENFP</b>第三</a><a class="chip" href="type/istj.html"><b>ISTJ</b>辅助</a><a class="chip" href="type/estj.html"><b>ESTJ</b>主导</a><a class="chip" href="type/isfp.html"><b>ISFP</b>劣势</a><a class="chip" href="type/esfp.html"><b>ESFP</b>第三</a></div>
+  <a class="sec-top" href="#main">↑ 回到目录</a>
+</section><section class="sec fn-sec" id="fn-fi" style="--fn-color: var(--ds-fn-fi)">
+  <div class="fn-head">
+    <span class="fn-glyph"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none"><g><defs><radialGradient id="core-fn-fi"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><circle cx="120" cy="120" r="64" fill="url(#core-fn-fi)" stroke="none"/><circle cx="120.0" cy="120.0" r="104.0" stroke="currentColor" stroke-width="1.0" opacity="0.16"/><circle cx="120.0" cy="120.0" r="46.0" stroke="currentColor" stroke-width="2.2" opacity="0.95"/><circle cx="120.0" cy="120.0" r="20.0" stroke="currentColor" stroke-width="1.6" opacity="0.6"/><circle cx="120.0" cy="120.0" r="4.5" fill="currentColor" stroke="none" opacity="1.0"/><circle cx="168.1" cy="168.1" r="4.0" fill="currentColor" stroke="none" opacity="0.55"/><circle cx="71.9" cy="168.1" r="4.0" fill="currentColor" stroke="none" opacity="0.55"/><circle cx="71.9" cy="71.9" r="4.0" fill="currentColor" stroke="none" opacity="0.55"/><circle cx="168.1" cy="71.9" r="4.0" fill="currentColor" stroke="none" opacity="0.55"/></g></svg></span>
+    <div class="fn-head-main">
+      <div class="fn-head-top">
+        <span class="fn-badge">判断功能 · 内倾</span>
+        <span class="fn-abbr">内情 · Introverted Feeling</span>
+      </div>
+      <h2 class="fn-title"><span class="fn-code-big">Fi</span><span class="zh">内倾情感</span><span class="en">Introverted Feeling</span></h2>
+      <p class="fn-tagline">向内确认什么对自己真正重要，并忠于这份独特的价值判断。</p>
+      <div class="fn-kws"><span class="chip">价值</span><span class="chip">真诚</span><span class="chip">共情</span><span class="chip">意义</span></div>
+    </div>
+  </div>
+  <div class="fn-body">
+    <div class="fn-part"><h3>如何运作</h3><div class="prose"><p>情感负责判断——什么是好的、值得的、重要的。Fi 把这份判断的准星朝向内部：不是看社会或群体怎么定义，而是反复确认「我个人认不认同」。它像一把很深的尺，量的是真诚、意义与价值是否与内心一致。</p>
+      <p>日常里，它可能表现为：看完一部作品先问自己「我被触动了吗」，在人情压力面前安静地保留自己的选择，或者记住某个让自己不舒服的措辞很久很久。</p>
+      <p>Fi 的感受往往浓郁而私密，未必挂在脸上，却非常敏锐。它能共情具体的个体——某一个人的处境、某个微小愿望的重量——而不是笼统的「大家」。一旦触及核心价值，它会安静而坚定地拒绝妥协；对自己认同的事，则愿意付出极大的热情与忠诚。</p>
+      <aside class="pullquote">它可以沉默很久，但心里那条线始终清楚。</aside></div></div><div class="fn-part"><h3>擅长什么</h3><div class="prose"><ul><li>价值坐标：清楚自己在乎什么，不轻易随波逐流。</li><li>真诚与共情：尊重每个人的独特性，能看见个体而不是标签。</li><li>审美与意义感：对作品、氛围和选择是否「打动人」有细腻的判断。</li><li>道德勇气：在关键处敢于为自己认定的事承担代价。</li></ul>
+      <p>当所有人都在看「划不划算」时，Fi 会提醒你问一句：这件事本身，是不是对的、是不是我想要的。</p></div></div><div class="fn-part"><h3>常见盲点</h3><div class="prose"><ul><li>把价值感受放在心里反复咀嚼却不表达，别人无从了解。</li><li>容易因为一点价值冲突而暗自受伤、关上心门。</li><li>对自己的标准过于苛刻，或反过来对不认同的人冷淡疏离。</li><li>陷入自我感受的小世界，忽视外部的现实条件与他人的具体需要。</li></ul></div></div><div class="fn-part"><h3>发展建议</h3><div class="prose"><ul><li>练习把「我在乎什么、为什么」说出来，让他人有机会理解。</li><li>区分「违背我的价值」与「只是和我想法不同」。</li><li>在坚持内心标准的同时，看看现实情况和可行的折中。</li><li>用创作、写作或长期投入，把内在的价值感变成看得见的东西。</li></ul>
+      <p>成熟的 Fi 不是更执着于自我，而是能把内在的坚持变成温柔而持久的力量。</p></div></div>
+  </div>
+  <div class="fn-types"><span>阳面栈中带有 Fi 的类型：</span><a class="chip" href="type/intj.html"><b>INTJ</b>第三</a><a class="chip" href="type/entj.html"><b>ENTJ</b>劣势</a><a class="chip" href="type/infp.html"><b>INFP</b>主导</a><a class="chip" href="type/enfp.html"><b>ENFP</b>辅助</a><a class="chip" href="type/istj.html"><b>ISTJ</b>第三</a><a class="chip" href="type/estj.html"><b>ESTJ</b>劣势</a><a class="chip" href="type/isfp.html"><b>ISFP</b>主导</a><a class="chip" href="type/esfp.html"><b>ESFP</b>辅助</a></div>
+  <a class="sec-top" href="#main">↑ 回到目录</a>
+</section><section class="sec fn-sec" id="fn-fe" style="--fn-color: var(--ds-fn-fe)">
+  <div class="fn-head">
+    <span class="fn-glyph"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none"><g><defs><radialGradient id="core-fn-fe"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs><circle cx="120" cy="120" r="64" fill="url(#core-fn-fe)" stroke="none"/><circle cx="120.0" cy="120.0" r="104.0" stroke="currentColor" stroke-width="1.0" opacity="0.16"/><circle cx="120.0" cy="90.0" r="34.0" stroke="currentColor" stroke-width="1.9" opacity="0.82"/><circle cx="92.0" cy="144.0" r="34.0" stroke="currentColor" stroke-width="1.9" opacity="0.82"/><circle cx="148.0" cy="144.0" r="34.0" stroke="currentColor" stroke-width="1.9" opacity="0.82"/><circle cx="120.0" cy="126.0" r="5.0" fill="currentColor" stroke="none" opacity="1.0"/></g></svg></span>
+    <div class="fn-head-main">
+      <div class="fn-head-top">
+        <span class="fn-badge">判断功能 · 外倾</span>
+        <span class="fn-abbr">外情 · Extraverted Feeling</span>
+      </div>
+      <h2 class="fn-title"><span class="fn-code-big">Fe</span><span class="zh">外倾情感</span><span class="en">Extraverted Feeling</span></h2>
+      <p class="fn-tagline">敏锐地感知人与人之间的温度，并主动去营造和谐与联结。</p>
+      <div class="fn-kws"><span class="chip">共情</span><span class="chip">和谐</span><span class="chip">关系</span><span class="chip">氛围</span></div>
+    </div>
+  </div>
+  <div class="fn-body">
+    <div class="fn-part"><h3>如何运作</h3><div class="prose"><p>外倾情感把注意力投向外部的人际场：此刻气氛怎么样，每个人是什么感受，大家之间的期待与默契是什么。Fe 会根据这些信号调整自己的表达与行为——不是出于算计，而是自然地希望群体暖和、被照顾、不至于冷场。</p>
+      <p>日常里，它可能表现为：进门先感受气氛对不对，说话前想一下对方听了会是什么感受，聚会上主动照顾落单的人，也容易因为一句冷场的话回家反复琢磨。</p>
+      <p>它关心的是共享的价值与共同的和谐：怎样说让大家都能接受，怎样安排让每个人都被考虑到。比起「我个人喜不喜欢」，Fe 更容易问「这样对大家好不好」。因此它擅长表达关怀、维持礼仪、凝聚人心，也容易被周围的情绪传染。</p>
+      <aside class="pullquote">它对空气里的情绪有雷达，也常常把别人的雨天背在自己身上。</aside></div></div><div class="fn-part"><h3>擅长什么</h3><div class="prose"><ul><li>情绪感知：迅速察觉他人的表情、语气和氛围变化。</li><li>关系协调：在冲突中看到各方顾虑，找到让局面缓和的说法与做法。</li><li>表达温暖：善于用语言和行动让人感到被欢迎、被在意。</li><li>团队凝聚：营造共同目标与归属感，让一群人愿意走在一起。</li></ul>
+      <p>当一个集体需要被拧成一股绳、当一段关系需要被好好承接，Fe 是最先伸出手的那一个。</p></div></div><div class="fn-part"><h3>常见盲点</h3><div class="prose"><ul><li>过度照顾他人感受，容易讨好或牺牲自己的真实需要。</li><li>害怕冲突而回避必要的直面，把问题晾着。</li><li>把群体标准当成自己的判断，被别人的情绪裹挟。</li><li>付出不被回应时，容易委屈、愧疚或把怨气积在心里。</li></ul></div></div><div class="fn-part"><h3>发展建议</h3><div class="prose"><ul><li>先问自己「我真实的感受和判断是什么」，再去照顾别人。</li><li>接受有些冲突是关系变好的必经之路。</li><li>区分「我的责任」与「对方的情绪」，不必为所有人的心情负责。</li><li>把关怀也给自己，允许在必要时说「不」。</li></ul>
+      <p>成熟的 Fe 不是更会取悦所有人，而是带着对关系的敏感，既不委屈自己，也不操控他人。</p></div></div>
+  </div>
+  <div class="fn-types"><span>阳面栈中带有 Fe 的类型：</span><a class="chip" href="type/intp.html"><b>INTP</b>劣势</a><a class="chip" href="type/entp.html"><b>ENTP</b>第三</a><a class="chip" href="type/infj.html"><b>INFJ</b>辅助</a><a class="chip" href="type/enfj.html"><b>ENFJ</b>主导</a><a class="chip" href="type/isfj.html"><b>ISFJ</b>辅助</a><a class="chip" href="type/esfj.html"><b>ESFJ</b>主导</a><a class="chip" href="type/istp.html"><b>ISTP</b>劣势</a><a class="chip" href="type/estp.html"><b>ESTP</b>第三</a></div>
+  <a class="sec-top" href="#main">↑ 回到目录</a>
+</section>
+
+      <section class="sec fn-matrix-sec" id="stack-matrix">
+        <div class="sec-head">
+          <span class="sec-num">附</span>
+          <h2 class="sec-title"><span class="zh">16 型功能栈总表</span><span class="en">Type Stack Matrix</span></h2>
+        </div>
+        <p class="cog-lead">每一型由四个阳面功能按「主导 → 辅助 → 第三 → 劣势」排序，阴影功能则按同一顺序取相反态度的对宫功能。</p>
+        <div class="table-scroll">
+          <table class="fn-matrix">
+            <thead>
+              <tr><th scope="col">类型</th><th scope="col">阳面：主导 → 辅助 → 第三 → 劣势</th><th scope="col">阴影：对立 → 批判 → 捣蛋 → 恶魔</th></tr>
+            </thead>
+            <tbody>
+              <tr style="--card-accent: var(--type-intj)">
+        <th scope="row"><a class="mx-type" href="type/intj.html"><span class="mx-code">INTJ</span><span class="mx-name">架构师 · Architect</span></a></th>
+        <td><span class="mx-stack"><a class="fn-pill" href="#fn-ni" style="--fn-color: var(--ds-fn-ni)"><i>主导</i><b>Ni</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-te" style="--fn-color: var(--ds-fn-te)"><i>辅助</i><b>Te</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-fi" style="--fn-color: var(--ds-fn-fi)"><i>第三</i><b>Fi</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-se" style="--fn-color: var(--ds-fn-se)"><i>劣势</i><b>Se</b></a></span></td>
+        <td><span class="mx-stack"><a class="fn-pill is-shadow" href="#fn-ne" style="--fn-color: var(--ds-fn-ne)"><i>对立</i><b>Ne</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-ti" style="--fn-color: var(--ds-fn-ti)"><i>批判</i><b>Ti</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-fe" style="--fn-color: var(--ds-fn-fe)"><i>捣蛋</i><b>Fe</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-si" style="--fn-color: var(--ds-fn-si)"><i>恶魔</i><b>Si</b></a></span></td>
+      </tr><tr style="--card-accent: var(--type-intp)">
+        <th scope="row"><a class="mx-type" href="type/intp.html"><span class="mx-code">INTP</span><span class="mx-name">逻辑学家 · Logician</span></a></th>
+        <td><span class="mx-stack"><a class="fn-pill" href="#fn-ti" style="--fn-color: var(--ds-fn-ti)"><i>主导</i><b>Ti</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-ne" style="--fn-color: var(--ds-fn-ne)"><i>辅助</i><b>Ne</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-si" style="--fn-color: var(--ds-fn-si)"><i>第三</i><b>Si</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-fe" style="--fn-color: var(--ds-fn-fe)"><i>劣势</i><b>Fe</b></a></span></td>
+        <td><span class="mx-stack"><a class="fn-pill is-shadow" href="#fn-te" style="--fn-color: var(--ds-fn-te)"><i>对立</i><b>Te</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-ni" style="--fn-color: var(--ds-fn-ni)"><i>批判</i><b>Ni</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-se" style="--fn-color: var(--ds-fn-se)"><i>捣蛋</i><b>Se</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-fi" style="--fn-color: var(--ds-fn-fi)"><i>恶魔</i><b>Fi</b></a></span></td>
+      </tr><tr style="--card-accent: var(--type-entj)">
+        <th scope="row"><a class="mx-type" href="type/entj.html"><span class="mx-code">ENTJ</span><span class="mx-name">指挥官 · Commander</span></a></th>
+        <td><span class="mx-stack"><a class="fn-pill" href="#fn-te" style="--fn-color: var(--ds-fn-te)"><i>主导</i><b>Te</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-ni" style="--fn-color: var(--ds-fn-ni)"><i>辅助</i><b>Ni</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-se" style="--fn-color: var(--ds-fn-se)"><i>第三</i><b>Se</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-fi" style="--fn-color: var(--ds-fn-fi)"><i>劣势</i><b>Fi</b></a></span></td>
+        <td><span class="mx-stack"><a class="fn-pill is-shadow" href="#fn-ti" style="--fn-color: var(--ds-fn-ti)"><i>对立</i><b>Ti</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-ne" style="--fn-color: var(--ds-fn-ne)"><i>批判</i><b>Ne</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-si" style="--fn-color: var(--ds-fn-si)"><i>捣蛋</i><b>Si</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-fe" style="--fn-color: var(--ds-fn-fe)"><i>恶魔</i><b>Fe</b></a></span></td>
+      </tr><tr style="--card-accent: var(--type-entp)">
+        <th scope="row"><a class="mx-type" href="type/entp.html"><span class="mx-code">ENTP</span><span class="mx-name">辩论家 · Debater</span></a></th>
+        <td><span class="mx-stack"><a class="fn-pill" href="#fn-ne" style="--fn-color: var(--ds-fn-ne)"><i>主导</i><b>Ne</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-ti" style="--fn-color: var(--ds-fn-ti)"><i>辅助</i><b>Ti</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-fe" style="--fn-color: var(--ds-fn-fe)"><i>第三</i><b>Fe</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-si" style="--fn-color: var(--ds-fn-si)"><i>劣势</i><b>Si</b></a></span></td>
+        <td><span class="mx-stack"><a class="fn-pill is-shadow" href="#fn-ni" style="--fn-color: var(--ds-fn-ni)"><i>对立</i><b>Ni</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-te" style="--fn-color: var(--ds-fn-te)"><i>批判</i><b>Te</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-fi" style="--fn-color: var(--ds-fn-fi)"><i>捣蛋</i><b>Fi</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-se" style="--fn-color: var(--ds-fn-se)"><i>恶魔</i><b>Se</b></a></span></td>
+      </tr><tr style="--card-accent: var(--type-infj)">
+        <th scope="row"><a class="mx-type" href="type/infj.html"><span class="mx-code">INFJ</span><span class="mx-name">提倡者 · Advocate</span></a></th>
+        <td><span class="mx-stack"><a class="fn-pill" href="#fn-ni" style="--fn-color: var(--ds-fn-ni)"><i>主导</i><b>Ni</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-fe" style="--fn-color: var(--ds-fn-fe)"><i>辅助</i><b>Fe</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-ti" style="--fn-color: var(--ds-fn-ti)"><i>第三</i><b>Ti</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-se" style="--fn-color: var(--ds-fn-se)"><i>劣势</i><b>Se</b></a></span></td>
+        <td><span class="mx-stack"><a class="fn-pill is-shadow" href="#fn-ne" style="--fn-color: var(--ds-fn-ne)"><i>对立</i><b>Ne</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-fi" style="--fn-color: var(--ds-fn-fi)"><i>批判</i><b>Fi</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-te" style="--fn-color: var(--ds-fn-te)"><i>捣蛋</i><b>Te</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-si" style="--fn-color: var(--ds-fn-si)"><i>恶魔</i><b>Si</b></a></span></td>
+      </tr><tr style="--card-accent: var(--type-infp)">
+        <th scope="row"><a class="mx-type" href="type/infp.html"><span class="mx-code">INFP</span><span class="mx-name">调停者 · Mediator</span></a></th>
+        <td><span class="mx-stack"><a class="fn-pill" href="#fn-fi" style="--fn-color: var(--ds-fn-fi)"><i>主导</i><b>Fi</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-ne" style="--fn-color: var(--ds-fn-ne)"><i>辅助</i><b>Ne</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-si" style="--fn-color: var(--ds-fn-si)"><i>第三</i><b>Si</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-te" style="--fn-color: var(--ds-fn-te)"><i>劣势</i><b>Te</b></a></span></td>
+        <td><span class="mx-stack"><a class="fn-pill is-shadow" href="#fn-fe" style="--fn-color: var(--ds-fn-fe)"><i>对立</i><b>Fe</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-ni" style="--fn-color: var(--ds-fn-ni)"><i>批判</i><b>Ni</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-se" style="--fn-color: var(--ds-fn-se)"><i>捣蛋</i><b>Se</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-ti" style="--fn-color: var(--ds-fn-ti)"><i>恶魔</i><b>Ti</b></a></span></td>
+      </tr><tr style="--card-accent: var(--type-enfj)">
+        <th scope="row"><a class="mx-type" href="type/enfj.html"><span class="mx-code">ENFJ</span><span class="mx-name">主人公 · Protagonist</span></a></th>
+        <td><span class="mx-stack"><a class="fn-pill" href="#fn-fe" style="--fn-color: var(--ds-fn-fe)"><i>主导</i><b>Fe</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-ni" style="--fn-color: var(--ds-fn-ni)"><i>辅助</i><b>Ni</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-se" style="--fn-color: var(--ds-fn-se)"><i>第三</i><b>Se</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-ti" style="--fn-color: var(--ds-fn-ti)"><i>劣势</i><b>Ti</b></a></span></td>
+        <td><span class="mx-stack"><a class="fn-pill is-shadow" href="#fn-fi" style="--fn-color: var(--ds-fn-fi)"><i>对立</i><b>Fi</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-ne" style="--fn-color: var(--ds-fn-ne)"><i>批判</i><b>Ne</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-si" style="--fn-color: var(--ds-fn-si)"><i>捣蛋</i><b>Si</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-te" style="--fn-color: var(--ds-fn-te)"><i>恶魔</i><b>Te</b></a></span></td>
+      </tr><tr style="--card-accent: var(--type-enfp)">
+        <th scope="row"><a class="mx-type" href="type/enfp.html"><span class="mx-code">ENFP</span><span class="mx-name">活动家 · Campaigner</span></a></th>
+        <td><span class="mx-stack"><a class="fn-pill" href="#fn-ne" style="--fn-color: var(--ds-fn-ne)"><i>主导</i><b>Ne</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-fi" style="--fn-color: var(--ds-fn-fi)"><i>辅助</i><b>Fi</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-te" style="--fn-color: var(--ds-fn-te)"><i>第三</i><b>Te</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-si" style="--fn-color: var(--ds-fn-si)"><i>劣势</i><b>Si</b></a></span></td>
+        <td><span class="mx-stack"><a class="fn-pill is-shadow" href="#fn-ni" style="--fn-color: var(--ds-fn-ni)"><i>对立</i><b>Ni</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-fe" style="--fn-color: var(--ds-fn-fe)"><i>批判</i><b>Fe</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-ti" style="--fn-color: var(--ds-fn-ti)"><i>捣蛋</i><b>Ti</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-se" style="--fn-color: var(--ds-fn-se)"><i>恶魔</i><b>Se</b></a></span></td>
+      </tr><tr style="--card-accent: var(--type-istj)">
+        <th scope="row"><a class="mx-type" href="type/istj.html"><span class="mx-code">ISTJ</span><span class="mx-name">物流师 · Logistician</span></a></th>
+        <td><span class="mx-stack"><a class="fn-pill" href="#fn-si" style="--fn-color: var(--ds-fn-si)"><i>主导</i><b>Si</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-te" style="--fn-color: var(--ds-fn-te)"><i>辅助</i><b>Te</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-fi" style="--fn-color: var(--ds-fn-fi)"><i>第三</i><b>Fi</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-ne" style="--fn-color: var(--ds-fn-ne)"><i>劣势</i><b>Ne</b></a></span></td>
+        <td><span class="mx-stack"><a class="fn-pill is-shadow" href="#fn-se" style="--fn-color: var(--ds-fn-se)"><i>对立</i><b>Se</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-ti" style="--fn-color: var(--ds-fn-ti)"><i>批判</i><b>Ti</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-fe" style="--fn-color: var(--ds-fn-fe)"><i>捣蛋</i><b>Fe</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-ni" style="--fn-color: var(--ds-fn-ni)"><i>恶魔</i><b>Ni</b></a></span></td>
+      </tr><tr style="--card-accent: var(--type-isfj)">
+        <th scope="row"><a class="mx-type" href="type/isfj.html"><span class="mx-code">ISFJ</span><span class="mx-name">守护者 · Defender</span></a></th>
+        <td><span class="mx-stack"><a class="fn-pill" href="#fn-si" style="--fn-color: var(--ds-fn-si)"><i>主导</i><b>Si</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-fe" style="--fn-color: var(--ds-fn-fe)"><i>辅助</i><b>Fe</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-ti" style="--fn-color: var(--ds-fn-ti)"><i>第三</i><b>Ti</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-ne" style="--fn-color: var(--ds-fn-ne)"><i>劣势</i><b>Ne</b></a></span></td>
+        <td><span class="mx-stack"><a class="fn-pill is-shadow" href="#fn-se" style="--fn-color: var(--ds-fn-se)"><i>对立</i><b>Se</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-fi" style="--fn-color: var(--ds-fn-fi)"><i>批判</i><b>Fi</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-te" style="--fn-color: var(--ds-fn-te)"><i>捣蛋</i><b>Te</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-ni" style="--fn-color: var(--ds-fn-ni)"><i>恶魔</i><b>Ni</b></a></span></td>
+      </tr><tr style="--card-accent: var(--type-estj)">
+        <th scope="row"><a class="mx-type" href="type/estj.html"><span class="mx-code">ESTJ</span><span class="mx-name">管理者 · Executive</span></a></th>
+        <td><span class="mx-stack"><a class="fn-pill" href="#fn-te" style="--fn-color: var(--ds-fn-te)"><i>主导</i><b>Te</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-si" style="--fn-color: var(--ds-fn-si)"><i>辅助</i><b>Si</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-ne" style="--fn-color: var(--ds-fn-ne)"><i>第三</i><b>Ne</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-fi" style="--fn-color: var(--ds-fn-fi)"><i>劣势</i><b>Fi</b></a></span></td>
+        <td><span class="mx-stack"><a class="fn-pill is-shadow" href="#fn-ti" style="--fn-color: var(--ds-fn-ti)"><i>对立</i><b>Ti</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-se" style="--fn-color: var(--ds-fn-se)"><i>批判</i><b>Se</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-ni" style="--fn-color: var(--ds-fn-ni)"><i>捣蛋</i><b>Ni</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-fe" style="--fn-color: var(--ds-fn-fe)"><i>恶魔</i><b>Fe</b></a></span></td>
+      </tr><tr style="--card-accent: var(--type-esfj)">
+        <th scope="row"><a class="mx-type" href="type/esfj.html"><span class="mx-code">ESFJ</span><span class="mx-name">执政官 · Consul</span></a></th>
+        <td><span class="mx-stack"><a class="fn-pill" href="#fn-fe" style="--fn-color: var(--ds-fn-fe)"><i>主导</i><b>Fe</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-si" style="--fn-color: var(--ds-fn-si)"><i>辅助</i><b>Si</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-ne" style="--fn-color: var(--ds-fn-ne)"><i>第三</i><b>Ne</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-ti" style="--fn-color: var(--ds-fn-ti)"><i>劣势</i><b>Ti</b></a></span></td>
+        <td><span class="mx-stack"><a class="fn-pill is-shadow" href="#fn-fi" style="--fn-color: var(--ds-fn-fi)"><i>对立</i><b>Fi</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-se" style="--fn-color: var(--ds-fn-se)"><i>批判</i><b>Se</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-ni" style="--fn-color: var(--ds-fn-ni)"><i>捣蛋</i><b>Ni</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-te" style="--fn-color: var(--ds-fn-te)"><i>恶魔</i><b>Te</b></a></span></td>
+      </tr><tr style="--card-accent: var(--type-istp)">
+        <th scope="row"><a class="mx-type" href="type/istp.html"><span class="mx-code">ISTP</span><span class="mx-name">鉴赏家 · Virtuoso</span></a></th>
+        <td><span class="mx-stack"><a class="fn-pill" href="#fn-ti" style="--fn-color: var(--ds-fn-ti)"><i>主导</i><b>Ti</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-se" style="--fn-color: var(--ds-fn-se)"><i>辅助</i><b>Se</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-ni" style="--fn-color: var(--ds-fn-ni)"><i>第三</i><b>Ni</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-fe" style="--fn-color: var(--ds-fn-fe)"><i>劣势</i><b>Fe</b></a></span></td>
+        <td><span class="mx-stack"><a class="fn-pill is-shadow" href="#fn-te" style="--fn-color: var(--ds-fn-te)"><i>对立</i><b>Te</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-si" style="--fn-color: var(--ds-fn-si)"><i>批判</i><b>Si</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-ne" style="--fn-color: var(--ds-fn-ne)"><i>捣蛋</i><b>Ne</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-fi" style="--fn-color: var(--ds-fn-fi)"><i>恶魔</i><b>Fi</b></a></span></td>
+      </tr><tr style="--card-accent: var(--type-isfp)">
+        <th scope="row"><a class="mx-type" href="type/isfp.html"><span class="mx-code">ISFP</span><span class="mx-name">冒险家 · Adventurer</span></a></th>
+        <td><span class="mx-stack"><a class="fn-pill" href="#fn-fi" style="--fn-color: var(--ds-fn-fi)"><i>主导</i><b>Fi</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-se" style="--fn-color: var(--ds-fn-se)"><i>辅助</i><b>Se</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-ni" style="--fn-color: var(--ds-fn-ni)"><i>第三</i><b>Ni</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-te" style="--fn-color: var(--ds-fn-te)"><i>劣势</i><b>Te</b></a></span></td>
+        <td><span class="mx-stack"><a class="fn-pill is-shadow" href="#fn-fe" style="--fn-color: var(--ds-fn-fe)"><i>对立</i><b>Fe</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-si" style="--fn-color: var(--ds-fn-si)"><i>批判</i><b>Si</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-ne" style="--fn-color: var(--ds-fn-ne)"><i>捣蛋</i><b>Ne</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-ti" style="--fn-color: var(--ds-fn-ti)"><i>恶魔</i><b>Ti</b></a></span></td>
+      </tr><tr style="--card-accent: var(--type-estp)">
+        <th scope="row"><a class="mx-type" href="type/estp.html"><span class="mx-code">ESTP</span><span class="mx-name">企业家 · Entrepreneur</span></a></th>
+        <td><span class="mx-stack"><a class="fn-pill" href="#fn-se" style="--fn-color: var(--ds-fn-se)"><i>主导</i><b>Se</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-ti" style="--fn-color: var(--ds-fn-ti)"><i>辅助</i><b>Ti</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-fe" style="--fn-color: var(--ds-fn-fe)"><i>第三</i><b>Fe</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-ni" style="--fn-color: var(--ds-fn-ni)"><i>劣势</i><b>Ni</b></a></span></td>
+        <td><span class="mx-stack"><a class="fn-pill is-shadow" href="#fn-si" style="--fn-color: var(--ds-fn-si)"><i>对立</i><b>Si</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-te" style="--fn-color: var(--ds-fn-te)"><i>批判</i><b>Te</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-fi" style="--fn-color: var(--ds-fn-fi)"><i>捣蛋</i><b>Fi</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-ne" style="--fn-color: var(--ds-fn-ne)"><i>恶魔</i><b>Ne</b></a></span></td>
+      </tr><tr style="--card-accent: var(--type-esfp)">
+        <th scope="row"><a class="mx-type" href="type/esfp.html"><span class="mx-code">ESFP</span><span class="mx-name">表演者 · Entertainer</span></a></th>
+        <td><span class="mx-stack"><a class="fn-pill" href="#fn-se" style="--fn-color: var(--ds-fn-se)"><i>主导</i><b>Se</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-fi" style="--fn-color: var(--ds-fn-fi)"><i>辅助</i><b>Fi</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-te" style="--fn-color: var(--ds-fn-te)"><i>第三</i><b>Te</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill" href="#fn-ni" style="--fn-color: var(--ds-fn-ni)"><i>劣势</i><b>Ni</b></a></span></td>
+        <td><span class="mx-stack"><a class="fn-pill is-shadow" href="#fn-si" style="--fn-color: var(--ds-fn-si)"><i>对立</i><b>Si</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-fe" style="--fn-color: var(--ds-fn-fe)"><i>批判</i><b>Fe</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-ti" style="--fn-color: var(--ds-fn-ti)"><i>捣蛋</i><b>Ti</b></a><span class="mx-arrow" aria-hidden="true">→</span><a class="fn-pill is-shadow" href="#fn-ne" style="--fn-color: var(--ds-fn-ne)"><i>恶魔</i><b>Ne</b></a></span></td>
+      </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="ds-text-sm" style="margin-top:var(--ds-space-4);color:var(--ds-color-text-placeholder)">阳面排法采用 Grant/Brownsword 模型通行排序；阴影名称采用 Beebe 八功能模型。点击任意功能代码可跳到对应详解。</p>
+        <a class="sec-top" href="#main">↑ 回到目录</a>
+      </section>
+    </div>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="WKX2's MBTI 首页">
+  <img class="brand-mark" src="assets/svg/brand-mark.svg" alt="" width="26" height="26">
+  <span class="brand-word">WKX2's MBTI</span>
+  <span class="brand-chip">16</span>
+</a>
+        <p>一个能离线读完的十六型人格图鉴。类型描述取自公开存档，测试用公开量表，全站不联网。</p>
+      </div>
+      <div class="footer-col">
+        <h4>目录</h4>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="types.html">十六型</a></li>
+          <li><a href="functions.html">荣格八维</a></li>
+          <li><a href="test.html">测试</a></li>
+          <li><a href="method.html">方法论</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>关于</h4>
+        <ul>
+          <li><a href="method.html#origin">内容来源</a></li>
+          <li><a href="method.html#functions">八维与类型</a></li>
+          <li><a href="method.html#license">许可与署名</a></li>
+          <li><a href="method.html#limits">局限与免责</a></li>
+          <li><a href="method.html#tech">技术说明</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>许可</h4>
+        <ul>
+          <li><span>OEJTS 1.2 · CC BY-NC-SA 4.0</span></li>
+          <li><span>IPIP · 公有领域</span></li>
+          <li><span>字体 · SIL OFL 1.1</span></li>
+          <li><span>GSAP 3.13 · 标准许可</span></li>
+          <li><span>类型描述 · 非官方衍生</span></li>
+          <li><span>八维内容 · 本项目原创</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>本站为非官方衍生作品。十六型人格的类型描述来自 16personalities.com（NERIS Analytics Limited），本站与其没有隶属关系，也未获得其授权或背书；不使用其商标、插画、动画与字体。</p>
+      <p>本站不提供心理诊断、医疗建议或人格评测服务。测试结果仅供自我探索参考，不构成任何专业意见。</p>
+      <p>全站离线运行：不发起网络请求、不采集任何数据、不使用 cookie。测试历史只写在你自己的浏览器里（localStorage），可以随时删除。© 2026 WKX2's MBTI</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/vendor/gsap.min.js" defer></script>
+<script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
+<script src="assets/js/site.js" defer></script>
+</body>
+</html>

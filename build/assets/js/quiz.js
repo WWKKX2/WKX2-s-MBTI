@@ -1,12 +1,14 @@
 'use strict';
 
-/* quiz.js — OEJTS 32 题量表：一题一屏 + 本地计分
+/* quiz.js — 十六型测试（简版 OEJTS 32 题 / 完整版 82 题）：一题一屏 + 随机题序 + 本地计分
    设计约束：
-     · 页面 HTML 里 32 题默认平铺成长卷（无 JS 时完整可读、可作答）；
+     · 页面 HTML 里 82 题默认平铺成长卷（无 JS 时完整可读、可作答）；
        JS 启动后才把 .quiz 切成步进模式（data-mode="stepper"），只显示当前题。
      · 题库由构建期注入 <script type="application/json" id="quiz-data">，
        运行时不发起任何网络请求。
-     · 不发起网络请求；测试历史只写本机 localStorage（键 wkx2mbti.history.v1），
+     · 每次开始（或重测）用 Fisher–Yates 打乱显示顺序 order；answer 仍按规范序
+       （题目在题库里的固定下标）存储，计分只看题目 id，与显示顺序无关。
+     · 测试历史只写本机 localStorage（键 wkx2mbti.history.v1），
        最多 20 条，随时可在页面上单条删除或清空。 */
 
 (function () {
@@ -15,10 +17,43 @@
   if (!dataEl || !quiz) { return; }
 
   var data = JSON.parse(dataEl.textContent);
-  var items = data.items;
   var scoring = data.scoring;
   var types = data.types;
-  var total = items.length;
+  var ipipScale = data.ipip_scale || { min: 10, max: 50, midpoint: 30,
+    labels_zh: ['非常不符合', '有些不符合', '中立', '有些符合', '非常符合'] };
+  var extraMeta = data.extra_axis || { key: 'ES', name_zh: '情绪稳定性', high_label: '稳定', low_label: '敏感' };
+
+  var AXES = Object.keys(scoring.axes);          // EI SN TF JP
+  var AXIS_ORDER = ['EI', 'SN', 'TF', 'JP'];
+  /* IPIP 四个因子换算到「OEJTS 高极方向」的符号：
+     OEJTS 高极 = E / N / T / P；
+     IPIP 高因子 = E（同向 +）、O（→N，+）、A（→F，与 T 反向 −）、C（→J，与 P 反向 −）。 */
+  var IPIP_SIGN = { EI: 1, SN: 1, TF: -1, JP: -1 };
+
+  /* 两套版本的规范题序（固定不变，与显示顺序无关）：
+     quick = OEJTS 32 题；full = OEJTS 32 题 + IPIP-50 题。
+     每个 item 带 ci（规范下标）、inst（oejts / ipip）、kind（pair / stmt）。 */
+  var MODES = {
+    quick: { key: 'quick', label: '简版', total: 0, items: [] },
+    full: { key: 'full', label: '完整版', total: 0, items: [] }
+  };
+  data.items.forEach(function (it, i) {
+    var q = { id: it.id, axis: it.axis, kind: 'pair', inst: 'oejts', ci: i,
+              left_zh: it.left_zh, left_en: it.left_en, right_zh: it.right_zh, right_en: it.right_en };
+    MODES.quick.items.push(q);
+    MODES.full.items.push(q);
+  });
+  (data.ipip || []).forEach(function (it, j) {
+    var q = { id: it.id, axis: it.axis, kind: 'stmt', inst: 'ipip', ci: data.items.length + j,
+              high: it.high, zh: it.zh, en: it.en, dir: it.dir };
+    MODES.full.items.push(q);
+  });
+  MODES.quick.total = MODES.quick.items.length;
+  MODES.full.total = MODES.full.items.length;
+
+  var mode = 'quick';
+  var items = MODES.quick.items;
+  var total = MODES.quick.total;
 
   var startCard = document.getElementById('start-card');
   var quizWrap = document.getElementById('quiz-wrap');
@@ -30,15 +65,71 @@
   var hintEl = document.getElementById('qbar-hint');
   var echoEls = {};
   var answer = new Array(total).fill(0);
-  var current = 0;
+  var order = [];       // 显示顺序：order[显示位置] = 规范下标 ci
+  var domByCi = {};     // 规范下标 → fieldset（绑定时一次性建好）
+  var current = 0;      // 当前显示位置
 
-  var AXES = Object.keys(scoring.axes);          // EI SN TF JP
-  var AXIS_ORDER = ['EI', 'SN', 'TF', 'JP'];
-  var axisItems = {};
-  AXIS_ORDER.forEach(function (a) { axisItems[a] = []; });
-  items.forEach(function (it, i) { axisItems[it.axis].push(i); });
+  function setMode(m) {
+    mode = MODES[m] ? m : 'quick';
+    items = MODES[mode].items;
+    total = MODES[mode].total;
+    answer = new Array(total).fill(0);
+    order = [];
+    for (var i = 0; i < total; i++) { order.push(i); }
+    current = 0;
+  }
+  setMode('quick');
+
+  function axisItems() {
+    var map = {};
+    AXIS_ORDER.forEach(function (a) { map[a] = []; });
+    items.forEach(function (it, i) {
+      if (map[it.axis]) { map[it.axis].push(i); }
+    });
+    return map;
+  }
+
+  function shuffle(arr) {
+    /* Fisher–Yates 洗牌：每个排列等概率 */
+    for (var i = arr.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+    }
+    return arr;
+  }
+
+  function curItem() { return items[order[current]]; }
+
+  /* ── 荣格八维：由四字母类型推导的功能栈（不是八维实测）─────────────── */
+  var FUNC_BY_ID = data.functions || {};
+  var STACK_POS_KEYS = ['dominant', 'auxiliary', 'tertiary', 'inferior'];
+
+  function funcStack(t) { return (t && t.stack) ? t.stack : []; }
+  function funcShadow(t) { return (t && t.shadow) ? t.shadow : []; }
+  function fnLabel(fid) { return FUNC_BY_ID[fid] ? FUNC_BY_ID[fid].name_zh : fid; }
+  function fnColor(fid) { return FUNC_BY_ID[fid] ? 'var(' + FUNC_BY_ID[fid].color + ')' : 'var(--ds-color-brand)'; }
+
+  function stackHtml(t) {
+    var pos = data.positions || {};
+    var stack = funcStack(t);
+    if (!stack.length) { return ''; }
+    var items = stack.map(function (fid, i) {
+      return '<span class="rs-item" style="--fn-color:' + fnColor(fid) + '">' +
+        '<i>' + (pos[STACK_POS_KEYS[i]] || '') + '</i><b>' + fid + '</b><em>' + escHtml(fnLabel(fid)) + '</em></span>';
+    }).join('<span class="rs-arrow" aria-hidden="true">→</span>');
+    var shadow = funcShadow(t).map(function (fid) { return fid + ' ' + escHtml(fnLabel(fid)); }).join(' → ');
+    return '<div class="result-stack">' +
+      '<div class="result-stack-head"><h3>认知功能栈</h3><a class="more" href="functions.html">八维详解 →</a></div>' +
+      '<div class="result-stack-bar">' + items + '</div>' +
+      '<div class="result-stack-shadow">阴影功能：' + shadow + '</div>' +
+      '<p class="result-stack-note">由类型 ' + t.code + ' 按通行八维理论推导（阳面主导 → 辅助 → 第三 → 劣势），不是八维实测结果。</p>' +
+    '</div>';
+  }
 
   var readLabel = function (it, v) {
+    if (it.kind === 'stmt') {
+      return (ipipScale.labels_zh || [])[v - 1] || '';
+    }
     if (v === 3) { return '两者皆可'; }
     if (v === 1) { return '完全偏「' + it.left_zh + '」'; }
     if (v === 2) { return '偏向「' + it.left_zh + '」'; }
@@ -49,11 +140,14 @@
   /* ── 进度点阵 ─────────────────────────────────────────────────────── */
   function renderProgress() {
     if (!progEl) { return; }
+    progEl.classList.toggle('is-full', mode === 'full');
+    var map = axisItems();
+    var curAxis = curItem() ? curItem().axis : '';
     var html = '';
     AXIS_ORDER.forEach(function (a) {
-      var idxs = axisItems[a];
+      var idxs = map[a];
       var done = idxs.filter(function (i) { return answer[i] > 0; }).length;
-      var cur = items[current].axis === a;
+      var cur = curAxis === a;
       var dots = '';
       for (var k = 0; k < idxs.length; k++) {
         dots += '<i class="dot' + (answer[idxs[k]] > 0 ? ' done' : '') + '"></i>';
@@ -66,12 +160,14 @@
     progEl.innerHTML = html;
   }
 
-  /* ── 显示某一题 ───────────────────────────────────────────────────── */
-  function show(i, focus) {
-    current = Math.max(0, Math.min(total - 1, i));
+  /* ── 显示某一题（pos 是显示位置，不是规范下标）─────────────────────── */
+  function show(pos, focus) {
+    current = Math.max(0, Math.min(total - 1, pos));
+    var curCi = order[current];
     var qs = quiz.querySelectorAll('.q');
     for (var k = 0; k < qs.length; k++) {
-      qs[k].classList.toggle('is-current', k === current);
+      var ci = parseInt(qs[k].getAttribute('data-ci'), 10);
+      qs[k].classList.toggle('is-current', ci === curCi);
     }
     if (jumpBar) {
       for (var j = 0; j < jumpBar.children.length; j++) {
@@ -87,19 +183,21 @@
     }
     if (hintEl) {
       var left = total - answered;
-      hintEl.textContent = left > 0 ? ('还有 ' + left + ' 题未答') : '已答完 32 题';
+      hintEl.textContent = left > 0 ? ('还有 ' + left + ' 题未答') : ('已答完 ' + total + ' 题');
     }
     renderProgress();
     if (focus) {
-      var fieldset = qs[current];
-      var first = fieldset.querySelector('input[type="radio"]:checked') ||
-                  fieldset.querySelector('input[type="radio"]');
-      if (first) { first.focus({ preventScroll: true }); }
+      var fieldset = domByCi[curCi];
+      if (fieldset) {
+        var first = fieldset.querySelector('input[type="radio"]:checked') ||
+                    fieldset.querySelector('input[type="radio"]');
+        if (first) { first.focus({ preventScroll: true }); }
+      }
     }
   }
 
   /* ── 计分 ─────────────────────────────────────────────────────────── */
-  function score() {
+  function oeScores() {
     var values = {};
     items.forEach(function (it, i) { values[it.id] = answer[i] || 3; });
 
@@ -118,26 +216,108 @@
       });
       raw[a] = sum;
     });
+    return raw;
+  }
 
+  function ipipScores() {
+    var sums = {};
+    AXIS_ORDER.forEach(function (a) { sums[a] = 0; });
+    sums[extraMeta.key] = 0;
+    items.forEach(function (it, i) {
+      if (it.inst !== 'ipip') { return; }
+      var v = answer[i] || 3;
+      var val = it.dir > 0 ? v : (6 - v);     /* 负向题：6 − 作答 */
+      var k = it.axis;
+      sums[k] = (sums[k] || 0) + val;
+    });
+    return sums;
+  }
+
+  function score() {
+    var oe = oeScores();
+    var ip = null;
+    var pct = {};
+    var spanOe = (scoring.range[1] - scoring.range[0]) / 2;          // 16
+    var spanIp = (ipipScale.max - ipipScale.min) / 2;                 // 20
+    AXIS_ORDER.forEach(function (a) {
+      if (mode === 'full') {
+        if (!ip) { ip = ipipScores(); }
+        var z1 = (oe[a] - scoring.midpoint) / spanOe;                 // −1 … +1（OEJTS 高极方向）
+        var z2 = (ip[a] - ipipScale.midpoint) / spanIp;               // −1 … +1（IPIP 因子高分方向）
+        var z = (z1 + IPIP_SIGN[a] * z2) / 2;
+        pct[a] = 50 + 50 * z;
+      } else {
+        pct[a] = (oe[a] - scoring.range[0]) / (scoring.range[1] - scoring.range[0]) * 100;
+      }
+    });
     var letters = '';
     AXIS_ORDER.forEach(function (a) {
       var meta = scoring.axes[a];
-      letters += raw[a] > scoring.midpoint ? meta.high_pole : meta.low_pole;
+      letters += pct[a] > 50 ? meta.high_pole : meta.low_pole;
     });
-    return { raw: raw, code: letters };
-  }
-
-  function axisPct(v) {
-    var mid = scoring.midpoint;
-    var span = (scoring.range[1] - scoring.range[0]) / 2;   // 16
-    return Math.min(100, Math.abs(v - mid) / span * 50);
+    return { mode: mode, oe: oe, ip: ip, pct: pct, code: letters };
   }
 
   function pad2(n) { return String(n).padStart(2, '0'); }
 
-  /* 一次作答 → 一份可存档的快照。历史回看与当场结果用同一套数据，渲染才不会走样 */
+  /* 一次作答 → 一份可存档的快照。历史回看与当场结果用同一套数据，渲染才不会走样。
+     v2 记录：mode + OEJTS 原始分 oe + IPIP 因子分 ip（简版为 null）+ 0–100 位置 pct + 作答 ans */
   function makeSnapshot(r, t, ans) {
-    return { v: 1, ts: Date.now(), code: r.code, raw: r.raw, ans: ans.slice(), t: t };
+    return { v: 2, ts: Date.now(), mode: r.mode, code: r.code, oe: r.oe, ip: r.ip, pct: r.pct,
+             ans: ans.slice(), t: t };
+  }
+
+  /* v1（旧版简版记录：只有 raw=OEJTS 原始分）→ v2，老历史照样能回看 */
+  function normalizeSnap(rec) {
+    if (!rec) { return null; }
+    if (rec.v === 1 || (rec.v == null && rec.raw)) {
+      var pct = {};
+      AXIS_ORDER.forEach(function (a) {
+        pct[a] = (rec.raw[a] - scoring.range[0]) / (scoring.range[1] - scoring.range[0]) * 100;
+      });
+      return { v: 2, ts: rec.ts, mode: 'quick', code: rec.code, oe: rec.raw, ip: null, pct: pct,
+               ans: rec.ans || [], t: types[rec.code] };
+    }
+    return { v: 2, ts: rec.ts, mode: rec.mode || 'quick', code: rec.code, oe: rec.oe || rec.raw || {},
+             ip: rec.ip || null, pct: rec.pct || {}, ans: rec.ans || [], t: types[rec.code] };
+  }
+
+  /* 快照 → 渲染所需的统一视图（网页结果卡 / 报告 / 卡片共用） */
+  function viewOf(snap) {
+    var t = snap.t || types[snap.code];
+    var isFull = snap.mode === 'full';
+    var rows = {};
+    var pcts = {};
+    AXIS_ORDER.forEach(function (a) {
+      var meta = scoring.axes[a];
+      var pv = (snap.pct && typeof snap.pct[a] === 'number')
+        ? snap.pct[a]
+        : (snap.oe[a] - scoring.range[0]) / (scoring.range[1] - scoring.range[0]) * 100;
+      var high = pv > 50;
+      pcts[a] = Math.min(50, Math.abs(pv - 50));
+      rows[a] = {
+        pv: pv,
+        high: high,
+        letter: high ? meta.high_pole : meta.low_pole,
+        other: high ? meta.low_pole : meta.high_pole,
+        oe: snap.oe ? snap.oe[a] : null,
+        ip: snap.ip ? snap.ip[a] : null
+      };
+    });
+    var extra = null;
+    if (isFull && snap.ip && typeof snap.ip[extraMeta.key] === 'number') {
+      var ev = snap.ip[extraMeta.key];
+      extra = {
+        raw: ev,
+        pv: (ev - ipipScale.min) / (ipipScale.max - ipipScale.min) * 100,
+        label: ev > ipipScale.midpoint ? extraMeta.high_label : extraMeta.low_label
+      };
+    }
+    return {
+      snap: snap, mode: snap.mode || 'quick', isFull: isFull, t: t,
+      rows: rows, pcts: pcts, extra: extra,
+      items: isFull ? MODES.full.items : MODES.quick.items
+    };
   }
 
   function fmtHistTime(ts) {
@@ -150,55 +330,92 @@
   /* 渲染结果卡。snap 可以是刚算出来的，也可以是从历史里翻出来的旧快照 */
   function paintResult(snap, opts) {
     opts = opts || {};
-    var t = snap.t;
+    snap = normalizeSnap(snap);
+    var t = snap && snap.t;
     if (!t) { return; }
+    var view = viewOf(snap);
+    var isFull = view.isFull;
 
-    var pcts = {};
     var axisRows = AXIS_ORDER.map(function (a) {
       var meta = scoring.axes[a];
-      var v = snap.raw[a];
-      var mid = scoring.midpoint;
-      var pct = axisPct(v);
-      pcts[a] = pct;
-      var high = v > mid;
-      var letter = high ? meta.high_pole : meta.low_pole;
-      var other = high ? meta.low_pole : meta.high_pole;
-      var fill = high
-        ? '<span class="fill high" style="width:' + pct.toFixed(1) + '%"></span>'
-        : '<span class="fill low" style="width:' + pct.toFixed(1) + '%"></span>';
+      var row = view.rows[a];
+      /* 网页轨道的填充量 = |位置 − 50|（0–50），与旧版 axisPct 的几何一致 */
+      var fillW = Math.abs(row.pv - 50);
+      var fill = row.high
+        ? '<span class="fill high" style="width:' + fillW.toFixed(1) + '%"></span>'
+        : '<span class="fill low" style="width:' + fillW.toFixed(1) + '%"></span>';
+      var scoreLabel = isFull
+        ? ('OE ' + row.oe + ' · IP ' + row.ip)
+        : (row.oe + ' / ' + scoring.range[1]);
+      var scoreCell = isFull
+        ? (Math.round(row.pv) + ' / 100')
+        : (row.oe + ' / ' + scoring.range[1]);
       return '' +
         '<div class="track-row">' +
           '<div class="track-label"><span class="en">' + a + '</span>' +
             '<span class="zh">' + meta.name_zh + '</span>' +
-            '<span class="score">' + v + ' / 40</span></div>' +
+            '<span class="score">' + scoreLabel + '</span></div>' +
           '<div class="track">' + fill + '<span class="mid"></span>' +
-            '<div class="track-ends"><span class="' + (high ? '' : 'on') + '">' + other + '</span>' +
-            '<span class="' + (high ? 'on' : '') + '">' + letter + '</span></div>' +
+            '<div class="track-ends"><span class="' + (row.high ? '' : 'on') + '">' + row.other + '</span>' +
+            '<span class="' + (row.high ? 'on' : '') + '">' + row.letter + '</span></div>' +
           '</div>' +
-          '<div class="score-cell">' + v + ' / 40</div>' +
+          '<div class="score-cell">' + scoreCell + '</div>' +
         '</div>';
     }).join('');
 
-    var review = items.map(function (it, i) {
+    if (view.extra) {
+      var ex = view.extra;
+      var exHigh = ex.pv > 50;
+      var exW = Math.abs(ex.pv - 50);
+      axisRows += '' +
+        '<div class="track-row is-extra">' +
+          '<div class="track-label"><span class="en">' + extraMeta.key + '</span>' +
+            '<span class="zh">' + extraMeta.name_zh + '（附加，不参与四字母）</span>' +
+            '<span class="score">IPIP ' + ex.raw + ' / ' + ipipScale.max + '</span></div>' +
+          '<div class="track">' +
+            (exHigh
+              ? '<span class="fill high" style="width:' + exW.toFixed(1) + '%"></span>'
+              : '<span class="fill low" style="width:' + exW.toFixed(1) + '%"></span>') +
+            '<span class="mid"></span>' +
+            '<div class="track-ends"><span class="' + (exHigh ? '' : 'on') + '">' + extraMeta.low_label + '</span>' +
+            '<span class="' + (exHigh ? 'on' : '') + '">' + extraMeta.high_label + '</span></div>' +
+          '</div>' +
+          '<div class="score-cell">' + ex.raw + ' / ' + ipipScale.max + '</div>' +
+        '</div>';
+    }
+
+    var review = view.items.map(function (it, i) {
       var v = (snap.ans && snap.ans[i]) || 3;
+      var prompt = it.kind === 'stmt' ? it.zh : (it.left_zh + ' / ' + it.right_zh);
       return '<li><span class="n">' + String(i + 1).padStart(2, '0') + '</span>' +
-        '<span>' + it.left_zh + ' / ' + it.right_zh + '</span>' +
-        '<span class="v">' + readLabel(it, v) + '</span></li>';
+        '<span>' + escHtml(prompt) + '</span>' +
+        '<span class="v">' + escHtml(readLabel(it, v)) + '</span></li>';
     }).join('');
 
     var flag = opts.fromHistory
       ? '<div class="result-history-flag">' +
-          '<span class="flag-text">正在查看 ' + fmtHistTime(snap.ts) + ' 的记录</span>' +
+          '<span class="flag-text">正在查看 ' + fmtHistTime(snap.ts) + ' 的记录（' +
+            (isFull ? '完整版 · 82 题' : '简版 · 32 题') + '）</span>' +
           '<button class="btn btn-ghost btn-xs" type="button" id="btn-close-view">收起</button>' +
         '</div>'
       : '';
 
+    var noteLive;
+    if (isFull) {
+      noteLive = '完整版：四个维度由 OEJTS 1.2（8–40，中点 24）与 IPIP-50（10–50，中点 30）' +
+        '各自标准化后等权平均，换算成 0–100 的位置，中点 50；越靠两端倾向越明显，接近 50 表示两侧均衡。' +
+        'IPIP 的第五个因子「情绪稳定性」只作附加参考，不参与四字母。' +
+        '本结果由你的 ' + total + ' 个作答在本机算出，没有上传；这次结果已记入下方的测试历史，' +
+        '记录只存在这台设备的浏览器里。';
+    } else {
+      noteLive = '分数区间 ' + scoring.range[0] + '–' + scoring.range[1] +
+        '，中点 ' + scoring.midpoint + '。越靠两端倾向越明显，接近 ' + scoring.midpoint +
+        ' 表示两侧均衡。本结果由你的 ' + total + ' 个作答在本机算出，没有上传；这次结果已记入下方的测试历史，' +
+        '记录只存在这台设备的浏览器里。';
+    }
     var note = opts.fromHistory
       ? '这是当时那次测试的结果快照，分数不会随后变化。记录只存在你自己的浏览器里，随时可以删。'
-      : '分数区间 ' + scoring.range[0] + '–' + scoring.range[1] +
-        '，中点 ' + scoring.midpoint + '。越靠两端倾向越明显，接近 ' + scoring.midpoint +
-        ' 表示两侧均衡。本结果由你的 32 个作答在本机算出，没有上传；这次结果已记入下方的测试历史，' +
-        '记录只存在这台设备的浏览器里。';
+      : noteLive;
 
     resultWrap.innerHTML = flag +
       '<div class="result-card card" style="--card-accent: var(' + t.accent + ')">' +
@@ -209,9 +426,11 @@
           '<span class="result-glyph" aria-hidden="true">' + t.glyph + '</span>' +
         '</div>' +
         '<div class="track-set">' + axisRows + '</div>' +
+        stackHtml(t) +
         '<div class="result-actions">' +
           '<a class="btn btn-primary" href="' + t.href + '">读 ' + t.code + ' 完整解读 →</a>' +
-          '<button class="btn btn-secondary" type="button" id="btn-retry">重测</button>' +
+          '<button class="btn btn-secondary" type="button" id="btn-retry">重测（同版本重排题序）</button>' +
+          '<button class="btn btn-ghost" type="button" id="btn-change-mode">换版本</button>' +
           '<a class="btn btn-ghost" href="types.html">看十六型</a>' +
         '</div>' +
         '<div class="result-export">' +
@@ -222,26 +441,35 @@
           '<span class="result-export-note" id="export-note">本机生成，不上传</span>' +
         '</div>' +
         '<div class="result-note">' + note + '</div>' +
-        '<details class="review"><summary>展开我的 32 个作答</summary>' +
+        '<details class="review"><summary>展开我的 ' + view.items.length + ' 个作答</summary>' +
           '<ol>' + review + '</ol></details>' +
       '</div>';
     resultWrap.hidden = false;
 
-    lastResult = { raw: snap.raw, code: snap.code, t: t, pcts: pcts };
+    lastResult = view;
     bindExport(lastResult);
 
     var retry = document.getElementById('btn-retry');
     if (retry) {
       retry.addEventListener('click', function () {
-        answer = new Array(total).fill(0);
         lastResult = null;
-        quiz.querySelectorAll('input[type="radio"]').forEach(function (inp) { inp.checked = false; });
-        Object.keys(echoEls).forEach(function (k) { echoEls[k].innerHTML = ''; });
         resultWrap.hidden = true;
         resultWrap.innerHTML = '';
         quizWrap.hidden = false;
-        show(0, true);
+        beginMode(snap.mode || 'quick', true);
         window.scrollTo({ top: quizWrap.offsetTop - 80, behavior: 'smooth' });
+      });
+    }
+
+    var changeMode = document.getElementById('btn-change-mode');
+    if (changeMode) {
+      changeMode.addEventListener('click', function () {
+        lastResult = null;
+        resultWrap.hidden = true;
+        resultWrap.innerHTML = '';
+        quizWrap.hidden = true;
+        startCard.hidden = false;
+        startCard.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
     }
 
@@ -250,7 +478,13 @@
       closeView.addEventListener('click', function () {
         resultWrap.hidden = true;
         resultWrap.innerHTML = '';
-        quizWrap.hidden = false;
+        if (histWasStart) {
+          startCard.hidden = false;
+          quizWrap.hidden = true;
+        } else {
+          startCard.hidden = true;
+          quizWrap.hidden = false;
+        }
         var box = document.getElementById('history');
         if (box) { box.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       });
@@ -271,11 +505,13 @@
   }
 
   /* ══ 测试历史：只写本机 localStorage，不上传、不碰服务器 ═══════════════════
-     每条记录存 32 个作答值 + 四维分数 + 当时的类型代码，回看时不再重算分数，
-     保证「当时是 20/32/20/28，过多久看到的还是 20/32/20/28」。 */
+     每条记录存版本 + 逐题作答 + OEJTS/IPIP 分数 + 当时的类型代码，回看时不再重算分数，
+     保证「当时是 20/32/20/28，过多久看到的还是 20/32/20/28」。v1 旧记录仍可回看。 */
 
   var HKEY = 'wkx2mbti.history.v1';
   var HMAX = 20;
+  /* 从历史回看时记住进来之前是在起始卡还是答题中，收起后还原界面 */
+  var histWasStart = false;
 
   var histOK = (function () {
     try {
@@ -303,15 +539,23 @@
   function histSave(snap) {
     if (!histOK) { return; }
     var list = histRead();
-    list.unshift({ v: 1, ts: snap.ts, code: snap.code, raw: snap.raw, ans: snap.ans });
+    list.unshift({ v: 2, ts: snap.ts, mode: snap.mode, code: snap.code,
+                   oe: snap.oe, ip: snap.ip, pct: snap.pct, ans: snap.ans });
     histWrite(list.slice(0, HMAX));
     histRender();
   }
 
   function histAxesText(rec) {
+    var n = normalizeSnap(rec);
     var meta = scoring.axes;
+    var isFull = n.mode === 'full';
     return AXIS_ORDER.map(function (a) {
-      var v = rec.raw[a];
+      if (isFull && n.pct && typeof n.pct[a] === 'number') {
+        var pv = n.pct[a];
+        return (pv > 50 ? meta[a].high_pole : meta[a].low_pole) + ' ' + Math.round(pv);
+      }
+      var v = (n.oe || {})[a];
+      if (typeof v !== 'number') { return a; }
       return (v > scoring.midpoint ? meta[a].high_pole : meta[a].low_pole) + ' ' + v;
     }).join(' · ');
   }
@@ -345,9 +589,11 @@
     ol.innerHTML = list.map(function (rec, i) {
       var t = types[rec.code];
       var name = t ? t.name_zh : rec.code;
+      var recFull = normalizeSnap(rec).mode === 'full';
       return '<li class="history-item">' +
         '<button class="history-open" type="button" data-i="' + i + '">' +
           '<span class="history-code">' + rec.code + '</span>' +
+          '<span class="history-mode">' + (recFull ? '完整版 82' : '简版 32') + '</span>' +
           '<span class="history-name">' + name + '</span>' +
           '<span class="history-time">' + fmtHistTime(rec.ts) + '</span>' +
           '<span class="history-axes">' + histAxesText(rec) + '</span>' +
@@ -361,9 +607,10 @@
       btn.addEventListener('click', function () {
         var rec = histRead()[parseInt(btn.getAttribute('data-i'), 10)];
         if (!rec || !types[rec.code]) { return; }
+        histWasStart = !startCard.hidden;
+        startCard.hidden = true;
         quizWrap.hidden = true;
-        paintResult({ ts: rec.ts, code: rec.code, raw: rec.raw, ans: rec.ans, t: types[rec.code] },
-                    { fromHistory: true });
+        paintResult(normalizeSnap(rec), { fromHistory: true });
       });
     });
     toArrayIn(ol, '.history-del').forEach(function (btn) {
@@ -475,40 +722,72 @@
   }
 
   /* ── 报告文档：自包含单文件 HTML（浅色，可直接打印成 PDF）────────── */
-  function buildReport(r) {
-    var t = r.t;
+  function buildReport(view) {
+    var t = view.t;
+    var isFull = view.isFull;
     var accent = cssVar(t.accent) || '#88619a';
     var mid = scoring.midpoint;
     var range = scoring.range;
 
     var tableRows = AXIS_ORDER.map(function (a) {
       var meta = scoring.axes[a];
-      var v = r.raw[a];
-      var high = v > mid;
-      var letter = high ? meta.high_pole : meta.low_pole;
-      var word = data.letter_labels[letter] || '';
+      var row = view.rows[a];
+      var word = data.letter_labels[row.letter] || '';
+      var scoreText = isFull
+        ? Math.round(row.pv) + ' / 100（OEJTS ' + row.oe + '/40 · IPIP ' + row.ip + '/50）'
+        : row.oe + ' / ' + range[1];
+      var delta = isFull ? Math.abs(row.pv - 50) / 50 * 16 : Math.abs(row.oe - mid);
       return '<tr>' +
         '<td>' + escHtml(meta.name_zh) + '<span class="en"> ' + a + '</span></td>' +
-        '<td class="lead-pole">' + escHtml(letter) + (word ? ' · ' + escHtml(word) : '') + '</td>' +
-        '<td class="num">' + v + ' / ' + range[1] + '</td>' +
-        '<td>' + strengthWord(Math.abs(v - mid)) + '</td>' +
+        '<td class="lead-pole">' + escHtml(row.letter) + (word ? ' · ' + escHtml(word) : '') + '</td>' +
+        '<td class="num">' + escHtml(scoreText) + '</td>' +
+        '<td>' + strengthWord(delta) + '</td>' +
       '</tr>';
     }).join('');
 
+    if (view.extra) {
+      tableRows += '<tr><td>' + escHtml(extraMeta.name_zh) + '（附加）<span class="en"> ' + extraMeta.key + '</span></td>' +
+        '<td class="lead-pole">' + escHtml(view.extra.label) + '</td>' +
+        '<td class="num">' + view.extra.raw + ' / ' + ipipScale.max + '</td>' +
+        '<td>不参与四字母，仅供参考</td></tr>';
+    }
+
     var lead = AXIS_ORDER.map(function (a) {
       var meta = scoring.axes[a];
-      var v = r.raw[a];
-      var high = v > mid;
-      var letter = high ? meta.high_pole : meta.low_pole;
-      return meta.name_zh + ' ' + v + '/' + range[1] + '（' +
-        (data.letter_labels[letter] || letter) + ' ' + letter + '）';
+      var row = view.rows[a];
+      var val = isFull ? (Math.round(row.pv) + '/100') : (row.oe + '/' + range[1]);
+      return meta.name_zh + ' ' + val + '（' +
+        (data.letter_labels[row.letter] || row.letter) + ' ' + row.letter + '）';
     }).join('、');
 
-    var answers = items.map(function (it, i) {
+    var answers = view.items.map(function (it, i) {
+      var v = (view.snap.ans && view.snap.ans[i]) || 3;
+      var prompt = it.kind === 'stmt' ? it.zh : (it.left_zh + ' / ' + it.right_zh);
       return '<li><span class="n">' + pad2(i + 1) + '</span>' +
-        '<span class="pair">' + escHtml(it.left_zh) + ' / ' + escHtml(it.right_zh) + '</span>' +
-        '<span class="v">' + escHtml(readLabel(it, answer[i] || 3)) + '</span></li>';
+        '<span class="pair">' + escHtml(prompt) + '</span>' +
+        '<span class="v">' + escHtml(readLabel(it, v)) + '</span></li>';
     }).join('');
+
+    var basisLine = isFull
+      ? '82 道题（OEJTS 1.2 的 32 题 + IPIP-50 的 50 题）的作答换算成四个维度：' + escHtml(lead) +
+        '。每个维度由 OEJTS 标准分与 IPIP 因子标准分等权平均，换算成 0–100 的位置，中点 50' +
+        '；越靠近两端倾向越明显，越靠近 50 两侧越均衡。'
+      : '32 道题的作答换算成四个维度：' + escHtml(lead) +
+        '。分数区间 ' + range[0] + '–' + range[1] + '，中点 ' + mid +
+        '；越靠近两端倾向越明显，越靠近中点两侧越均衡。';
+    var sourceLine = isFull
+      ? '题目来自 OEJTS 1.2（Open Extended Jungian Type Scales，CC BY-NC-SA 4.0，中文译文由本站新译）' +
+        '与 IPIP-50（Goldberg 1992 Big-Five Factor Markers，公有领域；中文为 IPIP 官网收录的 Sih-Ci Jhu ' +
+        '译本，繁转简、措辞未改）。OEJTS 方程按原量表执行；四维等权合成与 IPIP 映射由本站定义，未经独立信效度验证。'
+      : '题目来自 OEJTS 1.2（Open Extended Jungian Type Scales，CC BY-NC-SA 4.0），' +
+        '中文译文由本站新译；计分方程按原量表在本机执行。';
+
+    var posMap = data.positions || {};
+    var stackRows = funcStack(t).map(function (fid, i) {
+      return '<tr><td>' + escHtml(posMap[STACK_POS_KEYS[i]] || '') + '</td>' +
+        '<td class="lead-pole">' + fid + '</td><td>' + escHtml(fnLabel(fid)) + '</td></tr>';
+    }).join('');
+    var shadowLine = funcShadow(t).map(function (fid) { return fid + ' ' + fnLabel(fid); }).join(' → ');
 
     var html = '<!DOCTYPE html>\n<html lang="zh-CN">\n<head>\n<meta charset="utf-8">\n' +
       '<meta name="viewport" content="width=device-width, initial-scale=1">\n' +
@@ -558,23 +837,25 @@
         'header{flex-wrap:wrap}.meta{text-align:left}ol.answers li{flex-wrap:wrap;gap:4px 12px}}\n' +
       '</style>\n</head>\n<body>\n<div class="sheet">\n' +
       '<header><div class="brand"><i></i>' + escHtml(data.site_name) + '</div>' +
-        '<div class="meta">十六型简版测试 · 报告<br>' + nowStamp() + '</div></header>\n' +
+        '<div class="meta">' + (isFull ? '完整版 82 题' : '简版 32 题') + ' · 报告<br>' + nowStamp() + '</div></header>\n' +
       '<div class="code">' + escHtml(t.code) + '</div>\n' +
       '<h1>' + escHtml(t.name_zh) + ' · ' + escHtml(t.nickname_en) + '</h1>\n' +
       '<p class="sub">' + escHtml(t.role_name_zh) + '</p>\n' +
       '<p class="lead">' + escHtml(t.tagline) + '</p>\n' +
       '<p class="lead" style="border-left-color:#e5e8ed;color:#5c6270;font-size:14px">' +
-        '32 道题的作答换算成四个维度：' + escHtml(lead) +
-        '。分数区间 ' + range[0] + '–' + range[1] + '，中点 ' + mid +
-        '；越靠近两端倾向越明显，越靠近中点两侧越均衡。</p>\n' +
+        basisLine + '</p>\n' +
       '<h2>四个维度</h2>\n' +
       '<table><thead><tr><th>维度</th><th>更接近</th><th>得分</th><th>倾向</th></tr></thead>' +
         '<tbody>' + tableRows + '</tbody></table>\n' +
-      '<h2>三十二个作答</h2>\n' +
+      '<h2>认知功能栈（由类型推导）</h2>\n' +
+      '<table><thead><tr><th>位置</th><th>功能</th><th>名称</th></tr></thead>' +
+        '<tbody>' + stackRows + '</tbody></table>\n' +
+      '<p class="lead" style="border-left-color:#e5e8ed;color:#5c6270;font-size:14px">' +
+        '阴影功能：' + escHtml(shadowLine) + '。功能栈由四字母类型按通行八维理论推导，并非八维实测结果。</p>\n' +
+      '<h2>' + view.items.length + ' 个作答</h2>\n' +
       '<ol class="answers">' + answers + '</ol>\n' +
       '<footer>' +
-        '<p>题目来自 OEJTS 1.2（Open Extended Jungian Type Scales，CC BY-NC-SA 4.0），' +
-        '中文译文由本站新译；计分方程按原量表在本机执行。</p>' +
+        '<p>' + sourceLine + '</p>' +
         '<p>完整解读见本站「十六型 → ' + escHtml(t.code) + '」页面。' +
         '本报告由 ' + escHtml(data.site_name) + ' 在你的浏览器里生成，未上传任何数据、未写入任何存储。</p>' +
         '<p>本站为非官方衍生作品，类型描述来自 16personalities.com（NERIS Analytics Limited），' +
@@ -632,8 +913,9 @@
     };
   }
 
-  function drawCard(r) {
-    var t = r.t;
+  function drawCard(view) {
+    var t = view.t;
+    var isFull = view.isFull;
     var accent = cssVar(t.accent) || '#88619a';
     var accentLight = shade(accent, .28);
     var brand = cssVar('--ds-color-brand') || '#3b6fd4';
@@ -720,7 +1002,7 @@
     ctx.fillStyle = 'rgba(244,246,250,.38)';
     ctx.font = '400 19px ' + F_MONO;
     ctx.textAlign = 'right';
-    ctx.fillText('OEJTS 1.2 · 32 ITEMS', CARD_W - PAD, 112);
+    ctx.fillText(isFull ? 'OEJTS + IPIP-50 · 82 ITEMS' : 'OEJTS 1.2 · 32 ITEMS', CARD_W - PAD, 112);
     ctx.textAlign = 'left';
 
     ctx.strokeStyle = 'rgba(255,255,255,.09)';
@@ -750,19 +1032,33 @@
     ctx.font = '400 33px ' + F_BODY;
     wrapText(ctx, t.tagline, PAD, 582, innerW, 50, 2);
 
+    /* 认知功能栈：由类型推导，一行代码 + 右侧阴影 */
+    ctx.fillStyle = 'rgba(244,246,250,.34)';
+    ctx.font = '400 20px ' + F_BODY;
+    ctx.fillText('功能栈 · 类型推导', PAD, 694);
+    ctx.fillStyle = accentLight;
+    ctx.font = '500 28px ' + F_DISPLAY;
+    ctx.fillText(funcStack(t).join(' → '), PAD + 204, 694);
+    ctx.fillStyle = 'rgba(244,246,250,.36)';
+    ctx.font = '400 19px ' + F_MONO;
+    ctx.textAlign = 'right';
+    ctx.fillText('阴影 ' + funcShadow(t).join(' · '), CARD_W - PAD, 692);
+    ctx.textAlign = 'left';
+
     /* 四维度 */
-    var rowTop = 718;
-    var rowGap = 120;
+    var rowTop = 752;
+    var rowGap = 106;
     var trackW = innerW;
     var halfW = trackW / 2;
 
     AXIS_ORDER.forEach(function (a, idx) {
       var meta = scoring.axes[a];
-      var v = r.raw[a];
-      var high = v > mid;
-      var letter = high ? meta.high_pole : meta.low_pole;
-      var other = high ? meta.low_pole : meta.high_pole;
-      var pct = r.pcts[a] || 0;
+      var row = view.rows[a];
+      var v = row.oe;
+      var high = row.high;
+      var letter = row.letter;
+      var other = row.other;
+      var pct = view.pcts[a] || 0;
       var y = rowTop + idx * rowGap;
 
       ctx.textAlign = 'left';
@@ -777,7 +1073,7 @@
       ctx.fillStyle = 'rgba(244,246,250,.5)';
       ctx.font = '400 22px ' + F_MONO;
       ctx.textAlign = 'right';
-      ctx.fillText(v + ' / ' + range[1], CARD_W - PAD, y);
+      ctx.fillText(isFull ? (Math.round(row.pv) + ' / 100') : (v + ' / ' + range[1]), CARD_W - PAD, y);
       ctx.textAlign = 'left';
 
       /* 轨道 */
@@ -816,6 +1112,15 @@
       ctx.textAlign = 'left';
     });
 
+    if (isFull && view.extra) {
+      ctx.fillStyle = 'rgba(244,246,250,.42)';
+      ctx.font = '400 20px ' + F_BODY;
+      ctx.textAlign = 'right';
+      ctx.fillText('附加 · 情绪稳定性（IPIP-50 第五因子） ' + view.extra.raw + ' / ' + ipipScale.max + ' · ' + view.extra.label,
+                   CARD_W - PAD, 1172);
+      ctx.textAlign = 'left';
+    }
+
     /* 页脚 */
     ctx.strokeStyle = 'rgba(255,255,255,.09)';
     ctx.lineWidth = 1;
@@ -826,7 +1131,8 @@
 
     ctx.fillStyle = 'rgba(244,246,250,.5)';
     ctx.font = '400 25px ' + F_BODY;
-    ctx.fillText('32 题五点量表 · 全部在本机计算，未上传', PAD, 1252);
+    ctx.fillText(isFull ? '82 题五点量表 · OEJTS + IPIP-50 合成 · 本机计算，未上传'
+                        : '32 题五点量表 · 全部在本机计算，未上传', PAD, 1252);
 
     ctx.fillStyle = 'rgba(244,246,250,.32)';
     ctx.font = '400 20px ' + F_BODY;
@@ -922,57 +1228,95 @@
     }
   }
 
-  /* ── 绑定 32 个 fieldset ──────────────────────────────────────────── */
-  var qs = Array.prototype.slice.call(quiz.querySelectorAll('.q'));
-  qs.forEach(function (fieldset, i) {
-    var echo = fieldset.querySelector('.q-echo');
-    echoEls[i] = echo;
-    fieldset.addEventListener('change', function (e) {
-      var v = parseInt(e.target.value, 10);
-      if (!v) { return; }
-      answer[i] = v;
-      if (echo) {
-        echo.innerHTML = '你选的是：<b>' + readLabel(items[i], v) + '</b>';
-      }
-      renderProgress();
-      var answered = answer.filter(function (x) { return x > 0; }).length;
-      if (hintEl) {
-        var left = total - answered;
-        hintEl.textContent = left > 0 ? ('还有 ' + left + ' 题未答') : '已答完 32 题';
-      }
-      var isLast = i === total - 1;
-      if (!isLast) {
-        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-        var go = function () { show(i + 1, true); };
-        if (reduce) { go(); } else { window.setTimeout(go, 320); }
-      }
-    });
-  });
+  /* ── 绑定全部 fieldset（按 data-ci 对应规范下标，与显示顺序无关）────── */
+  function clearAnswersUI() {
+    quiz.querySelectorAll('input[type="radio"]').forEach(function (inp) { inp.checked = false; });
+    Object.keys(echoEls).forEach(function (k) { if (echoEls[k]) { echoEls[k].innerHTML = ''; } });
+  }
 
-  /* ── 跳转条 ───────────────────────────────────────────────────────── */
-  if (jumpBar) {
+  /* 按当前随机顺序重排题号与无障碍题注（DOM 里 82 题的位置不动） */
+  function decorateOrder() {
+    for (var pos = 0; pos < total; pos++) {
+      var it = items[order[pos]];
+      var fs = domByCi[it.ci];
+      if (!fs) { continue; }
+      var idxEl = fs.querySelector('.q-index');
+      if (idxEl) { idxEl.textContent = pad2(pos + 1) + ' / ' + total; }
+      var lg = fs.querySelector('legend');
+      if (lg) {
+        lg.textContent = it.kind === 'pair'
+          ? ('第 ' + (pos + 1) + ' 题：' + it.left_zh + ' 还是 ' + it.right_zh)
+          : ('第 ' + (pos + 1) + ' 题：' + it.zh);
+      }
+    }
+  }
+
+  function buildJump() {
+    if (!jumpBar) { return; }
+    jumpBar.innerHTML = '';
     var frag = document.createDocumentFragment();
-    for (var i = 0; i < total; i++) {
+    for (var p = 0; p < total; p++) {
       var b = document.createElement('button');
       b.type = 'button';
-      b.textContent = String(i + 1);
-      b.setAttribute('aria-label', '跳到第 ' + (i + 1) + ' 题');
-      b.dataset.idx = String(i);
+      b.textContent = String(p + 1);
+      b.setAttribute('aria-label', '跳到第 ' + (p + 1) + ' 题');
+      b.dataset.idx = String(p);
       b.addEventListener('click', function (e) { show(parseInt(e.currentTarget.dataset.idx, 10), true); });
       frag.appendChild(b);
     }
     jumpBar.appendChild(frag);
   }
 
-  /* ── 上一题 / 下一题 / 开始 ───────────────────────────────────────── */
+  /* 进入某个版本：重置作答 → Fisher–Yates 随机题序 → 重编号 → 重建跳转条 → 显示第 1 题 */
+  function beginMode(m, focus) {
+    setMode(m);
+    shuffle(order);
+    decorateOrder();
+    clearAnswersUI();
+    buildJump();
+    quizWrap.querySelectorAll('input[type="radio"]').forEach(function (inp) { inp.tabIndex = -1; });
+    show(0, focus);
+  }
+
+  var qs = Array.prototype.slice.call(quiz.querySelectorAll('.q'));
+  qs.forEach(function (fieldset) {
+    var ci = parseInt(fieldset.getAttribute('data-ci'), 10);
+    domByCi[ci] = fieldset;
+    var echo = fieldset.querySelector('.q-echo');
+    echoEls[ci] = echo;
+    fieldset.addEventListener('change', function (e) {
+      var v = parseInt(e.target.value, 10);
+      if (!v) { return; }
+      answer[ci] = v;
+      if (echo) {
+        echo.innerHTML = '你选的是：<b>' + escHtml(readLabel(items[ci], v)) + '</b>';
+      }
+      var pos = order.indexOf(ci);
+      renderProgress();
+      var answered = answer.filter(function (x) { return x > 0; }).length;
+      if (hintEl) {
+        var left = total - answered;
+        hintEl.textContent = left > 0 ? ('还有 ' + left + ' 题未答') : ('已答完 ' + total + ' 题');
+      }
+      if (pos >= 0 && pos < total - 1) {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var go = function () { if (current === pos) { show(pos + 1, true); } };
+        if (reduce) { go(); } else { window.setTimeout(go, 320); }
+      }
+    });
+  });
+
+  /* ── 上一题 / 下一题 / 两个版本的开始按钮 ─────────────────────────── */
   if (prevBtn) { prevBtn.addEventListener('click', function () { show(current - 1, true); }); }
   if (nextBtn) {
     nextBtn.addEventListener('click', function () {
       if (current === total - 1) {
         var answered = answer.filter(function (x) { return x > 0; }).length;
         if (answered < total) {
-          var firstMissing = answer.indexOf(0);
-          show(firstMissing, true);
+          /* 跳到当前显示顺序里第一个未答题 */
+          for (var p = 0; p < total; p++) {
+            if (answer[order[p]] === 0) { show(p, true); break; }
+          }
           return;
         }
         quizWrap.hidden = true;
@@ -982,19 +1326,24 @@
       show(current + 1, true);
     });
   }
-  var startBtn = document.getElementById('btn-start');
-  if (startBtn) {
-    startBtn.addEventListener('click', function () {
+
+  function bindStart(id, m) {
+    var btn = document.getElementById(id);
+    if (!btn) { return; }
+    btn.addEventListener('click', function () {
       startCard.hidden = true;
       quizWrap.hidden = false;
-      quizWrap.querySelectorAll('input[type="radio"]').forEach(function (inp) { inp.tabIndex = -1; });
-      show(0, true);
+      resultWrap.hidden = true;
+      resultWrap.innerHTML = '';
+      beginMode(m, true);
     });
   }
+  bindStart('btn-start-quick', 'quick');
+  bindStart('btn-start-full', 'full');
 
   /* ── 切进步进模式（HTML 默认是长卷）───────────────────────────────── */
   quiz.setAttribute('data-mode', 'stepper');
   quizWrap.hidden = true;
-  show(0, false);
+  beginMode('quick', false);
   bindHistoryUI();
 })();

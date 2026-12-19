@@ -80,7 +80,7 @@ def main() -> int:
     print("=" * 68)
     print("1. tokens.css 变量统计")
     groups = {
-        "颜色（含角色/类型/代码/星云）": [t for t in defined if "color" in t or t.startswith("--role") or t.startswith("--type") or "nebula" in t or "traffic" in t or "code-" in t or "window" in t or "mask" in t or "grid-line" in t],
+        "颜色（含角色/类型/八维/代码/星云）": [t for t in defined if "color" in t or t.startswith("--role") or t.startswith("--type") or t.startswith("--ds-fn") or "nebula" in t or "traffic" in t or "code-" in t or "window" in t or "mask" in t or "grid-line" in t],
         "字体与字阶": [t for t in defined if t.startswith(("--ds-font", "--ds-text", "--ds-leading", "--ds-tracking", "--ds-weight"))],
         "间距/圆角/模糊/阴影": [t for t in defined if t.startswith(("--ds-space", "--ds-radius", "--ds-blur", "--ds-shadow"))],
         "动效": [t for t in defined if t.startswith(("--ds-dur", "--ds-ease", "--ds-enter"))],

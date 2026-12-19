@@ -30,7 +30,7 @@
 
 ## 这是什么
 
-一个**纯静态**的 MBTI 图鉴站：共 21 个 HTML 页面（首页 1 / 类型总览 1 / 类型详情 16 / 测试 1 / 方法论 1 / 404 1），
+一个**纯静态**的 MBTI 图鉴站：共 22 个 HTML 页面（首页 1 / 类型总览 1 / 类型详情 16 / 荣格八维 1 / 测试 1 / 方法论 1 / 404 1），
 不依赖后端、不请求 CDN、不写 Cookie，双击 `dist/index.html` 就能读完全部正文——把 JS 全禁掉也一样完整。
 
 同一份 `dist/` 被 Go 的 `//go:embed` 打进 `MBTI-16.exe`，用 WebView2 起一个独立窗口，
@@ -41,15 +41,16 @@
 | 能力 | 实现 |
 |---|---|
 | 16 型图鉴 | 每型 8 个板块（人格 / 优缺点 / 职场 / 恋爱 / 朋友 / 亲子 / 同事 / 总结），共 1264 个正文块、41 万字符 |
-| 在线测试 | OEJTS 32 组双极题，一题一屏，本机 JS 计分，不出网 |
-| 结果导出 | 单文件 HTML 报告 + 1080×1350 PNG 分享卡片，全部在浏览器 Blob 里生成 |
-| 测试历史 | `localStorage` 保留最近 20 条快照（回看用当时的分数，不随改版走样），可单删 / 清空 |
+| 荣格八维 | Ni/Ne/Si/Se/Ti/Te/Fi/Fe 八种认知功能原创详解 + 四对姊妹功能 + 16 型功能栈与阴影功能总表；类型页与测试结果页同步展示功能栈（理论推导，非实测） |
+| 在线测试 | 简版 OEJTS 32 组双极题，或完整版 82 题（OEJTS 32 + IPIP-50 50 句陈述题，附加情绪稳定性参考分）；每次开始随机打乱题序，一题一屏，本机 JS 计分，不出网 |
+| 结果导出 | 单文件 HTML 报告 + 1080×1350 PNG 分享卡片（均含认知功能栈），全部在浏览器 Blob 里生成 |
+| 测试历史 | `localStorage` 保留最近 20 条快照（含简版/完整版标记，回看用当时的分数，不随改版走样；旧版简版记录仍可回看），可单删 / 清空 |
 | 断网可用 | 字体、GSAP、图形、底图全部本地化，运行时外部请求 **0** 条 |
 | 无 JS 可读 | 正文为服务端预渲染 HTML，脚本只负责动效与交互 |
-| 单文件 exe | Go 静态二进制 + WebView2，9.09 MB，冷启动 158 ms，关窗即退，单实例锁 |
+| 单文件 exe | Go 静态二进制 + WebView2，9.35 MB（9,809,408 字节），冷启动约 120–158 ms，关窗即退，单实例锁 |
 
-设计语言照用户提供的暗色模板重建：179 个 `--ds-*` 设计变量、8 个本地 woff2 字体、
-19 个自制几何 SVG（全部 `currentColor`，不引用任何第三方插画），动效走 GSAP 3.13 本地 vendor + 三路降级。
+设计语言照用户提供的暗色模板重建：195 个 `--ds-*` 设计变量、8 个本地 woff2 字体、
+27 个自制几何 SVG（16 型图形 + 8 个八维功能图形 + 品牌标 / favicon / 星云，全部 `currentColor`，不引用任何第三方插画），动效走 GSAP 3.13 本地 vendor + 三路降级。
 
 ![16 型几何图形](docs/assets/type-glyphs.png)
 
@@ -73,7 +74,7 @@ python -m http.server 8642 --directory dist
 只重建站点（毫秒级，纯标准库，无需 `pip install`）：
 
 ```bash
-python build/build.py          # content/*.json + quiz/oejts_items.json → dist/，跑完自动 6 项自检
+python build/build.py          # content/*.json + quiz/*.json → dist/，跑完自动 7 项自检
 python build/check_css.py      # 设计 token 自检：变量闭包 / 对比度 / 字号阶梯
 ```
 
@@ -92,30 +93,33 @@ build.bat
 ```
 WKX2-s-MBTI/
 ├─ build/                    构建期代码与站点源资产
-│  ├─ build.py               973 行：JSON + 模板 → 21 页 HTML，含死链/无JS自检
+│  ├─ build.py               1370 行：JSON + 模板 → 22 页 HTML，含死链/无JS/八维自检
 │  ├─ check_css.py           设计 token 自检
-│  ├─ make_assets.py         16 型几何 SVG + 品牌标 + favicon
+│  ├─ make_assets.py         16 型 + 8 个八维功能几何 SVG + 品牌标 + favicon
 │  ├─ make_ico.py            exe 图标（多尺寸 ico）
 │  ├─ make_starfield.py      星空底图调色压缩（PNG → 两档 WebP）
 │  └─ assets/                css / js(+gsap vendor) / fonts / svg / img
 ├─ content/                  结构化内容
 │  ├─ types.json             16 型总表：代号 / 别名 / 角色色 / 四维倾向
 │  ├─ types/*.json           每型 8 板块正文（16 份）
+│  ├─ functions.json         荣格八维：8 个功能的原创详解（4 感知 / 4 判断）
+│  ├─ type_functions.json    16 型功能栈：阳面 4 位 + 阴影 4 位 + 每型解读
 │  ├─ zh_overrides.json      中文标题 / 引言 / 要点覆盖
 │  └─ extract.py             从抓取存档抽取 → 上述 JSON（需自备存档，见下）
 ├─ quiz/                     题库与计分
 │  ├─ oejts_items.json       32 题中英对照 + 维度归属 + 计分系数
-│  ├─ mini_ipip_items.json   20 题 Mini-IPIP（大五交叉校验）
+│  ├─ ipip50_items.json      50 题 IPIP-50（完整版用）：英文原题 + 官方中文译本 + 计分键 + 四维映射
+│  ├─ mini_ipip_items.json   20 题 Mini-IPIP（大五交叉校验，未接入网站）
 │  ├─ 问卷-中文版.md          可直接照做的版本
 │  └─ score.py               计分脚本，无第三方依赖
 ├─ pack/                     Go 外壳
 │  ├─ main.go                WebView2 窗口 + 内置 HTTP 服务 + 单实例锁
 │  ├─ winres/                图标、版本号、manifest
 │  └─ dist/                  构建时从 ../dist 镜像（.gitignore）
-├─ dist/                     构建产物：21 页 + 资源，2.09 MB（跟随仓库，Pages 直接发布它）
+├─ dist/                     构建产物：22 页 + 资源，76 个文件 / 2.36 MB（跟随仓库，Pages 直接发布它）
 ├─ docs/                     文档
 │  ├─ project.md             项目文档：决策表 / 实测数据 / 风险登记（最值得读）
-│  ├─ design-system.md       179 个设计 token
+│  ├─ design-system.md       195 个设计 token
 │  ├─ wireframe.md           桌面与移动线框
 │  ├─ design-audit.md        模板解剖
 │  ├─ visual-assets.md       视觉资产清单
@@ -141,8 +145,10 @@ WKX2-s-MBTI/
 - **代码 / 样式 / 自制 SVG**：MIT，见 [LICENSE](LICENSE)。
 - **16 型正文与中文引言**：抽取自 16Personalities 公开页面，版权归 NERIS Analytics Limited，
   **不在 MIT 范围内**，仅作个人非商业的学习整理；未使用其 logo、插画与动画。
+- **荣格八维文案与功能图形**：`content/functions.json` 与 `content/type_functions.json` 为本项目原创整理（依据 C. G. Jung《心理类型》与通行功能栈 / 阴影功能模型，不摘抄第三方），随代码一同按 MIT 发布。
 - **OEJTS 1.2 题项**：CC BY-NC-SA 4.0，**不得商用**，衍生作品沿用同许可。
-- **Mini-IPIP / IPIP**：公有领域。
+- **IPIP-50 / Mini-IPIP（IPIP）**：公有领域；IPIP-50 中文采用 IPIP 官网收录的 Sih-Ci Jhu 繁体译本（仅繁转简，措辞未改）。
+- 完整版的「OEJTS + IPIP 等权合成」与四维映射由本站定义，未经独立信效度验证，详见方法论页。
 - 字体 OFL 1.1、GSAP 标准许可、Go 与 WebView2 的许可：明细见 [NOTICE.md](NOTICE.md)。
 
 > 抓取存档 `16personalities_pages/`（25 MB / 334 文件）**不随仓库分发**。
@@ -155,11 +161,12 @@ WKX2-s-MBTI/
 
 - 单主题（只做暗色），不做浅色切换。
 - 中文只覆盖标题、引言与要点，正文保留英文原文——这是存档里中文内容的实际覆盖度决定的。
-- 测试为 OEJTS 自报式量表，原作者声明不作可靠性保证；结果页已注明。
+- 测试为 OEJTS / IPIP-50 自报式量表，OEJTS 原作者声明不作可靠性保证；完整版合成分也没有经过独立验证，结果页已注明。
+- 荣格八维功能栈是由四字母类型按通行理论推导的对应关系，不是八维实测结果；OEJTS / IPIP-50 只测四维，测不出八维，页面与报告均已注明。
 - `file://` 下 Chrome 系浏览器可能限制部分字体加载，建议用 `start.cmd` 或 exe。
 - Lighthouse 尚未在 CI 中跑（离线 `file://` 场景不可测，需起本地 HTTP 服务）。
 - 三档断点（375 / 768 / 1440）只做过 360 px 容器溢出检查，未逐页复核。
 
 ---
 
-<sub>English: A fully offline, single-file-distributable MBTI type atlas (21 static pages) with a built-in 32-item OEJTS quiz, report export, and a Go + WebView2 Windows shell. No backend, no CDN, zero runtime network requests. Content © 16Personalities; OEJTS items under CC BY-NC-SA 4.0 — non-commercial use only. Code MIT.</sub>
+<sub>English: A fully offline, single-file-distributable MBTI type atlas (22 static pages) with a built-in quiz (quick 32-item OEJTS, or full 82-item OEJTS + IPIP-50, shuffled per attempt), a Jungian eight cognitive functions module (8 functions + 16 type function stacks), report export, and a Go + WebView2 Windows shell. No backend, no CDN, zero runtime network requests. Content © 16Personalities; OEJTS items under CC BY-NC-SA 4.0 — non-commercial use only; IPIP items are public domain; Jungian function texts are original to this project. Code MIT.</sub>

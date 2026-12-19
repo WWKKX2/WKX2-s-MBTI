@@ -1,9 +1,10 @@
-# MBTI 测试题库（OEJTS 1.2 + Mini-IPIP）
+# MBTI 测试题库（OEJTS 1.2 + IPIP-50 + Mini-IPIP）
 
 一套**题目、计分、许可全部可追溯**的测试题，用来替代"网上随便找的 16 型人格测试"。
 
-- **32 题 OEJTS 1.2** → 直接算四字母类型，计分公式照抄官方版
-- **20 题 Mini-IPIP** → 大五人格，作交叉校验，也能近似出 16personalities 的 A/T 味道
+- **32 题 OEJTS 1.2** → 直接算四字母类型，计分公式照抄官方版（网站「简版」）
+- **50 题 IPIP-50** → 公有领域大五四因子，映射到四维并与 OEJTS 等权合成（网站「完整版 82 题」）；第五因子情绪稳定性只作附加参考，不参与四字母
+- **20 题 Mini-IPIP** → 大五人格，作交叉校验，也能近似出 16personalities 的 A/T 味道（未接入网站）
 - 附中文问卷、结构化 JSON、可直接跑的 Python 计分脚本
 
 ---
@@ -27,6 +28,7 @@ OEJTS 的来历值得记住：开发者先做了 2,230 人调查、生成 278 �
 |---|---|
 | `问卷-中文版.md` | 直接照着做，含手算公式 |
 | `oejts_items.json` | 32 题中英对照 + 维度归属 + 计分系数（机器可读） |
+| `ipip50_items.json` | 50 题 IPIP-50（Goldberg 1992）：英文原题 + Sih-Ci Jhu 官方中文译本的繁转简 + 计分键 + 四维映射（完整版使用） |
 | `mini_ipip_items.json` | 20 题中英对照 + 正/反向计分键 |
 | `score.py` | 计分脚本，无第三方依赖 |
 | `answers.sample.json` | 示例答案，复制改名后填自己的分数 |
@@ -60,7 +62,7 @@ JP(生活方式)   24      P 50.0% / J 50.0%          J  ← 贴近中点，此�
 ## 四、许可（务必看，不是套话）
 
 - **OEJTS 题项：CC BY-NC-SA 4.0。** 要署名（Eric Jorgenson / Open Psychometrics）、**不得商用**、改过的版本必须沿用同一许可。想拿去做付费产品，必须换题。
-- **Mini-IPIP / IPIP：公有领域。** 官方原话是可以复制、修改、翻译、商用，不必申请许可。
+- **IPIP-50 / Mini-IPIP（IPIP）：公有领域。** 官方原话是可以复制、修改、翻译、商用，不必申请许可。IPIP-50 的 50 题来自 `https://ipip.ori.org/New_IPIP-50-item-scale.htm`，计分键来自 `https://ipip.ori.org/newBigFive5broadKey.htm`（α：E .87 / A .82 / C .79 / ES .86 / O .84，官方键页印值）；中文为 IPIP 官网 `ChineseAB5CFactorMarkers.htm` 收录的 Sih-Ci Jhu 繁体译本，仅做一一对应繁转简。完整版的四维映射（E→E/I、O→S/N、A→T/F、C→J/P）与「两表各自标准化后等权平均」的合成公式由本站定义，未见独立信效度检验。
 - OEJTS 作者在题目页写的原话是：*"The OEJTS come with no guarantees of reliability or accuracy of any kind."*（不提供任何可靠性或准确性保证）。这句话本身就说明它是什么档次的东西。
 
 ---
@@ -86,8 +88,8 @@ JP(生活方式)   24      P 50.0% / J 50.0%          J  ← 贴近中点，此�
 
 ## 七、还可以往上加什么
 
-- **IPIP 50 题**：公有领域，官方中文译本（Sih-Ci Jhu，繁体）附带台湾样本的信效度检验。信度比 20 题版高，代价是多 30 题。
-- **IPIP-NEO-120 普通话版**：Zhongyang Xu 的译本，覆盖 30 个面向，够做细分画像。
-- **本地答题页**：把 `oejts_items.json` 灌进一个单文件 HTML，手机也能做，还能顺手存历史记录。
+- **P8 已完成**：IPIP 50 题（公有领域，官方中文译本）与本地答题页（网站完整版 / 简版，题序每次随机，历史记录与导出）。IPIP-50 与 OEJTS 的等权合成分只在本站定义，属交叉估算，不是官方 MBTI 分数。
+- **IPIP-NEO-120 普通话版**：Zhongyang Xu 的译本，覆盖 30 个面向，够做细分画像；当前未使用。
+- **荣格八维题库**：`quiz/jungian-functions/` 的 9 套 756 题版权归各原平台（非 MIT，不随仓库分发），只作个人学习参考，未接入网站。
 
 需要哪一个，直接说。

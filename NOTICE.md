@@ -37,10 +37,16 @@
 
 原作者明确声明不提供任何可靠性或准确性保证；本站的测试结果不构成任何心理或医学诊断。
 
-## 3. Mini-IPIP / IPIP —— 公有领域
+## 3. IPIP-50 / Mini-IPIP（IPIP）—— 公有领域
 
-`quiz/mini_ipip_items.json` 的 20 个题项属于 IPIP（International Personality Item Pool），
-**公有领域**，可自由复制、修改、翻译与商用。中文采用 IPIP 官方站点的 Sih-Ci Jhu 译本（繁转简，未改措辞）。
+`quiz/ipip50_items.json` 的 50 个陈述题项是 Goldberg (1992) 的 50 项 Big-Five Factor Markers，
+来自 IPIP（International Personality Item Pool）官网（`ipip.ori.org`），**公有领域**，可自由复制、
+修改、翻译与商用。中文采用 IPIP 官网的 Sih-Ci Jhu 繁体译本（仅做一一对应的繁转简，措辞未改）。
+本站用它构成「完整版 82 题」的 50 道陈述题，四维映射（E/O/A/C → E/I、S/N、T/F、J/P）与
+「OEJTS 标准分 + IPIP 标准分等权平均」的合成公式由本站定义，依据 McCrae & Costa (1989) 的经典对应关系，
+未经独立信效度验证；IPIP 第五因子情绪稳定性仅作附加参考，不参与四字母。
+
+`quiz/mini_ipip_items.json` 的 20 个题项同属 IPIP、**公有领域**（未接入网站，保留备查）。
 
 ## 4. GSAP 3.13 + ScrollTrigger 3.13
 

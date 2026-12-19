@@ -1,7 +1,7 @@
 # 视觉资产（P5）
 
 - 依据：`design-audit.md`（模板的图形手法）、`wireframe.md` §5/§8、`design-system.md`（颜色单一事实源）
-- 产物：19 个 SVG + 2 张预览 PNG + 1 个生成器
+- 产物：27 个 SVG（16 型 + 8 个八维功能图形 + 3 基础）+ 2 张预览 PNG + 1 个生成器（2026-12-19 新增 `svg/func/*.svg`）
 - 自检：`python build\make_assets.py --check`（退出码 0 = 全通过）
 - 重建：`python build\make_assets.py`（纯标准库，约 20 秒，幂等）
 - 日期：2026-12-12
@@ -13,6 +13,7 @@
 | 文件 | 字节 | 作用 |
 |---|---|---|
 | `build/assets/svg/type/{slug}.svg` ×16 | 1.2–2.4 KB 各 | 16 型几何图形，详情页 Hero 与总览卡片用 |
+| `build/assets/svg/func/{ni,ne,si,se,ti,te,fi,fe}.svg` ×8 | 0.9–4.4 KB 各 | 八维功能图形（收拢 / 发散 / 分层 / 爆发 / 构架 / 推进 / 准星 / 联结），functions.html 与 16 型矩阵之外的功能卡用；全部 currentColor |
 | `build/assets/svg/brand-mark.svg` | 284 | 品牌标（四角星 + 中心挖空），顶栏与页脚 |
 | `build/assets/svg/favicon.svg` | 261 | 站点图标（圆角深底 + 蓝星） |
 | `build/assets/svg/nebula.svg` | 1,971 | 首页星云**静态兜底**，Canvas 不可用时顶上 |

@@ -1,8 +1,8 @@
 # WKX2's MBTI · 项目文档
 
-> 最后更新：2026-12-12 19:10
-> 当前状态：**P0–P6 全部完成并交付，站点 21 页已在 `dist/` 跑通（零死链、零外部请求）；P6.6 的三轮插入需求（UI 动效增强、结果导出、测试历史）已全部落地并实测；P6.5 exe 封装已完成，`MBTI-16.exe`（9.09 MB）7 项验收全过；剩 P7 的 Lighthouse 与 README。**
-> 本文档只记录已确认的事实与已落地的决策，推测与未定项单独标注。所有体积、行数、性能数字均为 2026-12-12 19:10 的实测值。
+> 最后更新：2026-12-19
+> 当前状态：**P0–P6 全部完成并交付，站点 22 页已在 `dist/` 跑通（零死链、零外部请求）；P6.6 的三轮插入需求（UI 动效增强、结果导出、测试历史）已全部落地并实测；P6.5 exe 封装已完成；2026-12-19 新增「荣格八维」模块（functions.html + 16 型功能栈 + 测试结果/报告/卡片同步）与「简版 32 / 完整版 82」双版本测试（新增 IPIP-50 公有领域题库、每次开始随机题序、历史 v2 兼容 v1），`MBTI-16.exe` 随站点重建；剩 P7 的 Lighthouse 与三档断点逐页复核。**
+> 本文档只记录已确认的事实与已落地的决策，推测与未定项单独标注。除标注日期外，早期体积、行数、性能数字为 2026-12-12 19:10 的实测值；八维模块数字为 2026-12-19 实测值（见 §12.9），题库扩充实测见 §12.10。
 
 ---
 
@@ -48,6 +48,9 @@
 | D15 | 动效实现 | GSAP 3.13.0 + ScrollTrigger 3.13.0，**本地 vendor 文件**（构建期从 jsdelivr 下载后随站点分发，运行时零请求），并写 `LICENSE-GSAP.txt` | 滚动叙事与 3D 倾斜用成熟库比手写稳；许可允许免费再分发 | ✅ 已定 |
 | D16 | 测试历史存储 | 只写浏览器 `localStorage['wkx2mbti.history.v1']`，上限 20 条，回看用「当时的分数快照」而不是重算 | 无后端约束下的唯一选择；快照保证旧记录不随代码变化走样 | ✅ 已定 |
 | D17 | 结果导出 | 结果页导出「单文件 HTML 报告」+「1080×1350 PNG 卡片」，全部在本机 Blob 生成 | 不引入任何服务端；两个文件足够覆盖"分享 / 存档 / 打印"三种需求 | ✅ 已定 |
+| D18 | 荣格八维形态 | **单页长文 `functions.html`**（模型说明 + 8 个功能锚点章节 + 四对姊妹功能 + 16 型功能栈矩阵），不拆 8 个独立页；类型详情页在「中文导读」后插入 `#cog` 认知功能栈板块，并在页内芯片条加入「认知功能」入口 | 沿用 D11「单页长文 + 锚点侧栏」，页面数 21 → 22 | ✅ 已落地 |
+| D19 | 八维与测试的关系 | **一期不做独立八维量表**：OEJTS 32 题只测四维，功能栈一律由四字母类型按通行理论推导，类型页/结果页/报告/卡片全部注明「非八维实测」 | 不新造未验证量表；标明推导边界 | ✅ 已落地 |
+| D20 | 八维内容与边界 | 全部中文文案原创（依据 C. G. Jung《心理类型》1921 + Grant/Brownsword 阳面栈 + Beebe 阴影命名，不摘抄第三方）；8 个自制几何 SVG（`currentColor`）；阳面顺序与阴影顺序按 `type_functions.json` 为唯一事实源 | 版权干净、来源可追溯；阴影各流派命名有差异，站内只用一套 | ✅ 已落地 |
 
 ---
 
@@ -105,7 +108,8 @@
 | `README.md` | 来源、许可、可信度清单（含"网上流传的 α 值不可信"的说明） |
 | `问卷-中文版.md` | OEJTS 32 组双极题 + Mini-IPIP 20 句，含手算公式 |
 | `oejts_items.json` | 32 题中英对照 + 维度归属 + 计分系数 + 官方四个计分方程 |
-| `mini_ipip_items.json` | 20 题中英对照 + 正/反向键 |
+| `ipip50_items.json` | 50 题 IPIP-50（Goldberg 1992，完整版使用）：英文原题 + Sih-Ci Jhu 官方中文译本的繁转简 + 正/反向计分键 + 四维映射 + 官方 α（E .87 / A .82 / C .79 / ES .86 / O .84） |
+| `mini_ipip_items.json` | 20 题中英对照 + 正/反向键（未接入网站） |
 | `score.py` | 计分脚本，无第三方依赖，支持 `--json` |
 | `answers.sample.json` | 示例答案（算出 INTJ，用于自检） |
 
@@ -113,8 +117,9 @@
 
 **许可边界（法律事实）**
 - OEJTS 1.2 题项：**CC BY-NC-SA 4.0**，需署名、**不得商用**、衍生品沿用同许可。作者原文写明"不提供任何可靠性或准确性保证"。
-- Mini-IPIP / IPIP：**公有领域**，可复制、修改、翻译、商用。
-- 中文质量分两档：Mini-IPIP 用 IPIP 官方的 Sih-Ci Jhu 译本（繁转简，未改措辞）；OEJTS 中文为本项目新译，未验证。
+- IPIP-50 / Mini-IPIP（IPIP）：**公有领域**，可复制、修改、翻译、商用。IPIP-50 中文用 IPIP 官网 Sih-Ci Jhu 繁体译本（繁转简，未改措辞）。
+- 中文质量：OEJTS 中文为本项目新译，未验证；IPIP-50 / Mini-IPIP 用官方译本。
+- 完整版合成口径：每维 z₁=(OEJTS−24)/16、z₂=(IPIP−30)/20，z=(z₁+sign·z₂)/2、位置=50+50z（EI/SN 取 +，TF/JP 取 − 因 OEJTS 高极为 T/P 而 IPIP 高因子为 F/J）；四维映射依据 McCrae & Costa (1989)，合成分由本站定义、未经独立信效度验证；IPIP 第五因子 ES 只作附加参考。
 
 ### 4.3 工具链验证工程（`D:\Dev\`，不在项目目录内）
 
@@ -162,42 +167,45 @@ WKX2's MBTI/
 ├─ content/                   # ✅ 已建
 │  ├─ types.json              # 16 型总表：code/名称/别名/代号色/四维倾向
 │  ├─ types/{slug}.json ×16   # 每型 8 个板块
+│  ├─ functions.json          # 荣格八维：8 个功能原创详解（感知/判断 × 内倾/外倾）
+│  ├─ type_functions.json     # 16 型功能栈：阳面 4 位 + 阴影 4 位 + 每型解读
 │  ├─ zh_overrides.json       # 中文标题/引言/要点覆盖
 │  ├─ extract.py              # 存档 → 结构化 JSON（只读 16personalities_pages/）
 │  └─ extraction-report.md    # 抽取质量报告（1264 块 / 41 万字符）
 ├─ build/                     # ✅ 已建（生成器）
-│  ├─ build.py                # 973 行，JSON + 模板 → dist/，含自检
+│  ├─ build.py                # 1370 行，JSON + 模板 → dist/，含自检
 │  ├─ check_css.py            # 设计 token 自检（变量闭包、对比度、字号阶梯）
-│  ├─ make_assets.py          # 16 型几何 SVG + 品牌标 + favicon
+│  ├─ make_assets.py          # 16 型 + 8 个八维功能几何 SVG + 品牌标 + favicon
 │  ├─ make_starfield.py       # 星空底图调色压缩（PNG → 两档 WebP）
 │  ├─ qa-widths.html          # 断点夹具（不进 dist）
 │  └─ assets/
-│     ├─ css/{tokens,typography,components}.css   # 179 个 token / 1320 行组件
+│     ├─ css/{tokens,typography,components}.css   # 195 个 token（含 8 个八维功能色）
 │     ├─ js/{site,quiz}.js + js/vendor/{gsap,ScrollTrigger,LICENSE-GSAP.txt}
 │     ├─ fonts/               # 8 个 woff2，235,264 字节
-│     ├─ svg/                 # 品牌标、favicon、16 型几何图形
+│     ├─ svg/                 # 品牌标、favicon、16 型几何图形 + func/ 8 个八维功能图形
 │     ├─ img/                 # starfield-2048.webp / starfield-1024.webp
 │     └─ preview/             # 预览图与星空原图（不进 dist）
-├─ dist/                      # ✅ 构建产物：21 页 + 资源，2.09 MB / 66 文件
+├─ dist/                      # ✅ 构建产物：22 页 + 资源，2.36 MB / 76 文件
 ├─ pack/                      # ✅ P6.5：main.go(417 行) + go.mod + winres/(json,manifest) + rsrc_windows_amd64.syso + dist/(内嵌副本)
 ├─ docs/                      # 文档：project.md / design-system.md / wireframe.md /
 │                             #       design-audit.md / visual-assets.md / brief.md /
 │                             #       reference/template.html
 ├─ build.bat                  # ✅ 一键重建：建站 → 同步 dist → 生成资源 → 编译（5 步）
 ├─ start.cmd                  # ✅ 本地预览：127.0.0.1:8642
-├─ MBTI-16.exe                # ✅ 产物：9,527,808 字节（9.09 MB），全盘唯一一份（不入库）
+├─ MBTI-16.exe                # ✅ 产物：9,809,408 字节（9.35 MB），全盘唯一一份（不入库）
 └─ README.md                  # 仓库门面
 ```
 
-**页面清单（21 页，已生成）**
+**页面清单（22 页，已生成）**
 
 | 路由 | 内容 | 实测体积 |
 |---|---|---|
-| `index.html` | 首页：Hero（星空底图 + 玻璃窗口）、16 型入口矩阵、测试 CTA、方法论摘要 | — |
+| `index.html` | 首页：Hero（星空底图 + 玻璃窗口）、16 型入口矩阵、测试 CTA、理论速查、八维入口条 | — |
 | `types.html` | 16 型总览：四组分类 + 3D 倾斜卡片 | — |
-| `type/{slug}.html` ×16 | 类型详情：Hero → 四维倾向 → 引言 → 8 板块（锚点侧栏）→ 相近类型 → 下一型 | 最大 89 KB 级 |
-| `test.html` | 32 题答题页（一题一屏，本机计分，导出报告/卡片，测试历史） | **89.0 KB**（最大页） |
-| `method.html` | 方法论、来源、许可、免责、计分公式 | — |
+| `type/{slug}.html` ×16 | 类型详情：Hero → 中文导读 → **认知功能栈（#cog）** → 四维倾向 → 8 板块（锚点侧栏）→ 相近类型 → 下一型 | 最大 89 KB 级 |
+| `functions.html` | **荣格八维**：模型说明 + 8 项功能卡片 + 四对姊妹功能 + 8 个功能详解（锚点侧栏）+ 16 型功能栈矩阵 | 96.9 KB |
+| `test.html` | 32 题答题页（一题一屏，本机计分，结果页含功能栈，导出报告/卡片，测试历史） | **157.1 KB**（最大页，含八维栈数据） |
+| `method.html` | 方法论、来源、八维与类型结合、许可、免责、计分公式 | — |
 | `404.html` | — | — |
 
 **构建命令**
@@ -243,7 +251,8 @@ WKX2's MBTI/
 | **P6.6b** | 结果导出（用户插入） | ✅ | 单文件 HTML 报告（7,851 字节）+ 1080×1350 PNG 卡片（861,475 字节）；实测落盘 |
 | **P6.6c** | 测试历史（用户插入） | ✅ | localStorage 20 条上限，回看/单删/二次确认清空；9 项实测通过 |
 | **P6.5** | exe 封装 | ✅ | `pack/main.go`（502 行，Go 1.27.5 + `//go:embed all:dist` + WebView2 独立窗口 + go-winres 图标/版本/manifest）→ **`MBTI-16.exe` 9,527,808 字节（9.09 MB）**；`build.bat` 一键重建（70 行）；7 项验收全过，数据见 §12.8 |
-| **P7** | 测试与交付 | ⏳ 待做 | 断网/离位测试、三档断点复验、Lighthouse、README 与 `start.cmd` 未做 |
+| **P7** | 测试与交付 | ⏳ 待做 | 剩 Lighthouse、三档断点逐页复核；README 与 `start.cmd` 已补齐 |
+| **P8** | 荣格八维模块 | ✅ 2026-12-19 | `content/functions.json`（8 功能原创详解）+ `type_functions.json`（16 型阳面/阴影栈）；`functions.html`、类型页 `#cog`、首页入口、方法论第四节、结果页/报告/卡片功能栈；`self_check` 新增第 6 项八维自检；CI 与 exe 重建通过 |
 
 **exe 验收清单（2026-12-12 实测，全部通过）**
 - [x] 冷启动 < 0.5 s —— 普通目录双击到窗口 **158 ms**，到页面 JS 跑通 **383 ms**（首次、空 profile）
@@ -301,6 +310,7 @@ WKX2's MBTI/
 | R12 | 内置浏览器自带 `prefers-reduced-motion: reduce` | 动效验收看不见 | 临时注入 `matchMedia` 桩验证 GSAP 路径，验证后完整重建清除（残留检查 0） | 已解决 |
 | R13 | **项目目录带沙箱 ACL 时，exe 在里面跑不起来** | 双击无反应 / 白窗口 | 实测该目录带 `Mandatory Label\Low`（后调为 Medium）+ `Everyone:(DENY)(S,DC)` + AppContainer SID `S-1-4-98138644-36377616`；从这棵树启动的进程，WebView2 的 `CreateCoreWebView2ControllerCompleted` 永远收到 nil controller → panic，**而且这个限制会连同子进程一起继承**（`exec.Command` 拉起副本一样崩，走 `explorer.exe` 转投也不稳）。对策：**不留副本、不转投**——磁盘上永远只有项目根这一个 exe；受限目录双击时不起白窗口，直接弹一句中文指引「把 MBTI-16.exe 复制到桌面 / 文档 / U 盘再双击」。**把 exe 拷到普通目录双击是完好的**（已在 `D:\验收 测试\中文 目录` 验证 120 ms 起窗、`D:\TempRun` 验证 158 ms 起窗） | ✅ 已兜底 |
 | R14 | `localStorage` 与 exe 位置绑定，换目录就"丢历史" | 用户把 exe 从桌面挪到 D 盘后历史清空 | `dataDir()` 固定为 `%LOCALAPPDATA%\WKX2MBTI\WebView2`，与 exe 所在位置无关（同时也是规避 R13 的一部分） | ✅ 已落地 |
+| R15 | 荣格八维功能栈被误读为「实测结果」 | 用户把推导当测评 | OEJTS 32 题只测四维，无法实测八维；类型页、结果页、报告、方法论四处均注明「由类型推导，非八维实测」；页面不提供八维自评计分 | ✅ 已注明 |
 
 ---
 
@@ -336,6 +346,10 @@ WKX2's MBTI/
 | 2026-12-12 | 新增默认运行日志：每次启动覆盖写 `%LOCALAPPDATA%\WKX2MBTI\app.log`，含 exe 路径、端口、窗口对象、导航、`页面 JS 已执行`、panic 堆栈；`--debug` 额外写 `%TEMP%\wkx2-mbti.log`。页面侧用注入的 `fetch('/__ready')` 回报「真的渲染出来了」，用来区分「浏览器没起来」与「起来了但页面脚本报错」 |
 | 2026-12-12 | 踩坑并定策：项目目录 `D:\AI\Deepseekharness\WKX2's MBTI` 带沙箱 ACL（Low IL 遗留 + `Everyone:(DENY)(S,DC)` + AppContainer SID），从该树启动的进程连子进程一起受限，WebView2 controller 永远为 nil。已排除的无效方向：改标题/尺寸/IconId/DataPath、去 manifest、降级 `x/sys`、给 exe 单独设 IL、重建子目录 ACL、改 CWD、`exec.Command` 起子进程、`explorer.exe` 转投。**最终方案**：exe 原地跑（普通目录一次成功）；受限目录失败时不转投、不留副本，只弹中文指引让用户把 exe 复制到普通目录（磁盘上始终只有一份 exe） |
 | 2026-12-12 | 收口：去掉中途用过的「转投副本 + 桌面快捷方式」整套兜底（连同散落在 `%LOCALAPPDATA%`、`%APPDATA%`、各测试目录的 exe 副本与调试件一并清理），改为**只产出一个 exe**；`build.bat` 也从 6 步压到 5 步（不再同步副本）。`%LOCALAPPDATA%\WKX2MBTI\WebView2` 保留，那是测试历史的 localStorage 数据 |
+| 2026-12-19 | **P8 荣格八维模块落地**：新增 `content/functions.json`（Ni/Ne/Si/Se/Ti/Te/Fi/Fe，每功能约 660–740 汉字的「如何运作 / 擅长什么 / 常见盲点 / 发展建议」原创文案）、`content/type_functions.json`（16 型阳面栈 + 阴影栈 + 每型 summary/fit/阴影说明，并修正 ENFJ 阴影为 Fi→Ne→Si→Te）；新增 `build/assets/svg/func/*.svg` 8 个自制功能图形；`tokens.css` +8 个功能色（`--ds-fn-*`，共 195 token）；`components.css` 新增八维卡片、功能详解、栈条、矩阵、首页入口条、结果页栈样式；`build.py` 新增 `page_functions()`、`cog_block()`、导航/页脚/首页/方法论第四节与测试 payload 的 stack/shadow 字段，页面数 21→22，`self_check` 新增第 6 项八维完整性检查；`quiz.js` 结果页、HTML 报告、PNG 卡片加入功能栈；README / 方法论同步更新；`build.bat` 重建 exe 为 9,809,408 字节 |
+| 2026-12-19 | 八维模块验收：`build.py` 7 项自检全过（死链 0 / 1734 条链接）、`check_css.py` 全过；Chromium 无头实测 1440 与 390 宽均无横向溢出（docWidth ≤ winWidth）；全选 5 的 32 题流程得 INFP → Fi→Ne→Si→Te，结果页/报告/卡片一致；控制台报错 0；导出报告含功能栈表，PNG 1080×1350、949,620 字节 |
+| 2026-12-19 | **题库扩充 + 随机题序（用户需求）**：新增 `quiz/ipip50_items.json`（公有领域 50 题）；测试页改为「简版 32 / 完整版 82」双版本选择，`build.py` 生成 82 个 fieldset（32 双极 + 50 陈述）并注入 ipip/合成常量；`quiz.js` 每次开始/重测 Fisher–Yates 洗牌（answer 仍按规范序存，与显示序解耦，进度点阵/跳转条/题号/题注全跟随显示序）；完整版每维 OEJTS z 与 IPIP z 等权合成 0–100、ES 附加参考分；历史记录升级 v2（含 mode/oe/ip/pct/ans）并兼容 v1；报告/卡片动态显示版本、82 条作答来源与合成口径；方法论/首页/README/NOTICE/quiz README 同步；CSS 新增起始双按钮、陈述题、历史版本徽标、完整版 18 点进度条样式并隐藏起始页进度条 |
+| 2026-12-19 | 题库扩充验收：`build.py` 7 项自检全过（22 页、死链 0 / 1734 条、test.html 157.1 KB）、`check_css.py` 全过、`node --check` 通过；内置浏览器实测——简版全选 3 → ISFJ 24/24/24/24（历史 v2 写入）；完整版按独立 Python 参考实现生成的 82 题作答向量（与页面实现分写）→ INFP、OEJTS 21/26/24/21、IPIP 30/30/34/26/+ES36、合成 45.3125/53.125/45/50.3125，与页面逐项一致；两次开始/重测题序均不同；导出完整版报告（82 条作答 + ES 行 + 来源）与卡片 PNG（1080×1350，含附加 ES 行、OEJTS + IPIP-50 · 82 ITEMS）；v1 旧历史记录（ESTJ 28/16/28/20）可正常回看；首题/陈述题/结果页截图核对无溢出 |
 
 ---
 
@@ -346,7 +360,9 @@ WKX2's MBTI/
 | OEJTS 1.2 官方题本 | `https://openpsychometrics.org/tests/OJTS/development/OEJTS1.2.pdf` |
 | OEJTS 开发文档 | `https://openpsychometrics.org/tests/OJTS/development/` |
 | Mini-IPIP 官方键 | `https://ipip.ori.org/MiniIPIPKey.htm` |
-| IPIP 中文译本 | `https://ipip.ori.org/ChineseAB5CFactorMarkers.htm` |
+| IPIP-50 英文原题 | `https://ipip.ori.org/New_IPIP-50-item-scale.htm`（Goldberg 1992, Psychological Assessment 4(1), 26–42） |
+| IPIP 五因子官方计分键 | `https://ipip.ori.org/newBigFive5broadKey.htm`（含 α：E .87 / A .82 / C .79 / ES .86 / O .84） |
+| IPIP 中文译本 | `https://ipip.ori.org/ChineseAB5CFactorMarkers.htm`（Sih-Ci Jhu 译，繁体；本站仅做繁转简） |
 | 内容来源 | 16personalities.com（NERIS Analytics Limited），**本站为非官方衍生品，需署名并附免责声明** |
 | 法律红线 | OEJTS 题项不可商用；16p 的 logo/插画/动画/字体一概不得复用 |
 | 字体 | DM Sans / Host Grotesk / Fragment Mono / Montserrat，**SIL Open Font License 1.1**，8 个 woff2 随站点分发，许可原文在 `dist/assets/fonts/` |
@@ -476,6 +492,40 @@ WKX2's MBTI/
 
 ---
 
+## 12.9 荣格八维模块实测台账（2026-12-19）
+
+| 项 | 值 |
+|---|---|
+| 页面数 | 22（新增 `functions.html` 96.9 KB） |
+| dist 体量 | 76 文件 / 2.36 MB（HTML 1223.9 KB + 资源 1193.1 KB） |
+| 资源 | 自制 SVG 27 个（16 型 + 8 功能 + 3 基础）；tokens 195 个（颜色 79，含 `--ds-fn-*` 8 个） |
+| 八维内容 | 8 个功能章节 + 16 型矩阵 128 个功能胶囊 + 每型页 4 张阳面卡片 + 4 个阴影链接 |
+| 链接 | 解析 1734 条，死链 0，外链 0 |
+| 交互实测（Chromium 无头） | 全选 5 → INFP，结果页显示 Fi→Ne→Si→Te 与阴影 Fe→Ni→Se→Ti；历史记录 1 条写入 `wkx2mbti.history.v1`；控制台报错 0 |
+| 导出实测 | 报告 `MBTI-INFP-报告.html` 约 10.7 KB，含「认知功能栈（由类型推导）」表与阴影行、零外链；卡片 `MBTI-INFP-卡片.png` 1080×1350、949,620 字节，功能栈行位于标语与四维轨道之间 |
+| 响应式 | 1440 / 390 宽下 functions、type/intj、test 页 `scrollWidth ≤ innerWidth`；矩阵在窄屏走 `.table-scroll` 横向滚动 |
+| exe | 重建后 9,809,408 字节（9.35 MB），`pack/dist` 镜像含 `functions.html` 与 `assets/svg/func/` |
+| 备注 | 工作区存在未入库的 `quiz/jungian-functions/`（9 套八维题库收集，756 题，非本次产出）；一期未接入，留作二期自评题库素材备选 |
+
+---
+
+## 12.10 题库扩充与随机题序实测台账（2026-12-19）
+
+| 项 | 值 |
+|---|---|
+| 新题库 | `quiz/ipip50_items.json`：50 题 IPIP-50（公有领域），E/A/C/O/ES 各 10 题（正/反向键与官方键页逐题一致：E 5+/5−、A 6+/4−、C 6+/4−、O 7+/3−、ES 2+/8−）；中文为 IPIP 官网 Sih-Ci Jhu 繁体译本逐字繁转简 |
+| 测试版本 | 简版 32 题（OEJTS 1.2，原官方方程）/ 完整版 82 题（OEJTS 32 + IPIP 50）；起始卡双按钮选择；`test.html` 157.1 KB、82 个 fieldset、`quiz-data` payload 含 items 32 + ipip 50 + ipip_scale + modes + extra_axis |
+| 随机题序 | 每次开始 / 重测调用 Fisher–Yates 洗牌 `order`；`answer` 仍按规范下标存，`data-ci` 绑定；题号 `NN / 32|82`、legend 题注、跳转条与进度点阵均按显示序；实测两次开始/重测的 32 题序列均不同（例如 `Q2,Q30,Q10,Q8,…` vs `Q28,Q16,Q4,Q17,…`），同一答案集计算结果与顺序无关 |
+| 简版校验 | 全选 3（32 题，随机序）→ ISFJ，四维 24/24/24/24；历史记录 `v:2, mode:'quick', ans[32]` |
+| 完整版校验 | 独立 Python 参考实现生成 82 题作答向量（OEJTS `v=((i*7)%5)+1`、IPIP `v=((i*11+2)%5)+1`）：预期 INFP / oe 21·26·24·21 / ip 30·30·34·26·ES36 / pct 45.3125·53.125·45·50.3125；页面实测 code INFP、各维显示 45、53、45、50 / 100 与 ES 36 / 50 稳定、结果/历史存储数值逐项吻合 |
+| 合成分口径 | z₁=(OEJTS−24)/16，z₂=(IPIP−30)/20，z=(z₁+sign·z₂)/2，位置=50+50z；sign：EI +、SN +、TF −、JP −（OEJTS 高极 T/P ↔ IPIP 高因子 A/C=F/J）；高极判定 > 50；全选 3 时 OEJTS 24 / IPIP 30 → 恰好 50 |
+| 历史兼容 | 注入 v1 记录 `{v:1, code:'ESTJ', raw:{EI:28,SN:16,TF:28,JP:20}, ans[32]}` 后刷新：列表显示「简版 32 | E 28 · S 16 · T 28 · J 20」，回看 4 轨道 32 条作答、无 ES 行；v2 简版/完整版同列表区分徽标「简版 32」「完整版 82」 |
+| 导出实测 | 完整版报告：17,433 字节，单文件、含「完整版 82 题 · 报告」、4 维 + ES 行、82 条作答（第 33 条起为陈述题原文与「有些符合」等）、IPIP/OEJTS 来源与合成口径；卡片：1080×1350、899,738 字节，右上角 `OEJTS + IPIP-50 · 82 ITEMS`、页脚「82 题五点量表 · OEJTS + IPIP-50 合成」、四维下方附加 ES 行，截图核对无重叠 |
+| 起始页 / 进度条 | 起始卡可见时进度条隐藏（`#start-card:not([hidden]) ~ #axis-progress`）；完整版每维 18 点（5 px 点 + 2 px 间距）在 1039 px 视口单行；999 px 以下 768 px 以上改 2 列 |
+| 测试产物清理 | 测试中生成的 `Downloads/MBTI-INFP-报告.html`、`Downloads/MBTI-INFP-卡片.png` 已删；内置浏览器 localStorage 测试记录已清空；另发现并删除了桌面上遗留的旧版 `MBTI-16.exe`（9,527,808 B，12-12 版）；`build.bat` 重建后全盘只项目根一份 `MBTI-16.exe`（9,809,408 字节 / 9.35 MB，二进制已含 `完整版 · 82 题`、`OEJTS + IPIP-50`、`ipip_scale`、`q-ipip` 等新内容） |
+
+---
+
 ## 13. 一句话交接
 
-**两条腿都能走：网页版双击 `dist/index.html` 就是完整成品；桌面版双击 `MBTI-16.exe` 是同一个站点的单文件窗口（全盘只有这一个 exe，没有别的副本）。** 21 页、零外部请求、答题 → 结果 → 导出 → 历史全链路打通，exe 的 7 项验收全过（§12.8）。唯一要记住的环境特例：**项目目录 `D:\AI\Deepseekharness\` 带沙箱 ACL，exe 在那儿双击会弹指引而不是直接开窗**——把 exe 拷到桌面 / 文档 / 任意普通目录就正常（R13）。剩下的是 P7 的 Lighthouse 与 README。所有待办与风险见 §8、§9。
+**两条腿都能走：网页版双击 `dist/index.html` 就是完整成品；桌面版双击 `MBTI-16.exe` 是同一个站点的单文件窗口（全盘只有这一个 exe，没有别的副本）。** 22 页（含荣格八维）、零外部请求、答题 → 结果 → 导出 → 历史全链路打通，exe 的 7 项验收全过（§12.8）。唯一要记住的环境特例：**项目目录 `D:\AI\Deepseekharness\` 带沙箱 ACL，exe 在那儿双击会弹指引而不是直接开窗**——把 exe 拷到桌面 / 文档 / 任意普通目录就正常（R13）。剩下的是 P7 的 Lighthouse、三档断点逐页复核。所有待办与风险见 §8、§9。

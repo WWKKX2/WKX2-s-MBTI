@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" role="img" aria-label="Ti 内倾思考 几何图形">
+  <g>
+    <defs><radialGradient id="core-fn-ti"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="120" cy="120" r="64" fill="url(#core-fn-ti)" stroke="none"/>
+    <circle cx="120.0" cy="120.0" r="104.0" stroke="currentColor" stroke-width="1.0" opacity="0.16"/>
+    <path d="M42.0 42.0L198.0 42.0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.42"/>
+    <path d="M198.0 42.0L198.0 198.0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.42"/>
+    <path d="M198.0 198.0L42.0 198.0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.42"/>
+    <path d="M42.0 198.0L42.0 42.0" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" opacity="0.42"/>
+    <path d="M74.0 74.0L166.0 74.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/>
+    <path d="M166.0 74.0L166.0 166.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/>
+    <path d="M166.0 166.0L74.0 166.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/>
+    <path d="M74.0 166.0L74.0 74.0" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" opacity="0.95"/>
+    <path d="M74.0 74.0L42.0 42.0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.32"/>
+    <path d="M74.0 166.0L42.0 198.0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.32"/>
+    <path d="M166.0 74.0L198.0 42.0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.32"/>
+    <path d="M166.0 166.0L198.0 198.0" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity="0.32"/>
+    <circle cx="120.0" cy="120.0" r="4.5" fill="currentColor" stroke="none" opacity="1.0"/>
+  </g>
+</svg>

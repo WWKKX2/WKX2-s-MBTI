@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" fill="none" role="img" aria-label="Ni 内倾直觉 几何图形">
+  <g>
+    <defs><radialGradient id="core-fn-ni"><stop offset="0" stop-color="currentColor" stop-opacity=".22"/><stop offset="1" stop-color="currentColor" stop-opacity="0"/></radialGradient></defs>
+    <circle cx="120" cy="120" r="64" fill="url(#core-fn-ni)" stroke="none"/>
+    <circle cx="120.0" cy="120.0" r="104.0" stroke="currentColor" stroke-width="1.0" opacity="0.16"/>
+    <path d="M43.9 84.5A84.0 84.0 0 0 1 196.1 84.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+    <path d="M196.1 155.5A84.0 84.0 0 0 1 43.9 155.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" opacity="0.55"/>
+    <path d="M120.0 54.0L120.0 96.0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+    <path d="M120.0 144.0L120.0 186.0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" opacity="0.6"/>
+    <circle cx="120.0" cy="120.0" r="34.0" stroke="currentColor" stroke-width="2.2" opacity="0.95"/>
+    <circle cx="120.0" cy="120.0" r="5.0" fill="currentColor" stroke="none" opacity="1.0"/>
+  </g>
+</svg>

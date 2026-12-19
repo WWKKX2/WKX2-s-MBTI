@@ -1,6 +1,6 @@
 """站点生成器（P6）。
 
-读 content/*.json + quiz/oejts_items.json → 渲染 21 个 HTML 到 dist/。
+读 content/*.json + quiz/oejts_items.json → 渲染 22 个 HTML 到 dist/。
 纯标准库，无第三方依赖。
 
 用法：
@@ -27,6 +27,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 QUIZ = ROOT / "quiz" / "oejts_items.json"
+IPIP_QUIZ = ROOT / "quiz" / "ipip50_items.json"
 ASSETS = ROOT / "build" / "assets"
 DIST = ROOT / "dist"
 
@@ -62,6 +63,17 @@ AXIS_META = TYPES_DOC["axis_meta"]
 SECTIONS_META = {s["key"]: s for s in TYPES_DOC["sections"]}
 ZH = json.loads(io.open(CONTENT / "zh_overrides.json", encoding="utf-8").read())
 QUIZ_DOC = json.loads(io.open(QUIZ, encoding="utf-8").read())
+IPIP_DOC = json.loads(io.open(IPIP_QUIZ, encoding="utf-8").read())
+FUNCTIONS_DOC = json.loads(io.open(CONTENT / "functions.json", encoding="utf-8").read())
+FUNCTIONS = FUNCTIONS_DOC["functions"]
+FUNC_BY_ID = {f["id"]: f for f in FUNCTIONS}
+TYPE_FUNCTIONS = json.loads(io.open(CONTENT / "type_functions.json", encoding="utf-8").read())
+FUNC_POSITIONS = TYPE_FUNCTIONS["positions"]
+FUNC_POS_NAME = {p["key"]: p["name_zh"] for p in FUNC_POSITIONS}
+STACK_KEYS = ["dominant", "auxiliary", "tertiary", "inferior"]
+SHADOW_KEYS = ["nemesis", "critic", "trickster", "demon"]
+FUNC_GROUP_NAME = {g["key"]: g["name_zh"] for g in FUNCTIONS_DOC["groups"]}
+FUNC_ATTITUDE_NAME = {a["key"]: a["name_zh"] for a in FUNCTIONS_DOC["attitudes"]}
 
 TYPE_BY_CODE = {t["code"]: t for t in TYPES}
 TYPE_FILES = {t["code"]: json.loads(io.open(CONTENT / "types" / (t["slug"] + ".json"), encoding="utf-8").read())
@@ -131,6 +143,7 @@ def header(active: str, root: str) -> str:
 
     nav = (f'<nav class="nav" aria-label="主导航">'
            f'<a href="{root}types.html"{cur("types")}>十六型</a>'
+           f'<a href="{root}functions.html"{cur("functions")}>八维</a>'
            f'<a href="{root}test.html"{cur("test")}>测试</a>'
            f'<a href="{root}method.html"{cur("method")}>方法论</a>'
            f'</nav>')
@@ -139,6 +152,7 @@ def header(active: str, root: str) -> str:
   <div class="menu-panel">
     <a href="{root}index.html"{cur("home")}>首页</a>
     <a href="{root}types.html"{cur("types")}>十六型</a>
+    <a href="{root}functions.html"{cur("functions")}>八维</a>
     <a href="{root}test.html"{cur("test")}>测试</a>
     <a href="{root}method.html"{cur("method")}>方法论</a>
     <a class="btn btn-primary btn-sm" href="{root}test.html">开始测试</a>
@@ -170,6 +184,7 @@ def footer(root: str) -> str:
         <ul>
           <li><a href="{root}index.html">首页</a></li>
           <li><a href="{root}types.html">十六型</a></li>
+          <li><a href="{root}functions.html">荣格八维</a></li>
           <li><a href="{root}test.html">测试</a></li>
           <li><a href="{root}method.html">方法论</a></li>
         </ul>
@@ -178,6 +193,7 @@ def footer(root: str) -> str:
         <h4>关于</h4>
         <ul>
           <li><a href="{root}method.html#origin">内容来源</a></li>
+          <li><a href="{root}method.html#functions">八维与类型</a></li>
           <li><a href="{root}method.html#license">许可与署名</a></li>
           <li><a href="{root}method.html#limits">局限与免责</a></li>
           <li><a href="{root}method.html#tech">技术说明</a></li>
@@ -191,6 +207,7 @@ def footer(root: str) -> str:
           <li><span>字体 · SIL OFL 1.1</span></li>
           <li><span>GSAP 3.13 · 标准许可</span></li>
           <li><span>类型描述 · 非官方衍生</span></li>
+          <li><span>八维内容 · 本项目原创</span></li>
         </ul>
       </div>
     </div>
@@ -265,6 +282,29 @@ def glyph(t: dict, root: str, cls: str = "") -> str:
     return f'<span class="{c}">{glyph_markup(t["slug"])}</span>'
 
 
+FUNC_GLYPH_SRC = ROOT / "build" / "assets" / "svg" / "func"
+_FUNC_GLYPH_CACHE: dict[str, str] = {}
+
+
+def function_markup(fid: str) -> str:
+    if fid not in _FUNC_GLYPH_CACHE:
+        raw = io.open(FUNC_GLYPH_SRC / f"{fid.lower()}.svg", encoding="utf-8").read()
+        raw = re.sub(r"<\?xml[^>]*\?>\s*", "", raw)
+        raw = re.sub(r'\srole="img"|\saria-label="[^"]*"', "", raw)
+        raw = raw.replace("<svg ", '<svg aria-hidden="true" focusable="false" ', 1)
+        _FUNC_GLYPH_CACHE[fid] = re.sub(r"\n\s*", "", raw).strip()
+    return _FUNC_GLYPH_CACHE[fid]
+
+
+def function_glyph(fid: str, cls: str = "") -> str:
+    c = f"fn-glyph {cls}".strip()
+    return f'<span class="{c}">{function_markup(fid)}</span>'
+
+
+def func_var(fid: str) -> str:
+    return f'var({FUNC_BY_ID[fid]["color_token"]})'
+
+
 def render_blocks(blocks: list[dict]) -> str:
     out = []
     for b in blocks:
@@ -299,7 +339,7 @@ def page_index() -> str:
     features = [
         ("四组角色", "分析家、外交家、守护者、探险家——四种观察世界的角度，各自四种类型。"),
         ("八个板块", "每一型都从引言写到结语：优势、恋爱、友谊、父母、职业、职场。"),
-        ("32 题量表", "OEJTS 1.2 的五点量表，所选即所算，全部在本机完成。"),
+        ("32 / 82 题量表", "简版 OEJTS 1.2 的 32 题，或加做 IPIP-50 的 82 题完整版；题序随机，全部在本机完成。"),
         ("全部离线", "不联网、不采集、不落盘。断网、换台机器，内容照样读得完。"),
     ]
     feat_html = "".join(
@@ -334,7 +374,11 @@ def page_index() -> str:
       <p class="axis-desc">{esc(desc)}</p>
     </div>""" for key, a, la, b, lb, desc in AXIS_ROW)
 
-    return head(f"{SITE_NAME}｜{SITE_TAGLINE}", "十六型人格图谱：十六型、八个生活板块、一套可离线的五点量表测试。", "") + \
+    fn_chips = "".join(
+        f'<a class="chip" href="functions.html#fn-{f["slug"]}" style="--fn-color: {func_var(f["id"])}"><b>{f["id"]}</b>{esc(f["name_zh"])}</a>'
+        for f in FUNCTIONS)
+
+    return head(f"{SITE_NAME}｜{SITE_TAGLINE}", "十六型人格图谱：十六型、八个生活板块、荣格八维认知功能与一套可离线的五点量表测试。", "") + \
         header("home", "") + f"""<main id="main">
 <section class="hero">
   <div class="hero-bg" data-hero-bg aria-hidden="true">
@@ -345,9 +389,9 @@ sizes="100vw" alt="" width="2048" height="1152" decoding="async" fetchpriority="
   </div>
   <div class="hero-inner">
     <div data-hero-copy>
-      <span class="hero-badge">16 types · 8 sections</span>
+      <span class="hero-badge">16 types · 8 functions · 8 sections</span>
       <h1 class="ds-text-hero">十六型<br>人格图谱</h1>
-      <p class="hero-sub">从四组角色到八个人生板块，把十六型人格整理成一份能一口气读完、也能随手查的图鉴。</p>
+      <p class="hero-sub">从四组角色、八个人生板块到荣格八维，把十六型人格整理成一份能一口气读完、也能随手查的图鉴。</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="test.html">开始测试</a>
         <a class="btn btn-secondary" href="types.html">浏览十六型</a>
@@ -397,7 +441,7 @@ sizes="100vw" alt="" width="2048" height="1152" decoding="async" fetchpriority="
   <div class="container">
     <div class="section-head">
       <h2>先测一次，再读一型</h2>
-      <a class="more" href="test.html">开始 32 题 →</a>
+      <a class="more" href="test.html">开始测试 →</a>
     </div>
     <div class="quiz" style="max-width:640px">
       <fieldset class="q">
@@ -424,10 +468,22 @@ sizes="100vw" alt="" width="2048" height="1152" decoding="async" fetchpriority="
   </div>
 </section>
 
+<section class="section-tight">
+  <div class="container">
+    <div class="card fn-banner enter" data-tilt>
+      <span class="section-kicker">JUNGIAN FUNCTIONS</span>
+      <h2>荣格八维：十六型背后的八种认知功能</h2>
+      <p>把四个字母拆回八种心理功能——Ni 与 Ne、Si 与 Se、Ti 与 Te、Fi 与 Fe，看清每一型的功能排序（主导、辅助、第三、劣势与阴影），也看懂测试结果从哪里来。</p>
+      <div class="chips">{fn_chips}</div>
+      <a class="btn btn-secondary btn-sm" href="functions.html">查看荣格八维 →</a>
+    </div>
+  </div>
+</section>
+
 <section class="section">
   <div class="container" style="text-align:center">
     <h2 class="ds-text-heading2" style="margin-bottom:var(--ds-space-3)">十六种人格，总有一种像你</h2>
-    <p class="ds-text-body" style="color:var(--ds-color-text-description);margin-bottom:var(--ds-space-6)">32 道题，大约 6 分钟。答完就能直接跳到对应类型的完整解读。</p>
+    <p class="ds-text-body" style="color:var(--ds-color-text-description);margin-bottom:var(--ds-space-6)">简版 32 题约 6 分钟，完整版 82 题约 15 分钟，题序每次随机。答完就能直接跳到对应类型的完整解读。</p>
     <div class="hero-cta" style="justify-content:center">
       <a class="btn btn-primary" href="test.html">开始测试</a>
       <a class="btn btn-secondary" href="types.html">浏览十六型</a>
@@ -484,7 +540,212 @@ def page_types() -> str:
 """ + footer("") + tail("")
 
 
+# ── 荣格八维 ──────────────────────────────────────────────────────────────
+def page_functions() -> str:
+    def f_chip(fid: str, href: str = "") -> str:
+        f = FUNC_BY_ID[fid]
+        if not href:
+            href = "#fn-" + f["slug"]
+        return f'<a class="chip" href="{href}" style="--fn-color: {func_var(fid)}"><b>{fid}</b>{esc(f["name_zh"])}</a>'
+
+    # 模型说明：感知 / 判断 两组
+    model_cards = []
+    for g in FUNCTIONS_DOC["groups"]:
+        members = [f for f in FUNCTIONS if f["group"] == g["key"]]
+        chips = "".join(f_chip(f["id"]) for f in members)
+        model_cards.append(f"""<div class="card fn-model-card enter" data-tilt>
+      <h3>{esc(g['name_zh'])}<span class="en">{esc(g['name_en'])}</span></h3>
+      <p>{esc(g['desc'])}</p>
+      <div class="chips">{chips}</div>
+    </div>""")
+    attitudes = "".join(
+        f'<div class="fn-attitude"><b>{esc(a["name_zh"])}</b><span>{esc(a["name_en"])}</span><p>{esc(a["desc"])}</p></div>'
+        for a in FUNCTIONS_DOC["attitudes"])
+
+    # 四对姊妹功能对照
+    pair_rows = "".join(
+        f"""<div class="axis-row">
+      <div class="axis-name"><span class="zh">{esc(p['name_zh'])}</span><span class="en">{esc(p['name_en'])}</span></div>
+      <div class="axis-poles"><span class="pole">{p['left']} · {esc(FUNC_BY_ID[p['left']]['name_zh'])}</span><span class="arrow" aria-hidden="true"></span><span class="pole">{p['right']} · {esc(FUNC_BY_ID[p['right']]['name_zh'])}</span></div>
+      <p class="axis-desc">{esc(p['desc'])}</p>
+    </div>""" for p in FUNCTIONS_DOC["pairs"])
+
+    cards = "".join(f"""<a class="fn-card enter" data-tilt href="#fn-{f['slug']}" style="--fn-color: {func_var(f['id'])}">
+      {function_glyph(f['id'])}
+      <span class="fn-code">{f['id']}</span>
+      <span class="fn-zh">{esc(f['name_zh'])}</span>
+      <span class="fn-en">{esc(f['name_en'])}</span>
+      <span class="fn-tag">{esc(f['tagline'])}</span>
+      <span class="fn-kw">{esc(' · '.join(f['keywords']))}</span>
+    </a>""" for f in FUNCTIONS)
+
+    # 每个功能出现在哪些类型的阳面栈里
+    belongs: dict[str, list[tuple[str, str]]] = {f["id"]: [] for f in FUNCTIONS}
+    for code in ORDER:
+        tf = TYPE_FUNCTIONS["types"][code]
+        for k, fid in zip(STACK_KEYS, tf["stack"]):
+            belongs[fid].append((code, FUNC_POS_NAME[k].replace("功能", "")))
+
+    toc_items = "".join(
+        f'<li><a href="#fn-{f["slug"]}"><span class="num">{i:02d}</span>{f["id"]} {esc(f["short_zh"])}</a></li>'
+        for i, f in enumerate(FUNCTIONS, 1))
+    toc_items += '<li><a href="#stack-matrix"><span class="num">附</span>16 型功能栈</a></li>'
+    toc_html = ('<nav class="toc" aria-label="本页目录" data-toc><div class="toc-inner">'
+                '<div class="toc-title">本页目录</div><ol>' + toc_items + '</ol>'
+                '</div></nav>')
+    chips_html = ('<nav class="toc-chips" aria-label="功能跳转" data-toc-chips><ul>'
+                  + "".join(f'<li><a href="#fn-{f["slug"]}">{f["id"]}</a></li>' for f in FUNCTIONS)
+                  + '<li><a href="#stack-matrix">功能栈总表</a></li>'
+                  + '</ul></nav>')
+
+    fn_secs = []
+    for f in FUNCTIONS:
+        fid = f["id"]
+        body_parts = "".join(
+            f'<div class="fn-part"><h3>{esc(sec["title"])}</h3><div class="prose">{render_blocks(sec["blocks"])}</div></div>'
+            for sec in f["sections"])
+        kws = "".join(f'<span class="chip">{esc(k)}</span>' for k in f["keywords"])
+        type_chips = "".join(
+            f'<a class="chip" href="type/{TYPE_BY_CODE[c]["slug"]}.html"><b>{c}</b>{esc(pos)}</a>'
+            for c, pos in belongs[fid])
+        fn_secs.append(f"""<section class="sec fn-sec" id="fn-{f['slug']}" style="--fn-color: {func_var(fid)}">
+  <div class="fn-head">
+    {function_glyph(fid)}
+    <div class="fn-head-main">
+      <div class="fn-head-top">
+        <span class="fn-badge">{esc(FUNC_GROUP_NAME[f['group']])} · {esc(FUNC_ATTITUDE_NAME[f['attitude']])}</span>
+        <span class="fn-abbr">{esc(f['short_zh'])} · {esc(f['name_en'])}</span>
+      </div>
+      <h2 class="fn-title"><span class="fn-code-big">{fid}</span><span class="zh">{esc(f['name_zh'])}</span><span class="en">{esc(f['name_en'])}</span></h2>
+      <p class="fn-tagline">{esc(f['tagline'])}</p>
+      <div class="fn-kws">{kws}</div>
+    </div>
+  </div>
+  <div class="fn-body">
+    {body_parts}
+  </div>
+  <div class="fn-types"><span>阳面栈中带有 {fid} 的类型：</span>{type_chips}</div>
+  <a class="sec-top" href="#main">↑ 回到目录</a>
+</section>""")
+
+    # 16 型功能栈矩阵
+    def pills(codes: list[str], keys: list[str], shadow: bool = False) -> str:
+        out = []
+        for k, fid in zip(keys, codes):
+            f = FUNC_BY_ID[fid]
+            cls = "fn-pill is-shadow" if shadow else "fn-pill"
+            out.append(f'<a class="{cls}" href="#fn-{f["slug"]}" style="--fn-color: {func_var(fid)}"><i>{esc(FUNC_POS_NAME[k].replace("功能", ""))}</i><b>{fid}</b></a>')
+        return '<span class="mx-arrow" aria-hidden="true">→</span>'.join(out)
+
+    matrix_rows = []
+    for code in ORDER:
+        t = TYPE_BY_CODE[code]
+        tf = TYPE_FUNCTIONS["types"][code]
+        matrix_rows.append(f"""<tr style="--card-accent: var(--type-{t['slug']})">
+        <th scope="row"><a class="mx-type" href="type/{t['slug']}.html"><span class="mx-code">{code}</span><span class="mx-name">{esc(t['name_zh'])} · {esc(t['nickname_en'])}</span></a></th>
+        <td><span class="mx-stack">{pills(tf['stack'], STACK_KEYS)}</span></td>
+        <td><span class="mx-stack">{pills(tf['shadow'], SHADOW_KEYS, True)}</span></td>
+      </tr>""")
+
+    return head(f"荣格八维 · 认知功能图谱｜{SITE_NAME}",
+                "荣格八维：Ni、Ne、Si、Se、Ti、Te、Fi、Fe 八种认知功能详解，以及十六型人格的功能栈与阴影功能。", "") + \
+        header("functions", "") + f"""<main id="main">
+<div class="container">
+  {breadcrumb([('首页', 'index.html'), ('荣格八维', None)])}
+  <div class="test-head">
+    <h1 class="ds-text-heading1">荣格八维</h1>
+    <p class="hero-sub">八种认知功能，十六型背后的另一条解释线：同一件事，我们怎样看见它，又怎样对它下判断。</p>
+    <div class="test-meta">
+      <span>8 项认知功能</span><span>4 感知 · 4 判断</span><span>2 种态度</span><span>16 型功能栈</span>
+    </div>
+    <p class="test-note">理论依据 C. G. Jung《心理类型》(1921) 与通行的八维认知功能模型；全部中文文案为本项目原创整理。页面中的「类型 → 功能栈」是按通行理论推导的对应关系，不是八维实测结果，详见<a href="method.html#functions">方法论</a>。</p>
+  </div>
+
+  <div class="fn-model-grid">{''.join(model_cards)}</div>
+  <div class="fn-attitude-row">{attitudes}</div>
+
+  <section class="section-tight" style="padding-top:0">
+    <div class="section-head">
+      <h2>八项功能</h2>
+      <span class="more">点击卡片跳到详解 ↓</span>
+    </div>
+    <div class="fn-grid" data-stagger>{cards}</div>
+  </section>
+
+  <section class="section-tight" style="padding-top:0">
+    <div class="section-head"><h2>四对姊妹功能</h2></div>
+    <div class="axis-table" data-stagger>{pair_rows}</div>
+  </section>
+
+  {chips_html}
+  <div class="doc-layout">
+    {toc_html}
+    <div class="doc-main">
+      {''.join(fn_secs)}
+
+      <section class="sec fn-matrix-sec" id="stack-matrix">
+        <div class="sec-head">
+          <span class="sec-num">附</span>
+          <h2 class="sec-title"><span class="zh">16 型功能栈总表</span><span class="en">Type Stack Matrix</span></h2>
+        </div>
+        <p class="cog-lead">每一型由四个阳面功能按「主导 → 辅助 → 第三 → 劣势」排序，阴影功能则按同一顺序取相反态度的对宫功能。</p>
+        <div class="table-scroll">
+          <table class="fn-matrix">
+            <thead>
+              <tr><th scope="col">类型</th><th scope="col">阳面：主导 → 辅助 → 第三 → 劣势</th><th scope="col">阴影：对立 → 批判 → 捣蛋 → 恶魔</th></tr>
+            </thead>
+            <tbody>
+              {''.join(matrix_rows)}
+            </tbody>
+          </table>
+        </div>
+        <p class="ds-text-sm" style="margin-top:var(--ds-space-4);color:var(--ds-color-text-placeholder)">阳面排法采用 Grant/Brownsword 模型通行排序；阴影名称采用 Beebe 八功能模型。点击任意功能代码可跳到对应详解。</p>
+        <a class="sec-top" href="#main">↑ 回到目录</a>
+      </section>
+    </div>
+  </div>
+</div>
+</main>
+""" + footer("") + tail("")
+
+
 # ── 类型详情 ──────────────────────────────────────────────────────────────
+def cog_block(code: str) -> str:
+    """类型页「认知功能栈」板块：4 个阳面功能卡 + 4 个阴影功能链接。"""
+    tf = TYPE_FUNCTIONS["types"][code]
+    root = "../"
+    stack_items = []
+    for i, (k, fid) in enumerate(zip(STACK_KEYS, tf["stack"]), 1):
+        f = FUNC_BY_ID[fid]
+        stack_items.append(f"""<a class="stack-item" role="listitem" href="{root}functions.html#fn-{f['slug']}" style="--fn-color: {func_var(fid)}">
+        <span class="pos">{i:02d} · {esc(FUNC_POS_NAME[k])}</span>
+        <span class="code">{fid}</span>
+        <span class="name">{esc(f['name_zh'])}</span>
+        <span class="fit">{esc(tf['fit_zh'][fid])}</span>
+      </a>""")
+    shadow_parts = []
+    for k, fid in zip(SHADOW_KEYS, tf["shadow"]):
+        f = FUNC_BY_ID[fid]
+        shadow_parts.append(f'<a href="{root}functions.html#fn-{f["slug"]}">{fid} {esc(f["name_zh"])}</a><span class="shadow-pos">{esc(FUNC_POS_NAME[k])}</span>')
+    shadow_chain = '<span class="mx-arrow" aria-hidden="true">→</span>'.join(shadow_parts)
+    return f"""<section class="cog-block" id="cog" aria-labelledby="cog-title">
+  <div class="section-head">
+    <h2 id="cog-title" style="font-size:var(--ds-text-h3);font-weight:var(--ds-weight-medium)">认知功能栈</h2>
+    <a class="more" href="{root}functions.html">八维详解 →</a>
+  </div>
+  <p class="cog-lead">{esc(tf['summary_zh'])}</p>
+  <div class="stack-bar" role="list" aria-label="阳面功能栈：主导到劣势">
+      {''.join(stack_items)}
+  </div>
+  <div class="stack-shadow">
+    <span class="stack-shadow-label">阴影功能</span>
+    <span class="shadow-chain">{shadow_chain}</span>
+  </div>
+  <p class="cog-shadow-note">{esc(tf['shadow_note_zh'])}</p>
+  <p class="cog-note ds-text-sm">功能栈由四字母类型按通行理论推导（Grant/Brownsword 阳面 + Beebe 阴影），并非八维实测结果。点击功能代码查看详解。</p>
+</section>"""
+
+
 def page_type(code: str) -> str:
     t = TYPE_BY_CODE[code]
     doc = TYPE_FILES[code]
@@ -511,6 +772,7 @@ def page_type(code: str) -> str:
                 '<button class="btn btn-secondary btn-sm toc-toggle" type="button" data-zh-toggle aria-pressed="false" hidden>中文速览</button>'
                 '</div></nav>')
     chips_html = ('<nav class="toc-chips" aria-label="板块跳转" data-toc-chips><ul>'
+                  + '<li><a href="#cog">认知功能</a></li>'
                   + "".join(f'<li><a href="#s-{s["key"]}">{esc(SECTIONS_META[s["key"]]["title_zh"])}</a></li>'
                             for s in doc["sections"])
                   + "</ul></nav>")
@@ -579,6 +841,8 @@ def page_type(code: str) -> str:
     <p class="ds-text-sm" style="margin-top:var(--ds-space-4)">以上为存档中文站原文。板块标题、中文要点为本项目译文，正文保留英文原文。</p>
   </div>
 
+  {cog_block(code)}
+
   {chips_html}
   <div class="doc-layout">
     {toc_html}
@@ -603,7 +867,11 @@ def page_type(code: str) -> str:
 # ── 测试 ──────────────────────────────────────────────────────────────────
 def page_test() -> str:
     items = QUIZ_DOC["items"]
+    ipip_items = IPIP_DOC["items"]
     axis_name = {a["key"]: a["name_zh"] for a in AXIS_META}
+    ipip_labels = IPIP_DOC["answer_scale"]["labels_zh"]
+    total_quick = len(items)
+    total_full = len(items) + len(ipip_items)
 
     fields = []
     for i, it in enumerate(items, 1):
@@ -614,8 +882,8 @@ def page_test() -> str:
             for v in range(1, 6))
         legend_text = f'第 {i} 题：{it["left_zh"]} 还是 {it["right_zh"]}'
         legend = f'<legend class="visually-hidden">{esc(legend_text)}</legend>' if i > 1 else ""
-        fields.append(f"""<fieldset class="q" id="q-{it['id']}">
-  <div class="q-head"><span class="q-index">{i:02d} / 32</span><span class="q-axis" title="{esc(axis_name[key])}">{esc(key)}</span></div>
+        fields.append(f"""<fieldset class="q q-oejts" id="q-{it['id']}" data-ci="{i - 1}" data-kind="pair">
+  <div class="q-head"><span class="q-index">{i:02d} / {total_quick}</span><span class="q-axis" title="{esc(axis_name[key])}">{esc(key)}</span></div>
   {legend}
   <div class="q-pair">
     <div class="q-side"><span class="zh">{esc(it['left_zh'])}</span><span class="en">{esc(it['left_en'])}</span></div>
@@ -627,12 +895,47 @@ def page_test() -> str:
   <div class="q-echo"></div>
 </fieldset>""")
 
-    jump = "".join(f'<button type="button" data-idx="{i}" aria-label="跳到第 {i} 题">{i}</button>'
-                   for i in range(1, len(items) + 1))
+    for j, it in enumerate(ipip_items, 1):
+        key = it["axis"]
+        radios = "".join(
+            f'<label><input type="radio" name="{it["id"]}" value="{v}" '
+            f'aria-label="{attr(ipip_labels[v - 1])}"><span class="dot"></span></label>'
+            for v in range(1, 6))
+        legend_text = f'第 {j} 题：{it["zh"]}'
+        fields.append(f"""<fieldset class="q q-ipip" id="q-{it['id']}" data-ci="{total_quick + j - 1}" data-kind="stmt">
+  <div class="q-head"><span class="q-index">{j:02d} / {len(ipip_items)}</span><span class="q-axis" title="{esc(axis_name.get(key, '情绪稳定性（附加）'))}">{esc(key)}</span></div>
+  <legend class="visually-hidden">{esc(legend_text)}</legend>
+  <div class="q-stmt">
+    <p class="zh">{esc(it['zh'])}</p>
+    <p class="en">{esc(it['en'])}</p>
+  </div>
+  <div class="scale">{radios}</div>
+  <div class="scale-legend"><span>非常不符合</span><span>中立</span><span>非常符合</span></div>
+  <div class="q-echo"></div>
+</fieldset>""")
 
     payload = {
         "items": [{k: it[k] for k in ("id", "axis", "left_zh", "left_en", "right_zh", "right_en")}
                   for it in items],
+        "ipip": [{
+            "id": it["id"],
+            "axis": it["axis"],
+            "high": it["high"],
+            "zh": it["zh"],
+            "en": it["en"],
+            "dir": 1 if it["keyed"] == "+" else -1,
+        } for it in ipip_items],
+        "ipip_scale": {
+            "min": IPIP_DOC["scoring"]["factor_total_range"][0],
+            "max": IPIP_DOC["scoring"]["factor_total_range"][1],
+            "midpoint": IPIP_DOC["scoring"]["midpoint"],
+            "labels_zh": ipip_labels,
+        },
+        "modes": {
+            "quick": {"label": "简版", "total": total_quick},
+            "full": {"label": "完整版", "total": total_full},
+        },
+        "extra_axis": {"key": "ES", "name_zh": "情绪稳定性", "high_label": "稳定", "low_label": "敏感"},
         "scoring": {k: QUIZ_DOC["scoring"][k] for k in ("axes", "equations", "range", "midpoint")},
         "types": {t["code"]: {
             "code": t["code"],
@@ -643,39 +946,63 @@ def page_test() -> str:
             "accent": "--type-" + t["slug"],
             "href": "type/" + t["slug"] + ".html",
             "glyph": glyph_markup(t["slug"]),
+            "stack": TYPE_FUNCTIONS["types"][t["code"]]["stack"],
+            "shadow": TYPE_FUNCTIONS["types"][t["code"]]["shadow"],
+            "summary_zh": TYPE_FUNCTIONS["types"][t["code"]]["summary_zh"],
         } for t in TYPES},
+        # 八维功能字典：结果页、导出报告与 PNG 卡片里拼功能栈用
+        "functions": {f["id"]: {
+            "id": f["id"],
+            "slug": f["slug"],
+            "name_zh": f["name_zh"],
+            "name_en": f["name_en"],
+            "color": f["color_token"],
+        } for f in FUNCTIONS},
+        "positions": {k: FUNC_POS_NAME[k].replace("功能", "") for k in STACK_KEYS + SHADOW_KEYS},
         # 八个字母的中文释义（内向/外向…），报告与卡片里逐维标注用
         "letter_labels": {L["letter"]: L["label_zh"] for t in TYPES for L in t["letters"]},
         "site_name": SITE_NAME,
     }
     payload_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
 
-    return head(f"十六型简版测试｜{SITE_NAME}",
-                "32 道五点量表题，约 6 分钟，本机计分。题目来自 OEJTS 1.2。", "") + \
+    return head(f"十六型测试（简版 32 题 / 完整版 82 题）｜{SITE_NAME}",
+                "简版 32 题（OEJTS 1.2）或完整版 82 题（OEJTS 1.2 + IPIP-50），题序随机，五点量表，本机计分。", "") + \
         header("test", "") + f"""<main id="main">
 <div class="container">
   {breadcrumb([('首页', 'index.html'), ('测试', None)])}
   <div class="test-head">
-    <h1 class="ds-text-heading1">十六型简版测试</h1>
+    <h1 class="ds-text-heading1">十六型测试</h1>
     <div class="test-meta">
-      <span>32 题</span><span>五点量表</span><span>约 6 分钟</span><span>本机计分</span><span>本机保存，不上传</span>
+      <span>简版 32 题</span><span>完整版 82 题</span><span>五点量表</span><span>题序随机</span><span>本机计分</span><span>本机保存，不上传</span>
     </div>
-    <p class="test-note">题目来自 OEJTS 1.2（Open Extended Jungian Type Scales，CC BY-NC-SA 4.0）。每题给出一对短语，你只需选自己更接近的一端。这不是临床工具，不构成诊断，详见<a href="method.html">方法论</a>。</p>
+    <p class="test-note">简版 32 题来自 OEJTS 1.2（Open Extended Jungian Type Scales，CC BY-NC-SA 4.0），每题给出一对短语，选更接近的一端；完整版再加 50 道 IPIP-50 陈述题（公有领域，Goldberg 1992），合成分的算法见<a href="method.html#score">方法论</a>。每次开始题目顺序都会随机打乱。这不是临床工具，不构成诊断。</p>
   </div>
 
   <div class="start-card card" id="start-card">
-    <h2>准备好了就开始</h2>
-    <p>一次一题，选完自动进入下一题；想回改随时点上一题或下面的题号。</p>
-    <button class="btn btn-primary" type="button" id="btn-start">开始答题</button>
+    <h2>选择版本开始</h2>
+    <p>一次一题，选完自动进入下一题；想回改随时点上一题或下面的题号。每次开始都会重新打乱题目顺序。</p>
+    <div class="start-choices">
+      <button class="btn btn-primary start-choice" type="button" id="btn-start-full">
+        <span class="choice-name">完整版 · 82 题</span>
+        <span class="choice-desc">OEJTS 1.2 + IPIP-50 · 约 15 分钟</span>
+      </button>
+      <button class="btn btn-secondary start-choice" type="button" id="btn-start-quick">
+        <span class="choice-name">简版 · 32 题</span>
+        <span class="choice-desc">OEJTS 1.2 · 约 6 分钟</span>
+      </button>
+    </div>
     <a class="start-history" id="start-history" href="#history" hidden>查看测试历史（<span id="history-count">0</span> 条）</a>
-    <noscript><p class="ds-text-sm" style="margin-top:var(--ds-space-4)">你的浏览器禁用了 JavaScript：结果计算不可用，但下面 32 道题仍可正常阅读与作答。你也可以直接<a href="types.html">浏览十六型</a>。</p></noscript>
+    <noscript><p class="ds-text-sm" style="margin-top:var(--ds-space-4)">你的浏览器禁用了 JavaScript：结果计算不可用，但下面 82 道题（OEJTS 32 题 + IPIP-50）仍可正常阅读与作答。你也可以直接<a href="types.html">浏览十六型</a>。</p></noscript>
   </div>
 
   <div id="axis-progress" class="axis-progress" aria-live="polite"></div>
 
   <div id="quiz-wrap">
     <div class="quiz" id="quiz">
-      {''.join(fields)}
+      <h2 class="qset-label">第一部分 · OEJTS 1.2 · {total_quick} 题</h2>
+      {''.join(fields[:total_quick])}
+      <h2 class="qset-label">第二部分 · IPIP-50 · {len(ipip_items)} 题（完整版加做）</h2>
+      {''.join(fields[total_quick:])}
     </div>
     <div class="qbar">
       <button class="btn btn-secondary btn-sm" type="button" id="btn-prev">← 上一题</button>
@@ -716,7 +1043,7 @@ def page_method() -> str:
     mid = QUIZ_DOC["scoring"]["midpoint"]
 
     return head(f"方法论与来源｜{SITE_NAME}",
-                "这个站点是什么、内容从哪来、测试怎么算分、许可与免责。", "") + \
+                "这个站点是什么、内容从哪来、荣格八维怎么与类型结合、测试怎么算分、许可与免责。", "") + \
         header("method", "") + f"""<main id="main">
 <div class="container">
   {breadcrumb([('首页', 'index.html'), ('方法论', None)])}
@@ -728,7 +1055,7 @@ def page_method() -> str:
   <article class="doc-article" style="padding:var(--ds-space-6) 0 var(--ds-space-9)">
     <h2 id="what">一、这个站点是什么</h2>
     <div class="prose">
-      <p>这是一份十六型人格的图鉴：十六个类型，每一型八个板块，从引言、优势与劣势，一路写到恋爱、友谊、为人父母、职业路径、职场习惯和结语。它同时也带一个 32 题的简版测试，答完可以直接跳到对应类型的解读。</p>
+      <p>这是一份十六型人格的图鉴：十六个类型，每一型八个板块，从引言、优势与劣势，一路写到恋爱、友谊、为人父母、职业路径、职场习惯和结语。它同时也带两档测试——简版 32 题（OEJTS 1.2）与完整版 82 题（OEJTS 1.2 + IPIP-50），答完可以直接跳到对应类型的解读。</p>
       <p>它不是一个账号系统，不是在线服务，也不是心理测量工具。整站是一个静态文件夹，双击就能打开；打包成 exe 之后同样离线运行，不发起任何网络请求。</p>
       <p>它的目标很朴素：让你在不被广告和弹窗打断的情况下，把一种人格类型从头读到尾。</p>
     </div>
@@ -747,44 +1074,60 @@ def page_method() -> str:
       <p>换句话说：这里讲的是"你是哪一型"，不讲"你有多坚决或多动荡"。少一维，换来的是页面干净、结论明确。</p>
     </div>
 
-    <h2 id="score">四、测试怎么算分</h2>
+    <h2 id="functions">四、荣格八维：与十六型怎么结合</h2>
     <div class="prose">
-      <p>32 道题来自 OEJTS 1.2。每题给出一对短语，五个选项从"完全偏左"到"完全偏右"，中间是"两者皆可"，记 1 到 5 分。每道题只归入一个维度，四个维度各 8 题。</p>
-      <p>每个维度按官方给定的方程求和，正负号决定该题偏向哪一端：</p>
-      <pre><code>{esc(eq_block)}</code></pre>
-      <p>每个维度的原始分落在 {rng[0]} 到 {rng[1]} 之间，中点 {mid}。高于 {mid} 取该维度的高极，否则取低极——这正是官方"more than 24"的措辞。四个字母拼起来，就是你的类型码。全部 32 题都选"两者皆可"时，四个维度会精确落在 {mid}，这是校验方程没有错位的方法。</p>
-      <p>计分在浏览器里完成，题目数据随页面一起下发，没有请求，也没有服务端。每次做完测试，结果会以 32 个作答值加四个维度分数的形式写进你浏览器的 localStorage（键名 <code>wkx2mbti.history.v1</code>，最多保留 20 条），用来支撑「测试历史」；它不离开这台设备，可以在测试页上逐条删除或一键清空。答题过程中的答案只活在内存里，刷新即清空。</p>
+      <p>十六型用四个字母描述"你是哪一型"；荣格八维则进一步问：这一型在感知世界与做判断时，最常用的是哪几种心理功能，它们的先后次序如何。八种功能由四种心理功能（直觉 N、感觉 S、思考 T、情感 F）乘以两种态度（内倾 i、外倾 e）构成：Ni / Ne、Si / Se、Ti / Te、Fi / Fe。</p>
+      <p>每一型的阳面功能栈按"主导 → 辅助 → 第三 → 劣势"排列，例如 INTJ 为 Ni → Te → Fi → Se；阴影功能按同一顺序取相反态度的对宫功能（Ne → Ti → Fe → Si），名称采用 Beebe 八功能模型。类型详情页的「认知功能栈」、测试结果页与八维页的总表，都使用这同一套对应关系。</p>
+      <p>需要说明的是：本站的 OEJTS 32 题与 IPIP-50 都只测四个二分维度（IPIP-50 另附一个情绪稳定性参考分，不参与四字母），测不出八维；页面上的功能栈是由四字母类型按通行理论推导出来的，并非八维实测结果。八维页与类型页的功能文案为本项目原创整理，理论依据为 C. G. Jung《心理类型》(1921) 及通行的功能栈与阴影功能模型，不摘抄第三方站点文案。</p>
     </div>
 
-    <h2 id="license">五、许可与署名</h2>
+    <h2 id="score">五、测试怎么算分</h2>
+    <div class="prose">
+      <p>测试有两档，共用同一套五点评分：</p>
+      <ul>
+        <li><strong>简版 · 32 题</strong>：OEJTS 1.2 全部 32 题。每题给出一对短语，五个选项从"完全偏左"到"完全偏右"，中间是"两者皆可"，记 1 到 5 分；每道题只归入一个维度，四个维度各 8 题。</li>
+        <li><strong>完整版 · 82 题</strong>：OEJTS 1.2 的 32 题，加上 IPIP-50（Goldberg 1992）全部 50 道陈述题。陈述题从"非常不符合"到"非常符合"记 1 到 5 分，负向题按"6 − 作答"反向计分。IPIP 的 5 个因子中，外向性（E）对应 E/I、开放性/智力想象力（O）对应 S/N、宜人性（A）对应 T/F、尽责性（C）对应 J/P；第五个因子情绪稳定性（ES）只作为附加参考分展示，不参与四字母。</li>
+      </ul>
+      <p>两种版本每次开始答题时，题目顺序都会用 Fisher–Yates 算法随机打乱；题号与跳转条按当前显示顺序重排，计分仍按每道题自己的编号，所以同一套作答无论出现顺序如何，结果不变。</p>
+      <p><strong>简版计分</strong>：每个维度按 OEJTS 1.2 官方给定的方程求和，正负号决定该题偏向哪一端：</p>
+      <pre><code>{esc(eq_block)}</code></pre>
+      <p>每个维度的原始分落在 {rng[0]} 到 {rng[1]} 之间，中点 {mid}。高于 {mid} 取该维度的高极，否则取低极——这正是官方"more than 24"的措辞。四个字母拼起来，就是你的类型码。全部 32 题都选"两者皆可"时，四个维度会精确落在 {mid}，这是校验方程没有错位的方法。</p>
+      <p><strong>完整版计分</strong>：每个维度先各自标准化，再等权平均。OEJTS 一侧取 z₁ =（原始分 − 24）/ 16，范围 −1 到 +1，正方向为 OEJTS 该维高极；IPIP 一侧取 z₂ =（因子分 − 30）/ 20，因子分是该因子 10 题反向计分后的和，范围 10 到 50，正方向为对应的四字母一端（E、N、F、J）。合成分 z =（z₁ + z₂）/ 2，再换算为 0–100 的位置：50 + 50 × z。位置高于 50 取高极，否则取低极；全部选 3 时两表都落在中点，合成分精确为 50。</p>
+      <p>需要强调：这个"两表等权合成"只在本站定义，没有经过独立信效度检验；IPIP-50 测的是大五因子而不是 MBTI 本身，四维映射依据的是 McCrae &amp; Costa (1989) 的经典对应关系。它更适合当作交叉参考，不是官方 MBTI 分数。</p>
+      <p>计分在浏览器里完成，题目数据随页面一起下发，没有请求，也没有服务端。每次做完测试，结果（版本、OEJTS 与 IPIP 分数、合成分与逐题作答）会写进你浏览器的 localStorage（键名 <code>wkx2mbti.history.v1</code>，最多保留 20 条），用来支撑「测试历史」；旧版简版记录仍可回看。它不离开这台设备，可以在测试页上逐条删除或一键清空。答题过程中的答案只活在内存里，刷新即清空。</p>
+    </div>
+
+    <h2 id="license">六、许可与署名</h2>
     <div class="prose">
       <p>本站使用的每一份外部材料都有明确许可，逐项列出：</p>
     </div>
     <dl>
       <dt>OEJTS 1.2 题项</dt>
       <dd>CC BY-NC-SA 4.0。要求署名、不得商用、衍生作品沿用同一许可。本站为非商业的个人项目，题目原样使用、未改措辞；中文译文为本项目新译。</dd>
-      <dt>IPIP / Mini-IPIP</dt>
-      <dd>公有领域，可自由复制、修改与商用。本站未使用该量表，仅在题库文档中保留备查。</dd>
+      <dt>IPIP-50 题项（完整版使用）</dt>
+      <dd>公有领域（Public domain），可自由复制、修改、翻译与使用。英文原题与计分键来自 IPIP 官网（ipip.ori.org，Goldberg 1992 的 50 项 Big-Five Factor Markers）；中文采用官网收录的 Sih-Ci Jhu 繁体译本，仅做一一对应的繁转简，措辞未改。四维映射与合成公式由本站在第五节定义。</dd>
       <dt>字体（DM Sans / Host Grotesk / Fragment Mono / Montserrat）</dt>
       <dd>SIL Open Font License 1.1，允许嵌入与再分发。四个字族的许可原文随站点一同提供，位于 assets/fonts/ 目录。</dd>
       <dt>GSAP 3.13.0 + ScrollTrigger（动效库）</dt>
       <dd>GreenSock 标准"无收费"许可：自 3.13 起（被 Webflow 收购后）包括 ScrollTrigger 在内的全部插件对任何项目免费，允许随站点再分发。许可以本地文件形式提供，位于 assets/js/vendor/LICENSE-GSAP.txt。本站未使用任何 Club 付费插件。</dd>
+      <dt>荣格八维文案（functions.json / type_functions.json）</dt>
+      <dd>本项目原创整理，依据 C. G. Jung《心理类型》(1921) 与通行认知功能模型（Grant/Brownsword、Beebe），不摘抄第三方站点；功能图形为本项目自制几何 SVG。</dd>
       <dt>类型描述文本</dt>
       <dd>来自 16personalities.com，版权归 NERIS Analytics Limited。本站为非官方衍生作品，与其没有隶属关系，未获授权或背书，不使用其商标、插画、动画与字体。若权利人提出异议，相关内容将下架。</dd>
     </dl>
 
-    <h2 id="limits">六、局限与免责</h2>
+    <h2 id="limits">七、局限与免责</h2>
     <div class="prose">
-      <p>这不是心理诊断，也不是心理测量工具。OEJTS 的作者本人就写明不提供任何可靠性或准确性保证；MBTI 与"十六型人格"这套框架在学术界的效度也一直有争议。请把它当成一面镜子，而不是一张判决书。</p>
+      <p>这不是心理诊断，也不是心理测量工具。OEJTS 的作者本人就写明不提供任何可靠性或准确性保证；完整版的合成分是本站在两套公开量表之上做的二次换算，同样没有独立验证；MBTI 与"十六型人格"这套框架在学术界的效度也一直有争议。请把它当成一面镜子，而不是一张判决书。</p>
       <p>类型描述是刻板印象的系统化整理：它描述某一群人的常见倾向，不能预测某一个具体的人。读到"不像自己"的段落，那很正常——十六型本来就只有十六个格子，装不下所有人。</p>
       <p>如果你正在经历持续的情绪困扰，这个站点帮不上忙，请找专业人士。</p>
     </div>
 
-    <h2 id="tech">七、技术说明</h2>
+    <h2 id="tech">八、技术说明</h2>
     <div class="prose">
-      <p>全站 21 个 HTML 页面，由 Python 脚本从结构化数据生成，没有前端框架、没有打包器、没有前端路由。所有链接与资源都是相对路径，因此放在任何目录、用任何方式打开都能工作。</p>
+      <p>全站 22 个 HTML 页面，由 Python 脚本从结构化数据生成，没有前端框架、没有打包器、没有前端路由。所有链接与资源都是相对路径，因此放在任何目录、用任何方式打开都能工作。</p>
       <p>没有 CDN，没有远程字体，没有运行时请求，没有统计脚本。动效库 GSAP 与 ScrollTrigger 以本地文件形式随站点分发（assets/js/vendor/），同样不产生任何网络请求。禁用 JavaScript 之后，除"测试结果计算"与装饰性动效之外的一切功能照常可用：正文完整、目录可跳、菜单可开。</p>
-      <p>图形全部自制：类型图形是按四个字母分层生成的几何图形；首页星空底图由 AI 生成后经本地调色压缩为两档 WebP（2048 / 1024 宽，合计约 461 KB），随站点一同分发；页面背景的星点是 Canvas 实时绘制的。没有任何一张素材来自第三方图库，也没有任何远程图片请求。</p>
+      <p>图形全部自制：类型图形是按四个字母分层生成的几何图形；八种认知功能各有独立的几何母题（内联 SVG，颜色只来自 tokens.css）；首页星空底图由 AI 生成后经本地调色压缩为两档 WebP（2048 / 1024 宽，合计约 461 KB），随站点一同分发；页面背景的星点是 Canvas 实时绘制的。没有任何一张素材来自第三方图库，也没有任何远程图片请求。</p>
     </div>
   </article>
 </div>
@@ -834,6 +1177,7 @@ def build() -> list[Path]:
     pages = {
         "index.html": page_index(),
         "types.html": page_types(),
+        "functions.html": page_functions(),
         "test.html": page_test(),
         "method.html": page_method(),
         "404.html": page_404(),
@@ -879,9 +1223,9 @@ def self_check() -> int:
     html_files = sorted(DIST.rglob("*.html"))
     print("=" * 70)
     print("1. 页面数量")
-    print("   HTML %d 个（应为 21）" % len(html_files))
-    if len(html_files) != 21:
-        fails.append("HTML 数量不是 21")
+    print("   HTML %d 个（应为 22）" % len(html_files))
+    if len(html_files) != 22:
+        fails.append("HTML 数量不是 22")
 
     print("=" * 70)
     print("2. 禁用词（TODO / 示例 / 占位 / 待接入 / lorem）")
@@ -945,7 +1289,57 @@ def self_check() -> int:
     print("   %s" % ("✓ 16 个类型页均含 8 板块且块数匹配" if not any("板块" in f for f in fails) else "✗ 见失败项"))
 
     print("=" * 70)
-    print("6. 计量")
+    print("6. 八维模块（functions.html 8 个功能锚点 + 16 型页功能栈）")
+    fn_text = io.open(DIST / "functions.html", encoding="utf-8").read()
+    fn_ids = set(re.findall(r'id="([^"]+)"', fn_text))
+    fn_ok = True
+    if fn_text.count('class="sec fn-sec"') != len(FUNCTIONS):
+        fails.append("functions.html 功能章节数 %d（应 %d）" % (fn_text.count('class="sec fn-sec"'), len(FUNCTIONS)))
+        fn_ok = False
+    for f in FUNCTIONS:
+        slug = f["slug"]
+        if ("fn-" + slug) not in fn_ids:
+            fails.append("functions.html 缺锚点 #fn-%s" % slug)
+            fn_ok = False
+            continue
+        m = re.search(r'<section class="sec fn-sec" id="fn-%s".*?</section>' % slug, fn_text, re.S)
+        if not m or (m.group(0).count("<p>") + m.group(0).count("<li>")) < 8:
+            fails.append("功能 %s 正文块不足" % f["id"])
+            fn_ok = False
+    if "stack-matrix" not in fn_ids:
+        fails.append("functions.html 缺锚点 #stack-matrix")
+        fn_ok = False
+    if fn_text.count('class="fn-pill') < 16 * 8:
+        fails.append("16 型功能栈矩阵条目不足（%d，应 %d）" % (fn_text.count('class="fn-pill'), 16 * 8))
+        fn_ok = False
+    for m2 in re.finditer(r'href="#(fn-[a-z]+|stack-matrix)"', fn_text):
+        if m2.group(1) not in fn_ids:
+            fails.append("functions.html 页内锚点失效 #%s" % m2.group(1))
+            fn_ok = False
+    for code in ORDER:
+        slug = TYPE_BY_CODE[code]["slug"]
+        text = io.open(DIST / "type" / (slug + ".html"), encoding="utf-8").read()
+        if 'class="cog-block" id="cog"' not in text:
+            fails.append("%s 缺认知功能栈板块" % code)
+            fn_ok = False
+            continue
+        cog = text.split('class="cog-block" id="cog"', 1)[1].split("</section>", 1)[0]
+        tf = TYPE_FUNCTIONS["types"][code]
+        for fid in tf["stack"] + tf["shadow"]:
+            if f'#fn-{FUNC_BY_ID[fid]["slug"]}' not in cog:
+                fails.append("%s 功能栈缺 %s 链接" % (code, fid))
+                fn_ok = False
+        for fid in tf["stack"]:
+            if f">{fid}<" not in cog:
+                fails.append("%s 功能栈缺 %s 卡片" % (code, fid))
+                fn_ok = False
+        if cog.count('class="stack-item"') != 4:
+            fails.append("%s 阳面功能卡片数 %d（应 4）" % (code, cog.count('class="stack-item"')))
+            fn_ok = False
+    print("   %s" % ("✓ functions.html 8 个功能章节 + 16 型矩阵 + 16 型页功能栈均完整" if fn_ok else "✗ 见失败项"))
+
+    print("=" * 70)
+    print("7. 计量")
     html_bytes = sum(p.stat().st_size for p in html_files)
     asset_bytes = sum(p.stat().st_size for p in (DIST / "assets").rglob("*") if p.is_file())
     print("   HTML 合计 %.1f KB" % (html_bytes / 1024))

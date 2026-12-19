@@ -36,7 +36,10 @@ ROOT = Path(__file__).resolve().parent.parent
 CSS = ROOT / "build" / "assets" / "css" / "tokens.css"
 SVG_DIR = ROOT / "build" / "assets" / "svg"
 TYPE_DIR = SVG_DIR / "type"
+FUNC_DIR = SVG_DIR / "func"
 PREVIEW_DIR = ROOT / "build" / "assets" / "preview"
+
+FUNC_ORDER = ["ni", "ne", "si", "se", "ti", "te", "fi", "fe"]
 
 TYPE_ORDER = [
     ("analysts", ["intj", "intp", "entj", "entp"]),
@@ -187,6 +190,107 @@ def write_type_svgs() -> list[Path]:
 
 
 BRAND_PATH = "M16 3l3.6 9.4L29 16l-9.4 3.6L16 29l-3.6-9.4L3 16l9.4-3.6z"
+
+
+# ── 荣格八维功能图形（240×240 画布）──────────────────────────────────────
+def function_primitives(fid: str) -> list[tuple]:
+    """每个功能一个几何母题：同一外环 + 各自的「收 / 放 / 层 / 现 / 构 / 推 / 尺 / 联」。"""
+    cx, cy = 120.0, 120.0
+    P: list[tuple] = [("ring", cx, cy, 104.0, 1.0, 0.16)]
+    if fid == "ni":      # 向内收拢：上下括号向中轴合拢，核心环 + 中心点
+        P += [
+            ("arc", cx, cy, 84.0, math.radians(205), math.radians(335), 1.8, 0.55),
+            ("arc", cx, cy, 84.0, math.radians(25), math.radians(155), 1.8, 0.55),
+            ("seg", cx, 54.0, cx, 96.0, 1.6, 0.6),
+            ("seg", cx, 144.0, cx, 186.0, 1.6, 0.6),
+            ("ring", cx, cy, 34.0, 2.2, 0.95),
+            ("dot", cx, cy, 5.0, 0.0, 1.0),
+        ]
+    elif fid == "ne":    # 向外发散：中心向六方射出，末端分叉成小节点
+        P.append(("dot", cx, cy, 6.0, 0.0, 1.0))
+        for k in range(6):
+            a = math.tau * k / 6 - math.pi / 2
+            x1, y1 = cx + 24 * math.cos(a), cy + 24 * math.sin(a)
+            x2, y2 = cx + 72 * math.cos(a), cy + 72 * math.sin(a)
+            P += [
+                ("seg", x1, y1, x2, y2, 1.8, 0.8),
+                ("dot", x2, y2, 5.0, 0.0, 0.9),
+            ]
+            for da in (-0.55, 0.55):
+                b = a + da
+                bx, by = x2 + 22 * math.cos(b), y2 + 22 * math.sin(b)
+                P += [("seg", x2, y2, bx, by, 1.3, 0.45), ("dot", bx, by, 3.0, 0.0, 0.55)]
+    elif fid == "si":    # 归档分层：方框里四条横向档案线
+        for a, b in [((66, 74), (174, 74)), ((174, 74), (174, 166)),
+                     ((174, 166), (66, 166)), ((66, 166), (66, 74))]:
+            P.append(("seg", a[0], a[1], b[0], b[1], 1.4, 0.4))
+        for y, x2 in [(94, 150), (114, 162), (134, 154), (154, 142)]:
+            P.append(("seg", 84.0, float(y), float(x2), float(y), 2.0, 0.85))
+        P.append(("dot", 84.0, 94.0, 3.5, 0.0, 0.9))
+    elif fid == "se":    # 当下爆发：中心菱形 + 八向射线
+        pts = [(cx, cy - 42), (cx + 42, cy), (cx, cy + 42), (cx - 42, cy)]
+        for i in range(4):
+            a, b = pts[i], pts[(i + 1) % 4]
+            P.append(("seg", a[0], a[1], b[0], b[1], 2.2, 0.95))
+        P.append(("dot", cx, cy, 6.0, 0.0, 1.0))
+        for k in range(8):
+            a = math.tau * k / 8
+            r1 = 54.0 if k % 2 == 0 else 50.0
+            r2 = 90.0 if k % 2 == 0 else 74.0
+            P.append(("seg", cx + r1 * math.cos(a), cy + r1 * math.sin(a),
+                      cx + r2 * math.cos(a), cy + r2 * math.sin(a), 1.8, 0.6 if k % 2 == 0 else 0.38))
+    elif fid == "ti":    # 内部构架：嵌套方框 + 对角支撑
+        for half, w, op in [(78.0, 1.4, 0.42), (46.0, 2.2, 0.95)]:
+            c = [(cx - half, cy - half), (cx + half, cy - half),
+                 (cx + half, cy + half), (cx - half, cy + half)]
+            for i in range(4):
+                a, b = c[i], c[(i + 1) % 4]
+                P.append(("seg", a[0], a[1], b[0], b[1], w, op))
+        for sx in (-1, 1):
+            for sy in (-1, 1):
+                P.append(("seg", cx + 46 * sx, cy + 46 * sy, cx + 78 * sx, cy + 78 * sy, 1.2, 0.32))
+        P.append(("dot", cx, cy, 4.5, 0.0, 1.0))
+    elif fid == "te":    # 外部推进：三条带箭头的流程条
+        P.append(("seg", 70.0, 82.0, 70.0, 158.0, 1.6, 0.5))
+        for y, x2 in [(92, 150), (120, 172), (148, 136)]:
+            P += [
+                ("seg", 70.0, float(y), float(x2), float(y), 2.2, 0.88),
+                ("seg", float(x2) - 10, y - 7.0, float(x2), float(y), 2.0, 0.88),
+                ("seg", float(x2) - 10, y + 7.0, float(x2), float(y), 2.0, 0.88),
+            ]
+        P.append(("dot", 70.0, 120.0, 4.5, 0.0, 0.95))
+    elif fid == "fi":    # 内在准星：同心内环 + 四个方向点
+        P += [
+            ("ring", cx, cy, 46.0, 2.2, 0.95),
+            ("ring", cx, cy, 20.0, 1.6, 0.6),
+            ("dot", cx, cy, 4.5, 0.0, 1.0),
+        ]
+        for k in range(4):
+            a = math.radians(45 + 90 * k)
+            P.append(("dot", cx + 68 * math.cos(a), cy + 68 * math.sin(a), 4.0, 0.0, 0.55))
+    elif fid == "fe":    # 关系联结：三环相交 + 中心点
+        for ox, oy in [(120, 90), (92, 144), (148, 144)]:
+            P.append(("ring", float(ox), float(oy), 34.0, 1.9, 0.82))
+        P.append(("dot", 120.0, 126.0, 5.0, 0.0, 1.0))
+    else:
+        raise ValueError("未知功能：%s" % fid)
+    return P
+
+
+def write_function_svgs() -> list[Path]:
+    FUNC_DIR.mkdir(parents=True, exist_ok=True)
+    paths = []
+    for fid in FUNC_ORDER:
+        body = primitives_to_svg(function_primitives(fid), "fn-" + fid)
+        label = {"ni": "Ni 内倾直觉", "ne": "Ne 外倾直觉", "si": "Si 内倾感觉", "se": "Se 外倾感觉",
+                 "ti": "Ti 内倾思考", "te": "Te 外倾思考", "fi": "Fi 内倾情感", "fe": "Fe 外倾情感"}[fid]
+        svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" '
+               f'fill="none" role="img" aria-label="{label} 几何图形">\n'
+               f'  <g>\n    {body}\n  </g>\n</svg>\n')
+        p = FUNC_DIR / f"{fid}.svg"
+        io.open(p, "w", encoding="utf-8", newline="\n").write(svg)
+        paths.append(p)
+    return paths
 
 
 def write_brand_and_favicon() -> list[Path]:
@@ -629,7 +733,7 @@ def check() -> int:
 
     fails: list[str] = []
     svgs = sorted(SVG_DIR.rglob("*.svg"))
-    expect = 16 + 3
+    expect = 16 + 3 + len(FUNC_ORDER)
     print("SVG 文件 %d 个（应为 %d）" % (len(svgs), expect))
     if len(svgs) != expect:
         fails.append("数量不符")
@@ -655,6 +759,14 @@ def check() -> int:
                 fails.append("%s.svg 未使用 currentColor" % code)
             if re.search(r"#[0-9a-fA-F]{3,8}", src):
                 fails.append("%s.svg 出现硬编码颜色" % code)
+
+    # 八维功能图形同样只吃 currentColor，不允许硬编码颜色
+    for fid in FUNC_ORDER:
+        src = io.open(FUNC_DIR / f"{fid}.svg", encoding="utf-8").read()
+        if "currentColor" not in src:
+            fails.append("func/%s.svg 未使用 currentColor" % fid)
+        if re.search(r"#[0-9a-fA-F]{3,8}", src):
+            fails.append("func/%s.svg 出现硬编码颜色" % fid)
 
     # favicon / nebula 是独立文档，颜色必须与 token 同值
     fav = io.open(SVG_DIR / "favicon.svg", encoding="utf-8").read()
@@ -684,7 +796,7 @@ def main() -> int:
     if "--check" in sys.argv:
         return check()
     svg_only = "--svg-only" in sys.argv
-    paths = write_type_svgs() + write_brand_and_favicon() + [write_nebula()]
+    paths = write_type_svgs() + write_function_svgs() + write_brand_and_favicon() + [write_nebula()]
     total = sum(p.stat().st_size for p in paths)
     print("SVG %d 个，合计 %d 字节（%.1f KB）" % (len(paths), total, total / 1024))
     for p in paths:

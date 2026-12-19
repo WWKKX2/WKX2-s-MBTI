@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>WKX2's MBTI｜十六型人格图谱</title>
 <meta name="description" content="十六型人格图谱：十六型、八个生活板块、荣格八维认知功能与一套可离线的五点量表测试。">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
+<script>try{var t=localStorage.getItem('wkx2mbti.theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';}catch(e){document.documentElement.dataset.theme='dark';}</script>
 <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/typography.css">
 <link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/light.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -24,6 +27,30 @@
   </div>
   <div class="page-bg-vignette"></div>
 </div>
+<div class="psyche-bg" aria-hidden="true">
+  <div class="psyche-aurora pa1"></div>
+  <div class="psyche-aurora pa2"></div>
+  <svg class="psyche-mandala" viewBox="0 0 900 900" fill="none" stroke="currentColor" stroke-width="1">
+    <circle cx="450" cy="450" r="430" stroke-dasharray="2 10"/>
+    <circle cx="450" cy="450" r="388"/>
+    <circle cx="450" cy="450" r="360" stroke-dasharray="1 16"/>
+    <circle cx="450" cy="450" r="270" opacity=".7"/>
+    <circle cx="450" cy="450" r="176" stroke-dasharray="4 6"/>
+    <circle cx="450" cy="450" r="72"/>
+    <path d="M450 20v860M20 450h860M146 146l608 608M754 146 146 754" opacity=".6"/>
+    <rect x="278" y="278" width="344" height="344" transform="rotate(45 450 450)"/>
+    <rect x="278" y="278" width="344" height="344" opacity=".5"/>
+    <path d="M450 90 810 450 450 810 90 450Z" opacity=".55"/>
+    <path d="M450 176 724 450 450 724 176 450Z" opacity=".4"/>
+    <g fill="currentColor" stroke="none">
+      <circle cx="450" cy="90" r="5"/><circle cx="704.6" cy="195.4" r="5"/><circle cx="810" cy="450" r="5"/><circle cx="704.6" cy="704.6" r="5"/>
+      <circle cx="450" cy="810" r="5"/><circle cx="195.4" cy="704.6" r="5"/><circle cx="90" cy="450" r="5"/><circle cx="195.4" cy="195.4" r="5"/>
+      <circle cx="450" cy="274" r="3"/><circle cx="626" cy="450" r="3"/><circle cx="450" cy="626" r="3"/><circle cx="274" cy="450" r="3"/>
+    </g>
+    <circle cx="450" cy="450" r="10" fill="currentColor" stroke="none"/>
+  </svg>
+  <div class="psyche-grain"></div>
+</div>
 <div class="scroll-progress" data-progress aria-hidden="true"></div>
 <header class="site-header">
   <div class="header-inner">
@@ -34,6 +61,10 @@
 </a>
     <nav class="nav" aria-label="主导航"><a href="types.html">十六型</a><a href="functions.html">八维</a><a href="test.html">测试</a><a href="method.html">方法论</a></nav>
     <div class="header-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换到亮色模式" title="切换到亮色模式" aria-pressed="false">
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
+      </button>
       <a class="btn btn-primary btn-sm" href="test.html">开始测试</a>
       <details class="menu">
   <summary>菜单</summary>
@@ -41,6 +72,7 @@
     <a href="index.html" aria-current="page">首页</a>
     <a href="types.html">十六型</a>
     <a href="functions.html">八维</a>
+    <a href="functions-test.html">八维测试</a>
     <a href="test.html">测试</a>
     <a href="method.html">方法论</a>
     <a class="btn btn-primary btn-sm" href="test.html">开始测试</a>
@@ -60,29 +92,35 @@ sizes="100vw" alt="" width="2048" height="1152" decoding="async" fetchpriority="
   <div class="hero-inner">
     <div data-hero-copy>
       <span class="hero-badge">16 types · 8 functions · 8 sections</span>
-      <h1 class="ds-text-hero">十六型<br>人格图谱</h1>
+      <h1 class="ds-text-hero"><span class="hero-line">十六型</span><span class="hero-line hero-line-accent">人格图谱</span></h1>
+      <p class="hero-epigraph" aria-hidden="true"><span>原型</span><i></i><span>潜意识</span><i></i><span>个体化</span></p>
       <p class="hero-sub">从四组角色、八个人生板块到荣格八维，把十六型人格整理成一份能一口气读完、也能随手查的图鉴。</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="test.html">开始测试</a>
         <a class="btn btn-secondary" href="types.html">浏览十六型</a>
       </div>
     </div>
-    <div class="window" data-tilt data-hero-window>
-      <div class="window-bar" aria-hidden="true">
-        <span class="window-dot r"></span><span class="window-dot y"></span><span class="window-dot g"></span>
-        <span class="window-title">type / intj</span>
-      </div>
-      <div class="window-body">
-        <div class="window-code">INTJ</div>
-        <div class="window-name">架构师 · Architect</div>
-        <div class="window-letters"><span class="chip"><b>I</b>内向</span><span class="chip"><b>N</b>天马行空</span><span class="chip"><b>T</b>理性思考</span><span class="chip"><b>J</b>运筹帷幄</span></div>
-        <div class="window-meta">
-          <span>分析家</span>
-          <span>8 个板块</span>
-          <span>约 3.2 万字符</span>
-          <span>阅读约 26 分钟</span>
+    <div class="hero-visual">
+      <div class="hero-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="window" data-tilt data-hero-window>
+        <div class="window-bar" aria-hidden="true">
+          <span class="window-dot r"></span><span class="window-dot y"></span><span class="window-dot g"></span>
+          <span class="window-title">psyche atlas / type 01</span>
+        </div>
+        <div class="window-body">
+          <div class="window-code">INTJ</div>
+          <div class="window-name">架构师 · Architect</div>
+          <div class="window-letters"><span class="chip"><b>I</b>内向</span><span class="chip"><b>N</b>天马行空</span><span class="chip"><b>T</b>理性思考</span><span class="chip"><b>J</b>运筹帷幄</span></div>
+          <div class="window-stack"><span class="window-stack-item" style="--fn-color: var(--ds-fn-ni)"><i>主导</i><b>Ni</b></span><span class="window-stack-item" style="--fn-color: var(--ds-fn-te)"><i>辅助</i><b>Te</b></span><span class="window-stack-item" style="--fn-color: var(--ds-fn-fi)"><i>第三</i><b>Fi</b></span><span class="window-stack-item" style="--fn-color: var(--ds-fn-se)"><i>劣势</i><b>Se</b></span></div>
+          <div class="window-meta">
+            <span>分析家</span>
+            <span>8 个板块</span>
+            <span>约 3.2 万字符</span>
+            <span>阅读约 26 分钟</span>
+          </div>
         </div>
       </div>
+      <div class="hero-visual-caption"><span>ARCHETYPE · 01</span><i></i><span>功能栈 Ni → Te → Fi → Se</span></div>
     </div>
   </div>
 </section>
@@ -103,7 +141,7 @@ sizes="100vw" alt="" width="2048" height="1152" decoding="async" fetchpriority="
     </div><div class="card enter" data-tilt>
       <div class="card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="2.5" y="4" width="15" height="12" rx="2"/><path d="M6 10l2.5 2.5L14 7.5"/></svg></div>
       <h3>32 / 82 题量表</h3>
-      <p>简版 OEJTS 1.2 的 32 题，或加做 IPIP-50 的 82 题完整版；题序随机，全部在本机完成。</p>
+      <p>简版 OEJTS 1.2 的 32 题，或加做 IPIP-50 的 82 题完整版；另有荣格八维自测：长版 96 题、精简版 48 题与 Caloz 原版 30 题。题序随机，全部在本机完成。</p>
     </div><div class="card enter" data-tilt>
       <div class="card-icon" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M10 2.5v15M2.5 10h15"/><circle cx="10" cy="10" r="7.5"/></svg></div>
       <h3>全部离线</h3>
@@ -305,7 +343,11 @@ sizes="100vw" alt="" width="2048" height="1152" decoding="async" fetchpriority="
       <h2>荣格八维：十六型背后的八种认知功能</h2>
       <p>把四个字母拆回八种心理功能——Ni 与 Ne、Si 与 Se、Ti 与 Te、Fi 与 Fe，看清每一型的功能排序（主导、辅助、第三、劣势与阴影），也看懂测试结果从哪里来。</p>
       <div class="chips"><a class="chip" href="functions.html#fn-ni" style="--fn-color: var(--ds-fn-ni)"><b>Ni</b>内倾直觉</a><a class="chip" href="functions.html#fn-ne" style="--fn-color: var(--ds-fn-ne)"><b>Ne</b>外倾直觉</a><a class="chip" href="functions.html#fn-si" style="--fn-color: var(--ds-fn-si)"><b>Si</b>内倾感觉</a><a class="chip" href="functions.html#fn-se" style="--fn-color: var(--ds-fn-se)"><b>Se</b>外倾感觉</a><a class="chip" href="functions.html#fn-ti" style="--fn-color: var(--ds-fn-ti)"><b>Ti</b>内倾思考</a><a class="chip" href="functions.html#fn-te" style="--fn-color: var(--ds-fn-te)"><b>Te</b>外倾思考</a><a class="chip" href="functions.html#fn-fi" style="--fn-color: var(--ds-fn-fi)"><b>Fi</b>内倾情感</a><a class="chip" href="functions.html#fn-fe" style="--fn-color: var(--ds-fn-fe)"><b>Fe</b>外倾情感</a></div>
-      <a class="btn btn-secondary btn-sm" href="functions.html">查看荣格八维 →</a>
+      <div class="fn-banner-actions">
+        <a class="btn btn-primary btn-sm" href="functions-test.html">开始八维自测 · 96 题 →</a>
+        <a class="btn btn-secondary btn-sm" href="functions.html">查看荣格八维 →</a>
+        <a class="btn btn-ghost btn-sm" href="functions-bank.html">扩展题库 · 756 题</a>
+      </div>
     </div>
   </div>
 </section>
@@ -313,10 +355,11 @@ sizes="100vw" alt="" width="2048" height="1152" decoding="async" fetchpriority="
 <section class="section">
   <div class="container" style="text-align:center">
     <h2 class="ds-text-heading2" style="margin-bottom:var(--ds-space-3)">十六种人格，总有一种像你</h2>
-    <p class="ds-text-body" style="color:var(--ds-color-text-description);margin-bottom:var(--ds-space-6)">简版 32 题约 6 分钟，完整版 82 题约 15 分钟，题序每次随机。答完就能直接跳到对应类型的完整解读。</p>
+    <p class="ds-text-body" style="color:var(--ds-color-text-description);margin-bottom:var(--ds-space-6)">简版 32 题约 6 分钟，完整版 82 题约 15 分钟，八维自测 48 / 96 / 30 题约 7–14 分钟，题序每次随机。答完就能直接跳到对应类型的完整解读。</p>
     <div class="hero-cta" style="justify-content:center">
       <a class="btn btn-primary" href="test.html">开始测试</a>
-      <a class="btn btn-secondary" href="types.html">浏览十六型</a>
+      <a class="btn btn-secondary" href="functions-test.html">八维自评</a>
+      <a class="btn btn-ghost" href="types.html">浏览十六型</a>
     </div>
   </div>
 </section>
@@ -338,6 +381,7 @@ sizes="100vw" alt="" width="2048" height="1152" decoding="async" fetchpriority="
           <li><a href="index.html">首页</a></li>
           <li><a href="types.html">十六型</a></li>
           <li><a href="functions.html">荣格八维</a></li>
+          <li><a href="functions-test.html">八维测试</a></li>
           <li><a href="test.html">测试</a></li>
           <li><a href="method.html">方法论</a></li>
         </ul>
@@ -360,7 +404,7 @@ sizes="100vw" alt="" width="2048" height="1152" decoding="async" fetchpriority="
           <li><span>字体 · SIL OFL 1.1</span></li>
           <li><span>GSAP 3.13 · 标准许可</span></li>
           <li><span>类型描述 · 非官方衍生</span></li>
-          <li><span>八维内容 · 本项目原创</span></li>
+          <li><span>八维内容与自测 · 本项目原创</span></li>
         </ul>
       </div>
     </div>

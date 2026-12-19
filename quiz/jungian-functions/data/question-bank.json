@@ -1,0 +1,3854 @@
+{
+ "title": "荣格八维测试题库合集",
+ "generated": "2026-12-19",
+ "total": 756,
+ "tests": [
+  {
+   "id": "sakinorva256",
+   "name": "Sakinorva 认知功能域测试",
+   "en": "Sakinorva Cognitive Function Domain Test",
+   "count": 256,
+   "lang": "简体中文（官方翻译）",
+   "author": "Sakinorva",
+   "url": "https://sakinorva.net/test/function_bunya?lang=zh",
+   "tags": [
+    "最长",
+    "四域拆分",
+    "支持断点续答"
+   ],
+   "scale": [
+    "不同意",
+    "偏不同意",
+    "无偏向",
+    "偏同意",
+    "同意"
+   ],
+   "desc": "把八项功能拆成潜在域、活跃域、能力域、价值域分别计分，是目前题量最大的免费八维测试；可把进度存在浏览器 Cookie 里分次完成。",
+   "items": [
+    {
+     "no": 1,
+     "text": "你常常在不知不觉中伤害别人。"
+    },
+    {
+     "no": 2,
+     "text": "你倾向于就事论事，而不是先入为主。"
+    },
+    {
+     "no": 3,
+     "text": "你倾向于关注事物可能变成什么，而不是它现在是什么。"
+    },
+    {
+     "no": 4,
+     "text": "你往往只为追求知识而追求知识。"
+    },
+    {
+     "no": 5,
+     "text": "你的情感往往流淌于内心深处，十分强烈：“静水流深”"
+    },
+    {
+     "no": 6,
+     "text": "你觉得自己无须拥有太多就能快乐。"
+    },
+    {
+     "no": 7,
+     "text": "你喜欢新鲜刺激的体验。"
+    },
+    {
+     "no": 8,
+     "text": "你能够长时间坐着，轻松自在地构思你的想法。"
+    },
+    {
+     "no": 9,
+     "text": "你发现你的洞察经常预言成真。"
+    },
+    {
+     "no": 10,
+     "text": "你倾向于忽略那些对你没有意义的信息。"
+    },
+    {
+     "no": 11,
+     "text": "你会自然而然地把事物组织得井井有条。"
+    },
+    {
+     "no": 12,
+     "text": "你倾向于结果导向，优先考虑最终结果而不是过程。"
+    },
+    {
+     "no": 13,
+     "text": "你很难果断地得出结论。"
+    },
+    {
+     "no": 14,
+     "text": "你对情感的把握很有分寸，不会侵犯他人的边界。"
+    },
+    {
+     "no": 15,
+     "text": "你会质疑任何事情。"
+    },
+    {
+     "no": 16,
+     "text": "你觉得自己是把兴奋和热情强加给了别人。"
+    },
+    {
+     "no": 17,
+     "text": "你不太喜欢那些不合群的、自我封闭的人。"
+    },
+    {
+     "no": 18,
+     "text": "在做决定时，你很难自然而然地依赖他人的帮助。"
+    },
+    {
+     "no": 19,
+     "text": "你经常感觉到所有线索在你的脑海中组织并变得有意义的时刻：“啊，原来如此！”"
+    },
+    {
+     "no": 20,
+     "text": "你倾向于对自己的信念毫不妥协，面对他人时也会坚定不移。"
+    },
+    {
+     "no": 21,
+     "text": "你可以就任何事情展开对话。"
+    },
+    {
+     "no": 22,
+     "text": "你的反应速度快，或对突发事件反应迅速。"
+    },
+    {
+     "no": 23,
+     "text": "你往往很清楚自己喜欢什么，不喜欢什么，很难违背自己的感觉。"
+    },
+    {
+     "no": 24,
+     "text": "你不太喜欢那些悠闲地过日子的人。"
+    },
+    {
+     "no": 25,
+     "text": "在你看来，世界充满无限可能，等待你去探索。"
+    },
+    {
+     "no": 26,
+     "text": "你充满激情和创造力，能轻松地以艺术的形式表达自己的情感。"
+    },
+    {
+     "no": 27,
+     "text": "你倾向于按部就班，不喜欢冒险。"
+    },
+    {
+     "no": 28,
+     "text": "你有非常锐利的目光，让人觉得你好像看穿了他们。"
+    },
+    {
+     "no": 29,
+     "text": "对于任何事物，你都会尝试一次。"
+    },
+    {
+     "no": 30,
+     "text": "即使你已经将自己的想法表达得十分详尽，别人也都不太同意你的想法。"
+    },
+    {
+     "no": 31,
+     "text": "你认为每件事情都需要从不同的角度去思考。"
+    },
+    {
+     "no": 32,
+     "text": "你倾向于用心展示你对他人的关怀和爱。"
+    },
+    {
+     "no": 33,
+     "text": "你善于注意到小细节如何组成整体印象。"
+    },
+    {
+     "no": 34,
+     "text": "你无法理解那些总想改变现状的人。"
+    },
+    {
+     "no": 35,
+     "text": "你容易因意见分歧而与他人发生争执。"
+    },
+    {
+     "no": 36,
+     "text": "你自然地保持着自己正直的本心。"
+    },
+    {
+     "no": 37,
+     "text": "你很容易将不同的想法融合在一起。"
+    },
+    {
+     "no": 38,
+     "text": "你会被那些对你构成危险的事物和体验所吸引。"
+    },
+    {
+     "no": 39,
+     "text": "你能立即适应高压环境并取得成功。"
+    },
+    {
+     "no": 40,
+     "text": "你很容易理解他人的情感动机。"
+    },
+    {
+     "no": 41,
+     "text": "在日常生活中，你经常试图遵循既定的规则或习俗。"
+    },
+    {
+     "no": 42,
+     "text": "你认为活在梦想中比活在现实中更好。"
+    },
+    {
+     "no": 43,
+     "text": "你不太会是那种整天沉浸在自己的世界里的人。"
+    },
+    {
+     "no": 44,
+     "text": "你往往很难关注自己和自己的情感需求。"
+    },
+    {
+     "no": 45,
+     "text": "你往往坐立不安，喜欢自己计划事情。"
+    },
+    {
+     "no": 46,
+     "text": "你认为拥有少数几个你真正关心的人，你才会在人际关系中感到满足。"
+    },
+    {
+     "no": 47,
+     "text": "你往往难以适应新的数据，因为它与你对概念的个人理解相矛盾。"
+    },
+    {
+     "no": 48,
+     "text": "你的行动往往先于思考。"
+    },
+    {
+     "no": 49,
+     "text": "你往往用严厉或直言不讳的方式与他人交流。"
+    },
+    {
+     "no": 50,
+     "text": "你喜欢仔细解构概念背后的逻辑。"
+    },
+    {
+     "no": 51,
+     "text": "你怀有很强的身份认同感。"
+    },
+    {
+     "no": 52,
+     "text": "你认为你的思维很个人化而不寻常。"
+    },
+    {
+     "no": 53,
+     "text": "你对事物下判断下得很快。"
+    },
+    {
+     "no": 54,
+     "text": "你经常抗拒改变。"
+    },
+    {
+     "no": 55,
+     "text": "你经常会因为别人跟不上你旺盛的体能而发生争执。"
+    },
+    {
+     "no": 56,
+     "text": "你善于运用科学方法。"
+    },
+    {
+     "no": 57,
+     "text": "你不由自主地认为事情总归会以各种方式被解决。"
+    },
+    {
+     "no": 58,
+     "text": "你时常被自己心灵深处的东西所吸引。"
+    },
+    {
+     "no": 59,
+     "text": "你非常赞赏创新创造。"
+    },
+    {
+     "no": 60,
+     "text": "你认为，人们通常可以做得更多，并成为更好的人。"
+    },
+    {
+     "no": 61,
+     "text": "当不参与活动时，你经常坐立不安。"
+    },
+    {
+     "no": 62,
+     "text": "你常因为坚信自己的观点而使视野变得局限。"
+    },
+    {
+     "no": 63,
+     "text": "你善于处理人际关系。"
+    },
+    {
+     "no": 64,
+     "text": "你觉得诚实很容易。"
+    },
+    {
+     "no": 65,
+     "text": "你相信只要力所能及，你就会给予他人帮助。"
+    },
+    {
+     "no": 66,
+     "text": "你在寻找一个更伟大的人生目标。"
+    },
+    {
+     "no": 67,
+     "text": "你往往会依据过往的相似经历，来回避自己不喜欢的东西。"
+    },
+    {
+     "no": 68,
+     "text": "你擅长自学新东西。"
+    },
+    {
+     "no": 69,
+     "text": "你与自己的身体十分和谐，天生善于照顾自己的身体。"
+    },
+    {
+     "no": 70,
+     "text": "你往往难以将自己一个想法坚持到底。"
+    },
+    {
+     "no": 71,
+     "text": "你擅长做出艰难的决定，并将其坚持到底。"
+    },
+    {
+     "no": 72,
+     "text": "你通常会简化流程，提高效率。"
+    },
+    {
+     "no": 73,
+     "text": "在情绪敏感的情况下，你往往难以保持理性。"
+    },
+    {
+     "no": 74,
+     "text": "你善于长远思考和规划。"
+    },
+    {
+     "no": 75,
+     "text": "你容易过度思考。"
+    },
+    {
+     "no": 76,
+     "text": "你往往富有同情心，很容易与人谈论他们的个人感受、价值观和信仰。"
+    },
+    {
+     "no": 77,
+     "text": "你轻松自在、充满自信地使用肢体动作来表达自己。"
+    },
+    {
+     "no": 78,
+     "text": "你倾向于避免任何看似风险太大的事情。"
+    },
+    {
+     "no": 79,
+     "text": "你倾向于推测想法中蕴含的潜在含义。"
+    },
+    {
+     "no": 80,
+     "text": "你在深入地解决问题方面很有耐心。"
+    },
+    {
+     "no": 81,
+     "text": "你相信每个人都有潜力成为品德高尚的人。"
+    },
+    {
+     "no": 82,
+     "text": "你是一个不遵循常规的人。"
+    },
+    {
+     "no": 83,
+     "text": "你能敏锐地捕捉到不同想法之间的互动和联系。"
+    },
+    {
+     "no": 84,
+     "text": "你经常会发现自己的想法如同泉水一样，源源不断地从心中涌现。"
+    },
+    {
+     "no": 85,
+     "text": "你经常不假思索地说出一些话。"
+    },
+    {
+     "no": 86,
+     "text": "你往往很难理解人与人之间的界限。"
+    },
+    {
+     "no": 87,
+     "text": "你无法理解那些不仔细思考问题的人。"
+    },
+    {
+     "no": 88,
+     "text": "为了提高效率，你会将事物归类。"
+    },
+    {
+     "no": 89,
+     "text": "你看人很准。"
+    },
+    {
+     "no": 90,
+     "text": "你想要人们从内心深处感激你为他们所做的一切。"
+    },
+    {
+     "no": 91,
+     "text": "你非常重视人的个性。"
+    },
+    {
+     "no": 92,
+     "text": "你相信并接受自己的立场和所拥有的一切。"
+    },
+    {
+     "no": 93,
+     "text": "你认为接触哲学很重要。"
+    },
+    {
+     "no": 94,
+     "text": "你会避免一些令人不安或改变现状的事情。"
+    },
+    {
+     "no": 95,
+     "text": "你的记忆力很好，即使是很小的细节也能牢牢记住。"
+    },
+    {
+     "no": 96,
+     "text": "你容易失去对他人的信任。"
+    },
+    {
+     "no": 97,
+     "text": "在思考时，你可以完全排除自己的感情和偏见。"
+    },
+    {
+     "no": 98,
+     "text": "你倾向于原谅生活中粗暴的人的行为方式。"
+    },
+    {
+     "no": 99,
+     "text": "你可以轻松地将不同的、复杂的想法综合为一个连贯的整体。"
+    },
+    {
+     "no": 100,
+     "text": "为了目的，你相信自己可以不择手段。"
+    },
+    {
+     "no": 101,
+     "text": "你善于识别事物的客观空间关系是否与你的习惯相匹配。"
+    },
+    {
+     "no": 102,
+     "text": "在谈话中，你倾向于务实且公事公办。"
+    },
+    {
+     "no": 103,
+     "text": "你知道怎样才能让世界运转得更好。"
+    },
+    {
+     "no": 104,
+     "text": "你认为还有很多东西有待探索。"
+    },
+    {
+     "no": 105,
+     "text": "在你眼中，生活是无数激动人心的历程，等待着你去体验。"
+    },
+    {
+     "no": 106,
+     "text": "你是派对的主角。"
+    },
+    {
+     "no": 107,
+     "text": "你倾向于凭自己解决问题。"
+    },
+    {
+     "no": 108,
+     "text": "你渴望到未知的地方和领域探险。"
+    },
+    {
+     "no": 109,
+     "text": "你通常很在意别人的看法。"
+    },
+    {
+     "no": 110,
+     "text": "你喜欢与别人讲述不切实际的想法，也不打算实施它们。"
+    },
+    {
+     "no": 111,
+     "text": "你相信世界是一个危险的地方，你必须在其中寻求安全之地。"
+    },
+    {
+     "no": 112,
+     "text": "你能从大量细节中看到全局。"
+    },
+    {
+     "no": 113,
+     "text": "你很清楚如何让一个人崩溃。"
+    },
+    {
+     "no": 114,
+     "text": "你的一些想法永远无法用艺术来表达。"
+    },
+    {
+     "no": 115,
+     "text": "你希望人们能接受批评，这样你就不必担心如何调整自己的情绪来适应他们。"
+    },
+    {
+     "no": 116,
+     "text": "你能自然而然地发现系统中的问题，并善于排除故障。"
+    },
+    {
+     "no": 117,
+     "text": "你会跟随固定惯例行事。"
+    },
+    {
+     "no": 118,
+     "text": "你对于思考生命和宇宙的意义很感兴趣。"
+    },
+    {
+     "no": 119,
+     "text": "你知道如何在情绪紧张的情况下仍游刃有余。"
+    },
+    {
+     "no": 120,
+     "text": "你是潮流的引领者，总是走在最前沿。"
+    },
+    {
+     "no": 121,
+     "text": "你的心中容易积蓄怨恨和不满。"
+    },
+    {
+     "no": 122,
+     "text": "你倾向于通过分散注意力来逃避问题。"
+    },
+    {
+     "no": 123,
+     "text": "你倾向于首先关注自己的感受和需求，有时会显得很自私。"
+    },
+    {
+     "no": 124,
+     "text": "你有一种个人的责任感并会遵循它。"
+    },
+    {
+     "no": 125,
+     "text": "你不理解那些固守旧观念的人，或与他们没有共鸣。"
+    },
+    {
+     "no": 126,
+     "text": "你并不在乎在争论中是否获胜。"
+    },
+    {
+     "no": 127,
+     "text": "你随便都能想出些什么话来说。"
+    },
+    {
+     "no": 128,
+     "text": "你可以详细地回忆具体的东西，就像在脑内储存了照片。"
+    },
+    {
+     "no": 129,
+     "text": "你对自己内心的理想世界有强烈的信念。"
+    },
+    {
+     "no": 130,
+     "text": "你容易形成分类思维。"
+    },
+    {
+     "no": 131,
+     "text": "你非常重视尝试新事物。"
+    },
+    {
+     "no": 132,
+     "text": "你认为只有当你开始改变时，事情才会为你而改变。"
+    },
+    {
+     "no": 133,
+     "text": "你喜欢接触新的观点和想法。"
+    },
+    {
+     "no": 134,
+     "text": "在宏大的世界中，你认为自己很渺小。"
+    },
+    {
+     "no": 135,
+     "text": "你通常能理解并知道需要做什么才能成为一个品德良好的人。"
+    },
+    {
+     "no": 136,
+     "text": "你敏感于逻辑上的矛盾和漏洞。"
+    },
+    {
+     "no": 137,
+     "text": "你在生活中始终坚持逻辑。"
+    },
+    {
+     "no": 138,
+     "text": "你经常在想清楚一个想法的所有细节之前，通过直觉得出结论。"
+    },
+    {
+     "no": 139,
+     "text": "你善于自然而然地挑战自我，并保持智力上的刺激。"
+    },
+    {
+     "no": 140,
+     "text": "你很容易摆脱想象，进行现实的思考。"
+    },
+    {
+     "no": 141,
+     "text": "你喜欢帮助别人把烂摊子收拾干净。"
+    },
+    {
+     "no": 142,
+     "text": "你认为人该更诚实地看待自己的需要。"
+    },
+    {
+     "no": 143,
+     "text": "你往往对他人过于宽容或宽厚。"
+    },
+    {
+     "no": 144,
+     "text": "你很自然地担任领导职务或权力职位，并取得成功。"
+    },
+    {
+     "no": 145,
+     "text": "你不在乎别人对你的看法。"
+    },
+    {
+     "no": 146,
+     "text": "你常常过于关注他人的情感问题。"
+    },
+    {
+     "no": 147,
+     "text": "你喜欢迎接困难的挑战，并相信自己能应对随之而来的压力。"
+    },
+    {
+     "no": 148,
+     "text": "你经常融入进情感氛围中，寻求与他人的情感和谐。"
+    },
+    {
+     "no": 149,
+     "text": "只要自己在持续为做正确的事情而努力，你不在乎别人怎么看你。"
+    },
+    {
+     "no": 150,
+     "text": "在即兴创作的时候，你常会遇到困难。"
+    },
+    {
+     "no": 151,
+     "text": "你天然地倾向于确保系统按照规则正常运行。"
+    },
+    {
+     "no": 152,
+     "text": "由于有太多的选择，你常常难以做出决定。"
+    },
+    {
+     "no": 153,
+     "text": "你能很好地应对批评。"
+    },
+    {
+     "no": 154,
+     "text": "你认为思考一些不切实际或无法实施的想法是值得的。"
+    },
+    {
+     "no": 155,
+     "text": "你很擅长分析逻辑论证的可靠性。"
+    },
+    {
+     "no": 156,
+     "text": "你是一个善于思考的人，很少见到有人思考得能像你一样深入。"
+    },
+    {
+     "no": 157,
+     "text": "你认为这个世界由弱肉强食的丛林法则统治。"
+    },
+    {
+     "no": 158,
+     "text": "你希望人们更好地理解自己的行为对他人的影响。"
+    },
+    {
+     "no": 159,
+     "text": "你认为鼓励人们跳出固有的思维模式非常重要。"
+    },
+    {
+     "no": 160,
+     "text": "你高度重视你的传统和习俗。"
+    },
+    {
+     "no": 161,
+     "text": "你希望人们能对彼此好一点。"
+    },
+    {
+     "no": 162,
+     "text": "你经常觉得自己在与他人交往时过于急切或草率。"
+    },
+    {
+     "no": 163,
+     "text": "你善于识别现有系统中的障碍，并知道如何处理它们。"
+    },
+    {
+     "no": 164,
+     "text": "你善于辨别方向，即使是在你从未去过的地方。"
+    },
+    {
+     "no": 165,
+     "text": "在处理问题时，你会尽量保持公正和不偏不倚。"
+    },
+    {
+     "no": 166,
+     "text": "你喜欢在人群中被关注的感觉。"
+    },
+    {
+     "no": 167,
+     "text": "你经常寻求让自己感到舒适自在的体验。"
+    },
+    {
+     "no": 168,
+     "text": "你善于理解他人，觉得自己能很好地把握他人的本质。"
+    },
+    {
+     "no": 169,
+     "text": "你有很好的审美意识，非常懂得事物怎样与感官互动。"
+    },
+    {
+     "no": 170,
+     "text": "你以愿景为引领，并以此指导你的事业。"
+    },
+    {
+     "no": 171,
+     "text": "你善于管理活动，以完成既定目标。"
+    },
+    {
+     "no": 172,
+     "text": "无论身在何处，你都发现有许多事情值得体验。"
+    },
+    {
+     "no": 173,
+     "text": "你通常很难专注于一个想法。"
+    },
+    {
+     "no": 174,
+     "text": "你很会照顾人。"
+    },
+    {
+     "no": 175,
+     "text": "在日常生活中，你倾向于优先使用实证数据来制定决策。"
+    },
+    {
+     "no": 176,
+     "text": "你会把玩乐与实验相结合，喜欢尝试新东西。"
+    },
+    {
+     "no": 177,
+     "text": "你认为世界本质上是简单的。"
+    },
+    {
+     "no": 178,
+     "text": "在做决定时，你倾向于坚持自己熟悉的事情。"
+    },
+    {
+     "no": 179,
+     "text": "在闲暇时你往往感觉漫无目的和迷失自我。"
+    },
+    {
+     "no": 180,
+     "text": "你经常感到与周围的世界格格不入。"
+    },
+    {
+     "no": 181,
+     "text": "你善于发现他人的需求。"
+    },
+    {
+     "no": 182,
+     "text": "你倾向于关注世界上的系统们如何运作，并探究它们的运行方式。"
+    },
+    {
+     "no": 183,
+     "text": "你认为人与人之间相互友善、相互尊重很重要。"
+    },
+    {
+     "no": 184,
+     "text": "你经常胡思乱想，被自己的想法冲昏头脑。"
+    },
+    {
+     "no": 185,
+     "text": "你经常从愉快的印象中获得舒适感，并将自己融入其中。"
+    },
+    {
+     "no": 186,
+     "text": "你比大多数人更了解他们自己。"
+    },
+    {
+     "no": 187,
+     "text": "你善于保持积极乐观的态度，看到事物光明的一面。"
+    },
+    {
+     "no": 188,
+     "text": "在交谈中，你一般会尝试与人进行情感交流。"
+    },
+    {
+     "no": 189,
+     "text": "你倾向于重视他人的真实性、诚实和荣誉感。"
+    },
+    {
+     "no": 190,
+     "text": "你对自己的计划和想法往往缺乏灵活性，很难改变。"
+    },
+    {
+     "no": 191,
+     "text": "你以过程为导向，优先考虑过程而不是最终结果。"
+    },
+    {
+     "no": 192,
+     "text": "你喜欢把自己的想法与他人分享，看看他们会怎么想。"
+    },
+    {
+     "no": 193,
+     "text": "你倾向于控制他人或对他人颐指气使。"
+    },
+    {
+     "no": 194,
+     "text": "你希望更多的人能放松并享受当下。"
+    },
+    {
+     "no": 195,
+     "text": "你会追求能够使你快乐的东西，而不是别人说能让你快乐的东西。"
+    },
+    {
+     "no": 196,
+     "text": "你会尽最大的努力发现他人好的一面。"
+    },
+    {
+     "no": 197,
+     "text": "你毫无保留地告诉别人该怎么做。"
+    },
+    {
+     "no": 198,
+     "text": "你善于激发集体的热情。"
+    },
+    {
+     "no": 199,
+     "text": "你倾向于重视工作效率，确保时间得到有效利用。"
+    },
+    {
+     "no": 200,
+     "text": "你认为，花时间慢慢把问题解决掉仍是重要的，即使可能要付出一定代价。"
+    },
+    {
+     "no": 201,
+     "text": "你往往能提出真正独特的想法，摆脱世俗的束缚。"
+    },
+    {
+     "no": 202,
+     "text": "你往往对细小的逻辑错误过于挑剔。"
+    },
+    {
+     "no": 203,
+     "text": "你倾向于充当培育者，自然而然地去支持他人。"
+    },
+    {
+     "no": 204,
+     "text": "你倾向于通过为他人服务的能力来定义自己的价值。"
+    },
+    {
+     "no": 205,
+     "text": "你有自知之明，知道自己的缺点、偏见和缺陷。"
+    },
+    {
+     "no": 206,
+     "text": "你经常使用比喻来理解和交流思想。"
+    },
+    {
+     "no": 207,
+     "text": "你往往非常关注周围的物质世界。"
+    },
+    {
+     "no": 208,
+     "text": "你倾向于不相信他人的动机。"
+    },
+    {
+     "no": 209,
+     "text": "你会根据情况改变自己或自己的想法。"
+    },
+    {
+     "no": 210,
+     "text": "一旦新鲜感消失，你就会轻易放弃旧想法。"
+    },
+    {
+     "no": 211,
+     "text": "你很擅长头脑风暴。"
+    },
+    {
+     "no": 212,
+     "text": "你常常会对自己的想法有完美主义追求，并对它们抱有不切实际的期望。"
+    },
+    {
+     "no": 213,
+     "text": "你希望人们更愿意相互理解。"
+    },
+    {
+     "no": 214,
+     "text": "你经常能体会到别人的感受。"
+    },
+    {
+     "no": 215,
+     "text": "你倾向于插手或操纵于争吵或纠纷。"
+    },
+    {
+     "no": 216,
+     "text": "你倾向于认为人们的经历是独一无二的，值得尊敬和尊重。"
+    },
+    {
+     "no": 217,
+     "text": "你用体育活动充实自己的生活。"
+    },
+    {
+     "no": 218,
+     "text": "当机会降临，你擅长抓住良机。"
+    },
+    {
+     "no": 219,
+     "text": "你很容易被新想法迷住。"
+    },
+    {
+     "no": 220,
+     "text": "你常常很快就替别人决定他们的需求。"
+    },
+    {
+     "no": 221,
+     "text": "你懂得如何处理人际冲突。"
+    },
+    {
+     "no": 222,
+     "text": "通过肢体语言，你可以轻松地操纵他人。"
+    },
+    {
+     "no": 223,
+     "text": "你的抽象视域令他人着迷。"
+    },
+    {
+     "no": 224,
+     "text": "你非常重视照顾自己。"
+    },
+    {
+     "no": 225,
+     "text": "你对人们在世界上所扮演的角色与定位有强烈的见解。"
+    },
+    {
+     "no": 226,
+     "text": "你经常关注一些小细节。"
+    },
+    {
+     "no": 227,
+     "text": "你很容易深陷于过往。"
+    },
+    {
+     "no": 228,
+     "text": "你希望人们能更多地停下来思考。"
+    },
+    {
+     "no": 229,
+     "text": "你经常觉得自己从根本上厌倦了俗世。"
+    },
+    {
+     "no": 230,
+     "text": "你一般都能体会到人们的感受以及他们为什么会有这种感受。"
+    },
+    {
+     "no": 231,
+     "text": "你往往很难与那些不认同你价值观的人相处。"
+    },
+    {
+     "no": 232,
+     "text": "你认为自己的见解经常被他人误解。"
+    },
+    {
+     "no": 233,
+     "text": "你很容易陷入危险或不稳定的境地。"
+    },
+    {
+     "no": 234,
+     "text": "你认为世界普遍过于注重结果。"
+    },
+    {
+     "no": 235,
+     "text": "你认为，成为好朋友，意味着在关系中坦诚相待、实事求是。"
+    },
+    {
+     "no": 236,
+     "text": "你活在当下，而不是过去或未来。"
+    },
+    {
+     "no": 237,
+     "text": "你希望人们能更多地互相帮助和依靠。"
+    },
+    {
+     "no": 238,
+     "text": "你能感知物理世界中的事物是如何相互作用的。"
+    },
+    {
+     "no": 239,
+     "text": "你常常能理解一些概念，却无法用语言表达。"
+    },
+    {
+     "no": 240,
+     "text": "你的想法不像是精心策划的计划，而更像是值得考虑的建议。"
+    },
+    {
+     "no": 241,
+     "text": "如有需要，你能够展现魅力，赢得他人的好感。"
+    },
+    {
+     "no": 242,
+     "text": "你很难理解自己是如何得出一些想法的。"
+    },
+    {
+     "no": 243,
+     "text": "你经常会想，世界何时能够跟上你的思维。"
+    },
+    {
+     "no": 244,
+     "text": "你认为世界从根本上来说是混乱的，你必须在其中找到稳定的庇护所。"
+    },
+    {
+     "no": 245,
+     "text": "你擅长对那些情绪复杂或模棱两可情况下的行为做出判断。"
+    },
+    {
+     "no": 246,
+     "text": "在与他人沟通时，你倾向于直奔主题。"
+    },
+    {
+     "no": 247,
+     "text": "你的目标是在你感兴趣的领域达到完全精通的程度，并且正在实现这一目标的道路上不断前进。"
+    },
+    {
+     "no": 248,
+     "text": "你经常会为一些琐事而烦恼。"
+    },
+    {
+     "no": 249,
+     "text": "周围世界有太多值得体验的事情，你经常为此感到不知所措。"
+    },
+    {
+     "no": 250,
+     "text": "你往往对事物的内部运作方式感兴趣。"
+    },
+    {
+     "no": 251,
+     "text": "你认为培养学习能力是生活中最重要的事情之一。"
+    },
+    {
+     "no": 252,
+     "text": "当事情与你的习惯不符时，你往往会感到沮丧。"
+    },
+    {
+     "no": 253,
+     "text": "你往往对自己的逻辑结论缺乏确定性。"
+    },
+    {
+     "no": 254,
+     "text": "你认为还有太多你要学习的东西。"
+    },
+    {
+     "no": 255,
+     "text": "你可以用新颖独特的方式将各种想法组合在一起。"
+    },
+    {
+     "no": 256,
+     "text": "你往往喜怒无常，内心的感受强烈地驱使着你。"
+    }
+   ]
+  },
+  {
+   "id": "sakinorva96",
+   "name": "Sakinorva 认知功能测试",
+   "en": "Sakinorva Cognitive Function Test (Grant/Brownsword, Myers)",
+   "count": 96,
+   "lang": "简体中文（官方翻译）",
+   "author": "Sakinorva",
+   "url": "https://sakinorva.net/functions?lang=zh-hans",
+   "tags": [
+    "经典款",
+    "四种算法"
+   ],
+   "scale": [
+    "不同意",
+    "偏不同意",
+    "无偏向",
+    "偏同意",
+    "同意"
+   ],
+   "desc": "同时用 Grant/Brownsword 模型、功能轴模型、Myers 模型、Myers 字母四种方式计算类型，可以看四种判定是否互相印证。",
+   "items": [
+    {
+     "no": 1,
+     "text": "你认为自己是这个世界上仅存的真正的好人之一。"
+    },
+    {
+     "no": 2,
+     "text": "只有在和别人感同身受之后，你才能表达出同情。"
+    },
+    {
+     "no": 3,
+     "text": "与他人在团体中交谈时，你感到强烈的团结感。"
+    },
+    {
+     "no": 4,
+     "text": "你将自己视为一个实际而现实的人，缺乏想象力。"
+    },
+    {
+     "no": 5,
+     "text": "你很看重传统与责任。"
+    },
+    {
+     "no": 6,
+     "text": "你对不确定与未知感到不安。"
+    },
+    {
+     "no": 7,
+     "text": "比起现实世界，你更愿意生活在梦中。"
+    },
+    {
+     "no": 8,
+     "text": "你经常被形容为没有头脑、思维散漫。"
+    },
+    {
+     "no": 9,
+     "text": "你忠于你自己。"
+    },
+    {
+     "no": 10,
+     "text": "你很看重细节和过去的经历。"
+    },
+    {
+     "no": 11,
+     "text": "无论外部标准如何，你在内心都遵循严格的道德准则。"
+    },
+    {
+     "no": 12,
+     "text": "你只依靠于过去的经验指导自己走到现在。"
+    },
+    {
+     "no": 13,
+     "text": "你不喜欢改变。"
+    },
+    {
+     "no": 14,
+     "text": "你重视包容性，尝试让团体中的每个人都参与其中。"
+    },
+    {
+     "no": 15,
+     "text": "你使用类比和明喻传达新想法。"
+    },
+    {
+     "no": 16,
+     "text": "你极具审美眼光，享受于生活中更美好的事物。"
+    },
+    {
+     "no": 17,
+     "text": "你认为自己是个有组织性的人，能在事态失控之前掌握局面。"
+    },
+    {
+     "no": 18,
+     "text": "你可能被他人视为“虚伪”或“操纵性”。"
+    },
+    {
+     "no": 19,
+     "text": "你被描述为“固步自封”。"
+    },
+    {
+     "no": 20,
+     "text": "你将当前的经历和过去的经验结合起来。"
+    },
+    {
+     "no": 21,
+     "text": "你不断为自己设定目标。"
+    },
+    {
+     "no": 22,
+     "text": "你沉迷于抽象的事物，并纠结于其背后的含义。"
+    },
+    {
+     "no": 23,
+     "text": "你活在当下，而非过去或未来。"
+    },
+    {
+     "no": 24,
+     "text": "你十分看重社会和谐，经常使用自己的方式去维护它。"
+    },
+    {
+     "no": 25,
+     "text": "比起使别人难过，你更愿意粉饰问题。"
+    },
+    {
+     "no": 26,
+     "text": "在空闲时间，你通常感到局促不安而漫无目的。"
+    },
+    {
+     "no": 27,
+     "text": "你对神秘而无意识的世界充满了信任。"
+    },
+    {
+     "no": 28,
+     "text": "你在海量的细节中看到全景。"
+    },
+    {
+     "no": 29,
+     "text": "你可以未经额外处理地吸收来自外界的信息。"
+    },
+    {
+     "no": 30,
+     "text": "你看到了太多的可能性，以至于很难专注于其中特定的一个。"
+    },
+    {
+     "no": 31,
+     "text": "你将世界视为大量等待探索的可能性。"
+    },
+    {
+     "no": 32,
+     "text": "你会不自主地为一些小细节而烦恼。"
+    },
+    {
+     "no": 33,
+     "text": "你可以轻易地想到一些随机说出的话。"
+    },
+    {
+     "no": 34,
+     "text": "你总是第一个回答问题的人。"
+    },
+    {
+     "no": 35,
+     "text": "你被象征主义、神秘主义和未知的事物所吸引。"
+    },
+    {
+     "no": 36,
+     "text": "你以新鲜而刺激的经历为乐。"
+    },
+    {
+     "no": 37,
+     "text": "你相信获得真理比赢得辩论更加重要。"
+    },
+    {
+     "no": 38,
+     "text": "你诚实而真挚地表达自己。"
+    },
+    {
+     "no": 39,
+     "text": "为了追求生产力和效率，你简化了现存的系统。"
+    },
+    {
+     "no": 40,
+     "text": "你独立解决问题，能够不在他人的帮助下得出结论。"
+    },
+    {
+     "no": 41,
+     "text": "你经常运用隐喻传达新想法。"
+    },
+    {
+     "no": 42,
+     "text": "你被新鲜、新颖和独创性所吸引。"
+    },
+    {
+     "no": 43,
+     "text": "你十分努力帮助他人，甚至会忘记自己的需求。"
+    },
+    {
+     "no": 44,
+     "text": "为了赢得辩论，你会做出任何事。"
+    },
+    {
+     "no": 45,
+     "text": "你会注意到周围的环境，不容易错过眼前的事物。"
+    },
+    {
+     "no": 46,
+     "text": "你的方向感很好，一到新的场所就能找到方向。"
+    },
+    {
+     "no": 47,
+     "text": "为了适应新数据，你会修改你的内部逻辑框架。有时你发现当新数据与其不适配时，你会重新评估逻辑框架。"
+    },
+    {
+     "no": 48,
+     "text": "你相信你在房间里有极强的存在感。"
+    },
+    {
+     "no": 49,
+     "text": "在生活中，你自始至终地坚持逻辑。"
+    },
+    {
+     "no": 50,
+     "text": "你经常与其他人一起解决问题并得出结论。"
+    },
+    {
+     "no": 51,
+     "text": "你非常客观，实话实说。"
+    },
+    {
+     "no": 52,
+     "text": "比起其他事物，你更相信确凿的事实和数据。"
+    },
+    {
+     "no": 53,
+     "text": "你极具个性，并为自己的独特性而骄傲。"
+    },
+    {
+     "no": 54,
+     "text": "当你对他人的关心并没有得到赞赏时，你会感到难过。"
+    },
+    {
+     "no": 55,
+     "text": "你流露出迷人的魅力，通常被视为是吸引人的。"
+    },
+    {
+     "no": 56,
+     "text": "你使用外部的资源以支持你的观点。"
+    },
+    {
+     "no": 57,
+     "text": "你“只是知道”一些事，而无法将它们有意识地用语言表达。"
+    },
+    {
+     "no": 58,
+     "text": "你擅长于辨别眼前的细节是否域你过去的习惯相匹配。"
+    },
+    {
+     "no": 59,
+     "text": "你轻易地识别自己身体的内部感觉，并根据身体需要采取行动。"
+    },
+    {
+     "no": 60,
+     "text": "你有强烈的倾向将事物视作非好即坏。"
+    },
+    {
+     "no": 61,
+     "text": "你在谈话中直言不讳，开门见山。"
+    },
+    {
+     "no": 62,
+     "text": "你会质疑任何事。"
+    },
+    {
+     "no": 63,
+     "text": "你遵循固定的作息习惯。"
+    },
+    {
+     "no": 64,
+     "text": "你有时无法适应新的数据，因为它们和你的个人理解不符。"
+    },
+    {
+     "no": 65,
+     "text": "你生活在“此时此地”。"
+    },
+    {
+     "no": 66,
+     "text": "你有看出他人的需求的特异能力。"
+    },
+    {
+     "no": 67,
+     "text": "你不喜欢虚伪的人。"
+    },
+    {
+     "no": 68,
+     "text": "你是一个头脑风暴爱好者：在给定的情境下，你可以给出许多不同的想法。"
+    },
+    {
+     "no": 69,
+     "text": "在和他人交谈时，你的表达方式会尽量委婉。"
+    },
+    {
+     "no": 70,
+     "text": "你可以通过阅读他人的身体语言来控制对话。"
+    },
+    {
+     "no": 71,
+     "text": "你很难与那些和你的思维方式不同的人交流。"
+    },
+    {
+     "no": 72,
+     "text": "你总是凭空得出一些结论，你会“领悟”到答案。"
+    },
+    {
+     "no": 73,
+     "text": "你是一个优秀的问题解决者，有惊人的深入分析事物的能力。"
+    },
+    {
+     "no": 74,
+     "text": "你很难和别人交流自己的想法。"
+    },
+    {
+     "no": 75,
+     "text": "你想象一些与现实世界没有直接联系的事物。"
+    },
+    {
+     "no": 76,
+     "text": "你同意那些声称结果就是全部意义的人。"
+    },
+    {
+     "no": 77,
+     "text": "你是一个冒险家。"
+    },
+    {
+     "no": 78,
+     "text": "你很难集中精神于一个单一主题。"
+    },
+    {
+     "no": 79,
+     "text": "你使用内部的逻辑框架、理论和系统去描述你周围的世界。"
+    },
+    {
+     "no": 80,
+     "text": "你可能被视为自私和自我中心。"
+    },
+    {
+     "no": 81,
+     "text": "你可能会被视为对他人控制过多、多管闲事。"
+    },
+    {
+     "no": 82,
+     "text": "你经常会有关于未来的预感或见解，而它们最终被证明为是正确的。"
+    },
+    {
+     "no": 83,
+     "text": "你感觉你的见解经常被误解。"
+    },
+    {
+     "no": 84,
+     "text": "你通过总结一个逻辑概念与不同的已知概念之间的区别来理解它。"
+    },
+    {
+     "no": 85,
+     "text": "你可能被视为鲁莽，并在不知不觉中伤害了身边的人。"
+    },
+    {
+     "no": 86,
+     "text": "你可能被视为爱抱怨和/或抑郁。"
+    },
+    {
+     "no": 87,
+     "text": "你很容易同情他人的遭遇。"
+    },
+    {
+     "no": 88,
+     "text": "当你的个人信仰被反对时，你会变得固执而坚决。"
+    },
+    {
+     "no": 89,
+     "text": "你将真理和逻辑看得比任何事物都要重要。"
+    },
+    {
+     "no": 90,
+     "text": "你开始了很多不同的项目，但完成的很少。"
+    },
+    {
+     "no": 91,
+     "text": "你不愿严格遵守社会责任。"
+    },
+    {
+     "no": 92,
+     "text": "你喜欢整理物品，并以此为乐。"
+    },
+    {
+     "no": 93,
+     "text": "你深入研究事物，只是纯粹地为了深入研究。"
+    },
+    {
+     "no": 94,
+     "text": "你在谈话中存在跑题的倾向。"
+    },
+    {
+     "no": 95,
+     "text": "你会充满兴趣地研究一个新的课题，而当你认为它不再新鲜时就会放弃它。"
+    },
+    {
+     "no": 96,
+     "text": "一般来说，在采取行动之前，你偏向于以时间为代价彻底考虑解决方案。"
+    }
+   ]
+  },
+  {
+   "id": "caloz",
+   "name": "Michael Caloz 认知功能测试",
+   "en": "The Michael Caloz Cognitive Functions Test",
+   "count": 30,
+   "lang": "英文（原版）",
+   "author": "Michael Caloz",
+   "url": "https://www.michaelcaloz.com/personality/",
+   "tags": [
+    "二选一",
+    "类型家族题",
+    "区分易混类型"
+   ],
+   "revealable": true,
+   "scale": [
+    "坚决选 A",
+    "略偏 A",
+    "中立 / 两者皆可",
+    "略偏 B",
+    "坚决选 B"
+   ],
+   "blocks": [
+    {
+     "key": "A",
+     "title": "第一部分 · 功能两两对比",
+     "note": "第 1–20 题，每组 5 题，比较 Te/Ti、Fe/Fi、Se/Si、Ne/Ni。"
+    },
+    {
+     "key": "B",
+     "title": "第二部分 · 能量与决策定向",
+     "note": "第 21–24 题，比较 Fe/Te、Fi/Ti、Ne/Se、Ni/Si。"
+    },
+    {
+     "key": "C",
+     "title": "第三部分 · 类型家族（四选一）",
+     "note": "第 25 题，从四种类型家族中选出最像你的一种。"
+    },
+    {
+     "key": "D",
+     "title": "第四部分 · 压力状态下的表现（八选一）",
+     "note": "第 26 题，从八组劣势功能描述中选出最像你的一组。"
+    },
+    {
+     "key": "E",
+     "title": "第五部分 · 传统四维（二选一）",
+     "note": "第 27–30 题，分别对应 E/I、T/F、S/N、J/P。"
+    }
+   ],
+   "desc": "20 题核心功能对比 + 4 题功能定向 + 1 题四选一（类型家族）+ 1 题八选一（压力下的劣势功能表现）+ 4 题传统四维；官网标注约 15–20 分钟。选项顺序在正式测试中会被随机打乱。",
+   "items": [
+    {
+     "no": 1,
+     "kind": "pair",
+     "block": "A",
+     "A": {
+      "text": "You love completing projects. It's better to be done than to find the 100% best solution. In a crisis, you're the commander pushing the team to finish.\n【例】 When researching something to buy online, you look at a few options and pick one that looks good enough so you can move on to your next task.",
+      "trait": "Te"
+     },
+     "B": {
+      "text": "You love starting new projects. You're like an architect, building up your solution by exploring all possibilites to find the best approach.\n【例】 When researching something to buy online, you open a dozen variations in different tabs to compare each one and make sure you're picking the ideal choice.",
+      "trait": "Ti"
+     }
+    },
+    {
+     "no": 2,
+     "kind": "pair",
+     "block": "A",
+     "A": {
+      "text": "You're good at scheduling, quantifying, and contingency planning.\n【例】 You're on an event planning committee and the group is arguing over which theme to go with. There might be some hurt feelings, but the best way to ensure a successful event is for you to assert your leadership and lay down a decision.",
+      "trait": "Te"
+     },
+     "B": {
+      "text": "You file ideas away in your mind to be developed later, and you like to figure out how things work.\n【例】 You're on an event planning committee, so you start to think about all the cool ideas you have saved on your Pinterest board or notebook and what you've seen work well at other similar events you've attended. In fact, you begin breaking down all the attributes of mediocre versus amazing events you've been to...",
+      "trait": "Ti"
+     }
+    },
+    {
+     "no": 3,
+     "kind": "pair",
+     "block": "A",
+     "A": {
+      "text": "You want to be in control. You don't like people trying to influence you (or manage you) too much, especially if you think it might interfere with your goal.\n【例】 Time is running short on a group project. Everyone else is still discussing different approaches, but you're the one to put your foot down and make the decision to ensure that you finish on time to achieve the goal.",
+      "trait": "Te"
+     },
+     "B": {
+      "text": "You like identifying how things are different and logically classifying them.\n【例】 You're excited by the idea of taste testing coffees or wines, identifying which attributes certain ones have in common, and coming up with the most logical way to group them.",
+      "trait": "Ti"
+     }
+    },
+    {
+     "no": 4,
+     "kind": "pair",
+     "block": "A",
+     "A": {
+      "text": "The best ideas are efficient and immediately useful. Information should be objective, orderly, and rational.\n【例】 In a group brainstorming session, you're quick to identify which ideas are most likely to actually make a significant difference and push the project toward completion. You like collapsing choices down to something actionable.",
+      "trait": "Te"
+     },
+     "B": {
+      "text": "You're passionate about knowledge for its own sake. Accuracy is important, and it doesn't matter where an idea came from if it's the best one.\n【例】 In a group brainstorming session, you sometimes get carried away with interesting ideas and follow them a little too far down the rabbit hole before getting back on track. There are always exceptions and subtle differences, so it's hard to collapse things down to standard operating procedures.",
+      "trait": "Ti"
+     }
+    },
+    {
+     "no": 5,
+     "kind": "pair",
+     "block": "A",
+     "A": {
+      "text": "You just want something that works efficiently. You're more concerned with the final result than understanding all the steps and thought processes that led to it. The facts are fine; no need to draw broader conclusions.\n【例】 Your colleague delivers a chart that you've been waiting on for a presentation. You're most concerned with the final numbers and whether they tell the story you want. It's not that you don't care where the data came from, but if it looks good enough you'd rather just move on.",
+      "trait": "Te"
+     },
+     "B": {
+      "text": "You're excited by following all the steps on the winding path leading to the conclusion. Meaning is more important than pure facts, and you want to understand what's going on behind the scenes.\n【例】 Your colleague delivers a chart that you've been waiting on for a presentation. You're curious which other chart types she might have experimented with, why she chose that font, and why a certain number ended up so high, even though that one isn't particularly important for your presentation.",
+      "trait": "Ti"
+     }
+    },
+    {
+     "no": 6,
+     "kind": "pair",
+     "block": "A",
+     "A": {
+      "text": "Values are objective and shared. You look to social norms and expectations (like etiquette) for morality.\n【例】 You may not agree with all the manners and rules of etiquette imposed by society, but you understand them enough to know when someone is breaking them. You're aware of expectations imposed by groups, institutions, and hosts, and you feel something when someone in the group is committing a faux pas.",
+      "trait": "Fe"
+     },
+     "B": {
+      "text": "You filter a situation through your own internal values to see how it makes you feel. You have a very personal or gut-based system of ethics that can be hard to explain to others.\n【例】 Your values are very subjective. You're much less concerned with the set of expectations shared by society and much more intent on following the \"code of conduct\" or \"character attributes\" that you've decided are important.",
+      "trait": "Fi"
+     }
+    },
+    {
+     "no": 7,
+     "kind": "pair",
+     "block": "A",
+     "A": {
+      "text": "You often feel responsible for other people's feelings, and you adjust your behavior to make them feel comfortable (typically not out of obligation but a genuine desire to help them feel good). You tend to be open about yourself if that feels supportive to others.\n【例】 You like to make sure the group is feeling good, so you're willing to bend a bit on some of your values to make other people feel more comfortable or less awkward.",
+      "trait": "Fe"
+     },
+     "B": {
+      "text": "Authenticity and sincerity are important to you, and you distrust when others seem fake or insincere (though even more important to you is that you yourself are sincere). You hold your personal feelings close to your chest unless it feels safe to share them.\n【例】 You can't understand how some people are so quick to make exceptions to their morality—for example, telling a lie to make someone else feel better. What's the point of having values if you're willing to adjust them as needed?",
+      "trait": "Fi"
+     }
+    },
+    {
+     "no": 8,
+     "kind": "pair",
+     "block": "A",
+     "A": {
+      "text": "You try to maintain group harmony by negotiating conflicting views and finding commonalities.\n【例】 If people aren't getting along, you often find yourself in the role of trying to smooth things over and find common ground.",
+      "trait": "Fe"
+     },
+     "B": {
+      "text": "You generally don't need or want external emotional support for your feelings (and outward displays of emotion or vulnerability from a group can make you uncomfortable).\n【例】 The idea of sitting in a circle where everyone shares something personal and then gets validation from the group sounds terrible.",
+      "trait": "Fi"
+     }
+    },
+    {
+     "no": 9,
+     "kind": "pair",
+     "block": "A",
+     "A": {
+      "text": "You pay attention to the moral implications of actions, and you're more concerned with how things should be than how they are.\n【例】 You enjoy discussing codified morality such as what types of values a society should have.",
+      "trait": "Fe"
+     },
+     "B": {
+      "text": "You interpret situations more by how you feel about them (emotionally or intuitively) than by the objective facts that are visible to everyone else.\n【例】 You often find that advice from other people isn't very useful to you because you see many distinctions and personal issues that prevent their advice from fully applying to your situation.",
+      "trait": "Fi"
+     }
+    },
+    {
+     "no": 10,
+     "kind": "pair",
+     "block": "A",
+     "A": {
+      "text": "You're in tune with other people's emotions, and you actively try to fulfill their needs.\n【例】 You sense how other people are feeling and you can't help but feel some of their energy rub off on you in a way that makes you feel attached to what they're experiencing.",
+      "trait": "Fe"
+     },
+     "B": {
+      "text": "You're in tune with how things make you feel, and you're focused on self-expression and sharing your emotions through experiences or art.\n【例】 You're very aware of how people and experiences affect your mood and your feelings, and you channel those feelings indirectly through something like art.",
+      "trait": "Fi"
+     }
+    },
+    {
+     "no": 11,
+     "kind": "pair",
+     "block": "A",
+     "A": {
+      "text": "You pay attention to what's going on around you in the physical world right now. You're more perceptive than most people with your 5 senses.\n【例】 When you're out on a hike, you're caught up in what's happening right now all around you, feeling the urge to go up and touch a tree's bark, smell a flower, or stop to feel the sun on your skin.",
+      "trait": "Se"
+     },
+     "B": {
+      "text": "You vividly compare and contrast your current situation with what you've experienced in the past or with what you consider to be normal.\n【例】 When you're out on a hike, you find yourself focused on what's changed since last time you were here, or on how these types of trees remind you of another hike you went on years ago.",
+      "trait": "Si"
+     }
+    },
+    {
+     "no": 12,
+     "kind": "pair",
+     "block": "A",
+     "A": {
+      "text": "You objectively see what's there in the world around you without applying judgment, personal bias, or seeing hidden meanings. You can often see multiple sides of an issue.\n【例】 You like to be fully in the moment, diving in and improvising without planning, almost like your body is melding with your environment so you can fully experience all the sensations.",
+      "trait": "Se"
+     },
+     "B": {
+      "text": "You subjectively filter new information through your previous knowledge and experiences. Historical context is important—not only your own personal past, but also traditions, procedures, and laws.\n【例】 You're a little more cautious, moving slowly and steadily toward your goal through careful planning. You keep your distance a bit more as you relate things in your environment to what you've experienced in the past or to traditions or regulations you respect.",
+      "trait": "Si"
+     }
+    },
+    {
+     "no": 13,
+     "kind": "pair",
+     "block": "A",
+     "A": {
+      "text": "You're observant, and you follow concrete things happening around you: sights, smells, styles, trends, and what people around you are doing (including their non-verbal cues that others often miss).\n【例】 You tend to pick up on what people are doing with their bodies, whether it's noticing a colleague's new perfume or recognizing those trendy new shoes that everyone seems to be wearing.",
+      "trait": "Se"
+     },
+     "B": {
+      "text": "You like to remember and preserve the past, and you favor the tried and true. Your cherished things are routine and familiar, and new things can take a while to grow on you.\n【例】 You're the type of person who loves wearing a favorite sweater or eating a favorite meal often. If you don't like a new food the first time, you know that you might start to tolerate it or even like it if you keep trying.",
+      "trait": "Si"
+     }
+    },
+    {
+     "no": 14,
+     "kind": "pair",
+     "block": "A",
+     "A": {
+      "text": "You love the physical world, whether it's admiring beauty or experiencing new sensations. You might be a thrill seeker, fashion guru, or first responder.\n【例】 You're invigorated by physical stimulation, whether it's the adrenaline of an extreme sport, the playfulness of dance, or the texture of an interesting fabric. You're probably also good with tools or hands-on work.",
+      "trait": "Se"
+     },
+     "B": {
+      "text": "You're very in tune with your internal bodily sensations like pain, hunger, and thirst.\n【例】 You can describe in detail what it feels like in your body when you feel a certain emotion (such as a racing heart, tingling skin, etc.), and you often recall memories in vivid sensory detail.",
+      "trait": "Si"
+     }
+    },
+    {
+     "no": 15,
+     "kind": "pair",
+     "block": "A",
+     "A": {
+      "text": "You tend to live in the moment—you might be impulsive sometimes, and you might need a push from the outside world to take action on something you've been meaning to do but putting off. You'd rather focus on immediate needs rather than rules or obligations.\n【例】 You're good at adapting and thinking on your feet, whether that's improvising in a challenging sales situation or dealing with changing weather while out camping.",
+      "trait": "Se"
+     },
+     "B": {
+      "text": "You take in new information and carefully compare it to your own past behavior and experiences while minding your routines. There's a precision to your life, and you notice inconsistencies and details. Rules and precedents exist for a reason.\n【例】 You're cautious and tend to develop a plan before jumping right in. What worked well before? What is the right procedure here?",
+      "trait": "Si"
+     }
+    },
+    {
+     "no": 16,
+     "kind": "pair",
+     "block": "A",
+     "A": {
+      "text": "You're indecisive. You love brainstorming, and you juggle a lot of thoughts in your mind at once.\n【例】 The more ideas the better... until you have to make a decision. Your mind is like a tree with branches extending in every direction with growth that sometimes feels unstoppable.",
+      "trait": "Ne"
+     },
+     "B": {
+      "text": "You focus on a few good ideas and exclude other ones to avoid distraction.\n【例】 You're known for having a powerful vision, where you can cut to the heart of the matter and disregard all the extraneous information to focus down to what's truly important. It's better to eliminate the weaker ideas so you can focus your effort on really building out the best ones.",
+      "trait": "Ni"
+     }
+    },
+    {
+     "no": 17,
+     "kind": "pair",
+     "block": "A",
+     "A": {
+      "text": "You take in new facts from the outside world and connect the dots in imaginative or innovative ways to create new ideas and learning opportunities.\n【例】 Both of these are interested in the future, but for you that future is a lot more unpredictable. Your interests are always changing, and you love learning new things, so who knows how long you'll keep your current hobby before finding a new one that appeals to you more?",
+      "trait": "Ne"
+     },
+     "B": {
+      "text": "You're focused on your goals or dreams and look inward for ideas to make that future happen.\n【例】 Both of these are interested in the future and enjoy learning, but you tend to revisit the same ideas over and over, sharpening them and considering them from different perspectives.",
+      "trait": "Ni"
+     }
+    },
+    {
+     "no": 18,
+     "kind": "pair",
+     "block": "A",
+     "A": {
+      "text": "Your world is an explosion of ideas, consciously deconstructing things into their component parts, seeing symbolism, and drawing connections that others miss.\n【例】 Coming up with your best ideas tends to be a very active process for you, less about sitting on it for a while and more about making it happen by talking things out, drawing charts or mind maps, and working with things or people outside your mind.",
+      "trait": "Ne"
+     },
+     "B": {
+      "text": "It feels more like your brain is doing the processing unconsciously, and you tend to suddenly reach \"aha!\" moments that make you want to take action.\n【例】 It often feels like your best ideas come to you after they've been rolling around in your head for a while, then you reach a sudden epiphany.",
+      "trait": "Ni"
+     }
+    },
+    {
+     "no": 19,
+     "kind": "pair",
+     "block": "A",
+     "A": {
+      "text": "You have a variety of hobbies, and you like bouncing from subject to subject. You focus on exploring possibilities.\n【例】 For you, developing an idea tends to involve thinking out loud and \"tasting\" all the possibilities since actually speaking them helps you decide how you really feel about each one.",
+      "trait": "Ne"
+     },
+     "B": {
+      "text": "You dive deeper into fewer subjects and combine pieces of information to build toward a single cohesive idea.\n【例】 For you, developing an idea tends to involve looking down different paths in your head to consider how they might play out, and then finally revealing your well-sculpted idea out loud only when it's ready.",
+      "trait": "Ni"
+     }
+    },
+    {
+     "no": 20,
+     "kind": "pair",
+     "block": "A",
+     "A": {
+      "text": "You're open-minded and bored by routine. You hate situations that lack exciting mental inspiration.\n【例】 Even if you're an extrovert, you're energized not so much by just being around people but by learning, whether that's finding out who they truly are, understanding a different point of view, or challenging each other with stimulating conversation.",
+      "trait": "Ne"
+     },
+     "B": {
+      "text": "You like making a choice so you can get to work. You see situations from many perspectives and pay attention to how your internal world is impacted.\n【例】 You're great at just jumping in to get started, but sometimes you jump to conclusions too quickly and make a choice without having thoroughly explored the other options.",
+      "trait": "Ni"
+     }
+    },
+    {
+     "no": 21,
+     "kind": "pair",
+     "block": "B",
+     "q": "How do you direct your energy outward into the world?",
+     "A": {
+      "text": "Toward other people and unity.\nIt's less about making sure everything operates effectively and more that you genuinely feel deep empathy for people and feel unsettled if you know someone feels excluded or unheard.\nYou're thinking:\n(1) What will best serve the group? What relationships and social dynamics are at play here?\n(2) How can I connect with people more deeply? How are we relating to one another?",
+      "trait": "Fe"
+     },
+     "B": {
+      "text": "Toward results and accomplishment.\nIt's not that you're a \"cold\" person, but that it's important to you to achieve outcomes and reach real solutions that actually solve problems.\nYou're thinking:\n(1) What will allow me to finish this project and achieve this goal (which could be anything from keeping the sink empty of dishes to reaching quarterly sales targets)? How can I check this item off my todo list?\n(2) How can I help this person or group (team, family, etc.) function most efficiently so that they'll succeed?",
+      "trait": "Te"
+     }
+    },
+    {
+     "no": 22,
+     "kind": "pair",
+     "block": "B",
+     "q": "What do you focus on within yourself?",
+     "A": {
+      "text": "What feels authentic and aligned to your individual values.\nThis isn't a logical analysis of what makes sense, but rather what feels right to you.\nYou're thinking:\n(1) I might look at pros and cons too, but what's most important is trusting my instincts, emotions, and what I feel in my body.\n(2) What's right? What's ethically in line with the person I am and want to be?",
+      "trait": "Fi"
+     },
+     "B": {
+      "text": "What seems most logical and rational to you.\nYou feel feelings too, but you prioritize analytical thinking that feels more precise.\nYou're thinking:\n(1) What is most true and accurate here? What's unclear? Are there biases at play?\n(2) Which decision-making criteria are most important to me, and what are the pros and cons along those dimensions?",
+      "trait": "Ti"
+     }
+    },
+    {
+     "no": 23,
+     "kind": "pair",
+     "block": "B",
+     "q": "What do you most love exploring?",
+     "A": {
+      "text": "Abstract ideas, patterns, and how things are connected.\n\"Things\" could be anything from technical data points to people's feelings.\nYou're thinking:\n(1) What does the future hold? What will the patterns I'm seeing lead to? How can I innovate?\n(2) How are all these pieces of information related? What are all the different ways we could handle this? Let's brainstorm as many ideas as we can, however crazy.",
+      "trait": "Ne"
+     },
+     "B": {
+      "text": "Physical sensations, and experiencing the tangible world around you via your senses.\nThat could be anything from hiking through the elements to noticing clothing trends or appreciating delicious foods.\nYou're thinking:\n(1) What's realistic and practical right now, not someday?\n(2) I hate planning too far ahead or sticking to big-picture goals. I'll just improvise and figure it out as I go.",
+      "trait": "Se"
+     }
+    },
+    {
+     "no": 24,
+     "kind": "pair",
+     "block": "B",
+     "q": "What do you tend to pay most attention to?",
+     "A": {
+      "text": "What's really at play behind the scenes—whether we're talking about the economy, office politics, or a person's emotions.\nWhat does all this really mean? Are there hidden insights to be found here that other people miss?\nYou're thinking:\n(1) How does this fit into my goals and my clear vision for the future? Sometimes it feels like insights and epiphanies just bubble up from my subconscious like light bulbs going off.\n(2) Sure, I'll trust someone else's expertise—but I'm not at all tied to it if something better comes along (and that other person better not try to control me!).",
+      "trait": "Ni"
+     },
+     "B": {
+      "text": "Best practices—what's been proven to work before, and what trusted experts recommend (\"expert\" according to your definition, not necessarily famous mainstream experts).\nWhat's safe, comfortable, and repeatable?\nYou're thinking:\n(1) If I want to market a product, there's no sense in reinventing the wheel—I'll trust what's worked for our company before. If I want to make a nice dinner, I'll trust the recipe that's been passed down in my family.\n(2) I honor the past and appreciate rules and traditions. I'm a highly reliable person—you can count on me to do what I say I'm going to do.",
+      "trait": "Si"
+     }
+    },
+    {
+     "no": 25,
+     "kind": "choice",
+     "block": "C",
+     "name": "familyChoice",
+     "opts": [
+      {
+       "label": "A",
+       "text": "Traditionalist\n(Order, Details, Stability)\n\n· Driven by duty — doing things properly, being responsible, honoring your commitments\n· You appreciate structure, security, and set procedures. Less abstract theory and what-if, more focusing on what's real and tangible.\n· You value duty, service, responsibility, authority, and tradition. You work hard and take pride in the fact that you can be counted on to deliver on schedule every time.\n· Careful: This doesn't have to mean you're a strict \"rule-follower\" (though some Traditionalists are) — you get to decide which code you follow and which authority figures you respect.",
+       "trait": "Traditionalist"
+      },
+      {
+       "label": "B",
+       "text": "Experiencer\n(Physicality, Autonomy, Carpe Diem)\n\n· Driven by impulse — taking action now, making a tangible impact, having fun\n· You live in the moment, valuing immediate visible results. You're attuned to the physical, tangible world, and often skilled with it. You're likely drawn to activities where you directly feel and shape what's in front of you: building, design, sports, tools, music, performance.\n· You value personal autonomy, spontaneity, and adaptability. You dislike set structure and formal procedures, and you're good at improvising and working under pressure.\n· Careful: This doesn't have to mean you're reckless or flaky — many Experiencers are intensely disciplined in their craft. You just trust direct action over theory.",
+       "trait": "Experiencer"
+      },
+      {
+       "label": "C",
+       "text": "Idealist\n(People, Feelings, Values)\n\n· Driven by people — helping others grow, seeking meaning, being authentic\n· You love exploring feelings, values, and people—developing someone's potential, tuning into your emotional experience, and building authentic relationships.\n· You might be passionate about helping people around you, fighting for causes, discussing ethics, expressing yourself, or following your dreams (perhaps literally). But above all, you're drawn to ideals — what could be (or should be) over how things concretely are now.\n· Careful: This doesn't have to mean always focusing on helping others (though some Idealists do). Your own identity and personal growth are important to you too.",
+       "trait": "Idealist"
+      },
+      {
+       "label": "D",
+       "text": "Conceptualizer\n(Ideas, Big Picture, Objectivity)\n\n· Driven by ideas — exploring concepts, understanding, solving interesting problems\n· You're objective, logical, and skeptical. You seek knowledge, analyze the data, find patterns, and break decisions down into pros and cons.\n· You're more concerned with the big picture and the future than short-term practical details. You prefer to innovate, even if it means disregarding past approaches, rules, or tradition.\n· Careful: This doesn't have to mean being stuck in your head. You might want to apply your strategic analytical mind to people, causes, or hobbies.",
+       "trait": "Conceptualizer"
+      }
+     ]
+    },
+    {
+     "no": 26,
+     "kind": "choice",
+     "block": "D",
+     "name": "inferiorChoice",
+     "opts": [
+      {
+       "label": "A",
+       "text": "Hypersensitive, and\nDistrustful of Feelings\n\n· You see others as weak and inferior.\n· You distrust feelings and look down on emotional people.\n· You're hypersensitive to criticism.",
+       "trait": "Fi"
+      },
+      {
+       "label": "B",
+       "text": "Unconfident and Vicious\n\n· You make sweeping critical and vicious judgments.\n· You distrust others, or you conform to feel like part of a group.\n· You obsess over perfection and see things as black and white.",
+       "trait": "Ti"
+      },
+      {
+       "label": "C",
+       "text": "Depressed and Unmotivated\n\n· You withdraw and feel depressed, losing energy and motivation.\n· You feel nostalgic, emotional, and like no one understands you.\n· You decide that things need to be cleaned or reorganized, or you become a hypochondriac.",
+       "trait": "Si"
+      },
+      {
+       "label": "D",
+       "text": "Paranoid and Mystical\n\n· You feel flustered and afraid of ruining relationships or losing loved ones.\n· You're confused and paranoid, misinterpreting others' words as disapproving of you.\n· You start to see deep, prophetic significance in everything.",
+       "trait": "Ni"
+      },
+      {
+       "label": "E",
+       "text": "Sensitive and Lonely\n\n· You feel hypersensitive, unlovable, and separated from everyone.\n· You're far more emotional than usual, either crying or yelling.\n· You obsess over proving minor logical points.",
+       "trait": "Fe"
+      },
+      {
+       "label": "F",
+       "text": "Self-Critical and Judgmental\n\n· You make harsh, nitpicky judgments of others.\n· You feel the need to take action and correct what you perceive as wrongs.\n· You feel incompetent, but you try to bring order to the out-of-control world.",
+       "trait": "Te"
+      },
+      {
+       "label": "G",
+       "text": "Obsessed and Self-Indulgent\n\n· You worry that everyone is noticing something negative about you.\n· You feel haughty, critical of others, and like the world is against you.\n· You feel self-indulgent, seeking pleasure or danger... then you beat yourself up about it later.",
+       "trait": "Se"
+      },
+      {
+       "label": "H",
+       "text": "Reckless and Fearful\n\n· You feel anxious and less tolerant of the unfamiliar.\n· You're uncharacteristically spontaneous and reckless.\n· You can't help but imagine all the ways that catastrophe could be right around the corner.",
+       "trait": "Ne"
+      }
+     ]
+    },
+    {
+     "no": 27,
+     "kind": "pair",
+     "block": "E",
+     "q": "Imagine that you just got home from a long day at work and you're feeling low on energy. What's usually the best way to get you re-energized?",
+     "A": {
+      "text": "Go out to be around people. Sure, some alone time can be nice now and then, but you're literally energized by people. When you're feeling sluggish or unmotivated, meeting up with friends can truly boost your energy.\nExamples:\n(1) You start to go stir crazy if you've been home alone for too long.\n(2) You love bouncing ideas off other people and talking through your thoughts and ideas (but, this doesn't necessarily mean you're loud or can't stand being alone; the question is whether people tend to energize you or drain you).",
+      "trait": "E"
+     },
+     "B": {
+      "text": "Get some alone time. Sure, hanging out with friends is great, but to truly recharge your energy you need some solid time with no one else around.\nExamples:\n(1) You need days to recharge after a big event.\n(2) You tend to think things through a bit before speaking and you like having a little time to prepare for a meeting to gather your thoughts (but, this doesn't necessarily mean you're shy or quiet; the question is whether people tend to energize you or drain you).",
+      "trait": "I"
+     }
+    },
+    {
+     "no": 28,
+     "kind": "pair",
+     "block": "E",
+     "q": "Which way of making decisions comes most naturally to you? You probably use both of these methods, but which one do you go to first and feel is most important for you personally?",
+     "A": {
+      "text": "Lay out the pros and cons, and work out what's most logical (but, this doesn't mean that you're a robot without feelings).\nExamples:\n(1) You'd like to donate to a charity, so you research which ones are most effective and look for objective reviews and ratings.\n(2) Making decisions can feel like you're looking at a mind map of data points and assigning values to each one to arrive at an objectively correct choice that would be difficult to dispute (those data points might also include other people's feelings!).",
+      "trait": "T"
+     },
+     "B": {
+      "text": "Check how your gut feels, or choose what best aligns with your personal values (but, this doesn't mean that you're illogical and overly emotional).\nExamples:\n(1) You support causes you care about, so you find the charities that most resonate with you personally and share your values.\n(2) Making decisions can feel like you have a room full of advisors in your head each arguing in favor of different values that are important to you (like honesty or doing the right thing); or, they might represent different people who will be affected by your decision.",
+      "trait": "F"
+     }
+    },
+    {
+     "no": 29,
+     "kind": "pair",
+     "block": "E",
+     "q": "Imagine you're walking around outside. Where does your attention tend to be focused?",
+     "A": {
+      "text": "On the future or the abstract — you're focused inside your head on ideas or possibilities, however impractical.\nExamples:\n(1) While out hiking, you realize you haven't been paying attention to your surroundings since you've been caught up thinking about philosophy or the future. Or, you find yourself thinking about how you would group the types of plant life around you.\n(2) As someone is giving a presentation at work, you're focused on connecting the insights in innovative ways, thinking about how the ideas connect to others you've had before, and projecting where this could take the company.",
+      "trait": "N"
+     },
+     "B": {
+      "text": "On the present or past — you're focused on what's real, practical, and actually happening in reality.\nExamples:\n(1) While out hiking, you notice all the varieties of plants and animals. You want to take it all in, either by smelling and touching everything or by doing something with your body like running or dancing. Or, you find yourself thinking about how these trails were laid out a hundred years ago.\n(2) As someone is giving a presentation at work, you're trying to figure out how their big ideas will actually look in reality. If we go this route, what concrete steps will it take to achieve that vision? Is it really practical or does it just sound nice?",
+      "trait": "S"
+     }
+    },
+    {
+     "no": 30,
+     "kind": "pair",
+     "block": "E",
+     "q": "Compared to other people you know, which one sounds more like you?",
+     "A": {
+      "text": "You're a decisive decision-maker who sets specific goals and follows a plan.\nExamples:\n(1) Your emails or papers are nicely organized into folders.\n(2) You're good at finishing your todo lists (but, this doesn't necessarily mean you're never spontaneous).\n(3) Friends or colleagues would say that you're most valuable toward the end of projects since you're good at making sure things get done and decisions get made.",
+      "trait": "J"
+     },
+     "B": {
+      "text": "You're an indecisive over-analyzer who leaves options open to adapt along the way.\nExamples:\n(1) Your desk is covered in sticky notes.\n(2) You hang on to things just in case you need them someday (but, this doesn't necessarily mean you're messy or a hoarder).\n(3) Friends or colleagues would say that you're most valuable toward the beginning of projects to add your unique ideas and make sure all the different possibilities are explored.",
+      "trait": "P"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mistype",
+   "name": "Mistype Investigator 认知功能测试",
+   "en": "mistype.investigator — Cognitive Functions Test (v1)",
+   "count": 80,
+   "lang": "英文（原版）",
+   "author": "mistype.investigator",
+   "url": "https://mistypeinvestigator.com/test/v1",
+   "tags": [
+    "双极滑块",
+    "答完可回看排序"
+   ],
+   "scale": [
+    "最左（-2）",
+    "偏左（-1）",
+    "居中（0）",
+    "偏右（+1）",
+    "最右（+2）"
+   ],
+   "desc": "每题给出左右两段对立的陈述，用连续滑块（-2 到 +2）表态；答完全部 80 题后页面会把你的选择从一端排到另一端，方便检查是否有前后矛盾。",
+   "items": [
+    {
+     "no": 1,
+     "header": "When making a decision I mostly rely on...",
+     "left": "facts and experiences that prove my point",
+     "right": "own explanations and theories to prove my point"
+    },
+    {
+     "no": 2,
+     "header": "I find it easier to understand something by...",
+     "left": "broader explanations; I'm good at \"reading between the lines\" and filling the gaps of missing information",
+     "right": "being given the data and forming my own conclusions and observations based on what I already know"
+    },
+    {
+     "no": 3,
+     "header": "I usually tend to...",
+     "left": "give a personal meaning to something I experience",
+     "right": "find my own explanation to something I observe"
+    },
+    {
+     "no": 4,
+     "header": "I find it hard to...",
+     "left": "openly express my inner self; may become overly critical during stress",
+     "right": "assert my own needs; may over-analyze things during stress"
+    },
+    {
+     "no": 5,
+     "header": "I tend to explore existential reflections...",
+     "left": "with an impersonal approach",
+     "right": "with personal involvement"
+    },
+    {
+     "no": 6,
+     "header": "My perception of reality is...",
+     "left": "constantly changing and evolving",
+     "right": "fixed until my knowledge about it is upgraded"
+    },
+    {
+     "no": 7,
+     "header": "I tend to add new knowledge to my understanding by...",
+     "left": "applying general principles to existing data",
+     "right": "unconsciously connecting the dots"
+    },
+    {
+     "no": 8,
+     "header": "I tend to...",
+     "left": "lose cognition of time and space by speculating on what's possible instead of focusing on what's real",
+     "right": "be absorbed in a stream of sensory perceptions"
+    },
+    {
+     "no": 9,
+     "header": "I tend to explore the wider meaning behind...",
+     "left": "the actual reality that's in front of me, leading to inner reflection",
+     "right": "the many possibilities offered by the world and how I can relate them to my own experiences"
+    },
+    {
+     "no": 10,
+     "header": "I'm more tempted to accept a theory if...",
+     "left": "it is backed up by concrete proof",
+     "right": "it makes logical sense to me personally"
+    },
+    {
+     "no": 11,
+     "header": "During reasoning...",
+     "left": "I usually come to my conclusions sequentially (analyzing, classifying, abstracting similarities and differences), then I test them to see if they apply to the situation",
+     "right": "I naturally come to the conclusion first, based on the available data, and verify the results"
+    },
+    {
+     "no": 12,
+     "header": "When making a choice, I won't compromise...",
+     "left": "my own integrity",
+     "right": "what makes sense to me, even if others don't agree"
+    },
+    {
+     "no": 13,
+     "header": "I had an enjoyable experience. I tend to...",
+     "left": "appreciate it as it is",
+     "right": "appreciate it for the meaning it brings to me"
+    },
+    {
+     "no": 14,
+     "header": "When I finish my work and present it to others, I tend to appreciate...",
+     "left": "other people's recognition, and I may feel bad if it doesn't match my expectations",
+     "right": "the objective quality of my work, and I may distrust the judgement if it's based on subjective criteria"
+    },
+    {
+     "no": 15,
+     "header": "How would you describe your creative process?",
+     "left": "I strive to give shape to my own mental wanderings",
+     "right": "I tend to draw inspiration from the little things that impress me, and then transform them into something new and original"
+    },
+    {
+     "no": 16,
+     "header": "I find my greatest value in...",
+     "left": "initiation of new ideas",
+     "right": "initiation of new relationships"
+    },
+    {
+     "no": 17,
+     "header": "During a conversation...",
+     "left": "I tend to go straight to the point",
+     "right": "I often find myself going off topic"
+    },
+    {
+     "no": 18,
+     "header": "I think that...",
+     "left": "reality is what can be experienced through our five senses, therefore there is only one",
+     "right": "reality is multifaceted and goes beyond the sensory, therefore it is different for everyone"
+    },
+    {
+     "no": 19,
+     "header": "I prefer...",
+     "left": "fighting for a shared cause, something that will help my community or the people near me",
+     "right": "being loyal to something (ideal, person, cause), the \"right thing\", what's closer to my own beliefs"
+    },
+    {
+     "no": 20,
+     "header": "I primarily focus on...",
+     "left": "a single point of view, and explore it in depth",
+     "right": "multiple points of view, as I see potential in each of them"
+    },
+    {
+     "no": 21,
+     "header": "I tend to...",
+     "left": "give a personal meaning to my memories",
+     "right": "look at my memories as they are"
+    },
+    {
+     "no": 22,
+     "header": "How do you look back on to your personal experiences?",
+     "left": "I primarily judge personal experiences in terms of good and bad",
+     "right": "I think that I can learn something from each personal experience, even if it is bad or painful"
+    },
+    {
+     "no": 23,
+     "header": "In a social situation...",
+     "left": "I look for human contact and interaction, I like a peacefully shared atmosphere",
+     "right": "I like to enjoy the moment, have fun and/or chill"
+    },
+    {
+     "no": 24,
+     "header": "I am driven by...",
+     "left": "my inner vision of a matter",
+     "right": "my outer devotion to a matter"
+    },
+    {
+     "no": 25,
+     "header": "I am more prone to...",
+     "left": "walking a beaten and familiar path",
+     "right": "pioneering my own path"
+    },
+    {
+     "no": 26,
+     "header": "I am fairly...",
+     "left": "independent from the judgment of others",
+     "right": "dependent on the judgment of others"
+    },
+    {
+     "no": 27,
+     "header": "When making a decision, I base my reasoning on...",
+     "left": "tangible proof and facts I can take at face value",
+     "right": "reliable data and reasonable arguments"
+    },
+    {
+     "no": 28,
+     "header": "When I'm feeling creative, I am more inspired by...",
+     "left": "ideas that may appear disconnected, because I like exploring all of them",
+     "right": "ideas that unravel my sensibility and touch me personally"
+    },
+    {
+     "no": 29,
+     "header": "When planning something, I prefer...",
+     "left": "to set the goal and then outline a general plan that will help me reach it",
+     "right": "to stick to a plan that I already feel comfortable with, without experimenting \"for the sake of it\""
+    },
+    {
+     "no": 30,
+     "header": "When helping someone else with a problem...",
+     "left": "I try to analyze it impartially and see how its elements are connected to each other",
+     "right": "I focus on moral implications and how I would react if I was in the same situation"
+    },
+    {
+     "no": 31,
+     "header": "For me, justice happens when...",
+     "left": "a situation is judged impersonally and impartially. Everyone should receive equal treatment in accordance to this judgment.",
+     "right": "a \"common ground\" is found. Everyone's needs are respected."
+    },
+    {
+     "no": 32,
+     "header": "When brainstorming...",
+     "left": "I prefer to explore alternatives, without worrying about changing directions if I find a more interesting one",
+     "right": "I focus on a single direction, being conscious of alternatives but letting them align to my original intention"
+    },
+    {
+     "no": 33,
+     "header": "What's on the surface...",
+     "left": "hides a deeper meaning to be discovered",
+     "right": "often includes small details most may miss"
+    },
+    {
+     "no": 34,
+     "header": "My observation goes...",
+     "left": "from the particular to the general, expanding in various directions",
+     "right": "from myriads of possibilities to a fixed point where the various directions converge"
+    },
+    {
+     "no": 35,
+     "header": "My personal values come from...",
+     "left": "inside; then I eventually relate them to the external world",
+     "right": "objective and universal standards that acquire a special meaning to me"
+    },
+    {
+     "no": 36,
+     "header": "When making a collective decision, I prioritize...",
+     "left": "logical arguments over collective consensus",
+     "right": "collective consensus over minor logical arguments"
+    },
+    {
+     "no": 37,
+     "header": "I feel more comfortable with...",
+     "left": "direct experience",
+     "right": "mental abstraction"
+    },
+    {
+     "no": 38,
+     "header": "When helping someone, I...",
+     "left": "try to offer practical solutions, believing it's the best way to help",
+     "right": "put myself in the other people's shoes"
+    },
+    {
+     "no": 39,
+     "header": "What's closer to your way of developing ideas?",
+     "left": "Everything is open to new interpretations",
+     "right": "I prefer to stick to a fixed point and eventually start from it"
+    },
+    {
+     "no": 40,
+     "header": "During a discussion, I tend to...",
+     "left": "set aside personal preferences to meet other points of view",
+     "right": "say what I think regardless of others' point of view"
+    },
+    {
+     "no": 41,
+     "header": "I feel more inspired by...",
+     "left": "what's closer to my way of seeing reality",
+     "right": "unusual and new ideas: focusing on the same things over and over again is boring to me"
+    },
+    {
+     "no": 42,
+     "header": "During brainstorming...",
+     "left": "you naturally think about things that fit into your mental framework and are connected to one another",
+     "right": "you can easily think about random things that can be or cannot be connected to one another"
+    },
+    {
+     "no": 43,
+     "header": "Reality...",
+     "left": "is made of symbols and patterns that can be found everywhere",
+     "right": "has a structure and properties (e.g. natural laws, cause-effect relationships) that can be universally recognized and understood"
+    },
+    {
+     "no": 44,
+     "header": "My interests...",
+     "left": "are very selective and personal",
+     "right": "give me a sense of familiarity or special meaning (e.g. habits, small \"rituals\")"
+    },
+    {
+     "no": 45,
+     "header": "When debating...",
+     "left": "my points are more focused on the human side of the issue",
+     "right": "I make connections between topics and how they prove my point"
+    },
+    {
+     "no": 46,
+     "header": "During problem solving, I prefer to...",
+     "left": "solve conflicts, keeping things going smoothly",
+     "right": "focus on closure, being neglectful about trivial aspects of the issue"
+    },
+    {
+     "no": 47,
+     "header": "When making a choice, I have more difficulty with...",
+     "left": "pondering long-term consequences",
+     "right": "taking into account impersonal factors"
+    },
+    {
+     "no": 48,
+     "header": "What's your attitude towards new and untested experiences?",
+     "left": "I'm eager to try without knowing what to expect",
+     "right": "I'm skeptical of all those who seem not to lead anywhere; I prefer to do them only if I have a valuable reason"
+    },
+    {
+     "no": 49,
+     "header": "Things in the real world are determined by their...",
+     "left": "appearance, shape and texture",
+     "right": "structure, properties and functioning"
+    },
+    {
+     "no": 50,
+     "header": "I tend to learn things...",
+     "left": "deductively: applying already known concepts to new ones",
+     "right": "inductively: seeing the general principle behind specific occurrences"
+    },
+    {
+     "no": 51,
+     "header": "When reasoning, I tend to focus on...",
+     "left": "theory and data analysis that may lead to a convincing explanation",
+     "right": "what I can experience with senses and direct observation"
+    },
+    {
+     "no": 52,
+     "header": "My attention is directed towards...",
+     "left": "the community and the human environment I belong to",
+     "right": "my surroundings and what's happening around me"
+    },
+    {
+     "no": 53,
+     "header": "When solving a practical problem...",
+     "left": "I look into my own experience; if I have already been in a similar situation, a potential solution can be found there",
+     "right": "I apply my own analysis to the current situation and try to find a workable solution based on my understanding of the problem"
+    },
+    {
+     "no": 54,
+     "header": "I tend to get emotional more for...",
+     "left": "something that touches my sensibility",
+     "right": "something that brings back a pleasant moment"
+    },
+    {
+     "no": 55,
+     "header": "You are more oriented towards...",
+     "left": "the inner world of memories and how they forged the person you are now",
+     "right": "interacting with people, knowing about their experiences and building connections"
+    },
+    {
+     "no": 56,
+     "header": "I love to know about other people's perspective because...",
+     "left": "of pure curiosity; I'm always interested in knowing different points of view",
+     "right": "I want to put them at ease in some way, let them talk or vent if they need to"
+    },
+    {
+     "no": 57,
+     "header": "Human emotions and feelings...",
+     "left": "are archetypal, and can reveal a deeper truth about the human condition",
+     "right": "are universal and the same for every person, even those who tend to hide them"
+    },
+    {
+     "no": 58,
+     "header": "Something is true because...",
+     "left": "it's backed up by data, demonstrations or reliable sources",
+     "right": "it's \"tangible\"; it can be tested empirically"
+    },
+    {
+     "no": 59,
+     "header": "When experiencing something...",
+     "left": "I give more importance to the impression it leaves on me",
+     "right": "I give more importance to the opportunities it may lead to"
+    },
+    {
+     "no": 60,
+     "header": "When making a decision...",
+     "left": "I care about the impact it may have on other people or ask them for advice",
+     "right": "I trust my own insight"
+    },
+    {
+     "no": 61,
+     "header": "My aesthetic taste is more impressed by...",
+     "left": "what represents me and my inner world",
+     "right": "what looks beautiful or pleasant to my senses, regardless of any standard"
+    },
+    {
+     "no": 62,
+     "header": "Truth is...",
+     "left": "multifaceted: multiple perspectives of reality exist at the same time",
+     "right": "single faceted: truth is defined by objective and universal principles"
+    },
+    {
+     "no": 63,
+     "header": "I think it is more satisfying to...",
+     "left": "focus on the development of ideas",
+     "right": "focus on enjoyable activities"
+    },
+    {
+     "no": 64,
+     "header": "I usually tend to...",
+     "left": "accept or reject something based on objective facts",
+     "right": "accept or reject something based on how I feel about it"
+    },
+    {
+     "no": 65,
+     "header": "In order to get energized, I need...",
+     "left": "physical stimuli",
+     "right": "mental stimuli"
+    },
+    {
+     "no": 66,
+     "header": "I often tend to...",
+     "left": "explore my inner self",
+     "right": "explore new perspectives"
+    },
+    {
+     "no": 67,
+     "header": "My inner world is...",
+     "left": "full of passion and emotion, but hard to express outwardly",
+     "right": "the key to my understanding of the world"
+    },
+    {
+     "no": 68,
+     "header": "My inner world is...",
+     "left": "populated by images that I can often hardly explain",
+     "right": "revolving around my own values and preferences, it's the core of what I am and what I feel"
+    },
+    {
+     "no": 69,
+     "header": "When talking with someone else..",
+     "left": "I may happen to recall similar experiences that I lived through",
+     "right": "I compare my opinions to those of the other person, may try to find a common ground"
+    },
+    {
+     "no": 70,
+     "header": "I decide whether something is morally right or wrong...",
+     "left": "based on the emotional impact it has on others, e.g. how they react to it",
+     "right": "with an unbiased approach, based on its direct consequences"
+    },
+    {
+     "no": 71,
+     "header": "I empathize with others...",
+     "left": "by recognizing my experiences in those of others",
+     "right": "spontaneously, without recalling my past experiences"
+    },
+    {
+     "no": 72,
+     "header": "I am more concerned about...",
+     "left": "how my inner values fit into the world",
+     "right": "how I fit into the world"
+    },
+    {
+     "no": 73,
+     "header": "My understanding of concepts is...",
+     "left": "focused on specific aspects of a topic",
+     "right": "holistic and not always structured"
+    },
+    {
+     "no": 74,
+     "header": "I tend to have...",
+     "left": "an impressionistic memory of events",
+     "right": "a detailed memory of events"
+    },
+    {
+     "no": 75,
+     "header": "How would you describe your perception of things?",
+     "left": "I see patterns recurring in the physical environment, and use my senses to recognize and connect them",
+     "right": "I recognize fixed patterns in actions and events, based on repeated experiences over time"
+    },
+    {
+     "no": 76,
+     "header": "I may appear...",
+     "left": "cold in emotional display, less sensitive about other people's feelings; may dwell on my own when I'm stressed",
+     "right": "less concerned about my own feelings, but can result in sudden outbursts when I'm stressed"
+    },
+    {
+     "no": 77,
+     "header": "When having random ideas...",
+     "left": "I don't really care whether they're workable or not as long as they are interesting",
+     "right": "I filter and classify them in a sort of mental hierarchy"
+    },
+    {
+     "no": 78,
+     "header": "During extreme stress...",
+     "left": "I may find myself indulging in sensory stimuli",
+     "right": "I feel aimless and pessimistic"
+    },
+    {
+     "no": 79,
+     "header": "During reasoning, I trust...",
+     "left": "my own insight",
+     "right": "factual proof"
+    },
+    {
+     "no": 80,
+     "header": "I relate more to...",
+     "left": "willing to give up my own happiness (to some extent) if it serves a greater good",
+     "right": "being able to adapt to the circumstances and living my own life to the fullest in order to achieve happiness"
+    }
+   ]
+  },
+  {
+   "id": "k2c",
+   "name": "Keys2Cognition 认知人格评估（CPA）",
+   "en": "Interstrength Cognitive Assessment / Keys 2 Cognition",
+   "count": 48,
+   "lang": "英文（原版）",
+   "author": "Dario Nardi, PhD（Radiance House）",
+   "url": "https://keys2cognition.com/explore.htm",
+   "tags": [
+    "学术背景",
+    "每功能 6 题",
+    "偏好/使用/熟练度"
+   ],
+   "scale": [
+    "Not Me",
+    "Little Me",
+    "Somewhat Me",
+    "Mostly Me",
+    "Exactly Me"
+   ],
+   "desc": "按 8 个过程（每项 6 题）评估偏好与使用程度，结果给出认知画像。其开发报告公开可查，样本超过 26 万人。",
+   "revealable": true,
+   "items": [
+    {
+     "no": 1,
+     "text": "Freely follow your gut instincts and exciting physical impulses as they come up.",
+     "trait": "Se"
+    },
+    {
+     "no": 2,
+     "text": "Offer various unrelated ideas and see what potential they might suggest.",
+     "trait": "Ne"
+    },
+    {
+     "no": 3,
+     "text": "Determine success by measurement or other objective method such as the time taken.",
+     "trait": "Te"
+    },
+    {
+     "no": 4,
+     "text": "Feel inclined to be responsible for, and take care of, others' feelings.",
+     "trait": "Fe"
+    },
+    {
+     "no": 5,
+     "text": "Experience a premonition or foresee the distant future.",
+     "trait": "Ni"
+    },
+    {
+     "no": 6,
+     "text": "Notice whether the details in front of you match what you are accustomed to.",
+     "trait": "Si"
+    },
+    {
+     "no": 7,
+     "text": "Be guided by a definition, logical deduction, or other nugget of reasoning.",
+     "trait": "Ti"
+    },
+    {
+     "no": 8,
+     "text": "Feel strongly that something is good or bad.",
+     "trait": "Fi"
+    },
+    {
+     "no": 9,
+     "text": "Compassionately take on someone else's needs as your own.",
+     "trait": "Fe"
+    },
+    {
+     "no": 10,
+     "text": "Construct an argument to convince someone using evidence clearly in front of you both.",
+     "trait": "Te"
+    },
+    {
+     "no": 11,
+     "text": "Achieve a metamorphosis, definitive insight, or powerful vision of change.",
+     "trait": "Ni"
+    },
+    {
+     "no": 12,
+     "text": "Compare an experience against a storehouse of familiar experiences to find what's reliable.",
+     "trait": "Si"
+    },
+    {
+     "no": 13,
+     "text": "Remain in touch with what you want for yourself, what motivates you, and what is good.",
+     "trait": "Fi"
+    },
+    {
+     "no": 14,
+     "text": "Apply leverage to a situation to solve a problem impersonally using minimal effort.",
+     "trait": "Ti"
+    },
+    {
+     "no": 15,
+     "text": "Enjoy the thrill of action and physical experience in the present moment.",
+     "trait": "Se"
+    },
+    {
+     "no": 16,
+     "text": "Enjoy playing with random interconnections and patterns.",
+     "trait": "Ne"
+    },
+    {
+     "no": 17,
+     "text": "Recognize and usually adhere to shared values, feelings, and social norms to get along.",
+     "trait": "Fe"
+    },
+    {
+     "no": 18,
+     "text": "Conceive of a comprehensive plan to maximize progress toward multiple goals at once.",
+     "trait": "Te"
+    },
+    {
+     "no": 19,
+     "text": "Freely enjoy doing what you want for your own personal happiness.",
+     "trait": "Fi"
+    },
+    {
+     "no": 20,
+     "text": "Concisely reference multiple frameworks at once while problem solving.",
+     "trait": "Ti"
+    },
+    {
+     "no": 21,
+     "text": "Gain a profound realization from a mystical state or sudden release of emotions.",
+     "trait": "Ni"
+    },
+    {
+     "no": 22,
+     "text": "Follow steps to ensure tasks are predictable and completed correctly.",
+     "trait": "Si"
+    },
+    {
+     "no": 23,
+     "text": "Engage life's magical moments and meaningful coincidences as they happen.",
+     "trait": "Ne"
+    },
+    {
+     "no": 24,
+     "text": "Quickly move to take advantage of immediate options for action.",
+     "trait": "Se"
+    },
+    {
+     "no": 25,
+     "text": "Always remain true to what you want for yourself or others.",
+     "trait": "Fi"
+    },
+    {
+     "no": 26,
+     "text": "Analyze and critique what doesn't fit with a well-defined principle.",
+     "trait": "Ti"
+    },
+    {
+     "no": 27,
+     "text": "Review a lot of information over time to confirm what is customary or standard.",
+     "trait": "Si"
+    },
+    {
+     "no": 28,
+     "text": "Feel attracted to the symbolic, archetypal, or mysterious.",
+     "trait": "Ni"
+    },
+    {
+     "no": 29,
+     "text": "Instantly read visible cues to see just how far you can go.",
+     "trait": "Se"
+    },
+    {
+     "no": 30,
+     "text": "Keep following tangents and new ideas without limiting yourself to one.",
+     "trait": "Ne"
+    },
+    {
+     "no": 31,
+     "text": "Follow a straight line of reasoning.",
+     "trait": "Te"
+    },
+    {
+     "no": 32,
+     "text": "Help make people feel comfortable by engaging in hosting and care-taking.",
+     "trait": "Fe"
+    },
+    {
+     "no": 33,
+     "text": "Lay out methods for others to complete tasks in time- and resource-efficient ways.",
+     "trait": "Te"
+    },
+    {
+     "no": 34,
+     "text": "Readily communicate personally to all members of a group to feel unity.",
+     "trait": "Fe"
+    },
+    {
+     "no": 35,
+     "text": "Fine-tune a definition or concept to support a theory, perspective or framework.",
+     "trait": "Ti"
+    },
+    {
+     "no": 36,
+     "text": "Evaluate what is worth believing in and most important to who you really are inside.",
+     "trait": "Fi"
+    },
+    {
+     "no": 37,
+     "text": "Weave into the current dynamics of a situation aspects of other, random contexts.",
+     "trait": "Ne"
+    },
+    {
+     "no": 38,
+     "text": "Spur action and pull off results simply by making your presence felt.",
+     "trait": "Se"
+    },
+    {
+     "no": 39,
+     "text": "Transform yourself by focusing inward on a specific way you foresee you will need to be.",
+     "trait": "Ni"
+    },
+    {
+     "no": 40,
+     "text": "Fulfill the same regular work or activity everyday at a comfortable pace.",
+     "trait": "Si"
+    },
+    {
+     "no": 41,
+     "text": "Merge and feel intimate oneness with other people.",
+     "trait": "Fe"
+    },
+    {
+     "no": 42,
+     "text": "Stick to making decisions based on impersonal measures such as points earned.",
+     "trait": "Te"
+    },
+    {
+     "no": 43,
+     "text": "Continually examine if choices harmonize with important beliefs.",
+     "trait": "Fi"
+    },
+    {
+     "no": 44,
+     "text": "Take apart something to figure out the principles on which it works.",
+     "trait": "Ti"
+    },
+    {
+     "no": 45,
+     "text": "Push your mental limits to complete an array of innovative achievements.",
+     "trait": "Ni"
+    },
+    {
+     "no": 46,
+     "text": "Point out discrepancies between how things are and the way they have always been.",
+     "trait": "Si"
+    },
+    {
+     "no": 47,
+     "text": "Trust what emerges from brainstorming.",
+     "trait": "Ne"
+    },
+    {
+     "no": 48,
+     "text": "Easily get in sync physically with people and things around you.",
+     "trait": "Se"
+    }
+   ]
+  },
+  {
+   "id": "idrlabs",
+   "name": "IDR Labs 认知功能测试",
+   "en": "IDRlabs Cognitive Function Test",
+   "count": 48,
+   "lang": "简体中文（官方本地化）",
+   "author": "IDRlabs（中文版经 Jennifer Schulz 博士审阅）",
+   "url": "https://www.idrlabs.com/cn/cognitive-function/test.php",
+   "tags": [
+    "题量适中",
+    "八功能分数"
+   ],
+   "scale": [
+    "不同意（-1）",
+    "（0）",
+    "（1）",
+    "（2）",
+    "同意（3）"
+   ],
+   "desc": "48 题滑块量表，报告给出经 Jung、Myers、Briggs、von Franz、van der Hoop 等人理论发展的 8 个功能分数。",
+   "items": [
+    {
+     "no": 1,
+     "text": "当我不同意某人的观点时，我总是会记得肯定支持这一观点的人。",
+     "id": 42
+    },
+    {
+     "no": 2,
+     "text": "我对我周围的物理环境了如直掌，我不会错过近在眼前的东西。",
+     "id": 12
+    },
+    {
+     "no": 3,
+     "text": "我是出了名的做事得体、循规蹈矩。",
+     "id": 19
+    },
+    {
+     "no": 4,
+     "text": "生活中的大多数事情都是以前发生过的事情的变体，并不是真正的新鲜事物，这有时会让我局促 不安。",
+     "id": 3
+    },
+    {
+     "no": 5,
+     "text": "抓住出现的机遇要比只是规划更行之有效。",
+     "id": 13
+    },
+    {
+     "no": 6,
+     "text": "我喜欢并且天生擅长说话恰到好处，通过察觉人们的情感需求，并对情感需求的起源有同理心，让人们感到舒适。",
+     "id": 41
+    },
+    {
+     "no": 7,
+     "text": "对自己对他人至信至诚至关重要。",
+     "id": 43
+    },
+    {
+     "no": 8,
+     "text": "即使我无需这样做，但我仍过于苛求存钱和避免浪费。",
+     "id": 24
+    },
+    {
+     "no": 9,
+     "text": "人们没有同心协力而是做事毫无效率时，我会非常恼火。",
+     "id": 28
+    },
+    {
+     "no": 10,
+     "text": "我几乎总想说一些稀奇古怪和毫无准备的话。",
+     "id": 6
+    },
+    {
+     "no": 11,
+     "text": "那些想计划一切的人通常来说都不知道如何适应。",
+     "id": 30
+    },
+    {
+     "no": 12,
+     "text": "即使在更个性化的方法可能更合适的情况下，通常来说，我也会保持一种公正的和客观的态度。",
+     "id": 34
+    },
+    {
+     "no": 13,
+     "text": "相比于将理解运用到别人的事务中，我对发现一些东西如何为我所用更感兴趣。",
+     "id": 35
+    },
+    {
+     "no": 14,
+     "text": "当思考历史或往事时，刺激性画面就会如潮水般涌进我的脑海。",
+     "id": 1
+    },
+    {
+     "no": 15,
+     "text": "在我内心身处，我认为不像我这样内省的人非常肤浅。",
+     "id": 11
+    },
+    {
+     "no": 16,
+     "text": "我经常同情冲突中的弱者。我无法控制这种想法，就是同情他们。",
+     "id": 45
+    },
+    {
+     "no": 17,
+     "text": "我可以花几个小时的时间讨论理论——只要讨论的内容丰富，不需要得出任何结论。",
+     "id": 18
+    },
+    {
+     "no": 18,
+     "text": "将一个和我们所传承的社会一样完善的甚至更完善的社会留给下一代至关重要。",
+     "id": 20
+    },
+    {
+     "no": 19,
+     "text": "人们为了显眼而奇装异服或行事怪异真令人讨厌。",
+     "id": 46
+    },
+    {
+     "no": 20,
+     "text": "相比对话语的来源产生共鸣，权衡某人所说的是否公平和正确更重要。",
+     "id": 31
+    },
+    {
+     "no": 21,
+     "text": "我不会为了迎合我的听众或我身边的人而调整我的信息或表达方式。",
+     "id": 38
+    },
+    {
+     "no": 22,
+     "text": "我总是忘记把重要文件之类的东西放在哪里了。妥善存放不是我的长处。",
+     "id": 23
+    },
+    {
+     "no": 23,
+     "text": "我从来都不能只专注于手头的工作——我总是会扩展业务，并追随新的方向，甚至可能让原来的工作半途而废。",
+     "id": 21
+    },
+    {
+     "no": 24,
+     "text": "我很欣赏并且通常也会遵守诸如以礼相待和恰当称呼这样的社会规范。",
+     "id": 40
+    },
+    {
+     "no": 25,
+     "text": "通常来说，只要我开始大型计划，就会完成。",
+     "id": 5
+    },
+    {
+     "no": 26,
+     "text": "就象我对待别人的判断能力一样，我对别人的价值观和道德才能，也有发言权。",
+     "id": 36
+    },
+    {
+     "no": 27,
+     "text": "相比于过程安逸，达到目标更重要。",
+     "id": 26
+    },
+    {
+     "no": 28,
+     "text": "对他人有同理心和友善是生活中最重要的事情之一。",
+     "id": 37
+    },
+    {
+     "no": 29,
+     "text": "有时我发现自己甚至把诸如度假和派对游戏这样的休闲消遣都变成了需要规则和组织的任务。",
+     "id": 29
+    },
+    {
+     "no": 30,
+     "text": "我没准不会去审慎地去微调定义、概念或技术，而是会花更多的时间去微调定义、概念或技术。",
+     "id": 33
+    },
+    {
+     "no": 31,
+     "text": "那些认为自己能把一切都诉诸理智的人通常一无所知。",
+     "id": 17
+    },
+    {
+     "no": 32,
+     "text": "那些抱怨工作环境或朝九晚五的人，应该接受现实，或者另找一份工作。",
+     "id": 47
+    },
+    {
+     "no": 33,
+     "text": "我比我认识的大多数人更现实。",
+     "id": 16
+    },
+    {
+     "no": 34,
+     "text": "我会自然而然地先看到别人的优点，然后才考虑他们的缺点。",
+     "id": 39
+    },
+    {
+     "no": 35,
+     "text": "我不是那种对事物过度解读的人。",
+     "id": 8
+    },
+    {
+     "no": 36,
+     "text": "我倾向于把我的情况作为一个不可分割的整体来陈述，而不是将各个部分总和起来陈述。",
+     "id": 9
+    },
+    {
+     "no": 37,
+     "text": "我不评判别人，我也不在乎别人会怎么评价我。我说的是，要和平共存，相互包容。",
+     "id": 48
+    },
+    {
+     "no": 38,
+     "text": "我总是在思考问题的本质。并且沉迷其中。",
+     "id": 7
+    },
+    {
+     "no": 39,
+     "text": "郊区生活循规蹈矩，老套传统，我并不会为此而感到烦恼。",
+     "id": 4
+    },
+    {
+     "no": 40,
+     "text": "独具风格对我来说很重要，我的风格通常不同于普通的审美标准。",
+     "id": 44
+    },
+    {
+     "no": 41,
+     "text": "一切皆有定数。无论我们怎么谈论，都不大重要。",
+     "id": 14
+    },
+    {
+     "no": 42,
+     "text": "我比大多数人更无畏且勇于冒险，这常常让我取得成功。",
+     "id": 15
+    },
+    {
+     "no": 43,
+     "text": "我常常会对一件事兴致勃勃，但一旦觉得不再新鲜，就会突然放弃。",
+     "id": 2
+    },
+    {
+     "no": 44,
+     "text": "有些人认为只要目的有价值，就可以不择手段，我趋于同意这种观点。",
+     "id": 25
+    },
+    {
+     "no": 45,
+     "text": "我可以想象自己只是抛开一切，在一个新国家，从事新工作，开始一种全新的生活。",
+     "id": 22
+    },
+    {
+     "no": 46,
+     "text": "在等级和权威面前，我不知道要如何行事。这并不是说我实际上反对这些等级和权威，我只是不知道如何处理这些等级和权威。",
+     "id": 32
+    },
+    {
+     "no": 47,
+     "text": "分析富有洞察力固然非常好，但如果分析不包括行动方案，则其价值将非常有限。",
+     "id": 27
+    },
+    {
+     "no": 48,
+     "text": "我会占用几个小时的时间来内省和冥想。",
+     "id": 10
+    }
+   ]
+  },
+  {
+   "id": "apesk",
+   "name": "才储 荣格八维自我认知功能测试",
+   "en": "APESK Jungian Cognitive Function Test",
+   "count": 92,
+   "lang": "简体中文",
+   "author": "才储 APESK",
+   "url": "https://www.apesk.com/jungtest/",
+   "tags": [
+    "中文原题",
+    "本土场景"
+   ],
+   "scale": [
+    "完全不符合我",
+    "不太符合我",
+    "有些符合我",
+    "比较符合我",
+    "完全符合我"
+   ],
+   "desc": "国内流传最广的中文八维测试之一，题干围绕国内职场与人际日常场景编写，报告带东亚文化语境下的正负描述。",
+   "items": [
+    {
+     "no": 1,
+     "text": "看到某些我没见过的东西时，我对搞清楚它们的运行原理很感兴趣。"
+    },
+    {
+     "no": 2,
+     "text": "比起享受过程，我更在意结果。"
+    },
+    {
+     "no": 3,
+     "text": "工作中，我能一眼就看出问题所在。"
+    },
+    {
+     "no": 4,
+     "text": "我可以在看似无关的两个主题之间建立联系，尽管别人可能无法理解。"
+    },
+    {
+     "no": 5,
+     "text": "在一家新的公司工作，我首先会注意到它们的规章制度和某些不成文的规则。"
+    },
+    {
+     "no": 6,
+     "text": "我经常觉得自己的一些想法“只可意会，不可言传”，没有办法用语言来表达给他们听。"
+    },
+    {
+     "no": 7,
+     "text": "我不喜欢强迫自己去做一些不喜欢的事，哪怕这么做可能对我有帮助。"
+    },
+    {
+     "no": 8,
+     "text": "我常常会想起某件事，然后陷入那段回忆中。"
+    },
+    {
+     "no": 9,
+     "text": "我是一个很有梗的人，在工作中经常会有出其不意的巧妙点子，或是精准的吐槽。"
+    },
+    {
+     "no": 10,
+     "text": "10、偶尔我会突然顿悟这件事情的关窍，甚至对未来事物的结果有准确的预感。"
+    },
+    {
+     "no": 11,
+     "text": "我的共情能力很强，朋友、亲人找我诉说的时候，我很能感同身受。"
+    },
+    {
+     "no": 12,
+     "text": "在工作中，我习惯于根据既定的流程或经验来办事。"
+    },
+    {
+     "no": 13,
+     "text": "我会根据既定事实来做出决策。"
+    },
+    {
+     "no": 14,
+     "text": "14、事情的发展最好完全在我的掌控之中。"
+    },
+    {
+     "no": 15,
+     "text": "在工作中，我会先制定好计划做好安排，我觉得这样工作才能更高效的完成。"
+    },
+    {
+     "no": 16,
+     "text": "我会令生活中的事物形成一个逻辑自洽的体系。"
+    },
+    {
+     "no": 17,
+     "text": "我会依赖主观的道德标准进行独立的价值判断，不愿受到外界干涉。"
+    },
+    {
+     "no": 18,
+     "text": "闲暇的时候我喜欢看一些刺激运动或冒险，有机会我也会去尝试它们。"
+    },
+    {
+     "no": 19,
+     "text": "强烈感受到自身的情感冲动。"
+    },
+    {
+     "no": 20,
+     "text": "感到与（一些）他人融合并亲密如一。"
+    },
+    {
+     "no": 21,
+     "text": "我时常会想，如果这件事做的是别的选择，那会有怎样的发展。"
+    },
+    {
+     "no": 22,
+     "text": "休闲时间我喜欢多出去走走，感受大自然的美，我喜欢那些美好的事物给我带来的感官体验。"
+    },
+    {
+     "no": 23,
+     "text": "我很敏感，也很容易因为周围的举止影响自己。"
+    },
+    {
+     "no": 24,
+     "text": "在工作中进行交流讨论的时候，我会注意对方说话的逻辑脉络，并找到其中的漏洞。"
+    },
+    {
+     "no": 25,
+     "text": "我很愿意为了我的家人或者朋友去付出，觉得这是生命中很有意义的事。"
+    },
+    {
+     "no": 26,
+     "text": "朋友聚会的时候，我一定是那个营造气氛的人。"
+    },
+    {
+     "no": 27,
+     "text": "如果你想说服我，你必须拿出无懈可击的逻辑。"
+    },
+    {
+     "no": 28,
+     "text": "我的思维很跳脱，跟朋友聊天的时候可以一瞬间切换到其他话题。"
+    },
+    {
+     "no": 29,
+     "text": "我很喜欢阅读那些神秘传说或是未解之谜。"
+    },
+    {
+     "no": 30,
+     "text": "我很擅长面对各种突发情况，也能迅速作出应对方案。"
+    },
+    {
+     "no": 31,
+     "text": "到一个新学校或是新公司，我都能迅速融入那个集体。"
+    },
+    {
+     "no": 32,
+     "text": "一成不变的生活反而能让我觉得安心，我觉得安稳不变就是最好的状态。"
+    },
+    {
+     "no": 33,
+     "text": "朋友都觉得我很会照顾别人，是个细心又贴心的人。"
+    },
+    {
+     "no": 34,
+     "text": "当朋友不开心的时候，我能敏锐地察觉到他的情绪变化，并主动去陪他或是帮他解决这个问题。"
+    },
+    {
+     "no": 35,
+     "text": "我真的希望能够帮到别人。"
+    },
+    {
+     "no": 36,
+     "text": "在工作中，我是领导型的角色，能果断地作出判断并带领我的团队完成这项任务。"
+    },
+    {
+     "no": 37,
+     "text": "对喜欢的话题充满脑洞，对不感兴趣的话题则无话可说。"
+    },
+    {
+     "no": 38,
+     "text": "常在美好的感官享受中体验到沉醉和感动。"
+    },
+    {
+     "no": 39,
+     "text": "我喜欢滑雪、攀岩这些有难度、富有挑战性的娱乐项目。"
+    },
+    {
+     "no": 40,
+     "text": "参加聚会的时候，我会因为当时的气氛觉得兴奋，情绪高涨。"
+    },
+    {
+     "no": 41,
+     "text": "我认为流程明确、细节清晰且目标笃定而客观的工作才是一份好工作。"
+    },
+    {
+     "no": 42,
+     "text": "经常会脑洞大开，然后用逻辑分析的方法来探究它们到底可不可行。"
+    },
+    {
+     "no": 43,
+     "text": "善于通过动手操作促进对事物运行原理的理解。"
+    },
+    {
+     "no": 44,
+     "text": "我需要提前做好第二天的安排，不然我会浑身不自在。"
+    },
+    {
+     "no": 45,
+     "text": "我相信我的直觉，也会根据直觉行事。"
+    },
+    {
+     "no": 46,
+     "text": "我特别享受小组会议和同事讨论交流的过程，在这个过程中往往能有创造性的发现。"
+    },
+    {
+     "no": 47,
+     "text": "我觉得没有人能懂我的想法，只有我认为的心灵挚友才能懂我、知道我想要的到底是什么。"
+    },
+    {
+     "no": 48,
+     "text": "过年或者休假的时候，对于走亲戚我并不排斥，我觉得人情世故很重要。"
+    },
+    {
+     "no": 49,
+     "text": "我喜欢成为别人关注的焦点。"
+    },
+    {
+     "no": 50,
+     "text": "对伴侣或朋友有什么不满，我一定会说出来，而不是藏在心里。"
+    },
+    {
+     "no": 51,
+     "text": "我很固执，不会因为别人而改变我自己的行为，就算会因此起冲突，那也没关系。"
+    },
+    {
+     "no": 52,
+     "text": "我希望我的伴侣/家人按照我的想法去做。"
+    },
+    {
+     "no": 53,
+     "text": "朋友忘了看过的某部电影的名称或是其中哪个情节时，我都能很快想起来并告诉他。"
+    },
+    {
+     "no": 54,
+     "text": "在顿悟得到这个问题答案之后，我又会倒回去推理过程。"
+    },
+    {
+     "no": 55,
+     "text": "跟人表达我的想法的时候，我会加入自己回忆和经验，让他们更相信我。"
+    },
+    {
+     "no": 56,
+     "text": "我会理性地去分析对方的处境，以更好地理解对方。"
+    },
+    {
+     "no": 57,
+     "text": "团队讨论的时候我不怎么表达自己的想法，更多的是去倾听。"
+    },
+    {
+     "no": 58,
+     "text": "经常感到自己有深邃到难以言说的情感体验。"
+    },
+    {
+     "no": 59,
+     "text": "常常反思自己的善良和温和是否发自内心，并总得到肯定的答案。"
+    },
+    {
+     "no": 60,
+     "text": "我在艺术审美方面的悟性不错，往往能看出这个作者想要表达什么。"
+    },
+    {
+     "no": 61,
+     "text": "在工作中我会去注意他们的着装，或是周围的布置装饰，符不符合规范要求。"
+    },
+    {
+     "no": 62,
+     "text": "常常有意地回顾过往和经验，以补充自己的逻辑认知。"
+    },
+    {
+     "no": 63,
+     "text": "我的随机应变能力不错，也很擅长即兴发挥。"
+    },
+    {
+     "no": 64,
+     "text": "在创作瓶颈的时候，我会去看一些神秘传说这些带有传奇色彩的东西，来获取灵感。"
+    },
+    {
+     "no": 65,
+     "text": "分手后，我会时不时想起那段感情，并为之感伤。"
+    },
+    {
+     "no": 66,
+     "text": "我会为了提高我的行事效率，去充实自己，持续优化逻辑框架。"
+    },
+    {
+     "no": 67,
+     "text": "如果我想要对方配合我，我会晓之以情动之以理地去说服对方。"
+    },
+    {
+     "no": 68,
+     "text": "当我想要印证或者实现自己的脑洞时，我会立即付出行动。"
+    },
+    {
+     "no": 69,
+     "text": "在我感受到自身情感冲动的时候，我会去分析其根源。"
+    },
+    {
+     "no": 70,
+     "text": "我会用拥抱等肢体语言来向朋友家人表达我的热情。"
+    },
+    {
+     "no": 71,
+     "text": "朋友都说我是个开心果，因为在聚会的时候，我经常会出些鬼点子来炒热气氛。"
+    },
+    {
+     "no": 72,
+     "text": "社交活动之后，我需要一个人安静的待一段时间，不希望有人打扰。"
+    },
+    {
+     "no": 73,
+     "text": "尽可能地避免社交场合，比如参加聚会、与陌生人交谈或者在公共场合表现自己。"
+    },
+    {
+     "no": 74,
+     "text": "与陌生人交流或者在人多的地方表现自己感到害怕或不安。"
+    },
+    {
+     "no": 75,
+     "text": "缺乏自信，感觉自己不擅长社交，也不懂得如何在社交场合中表现自己。"
+    },
+    {
+     "no": 76,
+     "text": "经常担心自己的表现不够好或者被别人评价。"
+    },
+    {
+     "no": 77,
+     "text": "更喜欢独处，与他人交流会让我感到疲惫和不安。更享受独自一人的时间，喜欢静静地思考自己的内心世界。"
+    },
+    {
+     "no": 78,
+     "text": "能够自如地与陌生人建立联系，打破紧张气氛，快速建立起社交关系。"
+    },
+    {
+     "no": 79,
+     "text": "言谈举止上散发出自信和自尊，使得他人愿意亲近和与我建立关系。"
+    },
+    {
+     "no": 80,
+     "text": "能够在社交互动中准确地捕捉他人的情绪和感受，并做出适当的回应。"
+    },
+    {
+     "no": 81,
+     "text": "拥有广泛和多元化的人脉资源。"
+    },
+    {
+     "no": 82,
+     "text": "在社交圈中积极参与各种社交活动，并且展示出较高的社交能力。能够轻松地与他人进行互动，还能够帮助他人建立联系，推动社交圈内的合作和交流。"
+    },
+    {
+     "no": 83,
+     "text": "随性，慵懒，随遇而安。"
+    },
+    {
+     "no": 84,
+     "text": "习惯不断地去感受和体验而不喜欢下结论。"
+    },
+    {
+     "no": 85,
+     "text": "似乎每一刻都可以产生一些新的思路，心门大开。"
+    },
+    {
+     "no": 86,
+     "text": "在无序的环境中变通地求生存可能是我的强项。"
+    },
+    {
+     "no": 87,
+     "text": "不喜欢按常理出牌。"
+    },
+    {
+     "no": 88,
+     "text": "喜欢条理性，规律性，不喜欢变来变去。"
+    },
+    {
+     "no": 89,
+     "text": "习惯有一个明确的计划表。"
+    },
+    {
+     "no": 90,
+     "text": "面对杂乱无章的环境时，感到无所适从。"
+    },
+    {
+     "no": 91,
+     "text": "常被朋友评价不够灵活。"
+    },
+    {
+     "no": 92,
+     "text": "对于一成不变的生活，感到更多的是稳定，而不是索然寡味和枯燥。"
+    }
+   ]
+  },
+  {
+   "id": "jungus72",
+   "name": "荣格斯 荣格认知功能测试 · 专业版",
+   "en": "Jungus / MBTI.Studio Cognitive Function Test — Pro",
+   "count": 72,
+   "lang": "简体中文",
+   "author": "MBTI.Studio（原荣格斯核心团队）",
+   "url": "https://mbti.studio/test",
+   "tags": [
+    "中文原题",
+    "官方标注约 15 分钟"
+   ],
+   "scale": [
+    "非常不同意",
+    "不同意",
+    "中立",
+    "同意",
+    "非常同意"
+   ],
+   "desc": "官方说明：逐项测量八项认知功能的偏好与使用倾向，再映射到最接近的三种十六型；部分题目需要停下来想一想。已按站点内部题号（qid）还原顺序。",
+   "items": [
+    {
+     "no": 1,
+     "text": "尤其是在生活细节方面，会主动关心照顾他人。"
+    },
+    {
+     "no": 2,
+     "text": "希望长久延续安稳的生活节奏和熟悉的日程安排。"
+    },
+    {
+     "no": 3,
+     "text": "对接触他人、理解他人感兴趣。"
+    },
+    {
+     "no": 4,
+     "text": "顿悟得到答案后补足推理过程。"
+    },
+    {
+     "no": 5,
+     "text": "在团队讨论中，比起多说话，我更倾向于多倾听。"
+    },
+    {
+     "no": 6,
+     "text": "常常反思自己的善良和温和是否发自内心，并总得到肯定的答案。"
+    },
+    {
+     "no": 7,
+     "text": "为从根本上帮助他人而真诚努力。"
+    },
+    {
+     "no": 8,
+     "text": "对周围的环境有较强的控制欲。"
+    },
+    {
+     "no": 9,
+     "text": "常能顿悟到事情的关窍或对未来有清晰预感。"
+    },
+    {
+     "no": 10,
+     "text": "对印证或实现自己的脑洞报以强大的行动力。"
+    },
+    {
+     "no": 11,
+     "text": "乐于思考和讨论复杂理论，在这个过程中常有创造性的发现。"
+    },
+    {
+     "no": 12,
+     "text": "乐于认真感受他人情绪。"
+    },
+    {
+     "no": 13,
+     "text": "在战略和大方向层面，果断作出决策或领导他人。"
+    },
+    {
+     "no": 14,
+     "text": "惯于严格安排流程，严谨到每一个细节。"
+    },
+    {
+     "no": 15,
+     "text": "乐于主动向他人传递善意，并且期许他人也这样对待自己。"
+    },
+    {
+     "no": 16,
+     "text": "通过逻辑分析考察他人的处境，以更好地理解他人。"
+    },
+    {
+     "no": 17,
+     "text": "总是活在当下，享受确确实实的体验。"
+    },
+    {
+     "no": 18,
+     "text": "易被周围的环境感染而感受到强烈的情绪冲动。"
+    },
+    {
+     "no": 19,
+     "text": "认为一切事情都需要有客观而可以衡量的评判标准。"
+    },
+    {
+     "no": 20,
+     "text": "传统、稳定而看重人情世故的社会，会让我觉得舒适和安心。"
+    },
+    {
+     "no": 21,
+     "text": "做一件事，一定要考虑到他人的感受和需要。"
+    },
+    {
+     "no": 22,
+     "text": "敏于关注熟悉事物的细节变化。"
+    },
+    {
+     "no": 23,
+     "text": "接触事物时优先关注局部的、细节的亮点。"
+    },
+    {
+     "no": 24,
+     "text": "常常沉浸于自己的情绪中无法自拔，不在意外界发生了什么。"
+    },
+    {
+     "no": 25,
+     "text": "倾向于拆解出事物背后的一切可能的逻辑节点，在脑海中反复琢磨和推敲。"
+    },
+    {
+     "no": 26,
+     "text": "坚持推行自身以直觉选定的行事方案。"
+    },
+    {
+     "no": 27,
+     "text": "善于通过动手操作促进对事物运行原理的理解。"
+    },
+    {
+     "no": 28,
+     "text": "总会把外界事物与内心想象和预设进行整体性的比对，并高度选择性地接收。"
+    },
+    {
+     "no": 29,
+     "text": "只有心灵相通的挚友才能懂我天马行空的想法的意义。"
+    },
+    {
+     "no": 30,
+     "text": "在生活的方方面面都追求高效能，并以此为目标合理配置资源。"
+    },
+    {
+     "no": 31,
+     "text": "脑内常有模糊的想法，并且经常会在必要时重新提取。"
+    },
+    {
+     "no": 32,
+     "text": "对于自己内心的情绪异常敏感，经常会猝不及防地被自身的复杂感受击中。"
+    },
+    {
+     "no": 33,
+     "text": "为提高客观的行事效率，持续优化逻辑框架。"
+    },
+    {
+     "no": 34,
+     "text": "惯于以经过时间检验的观念看待事物。"
+    },
+    {
+     "no": 35,
+     "text": "总会对事物的实用价值作出判断。"
+    },
+    {
+     "no": 36,
+     "text": "在社交活动后需要独处以恢复心理能量。"
+    },
+    {
+     "no": 37,
+     "text": "经常重温过去的情感经历，并对此有浓烈的感受。"
+    },
+    {
+     "no": 38,
+     "text": "能快速回忆起任何所需的信息，不论抽象还是具象。"
+    },
+    {
+     "no": 39,
+     "text": "常常有意地回顾过往和经验，以补充自己的逻辑认知。"
+    },
+    {
+     "no": 40,
+     "text": "坚持不扭曲地展现自身，并不吝和人发生冲突。"
+    },
+    {
+     "no": 41,
+     "text": "看待事物时常在内心保持不带感情色彩的旁观者视角。"
+    },
+    {
+     "no": 42,
+     "text": "认为流程明确、细节清晰且目标笃定而客观，是一件好工作的重要特质。"
+    },
+    {
+     "no": 43,
+     "text": "对他人心灵深处的情感状态和需求有深远的洞察。"
+    },
+    {
+     "no": 44,
+     "text": "能注意到他人的装束仪态，或周围的环境装饰，是否符合规范和传统。"
+    },
+    {
+     "no": 45,
+     "text": "常常花费很多脑力和时间搞清楚事情如何运转，哪怕没有必要。"
+    },
+    {
+     "no": 46,
+     "text": "思维非常跳跃，常常展开漫无目的的自由联想。"
+    },
+    {
+     "no": 47,
+     "text": "经常感到自己有深邃到难以言说的情感体验。"
+    },
+    {
+     "no": 48,
+     "text": "常在美好的感官享受中体验到沉醉和感动。"
+    },
+    {
+     "no": 49,
+     "text": "乐于成为注意力的焦点。"
+    },
+    {
+     "no": 50,
+     "text": "惯于通过重复训练的方法认知事物。"
+    },
+    {
+     "no": 51,
+     "text": "经常开脑洞，并且用逻辑分析的方法探究脑洞的可能性。"
+    },
+    {
+     "no": 52,
+     "text": "使用各式各样的点子，以维持气氛的轻松和友好。"
+    },
+    {
+     "no": 53,
+     "text": "有强烈的自我觉知，总会深度挖掘和感受自己的内心世界。"
+    },
+    {
+     "no": 54,
+     "text": "抽象理论和神秘事物是我脑洞和创新的源泉。"
+    },
+    {
+     "no": 55,
+     "text": "擅长随机应变和即兴发挥。"
+    },
+    {
+     "no": 56,
+     "text": "乐于通过亲身体验或动手尝试认识事物。"
+    },
+    {
+     "no": 57,
+     "text": "对所有现象或言论寻求合理论证或解释，如果无法做到，会感到不适。"
+    },
+    {
+     "no": 58,
+     "text": "为追求新概念、新事物而乐此不疲，并且很容易浅尝辄止。"
+    },
+    {
+     "no": 59,
+     "text": "感受自身的情感冲动，并分析其根源。"
+    },
+    {
+     "no": 60,
+     "text": "善于晓之以理、动之以情地说服他人配合我。"
+    },
+    {
+     "no": 61,
+     "text": "总是要把事情做好，并不受无关因素干扰。"
+    },
+    {
+     "no": 62,
+     "text": "对喜欢的话题充满脑洞，对不感兴趣的话题则无话可说。"
+    },
+    {
+     "no": 63,
+     "text": "常会受到外界新奇事物的整体特征吸引，并兴致勃勃地主动追求。"
+    },
+    {
+     "no": 64,
+     "text": "难以忍受无聊，喜欢充斥着随机和不确定性的生活。"
+    },
+    {
+     "no": 65,
+     "text": "善于用肢体语言表达对他人的热情，使他们感到舒适和温馨。"
+    },
+    {
+     "no": 66,
+     "text": "在畅想中融入回忆和经验，使之更加可信。"
+    },
+    {
+     "no": 67,
+     "text": "干净的抽象结构会让我感到认知舒适。"
+    },
+    {
+     "no": 68,
+     "text": "在艺术审美方面悟性很好，善于体味作者的意图。"
+    },
+    {
+     "no": 69,
+     "text": "看待事物总是会追随内心的主观视角。"
+    },
+    {
+     "no": 70,
+     "text": "愿意把想法表达出来，而不是把它们藏在内心。"
+    },
+    {
+     "no": 71,
+     "text": "常常被感官刺激吸引。"
+    },
+    {
+     "no": 72,
+     "text": "热衷于需要训练的技巧或富有操作性的娱乐项目。"
+    }
+   ]
+  },
+  {
+   "id": "jungus34",
+   "name": "荣格斯 荣格认知功能测试 · 标准版",
+   "en": "Jungus / MBTI.Studio Cognitive Function Test — Standard",
+   "count": 34,
+   "lang": "简体中文",
+   "author": "MBTI.Studio（原荣格斯核心团队）",
+   "url": "https://mbti.studio/test",
+   "tags": [
+    "中文原题",
+    "官方标注约 8 分钟"
+   ],
+   "scale": [
+    "非常不同意",
+    "不同意",
+    "中立",
+    "同意",
+    "非常同意"
+   ],
+   "desc": "专业版的精简题本（34 题），与 72 题版没有重复题目，适合快速复测。已按站点内部题号（qid）还原顺序。",
+   "items": [
+    {
+     "no": 1,
+     "text": "习惯以较为[保守]的视角看待事物，通常更愿意相信经过[时间检验]的观念。"
+    },
+    {
+     "no": 2,
+     "text": "价值判断遵循一套完全源于自己的标准，并反感别人的干涉。"
+    },
+    {
+     "no": 3,
+     "text": "喜欢[亲身体验]或亲自[动手操作]，并从中获得乐趣。"
+    },
+    {
+     "no": 4,
+     "text": "乐于评判事物的实用价值。"
+    },
+    {
+     "no": 5,
+     "text": "愿意把自己的想法[主动]地表达出来，而不是把它们藏在内心。"
+    },
+    {
+     "no": 6,
+     "text": "做事总会把目标放在第一位。"
+    },
+    {
+     "no": 7,
+     "text": "做事时会优先考虑他人的感受和需求。"
+    },
+    {
+     "no": 8,
+     "text": "享受[安稳]的生活节奏和[熟悉]的日程安排。"
+    },
+    {
+     "no": 9,
+     "text": "喜欢问“为什么”，总想搞明白事物的运作方式。"
+    },
+    {
+     "no": 10,
+     "text": "擅长[运用直觉]，透过现象洞察到事物的本质。"
+    },
+    {
+     "no": 11,
+     "text": "经常发现自己有一些难以确切描述的[模糊想法]，并能够在有需要的时候[回想起来]。"
+    },
+    {
+     "no": 12,
+     "text": "常能察觉到逻辑中的不严谨之处。"
+    },
+    {
+     "no": 13,
+     "text": "执着于内心的喜好和需求，并为此付出很多时间和精力。"
+    },
+    {
+     "no": 14,
+     "text": "常常通过直觉形成对事物[气场]的[整体印象]，并对其[铭记于心]。"
+    },
+    {
+     "no": 15,
+     "text": "喜欢追求直接的[感官刺激]和体验，包括视听体验、品味美食、体育运动等。"
+    },
+    {
+     "no": 16,
+     "text": "认为生活中的事情应当有客观的标准（例如能力分数，时间消耗等）。"
+    },
+    {
+     "no": 17,
+     "text": "思维比较发散，常常会脱离当前的情景，转移到其他的地方。"
+    },
+    {
+     "no": 18,
+     "text": "常常对事物进行[反复]的思考和推敲。"
+    },
+    {
+     "no": 19,
+     "text": "喜欢主动地向他人传递友好和善意，并且希望其他人也能这样对待自己。"
+    },
+    {
+     "no": 20,
+     "text": "常常回顾自己的内心感受，发掘自己的内心世界。"
+    },
+    {
+     "no": 21,
+     "text": "喜欢接触他人、理解他人。"
+    },
+    {
+     "no": 22,
+     "text": "常常不由自主的感受到事物之间普遍的、天然的联系。"
+    },
+    {
+     "no": 23,
+     "text": "乐于捕捉事物中局部的、细节的亮点。"
+    },
+    {
+     "no": 24,
+     "text": "常以效率为标准律己待人。"
+    },
+    {
+     "no": 25,
+     "text": "即使[缺乏充足的信息或证据]，我也经常能[突然]悟出事件的关键之处。"
+    },
+    {
+     "no": 26,
+     "text": "关注熟悉事物的细节变化，有不一样的地方就会感到一些本能反应。"
+    },
+    {
+     "no": 27,
+     "text": "常常感到自己内心波澜起伏、百感交集。"
+    },
+    {
+     "no": 28,
+     "text": "是个活在当下的人，当前[实实在在]的体验对我最重要。"
+    },
+    {
+     "no": 29,
+     "text": "看待事物时心中常保持[不带感情色彩]的旁观者视角。"
+    },
+    {
+     "no": 30,
+     "text": "新概念总能唤起我旺盛的[好奇心]和[探索欲]。"
+    },
+    {
+     "no": 31,
+     "text": "习惯用[重复]训练的方式来学习新事物。"
+    },
+    {
+     "no": 32,
+     "text": "常常能对他人的喜怒哀乐感同身受。"
+    },
+    {
+     "no": 33,
+     "text": "享受自由的联想并与他人分享灵感。"
+    },
+    {
+     "no": 34,
+     "text": "在社交活动后常常需要[独处]以回复心理能量。"
+    }
+   ]
+  }
+ ]
+}

@@ -2,7 +2,7 @@
 
 /* site.js — 全站交互
    原则：所有功能都是"增强"。禁用 JS 时页面完整可读，只是少了滚动高亮、
-   中文速览切换与入场动画。零网络请求、零 localStorage。 */
+   中文速览切换与入场动画。零网络请求；仅记住亮/暗主题偏好（localStorage）。 */
 
 (function () {
   var doc = document;
@@ -449,4 +449,45 @@
     toArray('.enter').forEach(function (el) { el.classList.add('is-in'); });
   };
   if (reducedMQ.addEventListener) { reducedMQ.addEventListener('change', onReducedChange); }
+
+  /* ── 亮 / 暗主题切换（首屏防闪烁脚本已在 <head> 内联设置 data-theme）────── */
+  (function () {
+    var KEY = 'wkx2mbti.theme';
+    var root = doc.documentElement;
+    var toggles = toArray('[data-theme-toggle]');
+    if (!toggles.length) { return; }
+
+    var sync = function () {
+      var light = root.getAttribute('data-theme') === 'light';
+      var text = light ? '切换到暗色模式' : '切换到亮色模式';
+      toggles.forEach(function (btn) {
+        btn.setAttribute('aria-label', text);
+        btn.setAttribute('title', text);
+        btn.setAttribute('aria-pressed', light ? 'true' : 'false');
+      });
+      var meta = doc.querySelector('meta[name="color-scheme"]');
+      if (meta) { meta.setAttribute('content', light ? 'light dark' : 'dark light'); }
+    };
+
+    var apply = function (theme) {
+      var next = theme === 'light' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      sync();
+    };
+
+    toggles.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var next = root.getAttribute('data-theme') === 'light' ? 'dark' : 'light';
+        apply(next);
+        try { localStorage.setItem(KEY, next); } catch (e) { /* 存储不可用时仅本次生效 */ }
+      });
+    });
+
+    /* 另一标签页 / 窗口切换后保持同步 */
+    window.addEventListener('storage', function (e) {
+      if (e.key === KEY) { apply(e.newValue); }
+    });
+
+    sync();
+  })();
 })();

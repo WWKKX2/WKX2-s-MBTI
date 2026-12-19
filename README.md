@@ -1,6 +1,6 @@
 # WKX2's MBTI · 十六型人格图谱
 
-**把公开可读的 16 型人格资料，重做成一套能离线阅读、能答题、能量分、能导出报告的静态站点，并封成 9 MB 的 Windows 单文件 exe。**
+**把公开可读的 16 型人格资料，重做成一套能离线阅读、能答题、能量分、能导出报告的静态站点，并封成约 10 MB 的 Windows 单文件 exe。**
 
 ![License](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Python](https://img.shields.io/badge/python-3.10%2B-3776AB.svg)
@@ -30,7 +30,7 @@
 
 ## 这是什么
 
-一个**纯静态**的 MBTI 图鉴站：共 22 个 HTML 页面（首页 1 / 类型总览 1 / 类型详情 16 / 荣格八维 1 / 测试 1 / 方法论 1 / 404 1），
+一个**纯静态**的 MBTI 图鉴站：共 24 个 HTML 页面（首页 1 / 类型总览 1 / 类型详情 16 / 荣格八维 1 / 八维测试 1 / 扩展题库 1 / 测试 1 / 方法论 1 / 404 1），
 不依赖后端、不请求 CDN、不写 Cookie，双击 `dist/index.html` 就能读完全部正文——把 JS 全禁掉也一样完整。
 
 同一份 `dist/` 被 Go 的 `//go:embed` 打进 `MBTI-16.exe`，用 WebView2 起一个独立窗口，
@@ -42,14 +42,17 @@
 |---|---|
 | 16 型图鉴 | 每型 8 个板块（人格 / 优缺点 / 职场 / 恋爱 / 朋友 / 亲子 / 同事 / 总结），共 1264 个正文块、41 万字符 |
 | 荣格八维 | Ni/Ne/Si/Se/Ti/Te/Fi/Fe 八种认知功能原创详解 + 四对姊妹功能 + 16 型功能栈与阴影功能总表；类型页与测试结果页同步展示功能栈（理论推导，非实测） |
+| 八维自测 | 独立页面，三档共用 1–5 计分标尺：**长版 96 题**（原创 48 + Keys2Cognition CPA 48，中英对照）、**精简版 48 题**（原创，8 功能 × 6 题正反各 3）、**Caloz 原版 30 题**（英文原版，前 24 题两两对比计功能分，后 6 题记录不计分）；题序随机、作答不显示功能标签；输出八项功能原始分/相对均值与按功能栈加权（4/3/2/1）的 16 型拟合前三、匹配指数、并列提示、本机历史、单文件 HTML 报告 |
+| 扩展题库 | `functions-bank.html` 收录工作区整理的 9 套原站题面（共 756 题），支持题库切换与题干搜索；Keys2Cognition 与 Michael Caloz 已接入八维测试，其余 7 套仅作题面阅读对照（未公开计分键，不猜标签、不自动计分） |
 | 在线测试 | 简版 OEJTS 32 组双极题，或完整版 82 题（OEJTS 32 + IPIP-50 50 句陈述题，附加情绪稳定性参考分）；每次开始随机打乱题序，一题一屏，本机 JS 计分，不出网 |
-| 结果导出 | 单文件 HTML 报告 + 1080×1350 PNG 分享卡片（均含认知功能栈），全部在浏览器 Blob 里生成 |
-| 测试历史 | `localStorage` 保留最近 20 条快照（含简版/完整版标记，回看用当时的分数，不随改版走样；旧版简版记录仍可回看），可单删 / 清空 |
+| 结果导出 | 单文件 HTML 报告 + 1080×1350 PNG 分享卡片（十六型测试，均含认知功能栈）；八维自测三档均可导出单文件 HTML 报告（文件名带题量，如 `MBTI-八维-ENFP-96题-报告.html`）；全部在浏览器 Blob 里生成 |
+| 测试历史 | `localStorage` 保留最近 20 条快照（`wkx2mbti.history.v1` 十六型、`wkx2mbti.jungian8.v1` 八维，记录带 `mode` 区分 48/96/Caloz；回看用当时快照，不随改版走样；旧版无 `mode` 的 48 题记录按精简版回看），可单删 / 清空 |
 | 断网可用 | 字体、GSAP、图形、底图全部本地化，运行时外部请求 **0** 条 |
 | 无 JS 可读 | 正文为服务端预渲染 HTML，脚本只负责动效与交互 |
-| 单文件 exe | Go 静态二进制 + WebView2，9.35 MB（9,809,408 字节），冷启动约 120–158 ms，关窗即退，单实例锁 |
+| 单文件 exe | Go 静态二进制 + WebView2，9.92 MB（10,397,696 字节），冷启动约 120–158 ms，关窗即退，单实例锁 |
+| 亮暗主题 | 默认暗色「心灵星图」，顶栏太阳 / 月亮按钮切换亮色「晨光纸页」；偏好写入 `localStorage`（`wkx2mbti.theme`），`<head>` 内联脚本先设 `data-theme` 防闪烁，不跟随系统 |
 
-设计语言照用户提供的暗色模板重建：195 个 `--ds-*` 设计变量、8 个本地 woff2 字体、
+设计语言照用户提供的暗色模板重建，并深化为「心灵星图 / Psyche Atlas」深度心理学主题；2026-12-19 追加亮色「晨光纸页 / Morning Paper」（`light.css` + `[data-theme="light"]` token 覆盖）：225 个 `--ds-*` 设计变量、8 个本地 woff2 字体、
 27 个自制几何 SVG（16 型图形 + 8 个八维功能图形 + 品牌标 / favicon / 星云，全部 `currentColor`，不引用任何第三方插画），动效走 GSAP 3.13 本地 vendor + 三路降级。
 
 ![16 型几何图形](docs/assets/type-glyphs.png)
@@ -74,7 +77,7 @@ python -m http.server 8642 --directory dist
 只重建站点（毫秒级，纯标准库，无需 `pip install`）：
 
 ```bash
-python build/build.py          # content/*.json + quiz/*.json → dist/，跑完自动 7 项自检
+python build/build.py          # content/*.json + quiz/*.json → dist/，跑完自动 8 项自检
 python build/check_css.py      # 设计 token 自检：变量闭包 / 对比度 / 字号阶梯
 ```
 
@@ -93,7 +96,7 @@ build.bat
 ```
 WKX2-s-MBTI/
 ├─ build/                    构建期代码与站点源资产
-│  ├─ build.py               1370 行：JSON + 模板 → 22 页 HTML，含死链/无JS/八维自检
+│  ├─ build.py               JSON + 模板 → 24 页 HTML，含死链/无JS/八维/三档八维测试/扩展题库自检
 │  ├─ check_css.py           设计 token 自检
 │  ├─ make_assets.py         16 型 + 8 个八维功能几何 SVG + 品牌标 + favicon
 │  ├─ make_ico.py            exe 图标（多尺寸 ico）
@@ -109,6 +112,9 @@ WKX2-s-MBTI/
 ├─ quiz/                     题库与计分
 │  ├─ oejts_items.json       32 题中英对照 + 维度归属 + 计分系数
 │  ├─ ipip50_items.json      50 题 IPIP-50（完整版用）：英文原题 + 官方中文译本 + 计分键 + 四维映射
+│  ├─ jungian8_items.json    48 题八维自评（本项目原创）：8 功能 × 6 题（正反各 3）+ 计分与拟合规则
+│  ├─ jungian_k2c_zh.json    Keys2Cognition 48 题的中文对照（长版 96 题用）
+│  ├─ jungian-functions/     工作区整理的原站题库：9 套 756 题（question-bank.json + raw/ + 阅读页）；其中 K2C 48 题、Caloz 30 题接入八维测试，9 套全部收入扩展题库页；版权归原平台，非 MIT
 │  ├─ mini_ipip_items.json   20 题 Mini-IPIP（大五交叉校验，未接入网站）
 │  ├─ 问卷-中文版.md          可直接照做的版本
 │  └─ score.py               计分脚本，无第三方依赖
@@ -116,10 +122,10 @@ WKX2-s-MBTI/
 │  ├─ main.go                WebView2 窗口 + 内置 HTTP 服务 + 单实例锁
 │  ├─ winres/                图标、版本号、manifest
 │  └─ dist/                  构建时从 ../dist 镜像（.gitignore）
-├─ dist/                     构建产物：22 页 + 资源，76 个文件 / 2.36 MB（跟随仓库，Pages 直接发布它）
+├─ dist/                     构建产物：24 页 + 资源，82 个文件 / 2.92 MB（跟随仓库，Pages 直接发布它）
 ├─ docs/                     文档
 │  ├─ project.md             项目文档：决策表 / 实测数据 / 风险登记（最值得读）
-│  ├─ design-system.md       195 个设计 token
+│  ├─ design-system.md       225 个设计 token 与「心灵星图 / 晨光纸页」双主题层说明
 │  ├─ wireframe.md           桌面与移动线框
 │  ├─ design-audit.md        模板解剖
 │  ├─ visual-assets.md       视觉资产清单
@@ -145,7 +151,8 @@ WKX2-s-MBTI/
 - **代码 / 样式 / 自制 SVG**：MIT，见 [LICENSE](LICENSE)。
 - **16 型正文与中文引言**：抽取自 16Personalities 公开页面，版权归 NERIS Analytics Limited，
   **不在 MIT 范围内**，仅作个人非商业的学习整理；未使用其 logo、插画与动画。
-- **荣格八维文案与功能图形**：`content/functions.json` 与 `content/type_functions.json` 为本项目原创整理（依据 C. G. Jung《心理类型》与通行功能栈 / 阴影功能模型，不摘抄第三方），随代码一同按 MIT 发布。
+- **荣格八维文案、功能图形与自编题目**：`content/functions.json`、`content/type_functions.json`、`quiz/jungian8_items.json`、`quiz/jungian_k2c_zh.json` 与 `build/assets/js/jungian-quiz.js` 的原创部分、`build/assets/js/jungian-bank.js` 为本项目原创（依据 C. G. Jung《心理类型》与通行功能栈 / 阴影功能模型），随代码一同按 MIT 发布；自编 48 题与拟合公式未经独立信效度检验。
+- **第三方八维题本**（`quiz/jungian-functions/`，9 套 756 题）：题目文本版权归各原作者 / 平台所有（Sakinorva、Michael Caloz、Mistype Investigator、Dario Nardi / Radiance House、IDR Labs、才储 APESK、MBTI.Studio 等），**不属于本项目 MIT 许可**，仅作个人非商业学习整理与离线自测；现已随站点分发：K2C 48 题用于长版 96 题（中文对照为本项目翻译）、Caloz 30 题用于 Caloz 模式、全部 9 套收入扩展题库页。各原站计分算法、常模与解读未收录；本站计分只是按题面标签做的探索性换算，不是原站官方结果。若公开分发或商用，请自行确认各站条款。
 - **OEJTS 1.2 题项**：CC BY-NC-SA 4.0，**不得商用**，衍生作品沿用同许可。
 - **IPIP-50 / Mini-IPIP（IPIP）**：公有领域；IPIP-50 中文采用 IPIP 官网收录的 Sih-Ci Jhu 繁体译本（仅繁转简，措辞未改）。
 - 完整版的「OEJTS + IPIP 等权合成」与四维映射由本站定义，未经独立信效度验证，详见方法论页。
@@ -159,14 +166,15 @@ WKX2-s-MBTI/
 
 ## 已知限制
 
-- 单主题（只做暗色），不做浅色切换。
+- 默认暗色，可点顶栏按钮切到亮色「晨光纸页」并用 `localStorage` 记忆；不自动跟随系统 `prefers-color-scheme`。导出的离线 HTML 报告仍为暗色单主题。
 - 中文只覆盖标题、引言与要点，正文保留英文原文——这是存档里中文内容的实际覆盖度决定的。
 - 测试为 OEJTS / IPIP-50 自报式量表，OEJTS 原作者声明不作可靠性保证；完整版合成分也没有经过独立验证，结果页已注明。
-- 荣格八维功能栈是由四字母类型按通行理论推导的对应关系，不是八维实测结果；OEJTS / IPIP-50 只测四维，测不出八维，页面与报告均已注明。
+- 荣格八维功能栈是由四字母类型按通行理论推导的对应关系，不是八维实测结果；OEJTS / IPIP-50 只测四维，测不出八维，页面与报告均已注明。独立八维测试提供 48 / 96 / 30 三档：精简版 48 题与加权公式由本站自编；长版 96 题加入 Keys2Cognition 48 题（英文原题 + 中文对照）；Caloz 30 题为英文原版。三档都未做信效度、重测信度或常模检验，匹配指数不是概率，仅作自我探索参考。
+- 第三方八维题库中其余 7 套（Sakinorva 256 / 96、Mistype 80、IDR Labs 48、才储 92、荣格斯 72 / 34）的原站未随题面提供逐题功能标签或计分键，扩展题库页只做只读题面浏览与搜索，不猜标签、不自动计分。该目录版权归原平台，公开分发前请确认来源条款。
 - `file://` 下 Chrome 系浏览器可能限制部分字体加载，建议用 `start.cmd` 或 exe。
 - Lighthouse 尚未在 CI 中跑（离线 `file://` 场景不可测，需起本地 HTTP 服务）。
 - 三档断点（375 / 768 / 1440）只做过 360 px 容器溢出检查，未逐页复核。
 
 ---
 
-<sub>English: A fully offline, single-file-distributable MBTI type atlas (22 static pages) with a built-in quiz (quick 32-item OEJTS, or full 82-item OEJTS + IPIP-50, shuffled per attempt), a Jungian eight cognitive functions module (8 functions + 16 type function stacks), report export, and a Go + WebView2 Windows shell. No backend, no CDN, zero runtime network requests. Content © 16Personalities; OEJTS items under CC BY-NC-SA 4.0 — non-commercial use only; IPIP items are public domain; Jungian function texts are original to this project. Code MIT.</sub>
+<sub>English: A fully offline, single-file-distributable MBTI type atlas (24 static pages) with a built-in quiz (quick 32-item OEJTS, or full 82-item OEJTS + IPIP-50, shuffled per attempt), a Jungian 8-function test in three modes (96-item long form = 48 original + 48 Keys2Cognition CPA with Chinese glosses; 48-item original short form; 30-item Michael Caloz original), a searchable 9-set / 756-item extended question bank page (only K2C and Caloz are scored; the other 7 sets are read-only because their scoring keys are not bundled), weighted stack fit to 16 types, local history with legacy v1 compatibility, HTML report export, a Jungian eight cognitive functions module, and a Go + WebView2 Windows shell. No backend, no CDN, zero runtime network requests. Content © 16Personalities; OEJTS items under CC BY-NC-SA 4.0 — non-commercial use only; IPIP items are public domain; third-party Jungian question texts (Sakinorva, Michael Caloz, Keys2Cognition / Radiance House, IDR Labs, APESK, MBTI.Studio, Mistype Investigator) remain © their authors, personal non-commercial use only; original Jungian function texts, 48 short-form items and matching formula are original to this project. Code MIT.</sub>

@@ -1,0 +1,137 @@
+/* ============================================================================
+   light.css — 亮色主题「晨光纸页 / Morning Paper」
+   ----------------------------------------------------------------------------
+   仅在 <html data-theme="light"> 时生效；暗色默认体验完全不变。
+   加载顺序：tokens.css → typography.css → components.css → theme.css → light.css
+   只写颜色变量，不写任何颜色字面量（由 build/check_css.py 校验）。
+   亮色 token 定义在 tokens.css 的 [data-theme="light"] 块。
+   ========================================================================== */
+
+/* ── 固定星图背景：隐藏白色星点 canvas 与暗色墨纹，留下低对比环纹 ───────── */
+[data-theme="light"] .page-bg-stars { display: none; }
+[data-theme="light"] .psyche-grain { display: none; }
+[data-theme="light"] .page-bg-vignette { opacity: .55; }
+[data-theme="light"] .psyche-mandala {
+  opacity: .15;
+  filter: none;
+}
+[data-theme="light"] .psyche-bg::after { opacity: .5; }
+
+/* ── 首页 Hero：暗色银河图替换为日间纸页天光，保留底部羽化 mask ────────── */
+[data-theme="light"] .hero-bg {
+  background:
+    radial-gradient(58% 66% at 78% 30%, var(--ds-psyche-glow-azure), transparent 66%),
+    radial-gradient(66% 76% at 22% 36%, var(--ds-psyche-glow-violet), transparent 68%),
+    radial-gradient(52% 58% at 58% 78%, var(--ds-psyche-glow-gold), transparent 70%),
+    linear-gradient(180deg, var(--ds-ink-1) 0%, var(--ds-ink-0) 100%);
+}
+[data-theme="light"] .hero-bg img { display: none; }
+[data-theme="light"] .hero-mask {
+  background:
+    radial-gradient(60% 54% at 26% 34%, var(--ds-psyche-glow-violet), transparent 72%),
+    linear-gradient(180deg, color-mix(in srgb, var(--ds-ink-0) 80%, transparent) 0%, transparent 24%, transparent 100%);
+}
+[data-theme="light"] .hero h1 { text-shadow: none; }
+
+/* ── Hero 预览窗：纸白玻璃 + 墨线描边 ───────────────────────────────────── */
+[data-theme="light"] .window {
+  box-shadow:
+    0 30px 80px var(--ds-psyche-shadow),
+    0 0 60px var(--ds-psyche-glow-violet),
+    inset 0 1px 0 var(--ds-psyche-inner-hi);
+}
+
+/* ── 卡片与区块：亮色下阴影收轻，顶线保留角色色 ─────────────────────────── */
+[data-theme="light"] .feature-grid .card::before { opacity: .28; }
+[data-theme="light"] .type-card .card-glyph { opacity: .3; }
+[data-theme="light"] .type-hero {
+  box-shadow: inset 0 1px 0 var(--ds-psyche-inner-hi);
+}
+[data-theme="light"] .type-hero .code {
+  filter: drop-shadow(0 10px 34px color-mix(in srgb, var(--card-accent) 18%, transparent));
+}
+
+/* ── 八维卡 / 功能条：序号、环纹在浅底上降低存在感 ──────────────────────── */
+[data-theme="light"] .fn-card::after { opacity: .2; }
+[data-theme="light"] .fn-sec,
+[data-theme="light"] .fn-head { box-shadow: inset 0 1px 0 var(--ds-psyche-inner-hi); }
+[data-theme="light"] .stack-item:hover {
+  box-shadow: 0 10px 30px var(--ds-psyche-shadow);
+}
+
+/* ── 测试量表：选中星体改为深墨紫珠 ─────────────────────────────────────── */
+[data-theme="light"] .scale input:checked + .dot {
+  background: radial-gradient(circle at 35% 30%,
+    var(--ds-color-text-primary) 0%,
+    var(--ds-violet-400) 48%,
+    var(--ds-violet-300) 100%);
+  border-color: var(--ds-violet-300);
+  box-shadow:
+    0 0 0 6px var(--ds-psyche-surface-soft),
+    0 0 20px var(--ds-psyche-glow-violet);
+}
+[data-theme="light"] .scale::before { opacity: .55; }
+[data-theme="light"] .q::before { opacity: .5; }
+[data-theme="light"] .q,
+[data-theme="light"] .start-card,
+[data-theme="light"] .result-card,
+[data-theme="light"] .jt-result-card {
+  box-shadow:
+    0 20px 54px var(--ds-psyche-shadow),
+    inset 0 1px 0 var(--ds-psyche-inner-hi);
+}
+[data-theme="light"] .start-card::before { opacity: .7; }
+
+/* ── 题卡 / 题库 / 文档 / 页脚：细线收敛 ────────────────────────────────── */
+[data-theme="light"] .jb-item { box-shadow: inset 0 1px 0 var(--ds-psyche-inner-hi); }
+[data-theme="light"] .jb-item:hover { box-shadow: 0 8px 24px var(--ds-psyche-shadow); }
+[data-theme="light"] .doc-article blockquote {
+  background: var(--ds-color-bg-surface-1);
+}
+[data-theme="light"] .site-footer::before { opacity: .5; }
+
+/* ── 顶栏主题切换按钮 ───────────────────────────────────────────────────── */
+.theme-toggle {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--ds-psyche-border);
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-psyche-surface-soft);
+  color: var(--ds-color-text-secondary);
+  cursor: pointer;
+  transition:
+    color var(--ds-dur-fast) var(--ds-ease-out),
+    border-color var(--ds-dur-fast) var(--ds-ease-out),
+    background-color var(--ds-dur-fast) var(--ds-ease-out);
+}
+.theme-toggle:hover {
+  color: var(--ds-color-text-primary);
+  border-color: var(--ds-psyche-border-strong);
+  background: var(--ds-psyche-surface);
+}
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--ds-focus-ring);
+  outline-offset: 2px;
+}
+.theme-toggle .tt-icon {
+  width: 17px;
+  height: 17px;
+  display: block;
+}
+.theme-toggle .tt-moon { display: none; }
+[data-theme="light"] .theme-toggle .tt-sun { display: none; }
+[data-theme="light"] .theme-toggle .tt-moon { display: block; }
+
+@media (max-width: 420px) {
+  .theme-toggle { width: 34px; height: 34px; }
+  .theme-toggle .tt-icon { width: 16px; height: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-toggle { transition: none; }
+}

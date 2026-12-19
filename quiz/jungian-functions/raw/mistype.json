@@ -1,0 +1,482 @@
+[
+ {
+  "no": 1,
+  "header": "When making a decision I mostly rely on...",
+  "left": "facts and experiences that prove my point",
+  "right": "own explanations and theories to prove my point"
+ },
+ {
+  "no": 2,
+  "header": "I find it easier to understand something by...",
+  "left": "broader explanations; I'm good at \"reading between the lines\" and filling the gaps of missing information",
+  "right": "being given the data and forming my own conclusions and observations based on what I already know"
+ },
+ {
+  "no": 3,
+  "header": "I usually tend to...",
+  "left": "give a personal meaning to something I experience",
+  "right": "find my own explanation to something I observe"
+ },
+ {
+  "no": 4,
+  "header": "I find it hard to...",
+  "left": "openly express my inner self; may become overly critical during stress",
+  "right": "assert my own needs; may over-analyze things during stress"
+ },
+ {
+  "no": 5,
+  "header": "I tend to explore existential reflections...",
+  "left": "with an impersonal approach",
+  "right": "with personal involvement"
+ },
+ {
+  "no": 6,
+  "header": "My perception of reality is...",
+  "left": "constantly changing and evolving",
+  "right": "fixed until my knowledge about it is upgraded"
+ },
+ {
+  "no": 7,
+  "header": "I tend to add new knowledge to my understanding by...",
+  "left": "applying general principles to existing data",
+  "right": "unconsciously connecting the dots"
+ },
+ {
+  "no": 8,
+  "header": "I tend to...",
+  "left": "lose cognition of time and space by speculating on what's possible instead of focusing on what's real",
+  "right": "be absorbed in a stream of sensory perceptions"
+ },
+ {
+  "no": 9,
+  "header": "I tend to explore the wider meaning behind...",
+  "left": "the actual reality that's in front of me, leading to inner reflection",
+  "right": "the many possibilities offered by the world and how I can relate them to my own experiences"
+ },
+ {
+  "no": 10,
+  "header": "I'm more tempted to accept a theory if...",
+  "left": "it is backed up by concrete proof",
+  "right": "it makes logical sense to me personally"
+ },
+ {
+  "no": 11,
+  "header": "During reasoning...",
+  "left": "I usually come to my conclusions sequentially (analyzing, classifying, abstracting similarities and differences), then I test them to see if they apply to the situation",
+  "right": "I naturally come to the conclusion first, based on the available data, and verify the results"
+ },
+ {
+  "no": 12,
+  "header": "When making a choice, I won't compromise...",
+  "left": "my own integrity",
+  "right": "what makes sense to me, even if others don't agree"
+ },
+ {
+  "no": 13,
+  "header": "I had an enjoyable experience. I tend to...",
+  "left": "appreciate it as it is",
+  "right": "appreciate it for the meaning it brings to me"
+ },
+ {
+  "no": 14,
+  "header": "When I finish my work and present it to others, I tend to appreciate...",
+  "left": "other people's recognition, and I may feel bad if it doesn't match my expectations",
+  "right": "the objective quality of my work, and I may distrust the judgement if it's based on subjective criteria"
+ },
+ {
+  "no": 15,
+  "header": "How would you describe your creative process?",
+  "left": "I strive to give shape to my own mental wanderings",
+  "right": "I tend to draw inspiration from the little things that impress me, and then transform them into something new and original"
+ },
+ {
+  "no": 16,
+  "header": "I find my greatest value in...",
+  "left": "initiation of new ideas",
+  "right": "initiation of new relationships"
+ },
+ {
+  "no": 17,
+  "header": "During a conversation...",
+  "left": "I tend to go straight to the point",
+  "right": "I often find myself going off topic"
+ },
+ {
+  "no": 18,
+  "header": "I think that...",
+  "left": "reality is what can be experienced through our five senses, therefore there is only one",
+  "right": "reality is multifaceted and goes beyond the sensory, therefore it is different for everyone"
+ },
+ {
+  "no": 19,
+  "header": "I prefer...",
+  "left": "fighting for a shared cause, something that will help my community or the people near me",
+  "right": "being loyal to something (ideal, person, cause), the \"right thing\", what's closer to my own beliefs"
+ },
+ {
+  "no": 20,
+  "header": "I primarily focus on...",
+  "left": "a single point of view, and explore it in depth",
+  "right": "multiple points of view, as I see potential in each of them"
+ },
+ {
+  "no": 21,
+  "header": "I tend to...",
+  "left": "give a personal meaning to my memories",
+  "right": "look at my memories as they are"
+ },
+ {
+  "no": 22,
+  "header": "How do you look back on to your personal experiences?",
+  "left": "I primarily judge personal experiences in terms of good and bad",
+  "right": "I think that I can learn something from each personal experience, even if it is bad or painful"
+ },
+ {
+  "no": 23,
+  "header": "In a social situation...",
+  "left": "I look for human contact and interaction, I like a peacefully shared atmosphere",
+  "right": "I like to enjoy the moment, have fun and/or chill"
+ },
+ {
+  "no": 24,
+  "header": "I am driven by...",
+  "left": "my inner vision of a matter",
+  "right": "my outer devotion to a matter"
+ },
+ {
+  "no": 25,
+  "header": "I am more prone to...",
+  "left": "walking a beaten and familiar path",
+  "right": "pioneering my own path"
+ },
+ {
+  "no": 26,
+  "header": "I am fairly...",
+  "left": "independent from the judgment of others",
+  "right": "dependent on the judgment of others"
+ },
+ {
+  "no": 27,
+  "header": "When making a decision, I base my reasoning on...",
+  "left": "tangible proof and facts I can take at face value",
+  "right": "reliable data and reasonable arguments"
+ },
+ {
+  "no": 28,
+  "header": "When I'm feeling creative, I am more inspired by...",
+  "left": "ideas that may appear disconnected, because I like exploring all of them",
+  "right": "ideas that unravel my sensibility and touch me personally"
+ },
+ {
+  "no": 29,
+  "header": "When planning something, I prefer...",
+  "left": "to set the goal and then outline a general plan that will help me reach it",
+  "right": "to stick to a plan that I already feel comfortable with, without experimenting \"for the sake of it\""
+ },
+ {
+  "no": 30,
+  "header": "When helping someone else with a problem...",
+  "left": "I try to analyze it impartially and see how its elements are connected to each other",
+  "right": "I focus on moral implications and how I would react if I was in the same situation"
+ },
+ {
+  "no": 31,
+  "header": "For me, justice happens when...",
+  "left": "a situation is judged impersonally and impartially. Everyone should receive equal treatment in accordance to this judgment.",
+  "right": "a \"common ground\" is found. Everyone's needs are respected."
+ },
+ {
+  "no": 32,
+  "header": "When brainstorming...",
+  "left": "I prefer to explore alternatives, without worrying about changing directions if I find a more interesting one",
+  "right": "I focus on a single direction, being conscious of alternatives but letting them align to my original intention"
+ },
+ {
+  "no": 33,
+  "header": "What's on the surface...",
+  "left": "hides a deeper meaning to be discovered",
+  "right": "often includes small details most may miss"
+ },
+ {
+  "no": 34,
+  "header": "My observation goes...",
+  "left": "from the particular to the general, expanding in various directions",
+  "right": "from myriads of possibilities to a fixed point where the various directions converge"
+ },
+ {
+  "no": 35,
+  "header": "My personal values come from...",
+  "left": "inside; then I eventually relate them to the external world",
+  "right": "objective and universal standards that acquire a special meaning to me"
+ },
+ {
+  "no": 36,
+  "header": "When making a collective decision, I prioritize...",
+  "left": "logical arguments over collective consensus",
+  "right": "collective consensus over minor logical arguments"
+ },
+ {
+  "no": 37,
+  "header": "I feel more comfortable with...",
+  "left": "direct experience",
+  "right": "mental abstraction"
+ },
+ {
+  "no": 38,
+  "header": "When helping someone, I...",
+  "left": "try to offer practical solutions, believing it's the best way to help",
+  "right": "put myself in the other people's shoes"
+ },
+ {
+  "no": 39,
+  "header": "What's closer to your way of developing ideas?",
+  "left": "Everything is open to new interpretations",
+  "right": "I prefer to stick to a fixed point and eventually start from it"
+ },
+ {
+  "no": 40,
+  "header": "During a discussion, I tend to...",
+  "left": "set aside personal preferences to meet other points of view",
+  "right": "say what I think regardless of others' point of view"
+ },
+ {
+  "no": 41,
+  "header": "I feel more inspired by...",
+  "left": "what's closer to my way of seeing reality",
+  "right": "unusual and new ideas: focusing on the same things over and over again is boring to me"
+ },
+ {
+  "no": 42,
+  "header": "During brainstorming...",
+  "left": "you naturally think about things that fit into your mental framework and are connected to one another",
+  "right": "you can easily think about random things that can be or cannot be connected to one another"
+ },
+ {
+  "no": 43,
+  "header": "Reality...",
+  "left": "is made of symbols and patterns that can be found everywhere",
+  "right": "has a structure and properties (e.g. natural laws, cause-effect relationships) that can be universally recognized and understood"
+ },
+ {
+  "no": 44,
+  "header": "My interests...",
+  "left": "are very selective and personal",
+  "right": "give me a sense of familiarity or special meaning (e.g. habits, small \"rituals\")"
+ },
+ {
+  "no": 45,
+  "header": "When debating...",
+  "left": "my points are more focused on the human side of the issue",
+  "right": "I make connections between topics and how they prove my point"
+ },
+ {
+  "no": 46,
+  "header": "During problem solving, I prefer to...",
+  "left": "solve conflicts, keeping things going smoothly",
+  "right": "focus on closure, being neglectful about trivial aspects of the issue"
+ },
+ {
+  "no": 47,
+  "header": "When making a choice, I have more difficulty with...",
+  "left": "pondering long-term consequences",
+  "right": "taking into account impersonal factors"
+ },
+ {
+  "no": 48,
+  "header": "What's your attitude towards new and untested experiences?",
+  "left": "I'm eager to try without knowing what to expect",
+  "right": "I'm skeptical of all those who seem not to lead anywhere; I prefer to do them only if I have a valuable reason"
+ },
+ {
+  "no": 49,
+  "header": "Things in the real world are determined by their...",
+  "left": "appearance, shape and texture",
+  "right": "structure, properties and functioning"
+ },
+ {
+  "no": 50,
+  "header": "I tend to learn things...",
+  "left": "deductively: applying already known concepts to new ones",
+  "right": "inductively: seeing the general principle behind specific occurrences"
+ },
+ {
+  "no": 51,
+  "header": "When reasoning, I tend to focus on...",
+  "left": "theory and data analysis that may lead to a convincing explanation",
+  "right": "what I can experience with senses and direct observation"
+ },
+ {
+  "no": 52,
+  "header": "My attention is directed towards...",
+  "left": "the community and the human environment I belong to",
+  "right": "my surroundings and what's happening around me"
+ },
+ {
+  "no": 53,
+  "header": "When solving a practical problem...",
+  "left": "I look into my own experience; if I have already been in a similar situation, a potential solution can be found there",
+  "right": "I apply my own analysis to the current situation and try to find a workable solution based on my understanding of the problem"
+ },
+ {
+  "no": 54,
+  "header": "I tend to get emotional more for...",
+  "left": "something that touches my sensibility",
+  "right": "something that brings back a pleasant moment"
+ },
+ {
+  "no": 55,
+  "header": "You are more oriented towards...",
+  "left": "the inner world of memories and how they forged the person you are now",
+  "right": "interacting with people, knowing about their experiences and building connections"
+ },
+ {
+  "no": 56,
+  "header": "I love to know about other people's perspective because...",
+  "left": "of pure curiosity; I'm always interested in knowing different points of view",
+  "right": "I want to put them at ease in some way, let them talk or vent if they need to"
+ },
+ {
+  "no": 57,
+  "header": "Human emotions and feelings...",
+  "left": "are archetypal, and can reveal a deeper truth about the human condition",
+  "right": "are universal and the same for every person, even those who tend to hide them"
+ },
+ {
+  "no": 58,
+  "header": "Something is true because...",
+  "left": "it's backed up by data, demonstrations or reliable sources",
+  "right": "it's \"tangible\"; it can be tested empirically"
+ },
+ {
+  "no": 59,
+  "header": "When experiencing something...",
+  "left": "I give more importance to the impression it leaves on me",
+  "right": "I give more importance to the opportunities it may lead to"
+ },
+ {
+  "no": 60,
+  "header": "When making a decision...",
+  "left": "I care about the impact it may have on other people or ask them for advice",
+  "right": "I trust my own insight"
+ },
+ {
+  "no": 61,
+  "header": "My aesthetic taste is more impressed by...",
+  "left": "what represents me and my inner world",
+  "right": "what looks beautiful or pleasant to my senses, regardless of any standard"
+ },
+ {
+  "no": 62,
+  "header": "Truth is...",
+  "left": "multifaceted: multiple perspectives of reality exist at the same time",
+  "right": "single faceted: truth is defined by objective and universal principles"
+ },
+ {
+  "no": 63,
+  "header": "I think it is more satisfying to...",
+  "left": "focus on the development of ideas",
+  "right": "focus on enjoyable activities"
+ },
+ {
+  "no": 64,
+  "header": "I usually tend to...",
+  "left": "accept or reject something based on objective facts",
+  "right": "accept or reject something based on how I feel about it"
+ },
+ {
+  "no": 65,
+  "header": "In order to get energized, I need...",
+  "left": "physical stimuli",
+  "right": "mental stimuli"
+ },
+ {
+  "no": 66,
+  "header": "I often tend to...",
+  "left": "explore my inner self",
+  "right": "explore new perspectives"
+ },
+ {
+  "no": 67,
+  "header": "My inner world is...",
+  "left": "full of passion and emotion, but hard to express outwardly",
+  "right": "the key to my understanding of the world"
+ },
+ {
+  "no": 68,
+  "header": "My inner world is...",
+  "left": "populated by images that I can often hardly explain",
+  "right": "revolving around my own values and preferences, it's the core of what I am and what I feel"
+ },
+ {
+  "no": 69,
+  "header": "When talking with someone else..",
+  "left": "I may happen to recall similar experiences that I lived through",
+  "right": "I compare my opinions to those of the other person, may try to find a common ground"
+ },
+ {
+  "no": 70,
+  "header": "I decide whether something is morally right or wrong...",
+  "left": "based on the emotional impact it has on others, e.g. how they react to it",
+  "right": "with an unbiased approach, based on its direct consequences"
+ },
+ {
+  "no": 71,
+  "header": "I empathize with others...",
+  "left": "by recognizing my experiences in those of others",
+  "right": "spontaneously, without recalling my past experiences"
+ },
+ {
+  "no": 72,
+  "header": "I am more concerned about...",
+  "left": "how my inner values fit into the world",
+  "right": "how I fit into the world"
+ },
+ {
+  "no": 73,
+  "header": "My understanding of concepts is...",
+  "left": "focused on specific aspects of a topic",
+  "right": "holistic and not always structured"
+ },
+ {
+  "no": 74,
+  "header": "I tend to have...",
+  "left": "an impressionistic memory of events",
+  "right": "a detailed memory of events"
+ },
+ {
+  "no": 75,
+  "header": "How would you describe your perception of things?",
+  "left": "I see patterns recurring in the physical environment, and use my senses to recognize and connect them",
+  "right": "I recognize fixed patterns in actions and events, based on repeated experiences over time"
+ },
+ {
+  "no": 76,
+  "header": "I may appear...",
+  "left": "cold in emotional display, less sensitive about other people's feelings; may dwell on my own when I'm stressed",
+  "right": "less concerned about my own feelings, but can result in sudden outbursts when I'm stressed"
+ },
+ {
+  "no": 77,
+  "header": "When having random ideas...",
+  "left": "I don't really care whether they're workable or not as long as they are interesting",
+  "right": "I filter and classify them in a sort of mental hierarchy"
+ },
+ {
+  "no": 78,
+  "header": "During extreme stress...",
+  "left": "I may find myself indulging in sensory stimuli",
+  "right": "I feel aimless and pessimistic"
+ },
+ {
+  "no": 79,
+  "header": "During reasoning, I trust...",
+  "left": "my own insight",
+  "right": "factual proof"
+ },
+ {
+  "no": 80,
+  "header": "I relate more to...",
+  "left": "willing to give up my own happiness (to some extent) if it serves a greater good",
+  "right": "being able to adapt to the circumstances and living my own life to the fullest in order to achieve happiness"
+ }
+]

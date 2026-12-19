@@ -1,8 +1,8 @@
 # WKX2's MBTI · 项目文档
 
 > 最后更新：2026-12-19
-> 当前状态：**P0–P6 全部完成并交付，站点 22 页已在 `dist/` 跑通（零死链、零外部请求）；P6.6 的三轮插入需求（UI 动效增强、结果导出、测试历史）已全部落地并实测；P6.5 exe 封装已完成；2026-12-19 新增「荣格八维」模块（functions.html + 16 型功能栈 + 测试结果/报告/卡片同步）与「简版 32 / 完整版 82」双版本测试（新增 IPIP-50 公有领域题库、每次开始随机题序、历史 v2 兼容 v1），`MBTI-16.exe` 随站点重建；剩 P7 的 Lighthouse 与三档断点逐页复核。**
-> 本文档只记录已确认的事实与已落地的决策，推测与未定项单独标注。除标注日期外，早期体积、行数、性能数字为 2026-12-12 19:10 的实测值；八维模块数字为 2026-12-19 实测值（见 §12.9），题库扩充实测见 §12.10。
+> 当前状态：**P0–P6 全部完成并交付，站点 24 页已在 `dist/` 跑通（零死链、零外部请求）；P6.6 的三轮插入需求（UI 动效增强、结果导出、测试历史）已全部落地并实测；P6.5 exe 封装已完成；2026-12-19 新增「荣格八维」模块（functions.html + 16 型功能栈 + 测试结果/报告/卡片同步）、「简版 32 / 完整版 82」双版本测试（新增 IPIP-50 公有领域题库、每次开始随机题序、历史 v2 兼容 v1）、「荣格八维测试」三档版本（长版 96 题 = 原创 48 + Keys2Cognition 48 中英对照；精简版 48 题原创；Caloz 原版 30 题）与「扩展题库」页 functions-bank.html（工作区 9 套 756 题，可切换与搜索，其中 K2C / Caloz 接入测试计分），`MBTI-16.exe` 随站点重建；2026-12-19 UI 深化为「心灵星图 / Psyche Atlas」主题（tokens 225 个 + theme.css：星盘曼陀罗背景、紫金配色、衬线徽标眉题、类型/功能卡光晕、测试星体量表与报告页同步换肤）；2026-12-19 追加亮色主题「晨光纸页 / Morning Paper」（`[data-theme="light"]` token + `light.css` + 顶栏切换按钮 + localStorage 持久化 + 首屏内联脚本防闪烁，暗色默认不变）；剩 P7 的 Lighthouse 与三档断点逐页复核。**
+> 本文档只记录已确认的事实与已落地的决策，推测与未定项单独标注。除标注日期外，早期体积、行数、性能数字为 2026-12-12 19:10 的实测值；八维模块、三档八维测试与扩展题库数字为 2026-12-19 实测值（见 §12.9 / §12.11 / §12.12），题库扩充实测见 §12.10。
 
 ---
 
@@ -44,13 +44,17 @@
 | D11 | 详情页形态 | **已定：单页长文 + 锚点侧栏**（不拆 128 个子页） | 读者一口气读完的体验优先，页数可控 | ✅ 已定 |
 | D12 | 是否接入测试题库 | **已定：接入**，OEJTS 32 题在本机计分 | 让 exe 从"图鉴"变成"工具" | ✅ 已定 |
 | D13 | 视觉模板 | `docs/reference/template.html`（原根目录 `MBTI人格网站模板.html`）（单文件、内联 CSS、55 个 CSS 变量、暗色系），**严格仿照**其设计语言 | 用户提供，是唯一视觉基准 | ✅ 已到位 |
-| D14 | 配色范围 | **只做暗色**，不做浅色主题切换 | 模板本身是暗色系；浅色版会把工作量翻倍而不加分 | ✅ 已定 |
+| D14 | 配色范围 | ~~**只做暗色**，不做浅色主题切换~~ → **由 D24 取代**：默认暗色，新增可切换亮色「晨光纸页」 | 原决定基于模板暗色系；2026-12-19 用户明确要求「加个亮色版本」 | ✅ 已落地（D24） |
 | D15 | 动效实现 | GSAP 3.13.0 + ScrollTrigger 3.13.0，**本地 vendor 文件**（构建期从 jsdelivr 下载后随站点分发，运行时零请求），并写 `LICENSE-GSAP.txt` | 滚动叙事与 3D 倾斜用成熟库比手写稳；许可允许免费再分发 | ✅ 已定 |
 | D16 | 测试历史存储 | 只写浏览器 `localStorage['wkx2mbti.history.v1']`，上限 20 条，回看用「当时的分数快照」而不是重算 | 无后端约束下的唯一选择；快照保证旧记录不随代码变化走样 | ✅ 已定 |
 | D17 | 结果导出 | 结果页导出「单文件 HTML 报告」+「1080×1350 PNG 卡片」，全部在本机 Blob 生成 | 不引入任何服务端；两个文件足够覆盖"分享 / 存档 / 打印"三种需求 | ✅ 已定 |
 | D18 | 荣格八维形态 | **单页长文 `functions.html`**（模型说明 + 8 个功能锚点章节 + 四对姊妹功能 + 16 型功能栈矩阵），不拆 8 个独立页；类型详情页在「中文导读」后插入 `#cog` 认知功能栈板块，并在页内芯片条加入「认知功能」入口 | 沿用 D11「单页长文 + 锚点侧栏」，页面数 21 → 22 | ✅ 已落地 |
-| D19 | 八维与测试的关系 | **一期不做独立八维量表**：OEJTS 32 题只测四维，功能栈一律由四字母类型按通行理论推导，类型页/结果页/报告/卡片全部注明「非八维实测」 | 不新造未验证量表；标明推导边界 | ✅ 已落地 |
+| D19 | 八维与测试的关系 | **一期不做独立八维量表**：OEJTS 32 题只测四维，功能栈一律由四字母类型按通行理论推导，类型页/结果页/报告/卡片全部注明「非八维实测」 | 不新造未验证量表；标明推导边界 | ✅ 已落地（二期由 D21 扩展） |
 | D20 | 八维内容与边界 | 全部中文文案原创（依据 C. G. Jung《心理类型》1921 + Grant/Brownsword 阳面栈 + Beebe 阴影命名，不摘抄第三方）；8 个自制几何 SVG（`currentColor`）；阳面顺序与阴影顺序按 `type_functions.json` 为唯一事实源 | 版权干净、来源可追溯；阴影各流派命名有差异，站内只用一套 | ✅ 已落地 |
+| D21 | 八维自评（二期） | 新增独立页面 `functions-test.html` + 原创 48 题（`quiz/jungian8_items.json`：8 功能 × 6 题、正反各 3，一期不接入第三方题库）；作答不显示功能标签；个人中心化后按阳面栈权重 4/3/2/1 加权拟合 16 型，匹配指数 = clamp(50 + 25·fit, 0, 100)，展示前三与并列/低区分度提示；题序 Fisher–Yates 随机；历史键 `wkx2mbti.jungian8.v1`（20 条）；导出单文件 HTML 报告；页面数 22 → 23 | 用户明确要求补八维测试；使用原创题避免第三方版权与不可控计分；匹配指数明确标注非概率、未经信效度检验 | ✅ 已落地 2026-12-19（三期由 D22 扩展三档与题库） |
+| D22 | 工作区题库接入（三期） | 按用户要求接入 `quiz/jungian-functions/`：① 长版 96 题 = 原创 48 + Keys2Cognition CPA 48（英文原题 + 本项目中文对照）；② 精简版 48 题 = 原创中文；③ Caloz 原版 30 题 = Michael Caloz 英文原版（前 24 题两两对比计功能分，第 25–30 题记录作答不计分）；另有 `functions-bank.html` 收录全部 9 套 756 题原站题面，可切换、搜索、显隐功能标签；其余 7 套未公开逐题标签 / 计分键，只读不计分。三档统一按 1–5 计分题标尺：stmt 正向 v / 反向 6−v，Caloz 对比 A 端 v / B 端 6−v；每功能 n 题（6 / 12 / 6），fit 与匹配指数公式不变；历史同一键 `wkx2mbti.jungian8.v1`，记录加 `mode` 字段并兼容旧 48 题记录；报告文件名带题量。页面数 23 → 24 | 用户明确要求「把工作区的题加进去」；只对有功能标签的题计分，不臆造其余 7 套标签；第三方题面非 MIT、仅个人非商业使用，页面与文档标明来源与算法非原站官方 | ✅ 已落地 2026-12-19 |
+| D23 | UI 主题深化 | 新增「心灵星图 / Psyche Atlas」主题层：`tokens.css` 追加 30 个主题 token（共 225 个，颜色 79），新增 `theme.css` 在 `components.css` 之后覆盖；**按钮区不覆盖，保留美化前的扁平白 / 深色胶囊样式（用户确认）**；`head()` 注入 `.psyche-bg` 星盘曼陀罗 / 极光 / 星尘，原星图 canvas 与光斑保留；各页 `test-head` 加衬线中英眉题，类型页加 `ARCHETYPE PROFILE` 眉题；首页 Hero 双层渐变标题、题记、预览窗功能栈与轨道环，且 Hero 背景底部以多段 `mask-image` 羽化渐隐到透明（`.hero-mask` 去掉底部不透明底色），与下方星图背景无硬边拼接；类型 / 功能卡按各自色染顶线与光晕并加衬线序号；题库、方法论、页脚同步 | 用户要求「UI 进一步美化，更符合 MBTI / 荣格八维主题」、Hero 底部羽化，以及「按钮回到美化前扁平样式」；只动视觉层不改任何计分 / 题库 / 历史 / 导出逻辑；全站仍零外部请求 | ✅ 已落地 2026-12-19 |
+| D24 | 亮色主题 | 新增「晨光纸页 / Morning Paper」亮色主题：`tokens.css` 启用完整 `[data-theme="light"]` 覆盖（约 80 个浅色值，225 个变量名不变；纸底 `#f5f2ea`、墨蓝字 `#1d2136`、16 型 / 角色 / 八维色压深一档、主按钮墨蓝底象牙白字仍保持扁平）；新增 `light.css`（加载在 `theme.css` 后）：隐藏星点 canvas / 星尘、Hero 暗色银河图替换为日光天光并保留底部羽化、阴影收轻、量表选中星体改深墨紫珠、`.theme-toggle` 太阳 / 月亮按钮；`build.py` `<head>` 内联脚本先读 `localStorage['wkx2mbti.theme']` 写 `data-theme` 防闪烁；`site.js` 绑定点击切换、同步 aria / `meta color-scheme` 并监听 `storage`；暗色为默认，不跟随系统 | 用户要求「加个亮色版本」；不改变任何计分 / 题库 / 历史 / 导出逻辑，全站仍零外部请求 | ✅ 已落地 2026-12-19 |
 
 ---
 
@@ -164,6 +168,10 @@ PATH=%GOROOT%\bin;%PATH%
 WKX2's MBTI/
 ├─ 16personalities_pages/     # 原始存档（只读，未改；不入库，见 .gitignore）
 ├─ quiz/                      # 题库与计分脚本（已交付；原 MBTI测试题库/）
+│  ├─ jungian8_items.json     # 八维自测精简版 48 题（本项目原创：8 功能 × 6 题，正反各 3，含计分与拟合规则）
+│  ├─ jungian_k2c_zh.json     # Keys2Cognition 48 题中文对照（长版 96 题用）
+│  ├─ jungian-functions/      # 工作区原站题库合集（9 套 756 题，非 MIT）：K2C 48 与 Caloz 30 接入八维测试，9 套全部收入扩展题库页，仅个人非商业使用
+│  ├─ oejts_items.json / ipip50_items.json / mini_ipip_items.json / score.py
 ├─ content/                   # ✅ 已建
 │  ├─ types.json              # 16 型总表：code/名称/别名/代号色/四维倾向
 │  ├─ types/{slug}.json ×16   # 每型 8 个板块
@@ -173,44 +181,46 @@ WKX2's MBTI/
 │  ├─ extract.py              # 存档 → 结构化 JSON（只读 16personalities_pages/）
 │  └─ extraction-report.md    # 抽取质量报告（1264 块 / 41 万字符）
 ├─ build/                     # ✅ 已建（生成器）
-│  ├─ build.py                # 1370 行，JSON + 模板 → dist/，含自检
+│  ├─ build.py                # 1680 行级，JSON + 模板 → dist/（24 页），含 8 项自检（含三档八维测试与 9 套 756 题扩展题库校验）
 │  ├─ check_css.py            # 设计 token 自检（变量闭包、对比度、字号阶梯）
 │  ├─ make_assets.py          # 16 型 + 8 个八维功能几何 SVG + 品牌标 + favicon
 │  ├─ make_starfield.py       # 星空底图调色压缩（PNG → 两档 WebP）
 │  ├─ qa-widths.html          # 断点夹具（不进 dist）
 │  └─ assets/
-│     ├─ css/{tokens,typography,components}.css   # 195 个 token（含 8 个八维功能色）
-│     ├─ js/{site,quiz}.js + js/vendor/{gsap,ScrollTrigger,LICENSE-GSAP.txt}
+│     ├─ css/{tokens,typography,components,theme,light}.css   # 225 个 token（含 8 个八维功能色 + 主题层 + 亮色覆盖）+ theme.css 心灵星图覆盖 + light.css 晨光纸页覆盖
+│     ├─ js/{site,quiz,jungian-quiz,jungian-bank}.js + js/vendor/{gsap,ScrollTrigger,LICENSE-GSAP.txt}
 │     ├─ fonts/               # 8 个 woff2，235,264 字节
 │     ├─ svg/                 # 品牌标、favicon、16 型几何图形 + func/ 8 个八维功能图形
 │     ├─ img/                 # starfield-2048.webp / starfield-1024.webp
 │     └─ preview/             # 预览图与星空原图（不进 dist）
-├─ dist/                      # ✅ 构建产物：22 页 + 资源，2.36 MB / 76 文件
+├─ dist/                      # ✅ 构建产物：24 页 + 资源，2.92 MB / 82 文件（含 theme.css / light.css）
 ├─ pack/                      # ✅ P6.5：main.go(417 行) + go.mod + winres/(json,manifest) + rsrc_windows_amd64.syso + dist/(内嵌副本)
 ├─ docs/                      # 文档：project.md / design-system.md / wireframe.md /
 │                             #       design-audit.md / visual-assets.md / brief.md /
 │                             #       reference/template.html
 ├─ build.bat                  # ✅ 一键重建：建站 → 同步 dist → 生成资源 → 编译（5 步）
 ├─ start.cmd                  # ✅ 本地预览：127.0.0.1:8642
-├─ MBTI-16.exe                # ✅ 产物：9,809,408 字节（9.35 MB），全盘唯一一份（不入库）
+├─ MBTI-16.exe                # ✅ 产物：10,397,696 字节（9.92 MB，24 页版 + 心灵星图 / 晨光纸页双主题），全盘唯一一份（不入库）
 └─ README.md                  # 仓库门面
 ```
 
-**页面清单（22 页，已生成）**
+**页面清单（24 页，已生成）**
 
 | 路由 | 内容 | 实测体积 |
 |---|---|---|
 | `index.html` | 首页：Hero（星空底图 + 玻璃窗口）、16 型入口矩阵、测试 CTA、理论速查、八维入口条 | — |
 | `types.html` | 16 型总览：四组分类 + 3D 倾斜卡片 | — |
 | `type/{slug}.html` ×16 | 类型详情：Hero → 中文导读 → **认知功能栈（#cog）** → 四维倾向 → 8 板块（锚点侧栏）→ 相近类型 → 下一型 | 最大 89 KB 级 |
-| `functions.html` | **荣格八维**：模型说明 + 8 项功能卡片 + 四对姊妹功能 + 8 个功能详解（锚点侧栏）+ 16 型功能栈矩阵 | 96.9 KB |
-| `test.html` | 32 题答题页（一题一屏，本机计分，结果页含功能栈，导出报告/卡片，测试历史） | **157.1 KB**（最大页，含八维栈数据） |
+| `functions.html` | **荣格八维**：模型说明 + 8 项功能卡片 + 四对姊妹功能 + 8 个功能详解（锚点侧栏）+ 16 型功能栈矩阵 + 八维测试与扩展题库入口 | 97.7 KB |
+| `functions-test.html` | **荣格八维测试（三档）**：长版 96（原创 48 + K2C 48 中英对照）/ 精简版 48（原创）/ Caloz 原版 30（英文，前 24 题计分）；动态题面、题序随机、作答不显示功能标签、8 功能得分、16 型拟合前三、历史（兼容旧 48 题记录）、报告导出；无 JS 时平铺精简版 48 题 | 186.5 KB |
+| `functions-bank.html` | **扩展题库**：9 套 756 题原站题面，按题库切换、题干搜索、功能标签显隐；K2C / Caloz 标注已接入八维测试并链回，其余 7 套注明只读不计分 | **198.6 KB**（最大页） |
+| `test.html` | 32 / 82 题答题页（一题一屏，本机计分，结果页含功能栈，导出报告/卡片，测试历史）；起始卡带八维测试入口 | 157.3 KB（含八维栈数据） |
 | `method.html` | 方法论、来源、八维与类型结合、许可、免责、计分公式 | — |
 | `404.html` | — | — |
 
 **构建命令**
 
-- 建站：`python build\build.py`（幂等重建 + 自检）、`python build\check_css.py`、`node --check build\assets\js\quiz.js`
+- 建站：`python build\build.py`（幂等重建 + 自检）、`python build\check_css.py`、`node --check build\assets\js\quiz.js`、`node --check build\assets\js\jungian-quiz.js`、`node --check build\assets\js\jungian-bank.js`
 - 图标（只在改图标时）：`python build\make_ico.py`
 - 出 exe：`build.bat` 一条命令串完「建站 → `robocopy dist pack\dist /MIR` → `go-winres make` → `go build -H=windowsgui`」4 步 + 结果汇总；只管 Go 外壳时进 `pack\` 直接 `go build`，热编译约 4 秒
 
@@ -253,6 +263,10 @@ WKX2's MBTI/
 | **P6.5** | exe 封装 | ✅ | `pack/main.go`（502 行，Go 1.27.5 + `//go:embed all:dist` + WebView2 独立窗口 + go-winres 图标/版本/manifest）→ **`MBTI-16.exe` 9,527,808 字节（9.09 MB）**；`build.bat` 一键重建（70 行）；7 项验收全过，数据见 §12.8 |
 | **P7** | 测试与交付 | ⏳ 待做 | 剩 Lighthouse、三档断点逐页复核；README 与 `start.cmd` 已补齐 |
 | **P8** | 荣格八维模块 | ✅ 2026-12-19 | `content/functions.json`（8 功能原创详解）+ `type_functions.json`（16 型阳面/阴影栈）；`functions.html`、类型页 `#cog`、首页入口、方法论第四节、结果页/报告/卡片功能栈；`self_check` 新增第 6 项八维自检；CI 与 exe 重建通过 |
+| **P9** | 荣格八维自评（用户追加） | ✅ 2026-12-19 | `quiz/jungian8_items.json`（原创 48 题 = 8 功能 × 6 题，正反各 3）+ `build/assets/js/jungian-quiz.js` + `functions-test.html`；8 功能原始分（6–30）与相对个人均值、16 型功能栈加权拟合前三、并列/低区分度提示；本机历史 `wkx2mbti.jungian8.v1`、报告导出；`self_check` 新增第 7 项（共 8 项）；首页/八维页/测试页/菜单/页脚入口；页面数 22 → 23；exe 重建 9,992,704 字节 |
+| **P10** | 工作区题库接入（用户追加） | ✅ 2026-12-19 | `functions-test.html` 升级三档（长版 96 = 原创 48 + K2C 48 中英对照；精简版 48；Caloz 原版 30）；`quiz/jungian_k2c_zh.json` 新增；`jungian-quiz.js` 重写为动态题面 + 三模式统一标尺计分 + 旧 48 题历史兼容 + 按模式导出报告；新增 `functions-bank.html` + `jungian-bank.js` 收录 9 套 756 题（切换 / 搜索 / 标签显隐），K2C / Caloz 标注可计分；`self_check` 第 7 项覆盖三模式与 9 套题库；页面数 23 → 24；方法论 / README / 本文档同步；exe 随 `build.bat` 重建 |
+| **P11** | UI 主题深化「心灵星图」（用户追加） | ✅ 2026-12-19 | `tokens.css` +30 token（共 225）；新增 `theme.css`（42 KB，0 硬编码色）；`head()` 注入 `.psyche-bg` 曼陀罗 SVG；首页 Hero / 类型页 / 八维页 / 测试页 / 题库页 / 方法论 / 页脚全面换肤；`check_css.py` 通过；1440 / 390 九页截图目检 + 两套旧无头脚本回归 `errors=[]`；exe 重建 10,359,808 字节（9.88 MB），`dist` 与 `pack/dist` 81 文件哈希一致 |
+| **P12** | 亮色主题「晨光纸页」（用户追加） | ✅ 2026-12-19 | `tokens.css` 启用完整 `[data-theme="light"]` 覆盖（纸底 / 墨字 / 压深后的 16 型与八维色 / 扁平墨蓝主按钮）；新增 `light.css`（隐藏星点与星尘、Hero 日光天光 + 保留底部羽化、阴影收轻、量表墨紫星体、`.theme-toggle` 按钮）；`build.py` `<head>` 内联防闪烁脚本 + 顶栏按钮 + 引入 `light.css`；`site.js` 切换 / localStorage / aria / `storage` 同步；`check_css.py` 5 份 CSS 0 硬编码色；亮暗各 1440 / 390 九页截图 + `cdp_theme_verify.js` 17 项 + 旧两套回归全过；exe 重建 10,397,696 字节（9.92 MB），`dist` 与 `pack/dist` 82 文件哈希一致 |
 
 **exe 验收清单（2026-12-12 实测，全部通过）**
 - [x] 冷启动 < 0.5 s —— 普通目录双击到窗口 **158 ms**，到页面 JS 跑通 **383 ms**（首次、空 profile）
@@ -264,12 +278,12 @@ WKX2's MBTI/
 - [x] 体积 ≤ 12 MB —— **9,527,808 字节（9.09 MB）**
 
 **站点验收清单（当前进度）**
-- [x] 死链 0、缺图 0、控制台报错 0（21 页全量构建自检 + 浏览器实测）
+- [x] 死链 0、缺图 0、控制台报错 0（24 页全量构建自检 + 浏览器实测）
 - [x] 禁用 JS 后正文完整可读（16 个类型页 8 板块块数校验通过）
-- [x] 深色配色全站一致性（179 个 token，无硬编码颜色）
+- [x] 暗 / 亮双主题配色全站一致性（225 个 token，5 份 CSS 无硬编码颜色；亮色 `[data-theme="light"]` 覆盖 + `light.css`）
 - [ ] 三档断点（375 / 768 / 1440）逐页复核 —— 内置浏览器改不了视口，只用 360px 容器量过溢出
 - [ ] Lighthouse：性能 ≥ 90、可访问性 ≥ 95（离线 `file://` 场景下 Lighthouse 不可用，需本地 HTTP 服务跑）
-- [ ] 浅色主题 —— 已由 D14 取消，不再列入验收
+- [x] 亮色主题「晨光纸页」—— 2026-12-19 由 P12 落地（D24 取代 D14），暗色仍为默认，可顶栏切换并记忆
 
 ---
 
@@ -281,7 +295,7 @@ WKX2's MBTI/
 | **P0-b** | 中文策略（D10） | ✅ 中文只做标题 + 引言 + 要点，正文英文 |
 | **P0-c** | 详情页形态（D11） | ✅ 单页长文 + 锚点侧栏 |
 | **P0-d** | 是否接入题库（D12） | ✅ 接入，OEJTS 32 题本机计分 |
-| **P0-e** | 浅色主题 | ✅ 不做（D14） |
+| **P0-e** | 浅色主题 | ✅ 初版不做（D14）；2026-12-19 用户追加，由 P12 / D24 落地为可切换亮色「晨光纸页」 |
 
 **当前没有悬而未决的内容决策。** 剩下的都是执行项，按优先级：
 
@@ -310,7 +324,9 @@ WKX2's MBTI/
 | R12 | 内置浏览器自带 `prefers-reduced-motion: reduce` | 动效验收看不见 | 临时注入 `matchMedia` 桩验证 GSAP 路径，验证后完整重建清除（残留检查 0） | 已解决 |
 | R13 | **项目目录带沙箱 ACL 时，exe 在里面跑不起来** | 双击无反应 / 白窗口 | 实测该目录带 `Mandatory Label\Low`（后调为 Medium）+ `Everyone:(DENY)(S,DC)` + AppContainer SID `S-1-4-98138644-36377616`；从这棵树启动的进程，WebView2 的 `CreateCoreWebView2ControllerCompleted` 永远收到 nil controller → panic，**而且这个限制会连同子进程一起继承**（`exec.Command` 拉起副本一样崩，走 `explorer.exe` 转投也不稳）。对策：**不留副本、不转投**——磁盘上永远只有项目根这一个 exe；受限目录双击时不起白窗口，直接弹一句中文指引「把 MBTI-16.exe 复制到桌面 / 文档 / U 盘再双击」。**把 exe 拷到普通目录双击是完好的**（已在 `D:\验收 测试\中文 目录` 验证 120 ms 起窗、`D:\TempRun` 验证 158 ms 起窗） | ✅ 已兜底 |
 | R14 | `localStorage` 与 exe 位置绑定，换目录就"丢历史" | 用户把 exe 从桌面挪到 D 盘后历史清空 | `dataDir()` 固定为 `%LOCALAPPDATA%\WKX2MBTI\WebView2`，与 exe 所在位置无关（同时也是规避 R13 的一部分） | ✅ 已落地 |
-| R15 | 荣格八维功能栈被误读为「实测结果」 | 用户把推导当测评 | OEJTS 32 题只测四维，无法实测八维；类型页、结果页、报告、方法论四处均注明「由类型推导，非八维实测」；页面不提供八维自评计分 | ✅ 已注明 |
+| R15 | 荣格八维功能栈被误读为「实测结果」 | 用户把推导当测评 | OEJTS 32 题只测四维，无法实测八维；类型页、结果页、报告、方法论四处均注明「由类型推导，非八维实测」。二期另设独立八维测试（D21 / D22）：精简版 48 题与公式为本站原创，长版 96 题与 Caloz 30 题为第三方题面配本站换算；页面、报告与方法论均标注「探索性自评、匹配指数非概率」 | ✅ 已注明 |
+| R16 | 八维拟合被当成「准确率/概率」，或因结果平坦而误读 | 用户把相对指数当心理测量结论 | 结果页与报告同时显示匹配指数（注明非概率）、前三拟合、最高与最低分差过小时给出区分度提示；方法论写明原创题、无信效度/重测/常模、加权公式与中心化理由；全选「中立」时所有类型恰为 50（48 题 18/30、96 题 36/60、Caloz 18/30） | ✅ 已兜底 |
+| R17 | 第三方八维题本被当成原站官方结果，或未公开标签的题被硬算分 | 用户把 K2C / Caloz 换算结果与官网对照，或期待 7 套只读题库也能自动出分 | 仅对有原站功能标签的 K2C 48 与 Caloz 24 道对比题计分，并在页面、结果、报告、方法论中写明「本站按题面标签换算，不是原站官方算法、未用原站常模」；其余 7 套只读浏览并说明不猜标签、不自动计分；第三方题面非 MIT、仅个人非商业，README 与许可证页列明来源 | ✅ 已兜底 |
 
 ---
 
@@ -350,6 +366,13 @@ WKX2's MBTI/
 | 2026-12-19 | 八维模块验收：`build.py` 7 项自检全过（死链 0 / 1734 条链接）、`check_css.py` 全过；Chromium 无头实测 1440 与 390 宽均无横向溢出（docWidth ≤ winWidth）；全选 5 的 32 题流程得 INFP → Fi→Ne→Si→Te，结果页/报告/卡片一致；控制台报错 0；导出报告含功能栈表，PNG 1080×1350、949,620 字节 |
 | 2026-12-19 | **题库扩充 + 随机题序（用户需求）**：新增 `quiz/ipip50_items.json`（公有领域 50 题）；测试页改为「简版 32 / 完整版 82」双版本选择，`build.py` 生成 82 个 fieldset（32 双极 + 50 陈述）并注入 ipip/合成常量；`quiz.js` 每次开始/重测 Fisher–Yates 洗牌（answer 仍按规范序存，与显示序解耦，进度点阵/跳转条/题号/题注全跟随显示序）；完整版每维 OEJTS z 与 IPIP z 等权合成 0–100、ES 附加参考分；历史记录升级 v2（含 mode/oe/ip/pct/ans）并兼容 v1；报告/卡片动态显示版本、82 条作答来源与合成口径；方法论/首页/README/NOTICE/quiz README 同步；CSS 新增起始双按钮、陈述题、历史版本徽标、完整版 18 点进度条样式并隐藏起始页进度条 |
 | 2026-12-19 | 题库扩充验收：`build.py` 7 项自检全过（22 页、死链 0 / 1734 条、test.html 157.1 KB）、`check_css.py` 全过、`node --check` 通过；内置浏览器实测——简版全选 3 → ISFJ 24/24/24/24（历史 v2 写入）；完整版按独立 Python 参考实现生成的 82 题作答向量（与页面实现分写）→ INFP、OEJTS 21/26/24/21、IPIP 30/30/34/26/+ES36、合成 45.3125/53.125/45/50.3125，与页面逐项一致；两次开始/重测题序均不同；导出完整版报告（82 条作答 + ES 行 + 来源）与卡片 PNG（1080×1350，含附加 ES 行、OEJTS + IPIP-50 · 82 ITEMS）；v1 旧历史记录（ESTJ 28/16/28/20）可正常回看；首题/陈述题/结果页截图核对无溢出 |
+| 2026-12-19 | **P9 八维自评落地**：新增 `quiz/jungian8_items.json`（原创 48 题，8 功能 × 6 题，每功能 3 正 3 反，含 6–30 原始分、个人中心化、栈权重 4/3/2/1、匹配指数 clamp(50+25·fit,0,100) 的规则说明）；新增 `build/assets/js/jungian-quiz.js`（一题一屏、Fisher–Yates 随机题序、作答不显示功能标签、8 功能排序条、16 型拟合前三、并列/低区分度提示、历史 `wkx2mbti.jungian8.v1` 20 条、单文件报告导出、完整键盘可用）；`build.py` 新增 `page_jungian_test()`（`functions-test.html`，页面数 22 → 23），`self_check` 新增第 7 项八维测试校验（原计量改第 8 项），页面数校验改 23；`components.css` 新增 `.jt-*` 样式与 `[hidden]{display:none!important}` 全局兜底（修 `.start-history` 在 0 条时仍可见的问题）；首页/八维页/十六型测试起始卡/菜单/页脚/方法论（第四、五、六、七、八节）同步接入；README 与项目文档更新；`build.bat` 重建 exe 9,992,704 字节 |
+| 2026-12-19 | 八维自评验收：`build.py` 8 项自检全过（23 页、死链 0 / 1826 条、functions-test.html 48 题 + 8 功能 + 16 型 payload）；`check_css.py` 全过；`node --check` 通过；Chromium 无头实测——全选 3 得八项 18/30、各型指数 50（ENFJ 仅字母序首位）且并列提示出现；重测清零；极端向量（Fi/Ne/Si/Te=30，Ni/Fe/Ti/Se=6）⇒ ENFP 指数 100 并提示前三并列；历史 2 条正确、刷新持久、回看带快照旗标；导出 `MBTI-八维-ENFP-报告.html` 16,299 字节（含八项功能表、类型栈表、48 作答、零外链）；1440 与 390 宽均无横向溢出；控制台报错 0；原 32/82 十六型测试回归验证仍通过（INFP、控制台 0 报错） |
+| 2026-12-19 | **P10 工作区题库接入落地**：`build.py` 新增 `jungian_modes()` / `page_jungian_bank()`，读取 `quiz/jungian-functions/data/question-bank.json`（9 套 756 题）与 `quiz/jungian_k2c_zh.json`（K2C 48 题中文对照）：长版 96 = 原创 48 + K2C 48（英文原题 + 中文对照），精简版 48，Caloz 30（28 道两两对比其中前 24 题计分 + 2 道多选，Q25–30 记录不计分）；`jungian-quiz.js` 重写为按模式动态渲染题面（无 JS 仍平铺精简版 48 题），统一 1–5 标尺（stmt 正向 v / 反向 6−v；Caloz 对比 A 端 v / B 端 6−v；长版每功能 12 题 12–60）、同键历史带 `mode` 兼容旧记录、报告按模式附来源与题量；`functions-bank.html` 198.6 KB 渲染 9 套 756 题（tab 切换 / 题干搜索 / 功能标签开关，零外链）；`functions.html`、首页、测试页、方法论（来源 / 计分 / 许可 / 局限 / 24 页）与页脚入口同步；`self_check` 页面数改 24，第 7 项校验三模式（48/96/30、每功能 6/12/6、K2C 中英齐全、Caloz 24/2/4）与扩展题库 9 套 756 题；README 同步 |
+| 2026-12-19 | **P11「心灵星图」UI 主题深化落地**：`tokens.css` 追加 30 个主题 token（靛蓝底、紫罗兰 / 青 / 哑金、玻璃面等，共 225 个；按钮保持原扁平白 / 深色胶囊，不套主题渐变）；新增 `build/assets/css/theme.css`（42 KB）在 `components.css` 后引入：`.psyche-bg` 极光 + 240s 曼陀罗 + 星尘、顶栏滚动态、渐变主按钮、Hero 双层渐变标题 / 题记 / 轨道环 / 预览窗功能栈、`test-head` 渐变标题与 `page-eyebrow` 中英眉题、玻璃手记式 `test-note`、类型卡与功能卡按色渐变顶线 + 光晕 + 衬线序号、类型页大字渐变与同心环、四维 / 姊妹对照玻璃行、`start-card` 星标与发光量表、题库页胶囊 tab 与玻璃题条、方法论金星标题与页脚金色栏目；`build.py` 在 `head()` 注入曼陀罗 SVG，并在 types / functions / test / functions-test / functions-bank / method / 类型页加眉题，首页 Hero 增加功能栈与说明 | 用户要求 UI 更贴合 MBTI / 荣格八维深度心理学主题；不改业务逻辑与数据 |
+| 2026-12-19 | **P11 验收**：`build.py` 8 项全过（24 页、外链 0、死链 0 / 1905 条、HTML 1657.5 KB + 资源 1298.3 KB = 2.89 MB / 81 文件、最大页 functions-bank.html 200.2 KB）；`check_css.py` 全过（225 token、4 份 CSS 0 硬编码色、2033 处 var() 可解析）；Chromium CDP 1440 与 390 宽九页（index / functions / functions-test / functions-bank / test / type-intj / type-enfp / types / method）截图目检：无横向溢出（`scrollWidth === clientWidth`）、控制台报错 0，首页 Hero、类型卡、八维卡、题卡、结果卡、题库与方法论布局正常；旧 `cdp_verify.js` 与 `cdp_verify_jungian_bank.js` 全链路回归通过（`errors=[]`）；`build.bat` 重建 exe 10,359,808 字节（9.88 MB），`dist` 与 `pack/dist` 81 文件哈希一致，二进制内嵌 `assets/css/theme.css`、`psyche-mandala`、「心灵星图」与 `functions-bank.html` |
+| 2026-12-19 | **P12 亮色主题「晨光纸页」落地**：`tokens.css` 启用完整 `[data-theme="light"]` 覆盖块（纸底 `#f5f2ea`、墨蓝字 `#1d2136`、近白玻璃面、纸白玻璃次按钮、扁平墨蓝主按钮 + 象牙白字；16 型 / 角色 / 八维功能色压深一档保证浅底可读）；新增 `build/assets/css/light.css`（隐藏 `.page-bg-stars` 与 `.psyche-grain`、Hero 暗色银河图隐藏并替换为日光天光且保留 `.hero-bg` 底部羽化、`.hero-mask` 去暗雾、卡片阴影收轻、量表选中星体改深墨紫珠、`.theme-toggle` 36px 太阳 / 月亮按钮）；`build.py` `<head>` 内联脚本先读 `localStorage['wkx2mbti.theme']` 写 `data-theme` 防闪烁，引入 `light.css`，顶栏 `.header-actions` 加切换按钮；`site.js` 末尾绑定切换、写存储、同步 `aria-label`/`aria-pressed`/`meta color-scheme` 并监听 `storage` | 用户要求「加个亮色版本」；默认仍为暗色，不改计分 / 题库 / 历史 / 导出与任何数据 |
+| 2026-12-19 | **P12 验收**：`check_css.py` 全过（225 token、5 份 CSS 0 硬编码色、2049 处 `var()` 全解析；亮色色板在 `#f5f2ea` 纸底上逐项校验并压深 ENFP / ESTJ / ESFJ / ESTP / ESFP / Se / teal）；`build.py` 8 项全过（24 页、外链 0、死链 0 / 1929 条、HTML 1680.8 KB + 资源 1310.4 KB = 2.92 MB / 82 文件、最大页 functions-bank.html 201.2 KB）；Chromium CDP 1440 与 390 宽亮色 / 暗色各九页截图目检无溢出、控制台报错 0；`cdp_theme_verify.js` 17 项全过（默认暗色、点击切亮、localStorage 写入、刷新保持、跨页保持、`meta color-scheme` 同步、切回暗色与刷新保持）；旧 `cdp_verify.js` 与 `cdp_verify_jungian_bank.js` 全链路回归 `errors=[]`；`build.bat` 重建 exe 10,397,696 字节（9.92 MB），`dist` 与 `pack/dist` 82 文件哈希 0 差异 |
 
 ---
 
@@ -498,14 +521,14 @@ WKX2's MBTI/
 |---|---|
 | 页面数 | 22（新增 `functions.html` 96.9 KB） |
 | dist 体量 | 76 文件 / 2.36 MB（HTML 1223.9 KB + 资源 1193.1 KB） |
-| 资源 | 自制 SVG 27 个（16 型 + 8 功能 + 3 基础）；tokens 195 个（颜色 79，含 `--ds-fn-*` 8 个） |
+| 资源 | 自制 SVG 27 个（16 型 + 8 功能 + 3 基础）；tokens 225 个（颜色 79，含 `--ds-fn-*` 8 个与 P11 主题 token 30 个） |
 | 八维内容 | 8 个功能章节 + 16 型矩阵 128 个功能胶囊 + 每型页 4 张阳面卡片 + 4 个阴影链接 |
 | 链接 | 解析 1734 条，死链 0，外链 0 |
 | 交互实测（Chromium 无头） | 全选 5 → INFP，结果页显示 Fi→Ne→Si→Te 与阴影 Fe→Ni→Se→Ti；历史记录 1 条写入 `wkx2mbti.history.v1`；控制台报错 0 |
 | 导出实测 | 报告 `MBTI-INFP-报告.html` 约 10.7 KB，含「认知功能栈（由类型推导）」表与阴影行、零外链；卡片 `MBTI-INFP-卡片.png` 1080×1350、949,620 字节，功能栈行位于标语与四维轨道之间 |
 | 响应式 | 1440 / 390 宽下 functions、type/intj、test 页 `scrollWidth ≤ innerWidth`；矩阵在窄屏走 `.table-scroll` 横向滚动 |
 | exe | 重建后 9,809,408 字节（9.35 MB），`pack/dist` 镜像含 `functions.html` 与 `assets/svg/func/` |
-| 备注 | 工作区存在未入库的 `quiz/jungian-functions/`（9 套八维题库收集，756 题，非本次产出）；一期未接入，留作二期自评题库素材备选 |
+| 备注 | 工作区 `quiz/jungian-functions/`（9 套八维题库收集，756 题，非本次产出）；版权归原平台，**非 MIT、仅个人非商业**；三期（D22 / §12.12）已按用户要求接入：K2C 48 题与 Caloz 30 题用于八维测试计分，全部 9 套收入只读扩展题库页；其余 7 套因无逐题标签 / 计分键只读不计分 |
 
 ---
 
@@ -526,6 +549,43 @@ WKX2's MBTI/
 
 ---
 
+## 12.11 荣格八维自评实测台账（初版 48 题，2026-12-19）
+
+| 项 | 值 |
+|---|---|
+| 题库 | `quiz/jungian8_items.json`：48 题原创中文陈述，8 功能 × 6 题，每功能 3 正（dir=1）/ 3 反（dir=-1）；文本 22–45 字（均值 30.7）；选项 1–5（非常不符合 → 非常符合）；题目与算法为本项目原创，不改编自 `quiz/jungian-functions/` |
+| 计分 | 反向题 6 − v；原始分 6–30（中点 18）；m = S/6；c = m − 八项 m 的均值；fit(T) = (4c_主导 + 3c_辅助 + 2c_第三 + 1c_劣势)/10；匹配指数 = clamp(50 + 25·fit, 0, 100)；得分并列时按类型代码字母序，页面给并列/低区分度提示 |
+| 页面 | `functions-test.html` 129.8 KB：48 个 `fieldset.q.q-jungian`（无 JS 时可读可作答）+ `jungian-data` payload（items 48 / functions 8 / types 16 各带 stack+shadow / scoring）；JS 启动切步进模式，答题时不显示功能归属；进度条 0–48；跳转条 48 键；上一题/下一题/自动切题 320 ms |
+| 随机题序 | 每次开始/重测 Fisher–Yates 重排 `order`；`answer` 按规范下标存，题号/legend/跳转条按显示序 |
+| 零假设校验 | 48 题全选 3 → 八项原始分均 18 / 30，delta +0.00，全部 16 型匹配指数 50；字母序首位 ENFJ，触发「第一名与第二名只差 0.0 分」「最高与最低只差 0.00」两条区分度提示 |
+| 极端向量校验 | Fi/Ne/Si/Te 全部计高分、Ni/Fe/Ti/Se 全部计低分 → 八项 30/6，条形 100%/0%，delta ±2.00；ENFP 指数 100，前三 ENFP / ESTJ / INFP 并列（均为 Fi·Ne·Si·Te 的排列）并触发并列提示 |
+| 合成画像校验（Python 参考实现） | INFP-lean → INFP 69.7 / ENFP 67.9；INTJ-lean → INTJ 69.6 / ENTJ 65.3；ESTJ-lean → ESTJ 63.9 / ISTJ 61.9；ISFP-lean → ISFP 64.5 / ESFP 62.3（同构权重行为符合预期） |
+| 历史 | localStorage `wkx2mbti.jungian8.v1`，记录 `{v:1, ts, code, index, ans[48]}`，上限 20 条；刷新后 start-history 显示条数、列表可回看（带「正在查看 … 记录」旗标）、单删、二次确认清空 |
+| 导出 | `MBTI-八维-ENFP-报告.html` 16,299 字节：单文件浅色可打印，含匹配指数、前三拟合表、八项功能表（原始分/相对个人均值/区间位置）、类型功能栈表（含每项自评得分）、48 条作答、来源与局限声明；零外链 |
+| 响应式 | 1440 宽 `docWidth 1425 ≤ 1440`；390 宽 `docWidth 390 ≤ 390`（起始页、历史回看结果页、功能列表均核对） |
+| 入口 | 首页（4 处链接：菜单/八维 banner/底部 CTA）、functions.html（顶部 CTA + 矩阵脚注）、test.html 起始卡 `.start-cross`、菜单、页脚目录 |
+| 自检 | `build.py` 8 项全过：23 页、禁用词 0、外链 0、死链 0 / 1826 条链接、16 型页 8 板块、八维模块、八维测试（48 题 / 8 功能 / 16 型 / 规则字段）、计量（HTML 1360.0 KB + 资源 1236.4 KB = 2.54 MB，最大页 test.html 157.3 KB） |
+| JS / CSS 校验 | `node --check build/assets/js/jungian-quiz.js` 通过；`check_css.py` 通过（195 token、硬编码色 0、var 解析全部通过）；`[hidden] { display: none !important; }` 补进 components.css 后原 `.start-history` 0 条时不再露出 |
+| 回归 | 原 `cdp_verify.js` 重跑：32 题简版全选 5 → INFP、功能栈 Fi→Ne→Si→Te 匹配、报告/卡片导出、390 宽无溢出、控制台报错 0 |
+| exe | `build.bat` 重建 `MBTI-16.exe` 10,277,376 字节（9.80 MB）；`dist` 与 `pack/dist` 80 文件哈希逐一一致；二进制已内嵌 `functions-bank.html`、`jungian-bank.js`、`jungian-quiz.js`、K2C 中文对照（如「以下四种类型家族中，哪一种最像你？」）与来源串（Keys2Cognition / Michael Caloz） |
+
+---
+
+## 12.12 三档八维测试与扩展题库实测台账（2026-12-19）
+
+| 项 | 值 |
+|---|---|
+| 数据源 | `quiz/jungian-functions/data/question-bank.json`：9 套 756 题 = sakinorva256（256）、sakinorva96（96）、caloz（30）、mistype（80）、k2c（48）、idrlabs（48）、apesk（92）、jungus72（72）、jungus34（34）；逐套检查 item 字段后确认仅 `k2c`（每题 `trait`，8 功能各 6 题，5 级正向陈述）与 `caloz`（block A 20 + block B 4 的 pair 选项带 `trait`，block E 4 道传统四维）具备可信功能归属，其余 7 套无逐题标签或原站计分键，只读不计分 |
+| 三档结构与计分 | 精简版 48 = 原创 48（8 功能 × 6，6–30）；长版 96 = 原创 48 + K2C 48（英文原题 + `quiz/jungian_k2c_zh.json` 中文对照，8 功能 × 12，12–60，K2C 全正向）；Caloz 30 = 28 道 pair（A/B 对比；前 24 题计分，A 端功能记 v、B 端记 6−v，每功能恰好 6 题 6–30） + 2 道 choice（Q25 类型家族四选一、Q26 压力状态八选一；Q25–30 记录作答不计分）；统一 1–5 标尺：stmt 正向 v / 反向 6−v；功能均值 m = S/n，个人中心化 c = m − m̄，fit(T) = (4c_dom + 3c_lead + 2c_ter + 1c_inf)/10，index = clamp(50 + 25·fit, 0, 100)；全选中立 ⇒ 各型 50（quick 18/30、full 36/60、caloz 18/30） |
+| 页面与交互 | `functions-test.html` 186.5 KB：开始卡三按钮 `#btn-start[data-jt-mode=full]` / `#btn-start-quick` / `#btn-start-caloz`，起始卡与结果页附扩展题库链接；动态题面 `.q.q-jungian`（K2C 题 `.q-stmt .zh` + `.en`；Caloz 对比题 `.jt-caloz-opts` 两选项 + 5 点 `.scale`；choice 题 `.jt-choice-opt` 卡片原生 radio）；无 JS 时保留精简版 48 个 `fieldset` 兜底，JS 启动清空；结果页 `.jt-mode-note` 显示该档计分说明；历史键仍 `wkx2mbti.jungian8.v1`，新记录 `{v:1, mode, ts, code, index, ans}`，旧记录缺 `mode` 按精简版 48 回看；历史列表显示模式标签；报告文件名 `MBTI-八维-<CODE>-<48题|96题|Caloz30>-报告.html` |
+| 扩展题库页 | `functions-bank.html` 198.6 KB（最大页）+ `jungian-bank.js`：9 个 `.jb-tab` 切题库、`.jb-set` 固定 HTML 渲染共 756 个 `.jb-item`、`#jb-search` 当前题库题干搜索、`#jb-traits` 开关显示 K2C / Caloz 原站功能标签、`#jb-match` 命中统计；K2C 48 题与 Caloz 28 `.jb-pair` + 2 `.jb-opts` 区块带「已接入八维测试」说明与链接；来源 URL 以纯文本展示以保持零外链 |
+| 无头浏览器验收 | `cdp_verify_jungian_bank.js`（Chromium 1440 / 390）全过、`errors=[]`：长版 96 全选 3 ⇒ 36/60、ENFJ 指数 50、96 作答、历史 1 条，K2C 中英同屏，导出 23,977 B 零外链；精简版 48 极端向量（Fi/Ne/Si/Te 高）⇒ ENFP 100、栈 30/30、行 30/30 与 6/30，导出 16,510 B；Caloz 30（28 pair + 2 choice）极端向量 ⇒ ENFP 100、八项 30/30 或 6/30、30 作答、mode note 正确，导出 13,110 B；历史含 Caloz 30 / 48 题 / 96 题三条，注入旧版无 mode ESTJ 记录回看首行 14/30；题库页 9 tabs / 756 items、默认 sakinorva256 256 题、K2C 48 题、搜 `gut` 命中 1、traits 显隐正常、Caloz 区块带测试链接；390 宽 bank / test / Caloz 题 `docWidth` 均 390、`optsW 292 ≤ cardW 340`；入口：functions 页 testCta / bankCta、test 页 cross、首页 4+1 链接、方法论 24 页 / 三档 / Caloz / 三方许可全部通过 |
+| 文档与截图 | 截图与报告在会话工作区 `jtb-shots/`（jt-intro / jt-full-k2c / jt-caloz-question / jt-caloz-choice / jt-full-result / bank-intro / bank-caloz / jt-mobile-caloz 已目检，无重叠与横向溢出；开始卡按钮文案已收短为「原创 48 + K2C 48 · 约 14 分钟」「英文原版 · 约 12 分钟」并重建）；README / 方法论 / 本文件已按 24 页、三档、9 套 756 题与第三方许可边界更新 |
+| 自检 | `build.py` 8 项全过：24 页、禁用词 0、外链 0、死链 0 / 1881 条链接、16 型页 8 板块、八维模块 6 项、第 7 项三档（48/96/30、每功能 6/12/6、K2C 中英 48、Caloz 24 计分 + 2 choice + 4 不计分）与题库 9 套 756 题（含 2 套可计分）、计量（HTML 1618.0 KB + 资源 1256.1 KB = 2.81 MB / 80 文件，最大页 functions-bank.html 198.6 KB）；`check_css.py` 通过（195 token、硬编码色 0；仅既有 INTJ 对比度提示）；`node --check` 三份 JS 通过 |
+| exe | `build.bat` 重建 `MBTI-16.exe` 10,397,696 字节（9.92 MB）；`dist` 与 `pack/dist` 82 文件哈希 0 差异；二进制已内嵌 `functions-bank.html`、`jungian-bank.js`、`jungian-quiz.js`、K2C 中文对照与 Caloz 来源串（及 P11 的 `theme.css` / 曼陀罗、P12 的 `light.css` / 亮色主题） |
+
+---
+
 ## 13. 一句话交接
 
-**两条腿都能走：网页版双击 `dist/index.html` 就是完整成品；桌面版双击 `MBTI-16.exe` 是同一个站点的单文件窗口（全盘只有这一个 exe，没有别的副本）。** 22 页（含荣格八维）、零外部请求、答题 → 结果 → 导出 → 历史全链路打通，exe 的 7 项验收全过（§12.8）。唯一要记住的环境特例：**项目目录 `D:\AI\Deepseekharness\` 带沙箱 ACL，exe 在那儿双击会弹指引而不是直接开窗**——把 exe 拷到桌面 / 文档 / 任意普通目录就正常（R13）。剩下的是 P7 的 Lighthouse、三档断点逐页复核。所有待办与风险见 §8、§9。
+**两条腿都能走：网页版双击 `dist/index.html` 就是完整成品；桌面版双击 `MBTI-16.exe` 是同一个站点的单文件窗口（全盘只有这一个 exe，没有别的副本）。** 24 页（含荣格八维、三档八维测试：长版 96 / 精简版 48 / Caloz 30，以及 9 套 756 题的只读扩展题库页，暗色「心灵星图 / Psyche Atlas」与亮色「晨光纸页 / Morning Paper」双主题可顶栏切换并记忆）、零外部请求、答题 → 结果 → 导出 → 历史全链路打通，exe 的 7 项验收全过（§12.8）且 P12 亮色主题已重建进 exe（10,397,696 字节）。唯一要记住的环境特例：**项目目录 `D:\AI\Deepseekharness\` 带沙箱 ACL，exe 在那儿双击会弹指引而不是直接开窗**——把 exe 拷到桌面 / 文档 / 任意普通目录就正常（R13）。剩下的是 P7 的 Lighthouse、三档断点逐页复核。所有待办与风险见 §8、§9。

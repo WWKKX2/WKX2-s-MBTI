@@ -1,0 +1,914 @@
+[
+ {
+  "no": 1,
+  "text": "Freely follow your gut instincts and exciting physical impulses as they come up.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Se",
+  "vals": [
+   "SeSe0b",
+   "SeSe1b",
+   "SeSe2b",
+   "SeSe3b",
+   "SeSe4b"
+  ]
+ },
+ {
+  "no": 2,
+  "text": "Offer various unrelated ideas and see what potential they might suggest.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Ne",
+  "vals": [
+   "NeNe0b",
+   "NeNe1b",
+   "NeNe2b",
+   "NeNe3b",
+   "NeNe4b"
+  ]
+ },
+ {
+  "no": 3,
+  "text": "Determine success by measurement or other objective method such as the time taken.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Te",
+  "vals": [
+   "TeTe0b",
+   "TeTe1b",
+   "TeTe2b",
+   "TeTe3b",
+   "TeTe4b"
+  ]
+ },
+ {
+  "no": 4,
+  "text": "Feel inclined to be responsible for, and take care of, others' feelings.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Fe",
+  "vals": [
+   "FeFe0b",
+   "FeFe1b",
+   "FeFe2b",
+   "FeFe3b",
+   "FeFe4b"
+  ]
+ },
+ {
+  "no": 5,
+  "text": "Experience a premonition or foresee the distant future.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Ni",
+  "vals": [
+   "NiNi0b",
+   "NiNi1b",
+   "NiNi2b",
+   "NiNi3b",
+   "NiNi4b"
+  ]
+ },
+ {
+  "no": 6,
+  "text": "Notice whether the details in front of you match what you are accustomed to.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Si",
+  "vals": [
+   "SiSi0b",
+   "SiSi1b",
+   "SiSi2b",
+   "SiSi3b",
+   "SiSi4b"
+  ]
+ },
+ {
+  "no": 7,
+  "text": "Be guided by a definition, logical deduction, or other nugget of reasoning.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Ti",
+  "vals": [
+   "TiTi0b",
+   "TiTi1b",
+   "TiTi2b",
+   "TiTi3b",
+   "TiTi4b"
+  ]
+ },
+ {
+  "no": 8,
+  "text": "Feel strongly that something is good or bad.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Fi",
+  "vals": [
+   "FiFi0b",
+   "FiFi1b",
+   "FiFi2b",
+   "FiFi3b",
+   "FiFi4b"
+  ]
+ },
+ {
+  "no": 9,
+  "text": "Compassionately take on someone else's needs as your own.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Fe",
+  "vals": [
+   "FeFe0a",
+   "FeFe1a",
+   "FeFe2a",
+   "FeFe3a",
+   "FeFe4a"
+  ]
+ },
+ {
+  "no": 10,
+  "text": "Construct an argument to convince someone using evidence clearly in front of you both.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Te",
+  "vals": [
+   "TeTe0a",
+   "TeTe1a",
+   "TeTe2a",
+   "TeTe3a",
+   "TeTe4a"
+  ]
+ },
+ {
+  "no": 11,
+  "text": "Achieve a metamorphosis, definitive insight, or powerful vision of change.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Ni",
+  "vals": [
+   "NiNi0a",
+   "NiNi1a",
+   "NiNi2a",
+   "NiNi3a",
+   "NiNi4a"
+  ]
+ },
+ {
+  "no": 12,
+  "text": "Compare an experience against a storehouse of familiar experiences to find what's reliable.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Si",
+  "vals": [
+   "SiSi0a",
+   "SiSi1a",
+   "SiSi2a",
+   "SiSi3a",
+   "SiSi4a"
+  ]
+ },
+ {
+  "no": 13,
+  "text": "Remain in touch with what you want for yourself, what motivates you, and what is good.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Fi",
+  "vals": [
+   "FiFi0a",
+   "FiFi1a",
+   "FiFi2a",
+   "FiFi3a",
+   "FiFi4a"
+  ]
+ },
+ {
+  "no": 14,
+  "text": "Apply leverage to a situation to solve a problem impersonally using minimal effort.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Ti",
+  "vals": [
+   "TiTi0a",
+   "TiTi1a",
+   "TiTi2a",
+   "TiTi3a",
+   "TiTi4a"
+  ]
+ },
+ {
+  "no": 15,
+  "text": "Enjoy the thrill of action and physical experience in the present moment.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Se",
+  "vals": [
+   "SeSe0a",
+   "SeSe1a",
+   "SeSe2a",
+   "SeSe3a",
+   "SeSe4a"
+  ]
+ },
+ {
+  "no": 16,
+  "text": "Enjoy playing with random interconnections and patterns.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Ne",
+  "vals": [
+   "NeNe0a",
+   "NeNe1a",
+   "NeNe2a",
+   "NeNe3a",
+   "NeNe4a"
+  ]
+ },
+ {
+  "no": 17,
+  "text": "Recognize and usually adhere to shared values, feelings, and social norms to get along.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Fe",
+  "vals": [
+   "FeSi0c",
+   "FeSi1c",
+   "FeSi2c",
+   "FeSi3c",
+   "FeSi4c"
+  ]
+ },
+ {
+  "no": 18,
+  "text": "Conceive of a comprehensive plan to maximize progress toward multiple goals at once.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Te",
+  "vals": [
+   "TeNi0c",
+   "TeNi1c",
+   "TeNi2c",
+   "TeNi3c",
+   "TeNi4c"
+  ]
+ },
+ {
+  "no": 19,
+  "text": "Freely enjoy doing what you want for your own personal happiness.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Fi",
+  "vals": [
+   "FiSe0c",
+   "FiSe1c",
+   "FiSe2c",
+   "FiSe3c",
+   "FiSe4c"
+  ]
+ },
+ {
+  "no": 20,
+  "text": "Concisely reference multiple frameworks at once while problem solving.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Ti",
+  "vals": [
+   "TiNe0c",
+   "TiNe1c",
+   "TiNe2c",
+   "TiNe3c",
+   "TiNe4c"
+  ]
+ },
+ {
+  "no": 21,
+  "text": "Gain a profound realization from a mystical state or sudden release of emotions.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Ni",
+  "vals": [
+   "NiFe0c",
+   "NiFe1c",
+   "NiFe2c",
+   "NiFe3c",
+   "NiFe4c"
+  ]
+ },
+ {
+  "no": 22,
+  "text": "Follow steps to ensure tasks are predictable and completed correctly.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Si",
+  "vals": [
+   "SiTe0c",
+   "SiTe1c",
+   "SiTe2c",
+   "SiTe3c",
+   "SiTe4c"
+  ]
+ },
+ {
+  "no": 23,
+  "text": "Engage life's magical moments and meaningful coincidences as they happen.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Ne",
+  "vals": [
+   "NeFi0c",
+   "NeFi1c",
+   "NeFi2c",
+   "NeFi3c",
+   "NeFi4c"
+  ]
+ },
+ {
+  "no": 24,
+  "text": "Quickly move to take advantage of immediate options for action.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Se",
+  "vals": [
+   "SeTi0c",
+   "SeTi1c",
+   "SeTi2c",
+   "SeTi3c",
+   "SeTi4c"
+  ]
+ },
+ {
+  "no": 25,
+  "text": "Always remain true to what you want for yourself or others.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Fi",
+  "vals": [
+   "FiFi0b",
+   "FiFi1b",
+   "FiFi2b",
+   "FiFi3b",
+   "FiFi4b"
+  ]
+ },
+ {
+  "no": 26,
+  "text": "Analyze and critique what doesn't fit with a well-defined principle.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Ti",
+  "vals": [
+   "TiTi0b",
+   "TiTi1b",
+   "TiTi2b",
+   "TiTi3b",
+   "TiTi4b"
+  ]
+ },
+ {
+  "no": 27,
+  "text": "Review a lot of information over time to confirm what is customary or standard.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Si",
+  "vals": [
+   "SiSi0b",
+   "SiSi1b",
+   "SiSi2b",
+   "SiSi3b",
+   "SiSi4b"
+  ]
+ },
+ {
+  "no": 28,
+  "text": "Feel attracted to the symbolic, archetypal, or mysterious.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Ni",
+  "vals": [
+   "NiNi0b",
+   "NiNi1b",
+   "NiNi2b",
+   "NiNi3b",
+   "NiNi4b"
+  ]
+ },
+ {
+  "no": 29,
+  "text": "Instantly read visible cues to see just how far you can go.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Se",
+  "vals": [
+   "SeSe0b",
+   "SeSe1b",
+   "SeSe2b",
+   "SeSe3b",
+   "SeSe4b"
+  ]
+ },
+ {
+  "no": 30,
+  "text": "Keep following tangents and new ideas without limiting yourself to one.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Ne",
+  "vals": [
+   "NeNe0b",
+   "NeNe1b",
+   "NeNe2b",
+   "NeNe3b",
+   "NeNe4b"
+  ]
+ },
+ {
+  "no": 31,
+  "text": "Follow a straight line of reasoning.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Te",
+  "vals": [
+   "TeTe0b",
+   "TeTe1b",
+   "TeTe2b",
+   "TeTe3b",
+   "TeTe4b"
+  ]
+ },
+ {
+  "no": 32,
+  "text": "Help make people feel comfortable by engaging in hosting and care-taking.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Fe",
+  "vals": [
+   "FeFe0b",
+   "FeFe1b",
+   "FeFe2b",
+   "FeFe3b",
+   "FeFe4b"
+  ]
+ },
+ {
+  "no": 33,
+  "text": "Lay out methods for others to complete tasks in time- and resource-efficient ways.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Te",
+  "vals": [
+   "TeTe0a",
+   "TeTe1a",
+   "TeTe2a",
+   "TeTe3a",
+   "TeTe4a"
+  ]
+ },
+ {
+  "no": 34,
+  "text": "Readily communicate personally to all members of a group to feel unity.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Fe",
+  "vals": [
+   "FeFe0a",
+   "FeFe1a",
+   "FeFe2a",
+   "FeFe3a",
+   "FeFe4a"
+  ]
+ },
+ {
+  "no": 35,
+  "text": "Fine-tune a definition or concept to support a theory, perspective or framework.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Ti",
+  "vals": [
+   "TiTi0a",
+   "TiTi1a",
+   "TiTi2a",
+   "TiTi3a",
+   "TiTi4a"
+  ]
+ },
+ {
+  "no": 36,
+  "text": "Evaluate what is worth believing in and most important to who you really are inside.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Fi",
+  "vals": [
+   "FiFi0a",
+   "FiFi1a",
+   "FiFi2a",
+   "FiFi3a",
+   "FiFi4a"
+  ]
+ },
+ {
+  "no": 37,
+  "text": "Weave into the current dynamics of a situation aspects of other, random contexts.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Ne",
+  "vals": [
+   "NeNe0a",
+   "NeNe1a",
+   "NeNe2a",
+   "NeNe3a",
+   "NeNe4a"
+  ]
+ },
+ {
+  "no": 38,
+  "text": "Spur action and pull off results simply by making your presence felt.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Se",
+  "vals": [
+   "SeSe0a",
+   "SeSe1a",
+   "SeSe2a",
+   "SeSe3a",
+   "SeSe4a"
+  ]
+ },
+ {
+  "no": 39,
+  "text": "Transform yourself by focusing inward on a specific way you foresee you will need to be.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Ni",
+  "vals": [
+   "NiNi0a",
+   "NiNi1a",
+   "NiNi2a",
+   "NiNi3a",
+   "NiNi4a"
+  ]
+ },
+ {
+  "no": 40,
+  "text": "Fulfill the same regular work or activity everyday at a comfortable pace.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Si",
+  "vals": [
+   "SiSi0a",
+   "SiSi1a",
+   "SiSi2a",
+   "SiSi3a",
+   "SiSi4a"
+  ]
+ },
+ {
+  "no": 41,
+  "text": "Merge and feel intimate oneness with other people.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Fe",
+  "vals": [
+   "FeNi0c",
+   "FeNi1c",
+   "FeNi2c",
+   "FeNi3c",
+   "FeNi4c"
+  ]
+ },
+ {
+  "no": 42,
+  "text": "Stick to making decisions based on impersonal measures such as points earned.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Te",
+  "vals": [
+   "TeSi0c",
+   "TeSi1c",
+   "TeSi2c",
+   "TeSi3c",
+   "TeSi4c"
+  ]
+ },
+ {
+  "no": 43,
+  "text": "Continually examine if choices harmonize with important beliefs.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Fi",
+  "vals": [
+   "FiNe0c",
+   "FiNe1c",
+   "FiNe2c",
+   "FiNe3c",
+   "FiNe4c"
+  ]
+ },
+ {
+  "no": 44,
+  "text": "Take apart something to figure out the principles on which it works.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Ti",
+  "vals": [
+   "TiSe0c",
+   "TiSe1c",
+   "TiSe2c",
+   "TiSe3c",
+   "TiSe4c"
+  ]
+ },
+ {
+  "no": 45,
+  "text": "Push your mental limits to complete an array of innovative achievements.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Ni",
+  "vals": [
+   "NiTe0c",
+   "NiTe1c",
+   "NiTe2c",
+   "NiTe3c",
+   "NiTe4c"
+  ]
+ },
+ {
+  "no": 46,
+  "text": "Point out discrepancies between how things are and the way they have always been.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Si",
+  "vals": [
+   "SiFe0c",
+   "SiFe1c",
+   "SiFe2c",
+   "SiFe3c",
+   "SiFe4c"
+  ]
+ },
+ {
+  "no": 47,
+  "text": "Trust what emerges from brainstorming.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Ne",
+  "vals": [
+   "NeTi0c",
+   "NeTi1c",
+   "NeTi2c",
+   "NeTi3c",
+   "NeTi4c"
+  ]
+ },
+ {
+  "no": 48,
+  "text": "Easily get in sync physically with people and things around you.",
+  "scale": [
+   "Not Me",
+   "Little Me",
+   "Somewhat Me",
+   "Mostly Me",
+   "Exactly Me"
+  ],
+  "code": "Se",
+  "vals": [
+   "SeFi0c",
+   "SeFi1c",
+   "SeFi2c",
+   "SeFi3c",
+   "SeFi4c"
+  ]
+ }
+]

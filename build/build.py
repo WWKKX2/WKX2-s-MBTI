@@ -1,7 +1,8 @@
 """站点生成器（P6）。
 
-读 content/*.json + quiz/oejts_items.json → 渲染 22 个 HTML 到 dist/。
-纯标准库，无第三方依赖。
+读 content/*.json + quiz/oejts_items.json + quiz/ipip50_items.json + quiz/jungian8_items.json
++ quiz/jungian-functions/data/question-bank.json + quiz/jungian_k2c_zh.json
+→ 渲染 24 个 HTML 到 dist/。纯标准库，无第三方依赖。
 
 用法：
     python build/build.py             # 生成并自检
@@ -28,6 +29,9 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 QUIZ = ROOT / "quiz" / "oejts_items.json"
 IPIP_QUIZ = ROOT / "quiz" / "ipip50_items.json"
+JUNG_QUIZ = ROOT / "quiz" / "jungian8_items.json"
+JUNG_BANK = ROOT / "quiz" / "jungian-functions" / "data" / "question-bank.json"
+JUNG_K2C_ZH = ROOT / "quiz" / "jungian_k2c_zh.json"
 ASSETS = ROOT / "build" / "assets"
 DIST = ROOT / "dist"
 
@@ -64,6 +68,11 @@ SECTIONS_META = {s["key"]: s for s in TYPES_DOC["sections"]}
 ZH = json.loads(io.open(CONTENT / "zh_overrides.json", encoding="utf-8").read())
 QUIZ_DOC = json.loads(io.open(QUIZ, encoding="utf-8").read())
 IPIP_DOC = json.loads(io.open(IPIP_QUIZ, encoding="utf-8").read())
+JUNG_DOC = json.loads(io.open(JUNG_QUIZ, encoding="utf-8").read())
+JUNG_BANK_DOC = json.loads(io.open(JUNG_BANK, encoding="utf-8").read())
+JUNG_BANK_TESTS = {t["id"]: t for t in JUNG_BANK_DOC["tests"]}
+JUNG_K2C_ZH_DOC = json.loads(io.open(JUNG_K2C_ZH, encoding="utf-8").read())
+K2C_ZH = JUNG_K2C_ZH_DOC["translations"]
 FUNCTIONS_DOC = json.loads(io.open(CONTENT / "functions.json", encoding="utf-8").read())
 FUNCTIONS = FUNCTIONS_DOC["functions"]
 FUNC_BY_ID = {f["id"]: f for f in FUNCTIONS}
@@ -106,12 +115,15 @@ def head(title: str, desc: str, root: str, extra: str = "") -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{attr(desc)}">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
+<script>try{{var t=localStorage.getItem('wkx2mbti.theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';}}catch(e){{document.documentElement.dataset.theme='dark';}}</script>
 <link rel="icon" href="{root}assets/svg/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{root}assets/fonts/fonts.css">
 <link rel="stylesheet" href="{root}assets/css/tokens.css">
 <link rel="stylesheet" href="{root}assets/css/typography.css">
 <link rel="stylesheet" href="{root}assets/css/components.css">
+<link rel="stylesheet" href="{root}assets/css/theme.css">
+<link rel="stylesheet" href="{root}assets/css/light.css">
 <script>document.documentElement.classList.add('js');</script>
 {extra}</head>
 <body>
@@ -124,6 +136,30 @@ def head(title: str, desc: str, root: str, extra: str = "") -> str:
     <canvas class="page-bg-stars" data-stars></canvas>
   </div>
   <div class="page-bg-vignette"></div>
+</div>
+<div class="psyche-bg" aria-hidden="true">
+  <div class="psyche-aurora pa1"></div>
+  <div class="psyche-aurora pa2"></div>
+  <svg class="psyche-mandala" viewBox="0 0 900 900" fill="none" stroke="currentColor" stroke-width="1">
+    <circle cx="450" cy="450" r="430" stroke-dasharray="2 10"/>
+    <circle cx="450" cy="450" r="388"/>
+    <circle cx="450" cy="450" r="360" stroke-dasharray="1 16"/>
+    <circle cx="450" cy="450" r="270" opacity=".7"/>
+    <circle cx="450" cy="450" r="176" stroke-dasharray="4 6"/>
+    <circle cx="450" cy="450" r="72"/>
+    <path d="M450 20v860M20 450h860M146 146l608 608M754 146 146 754" opacity=".6"/>
+    <rect x="278" y="278" width="344" height="344" transform="rotate(45 450 450)"/>
+    <rect x="278" y="278" width="344" height="344" opacity=".5"/>
+    <path d="M450 90 810 450 450 810 90 450Z" opacity=".55"/>
+    <path d="M450 176 724 450 450 724 176 450Z" opacity=".4"/>
+    <g fill="currentColor" stroke="none">
+      <circle cx="450" cy="90" r="5"/><circle cx="704.6" cy="195.4" r="5"/><circle cx="810" cy="450" r="5"/><circle cx="704.6" cy="704.6" r="5"/>
+      <circle cx="450" cy="810" r="5"/><circle cx="195.4" cy="704.6" r="5"/><circle cx="90" cy="450" r="5"/><circle cx="195.4" cy="195.4" r="5"/>
+      <circle cx="450" cy="274" r="3"/><circle cx="626" cy="450" r="3"/><circle cx="450" cy="626" r="3"/><circle cx="274" cy="450" r="3"/>
+    </g>
+    <circle cx="450" cy="450" r="10" fill="currentColor" stroke="none"/>
+  </svg>
+  <div class="psyche-grain"></div>
 </div>
 <div class="scroll-progress" data-progress aria-hidden="true"></div>
 """
@@ -153,6 +189,7 @@ def header(active: str, root: str) -> str:
     <a href="{root}index.html"{cur("home")}>首页</a>
     <a href="{root}types.html"{cur("types")}>十六型</a>
     <a href="{root}functions.html"{cur("functions")}>八维</a>
+    <a href="{root}functions-test.html"{cur("functions-test")}>八维测试</a>
     <a href="{root}test.html"{cur("test")}>测试</a>
     <a href="{root}method.html"{cur("method")}>方法论</a>
     <a class="btn btn-primary btn-sm" href="{root}test.html">开始测试</a>
@@ -163,6 +200,10 @@ def header(active: str, root: str) -> str:
     {brand(root)}
     {nav}
     <div class="header-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换到亮色模式" title="切换到亮色模式" aria-pressed="false">
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
+      </button>
       <a class="btn btn-primary btn-sm" href="{root}test.html">开始测试</a>
       {menu}
     </div>
@@ -185,6 +226,7 @@ def footer(root: str) -> str:
           <li><a href="{root}index.html">首页</a></li>
           <li><a href="{root}types.html">十六型</a></li>
           <li><a href="{root}functions.html">荣格八维</a></li>
+          <li><a href="{root}functions-test.html">八维测试</a></li>
           <li><a href="{root}test.html">测试</a></li>
           <li><a href="{root}method.html">方法论</a></li>
         </ul>
@@ -207,7 +249,7 @@ def footer(root: str) -> str:
           <li><span>字体 · SIL OFL 1.1</span></li>
           <li><span>GSAP 3.13 · 标准许可</span></li>
           <li><span>类型描述 · 非官方衍生</span></li>
-          <li><span>八维内容 · 本项目原创</span></li>
+          <li><span>八维内容与自测 · 本项目原创</span></li>
         </ul>
       </div>
     </div>
@@ -339,7 +381,7 @@ def page_index() -> str:
     features = [
         ("四组角色", "分析家、外交家、守护者、探险家——四种观察世界的角度，各自四种类型。"),
         ("八个板块", "每一型都从引言写到结语：优势、恋爱、友谊、父母、职业、职场。"),
-        ("32 / 82 题量表", "简版 OEJTS 1.2 的 32 题，或加做 IPIP-50 的 82 题完整版；题序随机，全部在本机完成。"),
+        ("32 / 82 题量表", "简版 OEJTS 1.2 的 32 题，或加做 IPIP-50 的 82 题完整版；另有荣格八维自测：长版 96 题、精简版 48 题与 Caloz 原版 30 题。题序随机，全部在本机完成。"),
         ("全部离线", "不联网、不采集、不落盘。断网、换台机器，内容照样读得完。"),
     ]
     feat_html = "".join(
@@ -378,6 +420,10 @@ def page_index() -> str:
         f'<a class="chip" href="functions.html#fn-{f["slug"]}" style="--fn-color: {func_var(f["id"])}"><b>{f["id"]}</b>{esc(f["name_zh"])}</a>'
         for f in FUNCTIONS)
 
+    hero_stack = "".join(
+        f'<span class="window-stack-item" style="--fn-color: {func_var(fid)}"><i>{esc(FUNC_POS_NAME[k].replace("功能", ""))}</i><b>{fid}</b></span>'
+        for k, fid in zip(STACK_KEYS, TYPE_FUNCTIONS["types"]["INTJ"]["stack"]))
+
     return head(f"{SITE_NAME}｜{SITE_TAGLINE}", "十六型人格图谱：十六型、八个生活板块、荣格八维认知功能与一套可离线的五点量表测试。", "") + \
         header("home", "") + f"""<main id="main">
 <section class="hero">
@@ -390,29 +436,35 @@ sizes="100vw" alt="" width="2048" height="1152" decoding="async" fetchpriority="
   <div class="hero-inner">
     <div data-hero-copy>
       <span class="hero-badge">16 types · 8 functions · 8 sections</span>
-      <h1 class="ds-text-hero">十六型<br>人格图谱</h1>
+      <h1 class="ds-text-hero"><span class="hero-line">十六型</span><span class="hero-line hero-line-accent">人格图谱</span></h1>
+      <p class="hero-epigraph" aria-hidden="true"><span>原型</span><i></i><span>潜意识</span><i></i><span>个体化</span></p>
       <p class="hero-sub">从四组角色、八个人生板块到荣格八维，把十六型人格整理成一份能一口气读完、也能随手查的图鉴。</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="test.html">开始测试</a>
         <a class="btn btn-secondary" href="types.html">浏览十六型</a>
       </div>
     </div>
-    <div class="window" data-tilt data-hero-window>
-      <div class="window-bar" aria-hidden="true">
-        <span class="window-dot r"></span><span class="window-dot y"></span><span class="window-dot g"></span>
-        <span class="window-title">type / intj</span>
-      </div>
-      <div class="window-body">
-        <div class="window-code">{hero_t['code']}</div>
-        <div class="window-name">{esc(hero_t['name_zh'])} · {esc(hero_t['nickname_en'])}</div>
-        <div class="window-letters">{letters}</div>
-        <div class="window-meta">
-          <span>{esc(hero_t['role_name_zh'])}</span>
-          <span>8 个板块</span>
-          <span>约 {wan(hero_chars)}</span>
-          <span>阅读约 {read_minutes(hero_chars)} 分钟</span>
+    <div class="hero-visual">
+      <div class="hero-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="window" data-tilt data-hero-window>
+        <div class="window-bar" aria-hidden="true">
+          <span class="window-dot r"></span><span class="window-dot y"></span><span class="window-dot g"></span>
+          <span class="window-title">psyche atlas / type 01</span>
+        </div>
+        <div class="window-body">
+          <div class="window-code">{hero_t['code']}</div>
+          <div class="window-name">{esc(hero_t['name_zh'])} · {esc(hero_t['nickname_en'])}</div>
+          <div class="window-letters">{letters}</div>
+          <div class="window-stack">{hero_stack}</div>
+          <div class="window-meta">
+            <span>{esc(hero_t['role_name_zh'])}</span>
+            <span>8 个板块</span>
+            <span>约 {wan(hero_chars)}</span>
+            <span>阅读约 {read_minutes(hero_chars)} 分钟</span>
+          </div>
         </div>
       </div>
+      <div class="hero-visual-caption"><span>ARCHETYPE · 01</span><i></i><span>功能栈 Ni → Te → Fi → Se</span></div>
     </div>
   </div>
 </section>
@@ -475,7 +527,11 @@ sizes="100vw" alt="" width="2048" height="1152" decoding="async" fetchpriority="
       <h2>荣格八维：十六型背后的八种认知功能</h2>
       <p>把四个字母拆回八种心理功能——Ni 与 Ne、Si 与 Se、Ti 与 Te、Fi 与 Fe，看清每一型的功能排序（主导、辅助、第三、劣势与阴影），也看懂测试结果从哪里来。</p>
       <div class="chips">{fn_chips}</div>
-      <a class="btn btn-secondary btn-sm" href="functions.html">查看荣格八维 →</a>
+      <div class="fn-banner-actions">
+        <a class="btn btn-primary btn-sm" href="functions-test.html">开始八维自测 · 96 题 →</a>
+        <a class="btn btn-secondary btn-sm" href="functions.html">查看荣格八维 →</a>
+        <a class="btn btn-ghost btn-sm" href="functions-bank.html">扩展题库 · 756 题</a>
+      </div>
     </div>
   </div>
 </section>
@@ -483,10 +539,11 @@ sizes="100vw" alt="" width="2048" height="1152" decoding="async" fetchpriority="
 <section class="section">
   <div class="container" style="text-align:center">
     <h2 class="ds-text-heading2" style="margin-bottom:var(--ds-space-3)">十六种人格，总有一种像你</h2>
-    <p class="ds-text-body" style="color:var(--ds-color-text-description);margin-bottom:var(--ds-space-6)">简版 32 题约 6 分钟，完整版 82 题约 15 分钟，题序每次随机。答完就能直接跳到对应类型的完整解读。</p>
+    <p class="ds-text-body" style="color:var(--ds-color-text-description);margin-bottom:var(--ds-space-6)">简版 32 题约 6 分钟，完整版 82 题约 15 分钟，八维自测 48 / 96 / 30 题约 7–14 分钟，题序每次随机。答完就能直接跳到对应类型的完整解读。</p>
     <div class="hero-cta" style="justify-content:center">
       <a class="btn btn-primary" href="test.html">开始测试</a>
-      <a class="btn btn-secondary" href="types.html">浏览十六型</a>
+      <a class="btn btn-secondary" href="functions-test.html">八维自评</a>
+      <a class="btn btn-ghost" href="types.html">浏览十六型</a>
     </div>
   </div>
 </section>
@@ -528,6 +585,7 @@ def page_types() -> str:
 <div class="container">
   {breadcrumb([('首页', 'index.html'), ('十六型', None)])}
   <div class="test-head">
+    <span class="page-eyebrow">ARCHETYPE INDEX · 原型索引</span>
     <h1 class="ds-text-heading1">十六型人格图谱</h1>
     <p class="hero-sub" style="margin-bottom:var(--ds-space-5)">四种角色，十六种组合。点击任意一型进入完整解读——每一型八个板块，约 2 万到 3 万字符。</p>
     <div class="chips">{anchors}</div>
@@ -653,12 +711,18 @@ def page_functions() -> str:
 <div class="container">
   {breadcrumb([('首页', 'index.html'), ('荣格八维', None)])}
   <div class="test-head">
+    <span class="page-eyebrow">JUNGIAN FUNCTIONS · 认知功能图谱</span>
     <h1 class="ds-text-heading1">荣格八维</h1>
     <p class="hero-sub">八种认知功能，十六型背后的另一条解释线：同一件事，我们怎样看见它，又怎样对它下判断。</p>
     <div class="test-meta">
       <span>8 项认知功能</span><span>4 感知 · 4 判断</span><span>2 种态度</span><span>16 型功能栈</span>
     </div>
     <p class="test-note">理论依据 C. G. Jung《心理类型》(1921) 与通行的八维认知功能模型；全部中文文案为本项目原创整理。页面中的「类型 → 功能栈」是按通行理论推导的对应关系，不是八维实测结果，详见<a href="method.html#functions">方法论</a>。</p>
+    <div class="fn-test-cta">
+      <a class="btn btn-primary" href="functions-test.html">开始八维自测 · 96 题 →</a>
+      <a class="btn btn-ghost btn-sm" href="functions-bank.html">扩展题库 · 9 套 756 题</a>
+      <span>长版 96 / 精简 48 / Caloz 30 题任选；本机计分，不上传</span>
+    </div>
   </div>
 
   <div class="fn-model-grid">{''.join(model_cards)}</div>
@@ -699,7 +763,7 @@ def page_functions() -> str:
             </tbody>
           </table>
         </div>
-        <p class="ds-text-sm" style="margin-top:var(--ds-space-4);color:var(--ds-color-text-placeholder)">阳面排法采用 Grant/Brownsword 模型通行排序；阴影名称采用 Beebe 八功能模型。点击任意功能代码可跳到对应详解。</p>
+        <p class="ds-text-sm" style="margin-top:var(--ds-space-4);color:var(--ds-color-text-placeholder)">阳面排法采用 Grant/Brownsword 模型通行排序；阴影名称采用 Beebe 八功能模型。点击任意功能代码可跳到对应详解；想知道自己八项功能的相对强弱，可以做<a href="functions-test.html" style="color:var(--ds-color-brand)">八维自测</a>（长版 96 / 精简 48 / Caloz 30 题），想读更多原站题面可以逛<a href="functions-bank.html" style="color:var(--ds-color-brand)">扩展题库</a>（9 套 756 题；第三方题面，非临床量表）。</p>
         <a class="sec-top" href="#main">↑ 回到目录</a>
       </section>
     </div>
@@ -818,6 +882,7 @@ def page_type(code: str) -> str:
   <div class="type-hero" style="--card-accent: var(--type-{t['slug']});--prose-accent: var(--type-{t['slug']})">
     <div class="type-hero-inner">
       <div>
+        <span class="page-eyebrow type-eyebrow">ARCHETYPE PROFILE · 类型档案</span>
         <div class="code">{t['code']}</div>
         <div class="names"><span class="name-zh">{esc(t['name_zh'])}</span><span class="name-en">{esc(t['nickname_en'])}</span></div>
         <p class="tagline">{esc(t['tagline_zh'])}</p>
@@ -971,6 +1036,7 @@ def page_test() -> str:
 <div class="container">
   {breadcrumb([('首页', 'index.html'), ('测试', None)])}
   <div class="test-head">
+    <span class="page-eyebrow">TYPE INVENTORY · 十六型量表</span>
     <h1 class="ds-text-heading1">十六型测试</h1>
     <div class="test-meta">
       <span>简版 32 题</span><span>完整版 82 题</span><span>五点量表</span><span>题序随机</span><span>本机计分</span><span>本机保存，不上传</span>
@@ -992,6 +1058,7 @@ def page_test() -> str:
       </button>
     </div>
     <a class="start-history" id="start-history" href="#history" hidden>查看测试历史（<span id="history-count">0</span> 条）</a>
+    <a class="start-cross" href="functions-test.html">想做荣格八维自测？长版 96 / 精简 48 / Caloz 30 题 →</a>
     <noscript><p class="ds-text-sm" style="margin-top:var(--ds-space-4)">你的浏览器禁用了 JavaScript：结果计算不可用，但下面 82 道题（OEJTS 32 题 + IPIP-50）仍可正常阅读与作答。你也可以直接<a href="types.html">浏览十六型</a>。</p></noscript>
   </div>
 
@@ -1035,6 +1102,358 @@ def page_test() -> str:
 READ_LABEL = {1: "完全偏左", 2: "偏左", 3: "两者皆可", 4: "偏右", 5: "完全偏右"}
 
 
+# ── 荣格八维自评测试 ──────────────────────────────────────────────────────
+def jungian_modes() -> dict:
+    """三套八维自测模式：quick（自编 48）、full（自编 48 + Keys2Cognition 48）、caloz（Michael Caloz 30）。
+    题目与来源都在构建期内联进 functions-test.html；计分统一按 1–5 计分题标尺。"""
+    j_items = JUNG_DOC["items"]
+    fn_order = JUNG_DOC["function_order"]
+    own = [{
+        "id": it["id"], "kind": "stmt", "src": "own",
+        "fn": it["fn"], "dir": it["dir"], "text": it["text"], "text_en": "",
+    } for it in j_items]
+
+    k2c_src = JUNG_BANK_TESTS["k2c"]["items"]
+    k2c = []
+    for no in range(1, 49):
+        it = next(x for x in k2c_src if x["no"] == no)
+        zh = K2C_ZH.get(str(no), "")
+        assert zh and it.get("trait") in fn_order, f"K2C 第 {no} 题缺中文对照或功能标签"
+        k2c.append({
+            "id": "K2C-%02d" % no, "kind": "stmt", "src": "k2c",
+            "fn": it["trait"], "dir": 1, "text": zh, "text_en": it["text"],
+        })
+
+    caloz_src = JUNG_BANK_TESTS["caloz"]
+    block_titles = {b["key"]: b["title"] for b in caloz_src.get("blocks", [])}
+    choice_prompt = {
+        25: "以下四种类型家族中，哪一种最像你？",
+        26: "在压力很大或状态最差时，你更像下面哪一种？",
+    }
+    caloz = []
+    for it in caloz_src["items"]:
+        no = it["no"]
+        if it["kind"] == "pair":
+            a_fn = it["A"].get("trait", "")
+            b_fn = it["B"].get("trait", "")
+            scored = (it.get("block") in ("A", "B") and a_fn in fn_order
+                      and b_fn in fn_order and a_fn != b_fn)
+            caloz.append({
+                "id": "CAL-%02d" % no, "kind": "pair", "src": "caloz", "no": no,
+                "block": it.get("block", ""), "block_title": block_titles.get(it.get("block", ""), ""),
+                "prompt": it.get("q", ""), "scored": scored,
+                "A": {"text": it["A"]["text"], "fn": a_fn if scored else ""},
+                "B": {"text": it["B"]["text"], "fn": b_fn if scored else ""},
+            })
+        elif it["kind"] == "choice":
+            caloz.append({
+                "id": "CAL-%02d" % no, "kind": "choice", "src": "caloz", "no": no,
+                "block": it.get("block", ""), "block_title": block_titles.get(it.get("block", ""), ""),
+                "prompt": choice_prompt.get(no, "请选择最符合的一项。"), "scored": False,
+                "opts": [{"label": o.get("label", ""), "text": o.get("text", ""),
+                          "fn": o.get("trait", "")} for o in it.get("opts", [])],
+            })
+        else:
+            raise ValueError("未知的 Caloz 题型：%r" % it["kind"])
+
+    # 校验：三种模式每个功能的可计分题数是否一致（统一标尺 1–5）
+    for m_id, items in (("quick", own), ("full", own + k2c), ("caloz", caloz)):
+        cnt = {f: 0 for f in fn_order}
+        for it in items:
+            if it["kind"] == "stmt":
+                cnt[it["fn"]] += 1
+            elif it["kind"] == "pair" and it["scored"]:
+                cnt[it["A"]["fn"]] += 1
+                cnt[it["B"]["fn"]] += 1
+        assert len(set(cnt.values())) == 1, f"{m_id} 各功能题数不均：{cnt}"
+        assert list(cnt.values())[0] > 0
+        if m_id == "quick":
+            assert list(cnt.values())[0] == 6
+        if m_id == "caloz":
+            assert list(cnt.values())[0] == 6 and len(items) == 30
+
+    return {
+        "default_mode": "full",
+        "modes": {
+            "quick": {
+                "id": "quick", "label": "精简版 · 48 题", "short": "48 题",
+                "desc": "自编 48 题 · 中文 · 约 7 分钟", "minutes": 7,
+                "items": own,
+                "formula_note": "每项功能 6 题（3 正 3 反），原始分 6–30，中点 18。",
+                "source_note": "48 道题目与计分规则为本项目原创。",
+            },
+            "full": {
+                "id": "full", "label": "长版 · 96 题", "short": "96 题",
+                "desc": "自编 48 + Keys2Cognition 48 · 中英对照 · 约 14 分钟", "minutes": 14,
+                "items": own + k2c,
+                "formula_note": "每项功能 12 题（自编 6 + Keys2Cognition 6），原始分 12–60，中点 36。",
+                "source_note": "自编 48 题为本项目原创；Keys2Cognition CPA 48 题版权归 Dario Nardi / Radiance House 所有，英文原题配本项目中文对照。",
+            },
+            "caloz": {
+                "id": "caloz", "label": "Caloz 原版 · 30 题", "short": "Caloz 30",
+                "desc": "Michael Caloz 认知功能测试 · 英文原版 · 约 12 分钟", "minutes": 12,
+                "items": caloz,
+                "formula_note": "前 24 题两两对比计入功能分（每项功能 6 题，原始分 6–30）；第 25–30 题记录作答但不计入功能分。",
+                "source_note": "题目为 Michael Caloz 认知功能测试英文原版（michaelcaloz.com）；功能分按选项标签由本站自行计分，不是原站官方算法。",
+            },
+        },
+    }
+
+
+def page_jungian_test() -> str:
+    j_items = JUNG_DOC["items"]
+    fn_order = JUNG_DOC["function_order"]
+    by_fn = {fid: [it for it in j_items if it["fn"] == fid] for fid in fn_order}
+    per_fn = JUNG_DOC["scoring"]["items_per_function"]
+    # 无 JS 时按轮次交错八项功能平铺（精简版 48 题）；JS 启动后再按所选模式重建并打乱
+    ordered = [by_fn[fid][r] for r in range(per_fn) for fid in fn_order]
+    assert len(ordered) == len(j_items) == len(fn_order) * per_fn
+    labels = JUNG_DOC["scale"]["labels_zh"]
+    jtotal = len(ordered)
+    modes = jungian_modes()
+
+    fields = []
+    for i, it in enumerate(ordered, 1):
+        radios = "".join(
+            f'<label><input type="radio" name="{it["id"]}" value="{v}" '
+            f'aria-label="{attr(labels[v - 1])}"><span class="dot"></span></label>'
+            for v in range(1, 6))
+        fields.append(f"""<fieldset class="q q-jungian" id="q-{it['id']}" data-ci="{i - 1}" data-kind="stmt">
+  <div class="q-head"><span class="q-index">{i:02d} / {jtotal}</span><span class="q-axis" title="荣格八维自评">精简版 · 自编</span></div>
+  <legend class="visually-hidden">第 {i} 题：{esc(it['text'])}</legend>
+  <div class="q-stmt">
+    <p class="zh">{esc(it['text'])}</p>
+  </div>
+  <div class="scale">{radios}</div>
+  <div class="scale-legend"><span>非常不符合</span><span>中立</span><span>非常符合</span></div>
+  <div class="q-echo"></div>
+</fieldset>""")
+
+    payload = {
+        "default_mode": modes["default_mode"],
+        "modes": modes["modes"],
+        "function_order": fn_order,
+        "scale": {
+            "min": 1, "max": 5, "midpoint": 3,
+            "labels_zh": labels,
+            "pair_labels_zh": ["坚决选 A", "略偏 A", "中立 / 两者皆可", "略偏 B", "坚决选 B"],
+        },
+        "scoring": JUNG_DOC["scoring"],
+        "types": {t["code"]: {
+            "code": t["code"],
+            "name_zh": t["name_zh"],
+            "nickname_en": t["nickname_en"],
+            "role_name_zh": t["role_name_zh"],
+            "tagline": strip_name_prefix(t["tagline_zh"], t["name_zh"]),
+            "accent": "--type-" + t["slug"],
+            "href": "type/" + t["slug"] + ".html",
+            "glyph": glyph_markup(t["slug"]),
+            "stack": TYPE_FUNCTIONS["types"][t["code"]]["stack"],
+            "shadow": TYPE_FUNCTIONS["types"][t["code"]]["shadow"],
+            "summary_zh": TYPE_FUNCTIONS["types"][t["code"]]["summary_zh"],
+        } for t in TYPES},
+        "functions": {fid: {
+            "id": fid,
+            "slug": FUNC_BY_ID[fid]["slug"],
+            "name_zh": FUNC_BY_ID[fid]["name_zh"],
+            "name_en": FUNC_BY_ID[fid]["name_en"],
+            "color": FUNC_BY_ID[fid]["color_token"],
+            "tagline": FUNC_BY_ID[fid]["tagline"],
+            "glyph": function_markup(fid),
+        } for fid in fn_order},
+        "positions": {k: FUNC_POS_NAME[k].replace("功能", "") for k in STACK_KEYS + SHADOW_KEYS},
+        "site_name": SITE_NAME,
+    }
+    payload_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+
+    return head(f"荣格八维测试（96 题长版 / 48 题精简 / Caloz 30）｜{SITE_NAME}",
+                "荣格八维自评：长版 96 题（原创 48 题 + Keys2Cognition 48 题）、精简版 48 题、Michael Caloz 原版 30 题，测量 Ni、Ne、Si、Se、Ti、Te、Fi、Fe 的相对强弱，并按功能栈匹配最接近的十六型。", "") + \
+        header("functions-test", "") + f"""<main id="main">
+<div class="container">
+  {breadcrumb([('首页', 'index.html'), ('荣格八维', 'functions.html'), ('八维测试', None)])}
+  <div class="test-head">
+    <span class="page-eyebrow">FUNCTION ASSESSMENT · 八维自评</span>
+    <h1 class="ds-text-heading1">荣格八维测试</h1>
+    <div class="test-meta">
+      <span>三档：96 / 48 / 30 题</span><span>8 项认知功能</span><span>五点量表</span><span>题序随机</span><span>本机计分</span><span>不上传</span>
+    </div>
+    <p class="test-note">三种版本任选，共用同一套计分口径：<b>长版 96 题</b> = 本站原创 48 题 + Keys2Cognition（CPA）48 题（英文原题配中文对照）；<b>精简版 48 题</b> = 纯原创中文；<b>Caloz 原版 30 题</b> = Michael Caloz 认知功能测试英文原版。作答时隐藏功能归属，答完得到八项功能的相对强弱与按功能栈加权的十六型拟合排序。它是探索性自评，不是经信效度检验的心理量表。计分公式、来源与局限见<a href="method.html#score">方法论</a>，功能释义见<a href="functions.html">荣格八维</a>。</p>
+  </div>
+
+  <div class="start-card card" id="jt-start-card">
+    <h2>选一个版本开始</h2>
+    <ul class="jt-rules">
+      <li><b>长版 96 题</b>：原创 48 题 + Keys2Cognition 48 题（每项功能 12 题），英文原题配中文对照，约 14 分钟。</li>
+      <li><b>精简版 48 题</b>：原创中文，每项功能 6 题（正反各 3），约 7 分钟。</li>
+      <li><b>Caloz 原版 30 题</b>：英文原版，含 24 道功能两两对比与 6 道选择题；只有前 24 题计入功能分，约 12 分钟。</li>
+      <li><b>作答时不显示功能标签</b>，按平时的真实样子选，没有标准答案。</li>
+    </ul>
+    <div class="start-choices is-triple" role="group" aria-label="选择测试版本">
+      <button class="btn btn-primary start-choice" type="button" id="btn-start" data-jt-mode="full">
+        <span class="choice-name">长版 · 96 题</span>
+        <span class="choice-desc">原创 48 + K2C 48 · 约 14 分钟</span>
+      </button>
+      <button class="btn btn-secondary start-choice" type="button" id="btn-start-quick" data-jt-mode="quick">
+        <span class="choice-name">精简版 · 48 题</span>
+        <span class="choice-desc">原创中文 · 约 7 分钟</span>
+      </button>
+      <button class="btn btn-secondary start-choice" type="button" id="btn-start-caloz" data-jt-mode="caloz">
+        <span class="choice-name">Caloz 原版 · 30 题</span>
+        <span class="choice-desc">英文原版 · 约 12 分钟</span>
+      </button>
+    </div>
+    <p class="jt-bank-link">想先浏览更多题？<a href="functions-bank.html">扩展题库</a>收录工作区整理的 9 套原站题面（共 756 题）；其中 Keys2Cognition 与 Michael Caloz 已接入本测试，其余 7 套仅提供题面阅读与对照，不自动计分。</p>
+    <a class="start-history" id="start-history" href="#history" hidden>查看测试历史（<span id="history-count">0</span> 条）</a>
+    <noscript><p class="ds-text-sm" style="margin-top:var(--ds-space-4)">你的浏览器禁用了 JavaScript：结果计算与三档切换不可用，下面平铺的是精简版 48 道原创题，仍可阅读与作答。你也可以直接<a href="functions.html">阅读荣格八维</a>或前往<a href="functions-bank.html">扩展题库</a>。</p></noscript>
+  </div>
+
+  <div id="jt-progress" class="jt-progress" aria-live="polite"></div>
+
+  <div id="quiz-wrap">
+    <div class="quiz" id="quiz">
+      <div class="qset-label">荣格八维自评 · 精简版 48 题（无 JavaScript 兜底）</div>
+      {''.join(fields)}
+    </div>
+    <div class="qbar">
+      <button class="btn btn-secondary btn-sm" type="button" id="btn-prev">← 上一题</button>
+      <span class="qbar-hint" id="qbar-hint"></span>
+      <span class="spacer"></span>
+      <button class="btn btn-primary btn-sm" type="button" id="btn-next">下一题 →</button>
+    </div>
+    <div class="jump" id="jump" role="group" aria-label="题号跳转"></div>
+  </div>
+
+  <div id="result" class="result" hidden></div>
+
+  <section class="history" id="history" aria-labelledby="history-title" hidden>
+    <div class="history-head">
+      <h2 id="history-title">八维测试历史</h2>
+      <span class="history-hint">最多留 20 条，只存在这台设备的浏览器里，不上传</span>
+    </div>
+    <ol class="history-list" id="history-list"></ol>
+    <p class="history-empty" id="history-empty" hidden>这个浏览器不允许本地存储（可能是隐私模式），所以历史记录不可用。测试本身照常可以做。</p>
+    <div class="history-foot" id="history-foot" hidden>
+      <button class="btn btn-ghost btn-sm" type="button" id="btn-clear-history">清除全部记录</button>
+    </div>
+  </section>
+</div>
+</main>
+<script type="application/json" id="jungian-data">{payload_json}</script>
+""" + footer("") + tail("", '<script src="assets/js/jungian-quiz.js" defer></script>\n')
+
+
+# ── 荣格八维扩展题库浏览 ──────────────────────────────────────────────────
+def page_jungian_bank() -> str:
+    tests = JUNG_BANK_DOC["tests"]
+    bank_total = sum(len(t["items"]) for t in tests)
+    choice_prompt = {
+        "familyChoice": "以下四种类型家族中，哪一种最像你？",
+        "inferiorChoice": "在压力很大或状态最差时，你更像下面哪一种？",
+    }
+    scored_sets = {
+        "k2c": "这套题已接入 <a href=\"functions-test.html\">荣格八维测试</a>：48 道陈述题带中文对照，作为「长版 96 题」的后半部分参与计分。",
+        "caloz": "这套题已接入 <a href=\"functions-test.html\">荣格八维测试</a>：在测试页选择「Caloz 原版 · 30 题」，前 24 题两两对比会计入功能分，其余 6 题记录作答不计分。",
+    }
+    tabs = []
+    sections = []
+    for idx, t in enumerate(tests):
+        tid = t["id"]
+        count = len(t["items"])
+        tabs.append(
+            f'<button class="jb-tab" type="button" role="tab" id="jb-tab-{tid}" '
+            f'aria-controls="jb-{tid}" data-set="{tid}" aria-selected="{"true" if idx == 0 else "false"}">'
+            f'<b>{esc(t["name"])}</b><span>{count} 题</span></button>')
+        item_html = []
+        for n, it in enumerate(t["items"], 1):
+            if "text" in it:  # 陈述题
+                trait = ""
+                if it.get("trait"):
+                    trait = f' <span class="jb-trait" title="原站功能标签">{esc(it["trait"])}</span>'
+                body = f'<p class="jb-text">{esc(it["text"])}</p>{trait}'
+            elif "left" in it:  # Mistype 双极滑块
+                body = (
+                    f'<p class="jb-q">{esc(it.get("header", ""))}</p>'
+                    f'<div class="jb-polar">'
+                    f'<div class="jb-pole"><b>左</b><span>{esc(it["left"])}</span></div>'
+                    f'<div class="jb-vs" aria-hidden="true">↔</div>'
+                    f'<div class="jb-pole"><b>右</b><span>{esc(it["right"])}</span></div>'
+                    f'</div>')
+            elif it.get("kind") == "pair":  # Caloz 二选一
+                def side(tag, side_obj):
+                    tr = side_obj.get("trait")
+                    chip = f' <span class="jb-trait" title="原站功能标签">{esc(tr)}</span>' if tr else ""
+                    text = esc(side_obj["text"]).replace("\n", "<br>")
+                    return f'<div class="jb-pair-side"><b>{tag}</b>{chip}<p>{text}</p></div>'
+                q = f'<p class="jb-q">{esc(it["q"])}</p>' if it.get("q") else ""
+                body = q + '<div class="jb-pair">' + side("A", it["A"]) + side("B", it["B"]) + '</div>'
+            elif it.get("kind") == "choice":  # Caloz 多选一
+                prompt = choice_prompt.get(it.get("name", ""), "请选择最符合的一项。")
+                opts = []
+                for o in it.get("opts", []):
+                    tr = o.get("trait")
+                    chip = f' <span class="jb-trait" title="原站功能标签">{esc(tr)}</span>' if tr else ""
+                    text = esc(o["text"]).replace("\n", "<br>")
+                    opts.append(f'<li><b>{esc(o.get("label", ""))}</b>{chip}<p>{text}</p></li>')
+                body = f'<p class="jb-q">{esc(prompt)}</p><ul class="jb-opts">{"".join(opts)}</ul>'
+            else:
+                raise ValueError(f"未知题型：{tid} #{it.get('no')}")
+            item_html.append(
+                f'<li class="jb-item"><span class="jb-no">{n:02d}</span>'
+                f'<div class="jb-body">{body}</div></li>')
+        connected = scored_sets.get(
+            tid,
+            '这套题的逐题功能标签与原站计分键未随题面提供，本站不猜标签、不自动计分，仅作题面阅读与对照。'
+            '想直接测八维，请用 <a href="functions-test.html">八维测试</a>。')
+        meta_bits = [t.get("lang", ""), t.get("author", "")]
+        if t.get("tags"):
+            meta_bits.append(" / ".join(t["tags"]))
+        sections.append(f"""<section class="jb-set" id="jb-{tid}" data-set="{tid}" data-count="{count}" role="tabpanel" aria-labelledby="jb-tab-{tid}">
+  <header class="jb-set-head">
+    <div class="jb-set-title"><h2>{esc(t['name'])}</h2><span class="jb-set-count">{count} 题</span></div>
+    <p class="jb-meta">{esc(' · '.join(b for b in meta_bits if b))}</p>
+    <p class="jb-desc">{esc(t.get('desc', ''))}</p>
+    <p class="jb-scale-line"><b>作答刻度</b>{esc(' / '.join(t.get('scale', [])))}</p>
+    <p class="jb-source"><b>原始来源</b>{esc(t.get('url', ''))}</p>
+    <p class="jb-connected">{connected}</p>
+  </header>
+  <ol class="jb-items">{''.join(item_html)}</ol>
+</section>""")
+
+    return head(f"荣格八维扩展题库（9 套 · {bank_total} 题）｜{SITE_NAME}",
+                f"工作区整理的 9 套荣格八维题面合集，共 {bank_total} 题，支持按题库切换与题干搜索；其中 Keys2Cognition 与 Michael Caloz 已接入八维测试并计分。", "") + \
+        header("functions-test", "") + f"""<main id="main">
+<div class="container">
+  {breadcrumb([('首页', 'index.html'), ('荣格八维', 'functions.html'), ('八维测试', 'functions-test.html'), ('扩展题库', None)])}
+  <div class="test-head">
+    <span class="page-eyebrow">SOURCE ARCHIVE · 原站题本</span>
+    <h1 class="ds-text-heading1">荣格八维扩展题库</h1>
+    <div class="test-meta">
+      <span>9 套</span><span>{bank_total} 题</span><span>2 套可计分</span><span>7 套仅题面</span><span>零外链</span>
+    </div>
+    <p class="test-note">这里收录工作区整理的全部 9 套荣格八维题面（共 {bank_total} 题），按题库切换、可按题干搜索。其中 <b>Keys2Cognition 48 题</b> 与 <b>Michael Caloz 30 题</b> 已接入<a href="functions-test.html">八维测试</a>并参与计分；其余 7 套的原站计分键没有随题面公开，本站不臆造功能归属，只提供题面阅读与对照。题目文本版权归各原作者 / 平台所有，仅作个人非商业学习使用（非 MIT 许可）。</p>
+  </div>
+
+  <div class="jb-bank" id="jb-bank">
+    <div class="jb-controls">
+      <div class="jb-tabs" role="tablist" aria-label="切换题库">
+        {''.join(tabs)}
+      </div>
+      <div class="jb-tools">
+        <label class="jb-search"><span class="visually-hidden">搜索当前题库的题干</span><input type="search" id="jb-search" placeholder="搜索当前题库的题干…" autocomplete="off"></label>
+        <label class="jb-toggle"><input type="checkbox" id="jb-traits"> 显示功能标签（会剧透）</label>
+        <span class="jb-match" id="jb-match" aria-live="polite"></span>
+      </div>
+    </div>
+    <div class="jb-panels">
+      {''.join(sections)}
+    </div>
+    <p class="jb-footnote">Keys2Cognition CPA 的名称与量表为 Radiance House 所有；Michael Caloz 认知功能测试版权归 Michael Caloz 所有；其余题面版权归各自平台与原作者所有。本页仅作个人、非商业的离线阅读与对照，不提供原站计分算法与常模，也不能作为心理诊断依据。</p>
+  </div>
+</div>
+</main>
+""" + footer("") + tail("", '<script src="assets/js/jungian-bank.js" defer></script>\n')
+
+
 # ── 方法论 ────────────────────────────────────────────────────────────────
 def page_method() -> str:
     eq = QUIZ_DOC["scoring"]["equations"]
@@ -1048,6 +1467,7 @@ def page_method() -> str:
 <div class="container">
   {breadcrumb([('首页', 'index.html'), ('方法论', None)])}
   <div class="test-head">
+    <span class="page-eyebrow">METHOD &amp; SOURCES · 方法与来源</span>
     <h1 class="ds-text-heading1">方法论与来源</h1>
     <p class="hero-sub" style="margin-bottom:0">这个站点做什么、不做什么，内容与题目各从哪来，分数怎么算。</p>
   </div>
@@ -1055,7 +1475,7 @@ def page_method() -> str:
   <article class="doc-article" style="padding:var(--ds-space-6) 0 var(--ds-space-9)">
     <h2 id="what">一、这个站点是什么</h2>
     <div class="prose">
-      <p>这是一份十六型人格的图鉴：十六个类型，每一型八个板块，从引言、优势与劣势，一路写到恋爱、友谊、为人父母、职业路径、职场习惯和结语。它同时也带两档测试——简版 32 题（OEJTS 1.2）与完整版 82 题（OEJTS 1.2 + IPIP-50），答完可以直接跳到对应类型的解读。</p>
+      <p>这是一份十六型人格的图鉴：十六个类型，每一型八个板块，从引言、优势与劣势，一路写到恋爱、友谊、为人父母、职业路径、职场习惯和结语。它同时也带三套测试——简版 32 题（OEJTS 1.2）、完整版 82 题（OEJTS 1.2 + IPIP-50），以及独立的荣格八维自测（长版 96 题 / 精简版 48 题 / Caloz 原版 30 题）；另有一份收录 9 套原站题面（756 题）的扩展题库供阅读对照。答完可以直接跳到对应类型的解读。</p>
       <p>它不是一个账号系统，不是在线服务，也不是心理测量工具。整站是一个静态文件夹，双击就能打开；打包成 exe 之后同样离线运行，不发起任何网络请求。</p>
       <p>它的目标很朴素：让你在不被广告和弹窗打断的情况下，把一种人格类型从头读到尾。</p>
     </div>
@@ -1078,15 +1498,17 @@ def page_method() -> str:
     <div class="prose">
       <p>十六型用四个字母描述"你是哪一型"；荣格八维则进一步问：这一型在感知世界与做判断时，最常用的是哪几种心理功能，它们的先后次序如何。八种功能由四种心理功能（直觉 N、感觉 S、思考 T、情感 F）乘以两种态度（内倾 i、外倾 e）构成：Ni / Ne、Si / Se、Ti / Te、Fi / Fe。</p>
       <p>每一型的阳面功能栈按"主导 → 辅助 → 第三 → 劣势"排列，例如 INTJ 为 Ni → Te → Fi → Se；阴影功能按同一顺序取相反态度的对宫功能（Ne → Ti → Fe → Si），名称采用 Beebe 八功能模型。类型详情页的「认知功能栈」、测试结果页与八维页的总表，都使用这同一套对应关系。</p>
-      <p>需要说明的是：本站的 OEJTS 32 题与 IPIP-50 都只测四个二分维度（IPIP-50 另附一个情绪稳定性参考分，不参与四字母），测不出八维；页面上的功能栈是由四字母类型按通行理论推导出来的，并非八维实测结果。八维页与类型页的功能文案为本项目原创整理，理论依据为 C. G. Jung《心理类型》(1921) 及通行的功能栈与阴影功能模型，不摘抄第三方站点文案。</p>
+      <p>需要说明的是：本站的 OEJTS 32 题与 IPIP-50 都只测四个二分维度（IPIP-50 另附一个情绪稳定性参考分，不参与四字母），测不出八维；十六型测试结果页里的功能栈是由四字母类型按通行理论推导出来的，并非八维实测结果。</p>
+      <p>为了让八维也有一份可直接做的自测，本站另设了独立的「荣格八维测试」，提供三种版本：<b>精简版 48 题</b>（本站原创，八项功能各 6 道自评陈述，3 道正向、3 道反向）、<b>长版 96 题</b>（原创 48 题 + Keys2Cognition CPA 48 题，英文原题配本项目中文对照）和 <b>Caloz 原版 30 题</b>（Michael Caloz 认知功能测试英文原版）。作答时隐藏题目归属的功能标签；结果给出八项功能的原始分与相对强弱，并用每型的功能栈权重（主导 4、辅助 3、第三 2、劣势 1）对八项得分加权，排出最接近的三个类型——匹配指数只是相对排序的换算，不是概率或准确率。本站原创的 48 题与加权公式没有经过独立信效度检验；第三方题本（Keys2Cognition、Michael Caloz 及其余 7 套扩展题库）的题面版权归原作者 / 平台所有，其常模与官方计分流程未收录，只作个人非商业的学习与自测。八维页、类型页与自编文案为本项目原创整理，理论依据为 C. G. Jung《心理类型》(1921) 及通行的功能栈与阴影功能模型。</p>
     </div>
 
     <h2 id="score">五、测试怎么算分</h2>
     <div class="prose">
-      <p>测试有两档，共用同一套五点评分：</p>
+      <p>测试有三档，共用一套五点作答方向：</p>
       <ul>
         <li><strong>简版 · 32 题</strong>：OEJTS 1.2 全部 32 题。每题给出一对短语，五个选项从"完全偏左"到"完全偏右"，中间是"两者皆可"，记 1 到 5 分；每道题只归入一个维度，四个维度各 8 题。</li>
         <li><strong>完整版 · 82 题</strong>：OEJTS 1.2 的 32 题，加上 IPIP-50（Goldberg 1992）全部 50 道陈述题。陈述题从"非常不符合"到"非常符合"记 1 到 5 分，负向题按"6 − 作答"反向计分。IPIP 的 5 个因子中，外向性（E）对应 E/I、开放性/智力想象力（O）对应 S/N、宜人性（A）对应 T/F、尽责性（C）对应 J/P；第五个因子情绪稳定性（ES）只作为附加参考分展示，不参与四字母。</li>
+        <li><strong>荣格八维自测 · 三种版本</strong>：独立页面，不计入四字母，三档共用 1–5 计分题标尺。八项认知功能（Ni、Ne、Si、Se、Ti、Te、Fi、Fe）在每个版本里的计分题数相同：精简版 48 题为原创 48 题（每项 6 题，3 正 3 反，原始分 6–30，中点 18）；长版 96 题再加 Keys2Cognition 48 题（每项 6 题，按符合程度记 1–5，正向计入，每项共 12 题，原始分 12–60，中点 36）；Caloz 原版 30 题中前 24 道两两对比题计入功能分（A 端功能记 v、B 端功能记 6 − v，每项 6 题，原始分 6–30，中点 18），第 25–30 题只记录作答、不计入功能分。</li>
       </ul>
       <p>两种版本每次开始答题时，题目顺序都会用 Fisher–Yates 算法随机打乱；题号与跳转条按当前显示顺序重排，计分仍按每道题自己的编号，所以同一套作答无论出现顺序如何，结果不变。</p>
       <p><strong>简版计分</strong>：每个维度按 OEJTS 1.2 官方给定的方程求和，正负号决定该题偏向哪一端：</p>
@@ -1094,7 +1516,8 @@ def page_method() -> str:
       <p>每个维度的原始分落在 {rng[0]} 到 {rng[1]} 之间，中点 {mid}。高于 {mid} 取该维度的高极，否则取低极——这正是官方"more than 24"的措辞。四个字母拼起来，就是你的类型码。全部 32 题都选"两者皆可"时，四个维度会精确落在 {mid}，这是校验方程没有错位的方法。</p>
       <p><strong>完整版计分</strong>：每个维度先各自标准化，再等权平均。OEJTS 一侧取 z₁ =（原始分 − 24）/ 16，范围 −1 到 +1，正方向为 OEJTS 该维高极；IPIP 一侧取 z₂ =（因子分 − 30）/ 20，因子分是该因子 10 题反向计分后的和，范围 10 到 50，正方向为对应的四字母一端（E、N、F、J）。合成分 z =（z₁ + z₂）/ 2，再换算为 0–100 的位置：50 + 50 × z。位置高于 50 取高极，否则取低极；全部选 3 时两表都落在中点，合成分精确为 50。</p>
       <p>需要强调：这个"两表等权合成"只在本站定义，没有经过独立信效度检验；IPIP-50 测的是大五因子而不是 MBTI 本身，四维映射依据的是 McCrae &amp; Costa (1989) 的经典对应关系。它更适合当作交叉参考，不是官方 MBTI 分数。</p>
-      <p>计分在浏览器里完成，题目数据随页面一起下发，没有请求，也没有服务端。每次做完测试，结果（版本、OEJTS 与 IPIP 分数、合成分与逐题作答）会写进你浏览器的 localStorage（键名 <code>wkx2mbti.history.v1</code>，最多保留 20 条），用来支撑「测试历史」；旧版简版记录仍可回看。它不离开这台设备，可以在测试页上逐条删除或一键清空。答题过程中的答案只活在内存里，刷新即清空。</p>
+      <p><strong>八维自测计分</strong>：设某功能有 n 道计分题（精简版 6、长版 12、Caloz 6），每道计分题统一换算为 1–5 分（陈述题正向记 v、反向记 6 − v；Caloz 对比题 A 端功能记 v、B 端功能记 6 − v），计分和为 S，先算每小题平均分 m = S / n，再减去八项平均分的总平均 m̄，得到相对分 c = m − m̄（正值表示该功能相对你自己八项平均更强，负值更弱）。对每个类型 T，取其阳面功能栈 [主导, 辅助, 第三, 劣势] = [f₁, f₂, f₃, f₄]，计算加权拟合 fit(T) = (4c₁ + 3c₂ + 2c₃ + 1c₄) / 10；匹配指数 = 50 + 25 × fit(T)，截断到 0–100，按匹配指数从高到低排前三。之所以先做个人中心化，是为了抵消「逢题就选符合」或「普遍选不符合」的作答风格：排序看的是八项之间的相对轮廓，而不是绝对高低。全部选「中立」时八项 c 全为 0、所有类型匹配指数都是 50（精简版八项各 18 分、长版各 36 分、Caloz 各 18 分），这是校验计分没有错位的方法。这套权重与公式只在本站定义，未经过独立信效度检验，匹配指数不是概率，也不代表分类准确率；长版与 Caloz 的题面来自第三方，本站按题目功能标签计分，不是原站官方算法，也未使用原站常模。</p>
+      <p>计分在浏览器里完成，题目数据随页面一起下发，没有请求，也没有服务端。每次做完十六型测试或八维自评，结果会写进你浏览器的 localStorage（十六型测试键名 <code>wkx2mbti.history.v1</code>，八维自评键名 <code>wkx2mbti.jungian8.v1</code>，各最多保留 20 条），用来支撑「测试历史」；旧版简版记录仍可回看。它不离开这台设备，可以在测试页上逐条删除或一键清空。答题过程中的答案只活在内存里，刷新即清空。</p>
     </div>
 
     <h2 id="license">六、许可与署名</h2>
@@ -1110,22 +1533,24 @@ def page_method() -> str:
       <dd>SIL Open Font License 1.1，允许嵌入与再分发。四个字族的许可原文随站点一同提供，位于 assets/fonts/ 目录。</dd>
       <dt>GSAP 3.13.0 + ScrollTrigger（动效库）</dt>
       <dd>GreenSock 标准"无收费"许可：自 3.13 起（被 Webflow 收购后）包括 ScrollTrigger 在内的全部插件对任何项目免费，允许随站点再分发。许可以本地文件形式提供，位于 assets/js/vendor/LICENSE-GSAP.txt。本站未使用任何 Club 付费插件。</dd>
-      <dt>荣格八维文案（functions.json / type_functions.json）</dt>
-      <dd>本项目原创整理，依据 C. G. Jung《心理类型》(1921) 与通行认知功能模型（Grant/Brownsword、Beebe），不摘抄第三方站点；功能图形为本项目自制几何 SVG。</dd>
+      <dt>荣格八维文案与自编题目（functions.json / type_functions.json / jungian8_items.json）</dt>
+      <dd>本项目原创整理：功能文案、精简版 48 道自编题目、中文对照与加权匹配公式均为本站编写。理论依据为 C. G. Jung《心理类型》(1921) 与通行认知功能模型（Grant/Brownsword、Beebe）；功能图形为本项目自制几何 SVG。自编题目与公式未经独立信效度检验。</dd>
+      <dt>第三方八维题本（quiz/jungian-functions/ 与 quiz/jungian_k2c_zh.json）</dt>
+      <dd>题目文本版权归各原作者 / 平台所有，<b>不属于本项目 MIT 许可</b>，仅作个人、非商业的学习整理与离线自测；若公开分发或商用需自行确认来源条款。本站接入范围：Keys2Cognition CPA 48 题（Radiance House / Dario Nardi；英文原题，中文对照为本项目翻译）用于长版 96 题；Michael Caloz 30 题（英文原版，michaelcaloz.com）作为 Caloz 模式；扩展题库页（functions-bank.html）以只读题面形式收录全部 9 套共 756 题（Sakinorva 256 / 96、Michael Caloz 30、Mistype Investigator 80、Keys2Cognition 48、IDR Labs 48、才储 92、荣格斯专业版 72、标准版 34）。各套原站的计分流程、常模与解读未收录；本站不臆造未公开的功能标签，未公开计分键的 7 套只提供题面阅读。除精简版外，八维测试的计分都只是本站按题面标签换算的探索性结果。</dd>
       <dt>类型描述文本</dt>
       <dd>来自 16personalities.com，版权归 NERIS Analytics Limited。本站为非官方衍生作品，与其没有隶属关系，未获授权或背书，不使用其商标、插画、动画与字体。若权利人提出异议，相关内容将下架。</dd>
     </dl>
 
     <h2 id="limits">七、局限与免责</h2>
     <div class="prose">
-      <p>这不是心理诊断，也不是心理测量工具。OEJTS 的作者本人就写明不提供任何可靠性或准确性保证；完整版的合成分是本站在两套公开量表之上做的二次换算，同样没有独立验证；MBTI 与"十六型人格"这套框架在学术界的效度也一直有争议。请把它当成一面镜子，而不是一张判决书。</p>
+      <p>这不是心理诊断，也不是心理测量工具。OEJTS 的作者本人就写明不提供任何可靠性或准确性保证；完整版的合成分是本站在两套公开量表之上做的二次换算，同样没有独立验证；MBTI 与"十六型人格"这套框架在学术界的效度也一直有争议。八维测试的精简版 48 题和加权匹配公式完全由本站自编，没有做过因子分析、重测信度或常模检验；长版 96 题与 Caloz 30 题使用的是第三方公开题本，本站只按题面已有的功能标签套用自己的加权公式，既不是原站官方计分，也没有做过效标关联。三种模式都容易受作答风格、当下心情与对「理想自我」的期待影响，结果只适合对照八维词条做自我观察，不要把它当成测出了某种「真实功能强度」。扩展题库中的 9 套题面仅作阅读与对照，第三方题本的重测信度与效度同样有限。请把它当成一面镜子，而不是一张判决书。</p>
       <p>类型描述是刻板印象的系统化整理：它描述某一群人的常见倾向，不能预测某一个具体的人。读到"不像自己"的段落，那很正常——十六型本来就只有十六个格子，装不下所有人。</p>
       <p>如果你正在经历持续的情绪困扰，这个站点帮不上忙，请找专业人士。</p>
     </div>
 
     <h2 id="tech">八、技术说明</h2>
     <div class="prose">
-      <p>全站 22 个 HTML 页面，由 Python 脚本从结构化数据生成，没有前端框架、没有打包器、没有前端路由。所有链接与资源都是相对路径，因此放在任何目录、用任何方式打开都能工作。</p>
+      <p>全站 24 个 HTML 页面，由 Python 脚本从结构化数据生成，没有前端框架、没有打包器、没有前端路由。所有链接与资源都是相对路径，因此放在任何目录、用任何方式打开都能工作。</p>
       <p>没有 CDN，没有远程字体，没有运行时请求，没有统计脚本。动效库 GSAP 与 ScrollTrigger 以本地文件形式随站点分发（assets/js/vendor/），同样不产生任何网络请求。禁用 JavaScript 之后，除"测试结果计算"与装饰性动效之外的一切功能照常可用：正文完整、目录可跳、菜单可开。</p>
       <p>图形全部自制：类型图形是按四个字母分层生成的几何图形；八种认知功能各有独立的几何母题（内联 SVG，颜色只来自 tokens.css）；首页星空底图由 AI 生成后经本地调色压缩为两档 WebP（2048 / 1024 宽，合计约 461 KB），随站点一同分发；页面背景的星点是 Canvas 实时绘制的。没有任何一张素材来自第三方图库，也没有任何远程图片请求。</p>
     </div>
@@ -1163,14 +1588,24 @@ def write(path: Path, text: str) -> None:
 
 def build() -> list[Path]:
     if DIST.exists():
-        # 预览用的本地服务器会把 cwd 压在 dist 上，Windows 释放句柄有延迟 —— 重试几次再放弃
+        # 预览用的本地服务器/浏览器标签会把 dist 目录压在 cwd 上，Windows 可能删不掉目录本身
+        # —— 重试几次；仍被占用时退化为清空能删的子项、原地覆写，避免整个构建失败
         for attempt in range(6):
             try:
                 shutil.rmtree(DIST)
                 break
             except PermissionError:
                 if attempt == 5:
-                    raise
+                    for child in list(DIST.iterdir()):
+                        try:
+                            if child.is_dir():
+                                shutil.rmtree(child)
+                            else:
+                                child.unlink()
+                        except PermissionError:
+                            pass
+                    DIST.mkdir(parents=True, exist_ok=True)
+                    break
                 time.sleep(0.4)
     written = []
 
@@ -1178,6 +1613,8 @@ def build() -> list[Path]:
         "index.html": page_index(),
         "types.html": page_types(),
         "functions.html": page_functions(),
+        "functions-test.html": page_jungian_test(),
+        "functions-bank.html": page_jungian_bank(),
         "test.html": page_test(),
         "method.html": page_method(),
         "404.html": page_404(),
@@ -1223,9 +1660,9 @@ def self_check() -> int:
     html_files = sorted(DIST.rglob("*.html"))
     print("=" * 70)
     print("1. 页面数量")
-    print("   HTML %d 个（应为 22）" % len(html_files))
-    if len(html_files) != 22:
-        fails.append("HTML 数量不是 22")
+    print("   HTML %d 个（应为 24）" % len(html_files))
+    if len(html_files) != 24:
+        fails.append("HTML 数量不是 24")
 
     print("=" * 70)
     print("2. 禁用词（TODO / 示例 / 占位 / 待接入 / lorem）")
@@ -1339,7 +1776,110 @@ def self_check() -> int:
     print("   %s" % ("✓ functions.html 8 个功能章节 + 16 型矩阵 + 16 型页功能栈均完整" if fn_ok else "✗ 见失败项"))
 
     print("=" * 70)
-    print("7. 计量")
+    print("7. 八维测试（functions-test.html：三档模式 + 16 型拟合 payload；functions-bank.html：9 套题库）")
+    jt_ok = True
+    jt_text = io.open(DIST / "functions-test.html", encoding="utf-8").read()
+    if jt_text.count('class="q q-jungian"') != 48:
+        fails.append("functions-test.html 静态兜底题目数 %d（应 48）" % jt_text.count('class="q q-jungian"'))
+        jt_ok = False
+    if 'src="assets/js/jungian-quiz.js"' not in jt_text:
+        fails.append("functions-test.html 缺 jungian-quiz.js")
+        jt_ok = False
+    mj = re.search(r'<script type="application/json" id="jungian-data">(.*?)</script>', jt_text, re.S)
+    if not mj:
+        fails.append("functions-test.html 缺 jungian-data payload")
+        jt_ok = False
+    else:
+        jp = json.loads(mj.group(1))
+        fo = jp.get("function_order", [])
+        modes = jp.get("modes", {})
+        expect = {"quick": (48, 6), "full": (96, 12), "caloz": (30, 6)}
+        jfmt = {fid: [0, 0] for fid in fo}
+        if len(fo) != 8 or set(modes) != set(expect):
+            fails.append("八维测试模式或功能列表不符：%s" % list(modes))
+            jt_ok = False
+        for mid, (n_items, n_fn) in expect.items():
+            md = modes.get(mid, {})
+            items = md.get("items", [])
+            if len(items) != n_items:
+                fails.append("八维 %s 模式题数 %d（应 %d）" % (mid, len(items), n_items))
+                jt_ok = False
+            cnt = {fid: 0 for fid in fo}
+            for it in items:
+                if it.get("kind") == "stmt":
+                    if it.get("fn") in cnt:
+                        cnt[it["fn"]] += 1
+                        if mid == "quick" and it.get("dir") in (1, -1):
+                            jfmt[it["fn"]][0 if it["dir"] == 1 else 1] += 1
+                    if mid == "full" and it.get("src") == "k2c" and not (it.get("text") and it.get("text_en")):
+                        fails.append("长版 K2C 题目缺中文对照或英文原题")
+                        jt_ok = False
+                elif it.get("kind") == "pair" and it.get("scored"):
+                    for side in ("A", "B"):
+                        fid = it.get(side, {}).get("fn")
+                        if fid in cnt:
+                            cnt[fid] += 1
+                elif mid == "caloz" and it.get("kind") == "choice":
+                    if len(it.get("opts", [])) not in (4, 8):
+                        fails.append("Caloz 选择题选项数异常（第 %s 题）" % it.get("no"))
+                        jt_ok = False
+            if any(v != n_fn for v in cnt.values()):
+                fails.append("八维 %s 模式每功能计分题数不均：%s" % (mid, cnt))
+                jt_ok = False
+            if mid == "caloz":
+                npair = sum(1 for it in items if it.get("kind") == "pair" and it.get("scored"))
+                nchoice = sum(1 for it in items if it.get("kind") == "choice")
+                nfree = sum(1 for it in items if it.get("kind") == "pair" and not it.get("scored"))
+                if (npair, nchoice, nfree) != (24, 2, 4):
+                    fails.append("Caloz 题型分布 %d/%d/%d（应 24/2/4）" % (npair, nchoice, nfree))
+                    jt_ok = False
+        if any(v != [3, 3] for v in jfmt.values()):
+            fails.append("精简版正反题结构不符（应 8 功能 × 正反各 3 题）：%s" % jfmt)
+            jt_ok = False
+        if len(jp.get("functions", {})) != 8 or len(jp.get("types", {})) != 16:
+            fails.append("八维测试 payload 功能/类型数不符")
+            jt_ok = False
+        for code, tp in jp.get("types", {}).items():
+            if len(tp.get("stack", [])) != 4 or len(tp.get("shadow", [])) != 4:
+                fails.append("八维测试 %s 功能栈不完整" % code)
+                jt_ok = False
+        if not all(k in jp.get("scoring", {}) for k in ("raw_min", "raw_max", "stack_weights", "fit_rule", "index_rule")):
+            fails.append("八维测试 payload 缺计分规则")
+            jt_ok = False
+    jt_js = DIST / "assets" / "js" / "jungian-quiz.js"
+    if not jt_js.exists():
+        fails.append("dist 缺 assets/js/jungian-quiz.js（请检查 build/assets/js）")
+        jt_ok = False
+
+    jb_ok = True
+    jb_path = DIST / "functions-bank.html"
+    if not jb_path.exists():
+        fails.append("dist 缺 functions-bank.html")
+        jb_ok = False
+    else:
+        jb_text = io.open(jb_path, encoding="utf-8").read()
+        bank_sets = sum(len(t["items"]) for t in JUNG_BANK_DOC["tests"])
+        if jb_text.count('class="jb-set"') != 9:
+            fails.append("functions-bank.html 题库套数 %d（应 9）" % jb_text.count('class="jb-set"'))
+            jb_ok = False
+        if jb_text.count('class="jb-item"') != bank_sets:
+            fails.append("functions-bank.html 题目数 %d（应 %d）" % (jb_text.count('class="jb-item"'), bank_sets))
+            jb_ok = False
+        if 'src="assets/js/jungian-bank.js"' not in jb_text:
+            fails.append("functions-bank.html 缺 jungian-bank.js")
+            jb_ok = False
+        for t in JUNG_BANK_DOC["tests"]:
+            if ('id="jb-%s"' % t["id"]) not in jb_text:
+                fails.append("functions-bank.html 缺题库 %s" % t["id"])
+                jb_ok = False
+    if not (DIST / "assets" / "js" / "jungian-bank.js").exists():
+        fails.append("dist 缺 assets/js/jungian-bank.js")
+        jb_ok = False
+    ok7 = jt_ok and jb_ok
+    print("   %s" % ("✓ 三档模式（48/96/30）payload 齐全 + 9 套 756 题扩展题库完整" if ok7 else "✗ 见失败项"))
+
+    print("=" * 70)
+    print("8. 计量")
     html_bytes = sum(p.stat().st_size for p in html_files)
     asset_bytes = sum(p.stat().st_size for p in (DIST / "assets").rglob("*") if p.is_file())
     print("   HTML 合计 %.1f KB" % (html_bytes / 1024))

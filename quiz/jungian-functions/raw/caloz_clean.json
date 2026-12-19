@@ -1,0 +1,418 @@
+{
+ "title": "The Michael Caloz Cognitive Functions Test",
+ "screens": [
+  {
+   "type": "sectionIntro",
+   "title": "Here we go!",
+   "note": "Remember: All the traits you're about to see will apply to everyone at some point in their life. For example, an indecisive person will become decisive if they're making a life-or-death decision, or even if their role at work forces them to be that way.\n\nThe question is: What comes most naturally to you? What's your tendency? If no one were forcing you, deep down, how would you be?\n\nImportant Note: Be sure to review all options on each slide before selecting one. On mobile, you might have to scroll down to see them."
+  },
+  {
+   "type": "comparison",
+   "A": {
+    "text": "You love completing projects. It's better to be done than to find the 100% best solution. In a crisis, you're the commander pushing the team to finish.\n【例】 When researching something to buy online, you look at a few options and pick one that looks good enough so you can move on to your next task.",
+    "trait": "Te"
+   },
+   "B": {
+    "text": "You love starting new projects. You're like an architect, building up your solution by exploring all possibilites to find the best approach.\n【例】 When researching something to buy online, you open a dozen variations in different tabs to compare each one and make sure you're picking the ideal choice.",
+    "trait": "Ti"
+   }
+  },
+  {
+   "type": "comparison",
+   "A": {
+    "text": "You're good at scheduling, quantifying, and contingency planning.\n【例】 You're on an event planning committee and the group is arguing over which theme to go with. There might be some hurt feelings, but the best way to ensure a successful event is for you to assert your leadership and lay down a decision.",
+    "trait": "Te"
+   },
+   "B": {
+    "text": "You file ideas away in your mind to be developed later, and you like to figure out how things work.\n【例】 You're on an event planning committee, so you start to think about all the cool ideas you have saved on your Pinterest board or notebook and what you've seen work well at other similar events you've attended. In fact, you begin breaking down all the attributes of mediocre versus amazing events you've been to...",
+    "trait": "Ti"
+   }
+  },
+  {
+   "type": "comparison",
+   "A": {
+    "text": "You want to be in control. You don't like people trying to influence you (or manage you) too much, especially if you think it might interfere with your goal.\n【例】 Time is running short on a group project. Everyone else is still discussing different approaches, but you're the one to put your foot down and make the decision to ensure that you finish on time to achieve the goal.",
+    "trait": "Te"
+   },
+   "B": {
+    "text": "You like identifying how things are different and logically classifying them.\n【例】 You're excited by the idea of taste testing coffees or wines, identifying which attributes certain ones have in common, and coming up with the most logical way to group them.",
+    "trait": "Ti"
+   }
+  },
+  {
+   "type": "comparison",
+   "A": {
+    "text": "The best ideas are efficient and immediately useful. Information should be objective, orderly, and rational.\n【例】 In a group brainstorming session, you're quick to identify which ideas are most likely to actually make a significant difference and push the project toward completion. You like collapsing choices down to something actionable.",
+    "trait": "Te"
+   },
+   "B": {
+    "text": "You're passionate about knowledge for its own sake. Accuracy is important, and it doesn't matter where an idea came from if it's the best one.\n【例】 In a group brainstorming session, you sometimes get carried away with interesting ideas and follow them a little too far down the rabbit hole before getting back on track. There are always exceptions and subtle differences, so it's hard to collapse things down to standard operating procedures.",
+    "trait": "Ti"
+   }
+  },
+  {
+   "type": "comparison",
+   "A": {
+    "text": "You just want something that works efficiently. You're more concerned with the final result than understanding all the steps and thought processes that led to it. The facts are fine; no need to draw broader conclusions.\n【例】 Your colleague delivers a chart that you've been waiting on for a presentation. You're most concerned with the final numbers and whether they tell the story you want. It's not that you don't care where the data came from, but if it looks good enough you'd rather just move on.",
+    "trait": "Te"
+   },
+   "B": {
+    "text": "You're excited by following all the steps on the winding path leading to the conclusion. Meaning is more important than pure facts, and you want to understand what's going on behind the scenes.\n【例】 Your colleague delivers a chart that you've been waiting on for a presentation. You're curious which other chart types she might have experimented with, why she chose that font, and why a certain number ended up so high, even though that one isn't particularly important for your presentation.",
+    "trait": "Ti"
+   }
+  },
+  {
+   "type": "comparison",
+   "A": {
+    "text": "Values are objective and shared. You look to social norms and expectations (like etiquette) for morality.\n【例】 You may not agree with all the manners and rules of etiquette imposed by society, but you understand them enough to know when someone is breaking them. You're aware of expectations imposed by groups, institutions, and hosts, and you feel something when someone in the group is committing a faux pas.",
+    "trait": "Fe"
+   },
+   "B": {
+    "text": "You filter a situation through your own internal values to see how it makes you feel. You have a very personal or gut-based system of ethics that can be hard to explain to others.\n【例】 Your values are very subjective. You're much less concerned with the set of expectations shared by society and much more intent on following the \"code of conduct\" or \"character attributes\" that you've decided are important.",
+    "trait": "Fi"
+   }
+  },
+  {
+   "type": "comparison",
+   "A": {
+    "text": "You often feel responsible for other people's feelings, and you adjust your behavior to make them feel comfortable (typically not out of obligation but a genuine desire to help them feel good). You tend to be open about yourself if that feels supportive to others.\n【例】 You like to make sure the group is feeling good, so you're willing to bend a bit on some of your values to make other people feel more comfortable or less awkward.",
+    "trait": "Fe"
+   },
+   "B": {
+    "text": "Authenticity and sincerity are important to you, and you distrust when others seem fake or insincere (though even more important to you is that you yourself are sincere). You hold your personal feelings close to your chest unless it feels safe to share them.\n【例】 You can't understand how some people are so quick to make exceptions to their morality—for example, telling a lie to make someone else feel better. What's the point of having values if you're willing to adjust them as needed?",
+    "trait": "Fi"
+   }
+  },
+  {
+   "type": "comparison",
+   "A": {
+    "text": "You try to maintain group harmony by negotiating conflicting views and finding commonalities.\n【例】 If people aren't getting along, you often find yourself in the role of trying to smooth things over and find common ground.",
+    "trait": "Fe"
+   },
+   "B": {
+    "text": "You generally don't need or want external emotional support for your feelings (and outward displays of emotion or vulnerability from a group can make you uncomfortable).\n【例】 The idea of sitting in a circle where everyone shares something personal and then gets validation from the group sounds terrible.",
+    "trait": "Fi"
+   }
+  },
+  {
+   "type": "comparison",
+   "A": {
+    "text": "You pay attention to the moral implications of actions, and you're more concerned with how things should be than how they are.\n【例】 You enjoy discussing codified morality such as what types of values a society should have.",
+    "trait": "Fe"
+   },
+   "B": {
+    "text": "You interpret situations more by how you feel about them (emotionally or intuitively) than by the objective facts that are visible to everyone else.\n【例】 You often find that advice from other people isn't very useful to you because you see many distinctions and personal issues that prevent their advice from fully applying to your situation.",
+    "trait": "Fi"
+   }
+  },
+  {
+   "type": "comparison",
+   "A": {
+    "text": "You're in tune with other people's emotions, and you actively try to fulfill their needs.\n【例】 You sense how other people are feeling and you can't help but feel some of their energy rub off on you in a way that makes you feel attached to what they're experiencing.",
+    "trait": "Fe"
+   },
+   "B": {
+    "text": "You're in tune with how things make you feel, and you're focused on self-expression and sharing your emotions through experiences or art.\n【例】 You're very aware of how people and experiences affect your mood and your feelings, and you channel those feelings indirectly through something like art.",
+    "trait": "Fi"
+   }
+  },
+  {
+   "type": "comparison",
+   "A": {
+    "text": "You pay attention to what's going on around you in the physical world right now. You're more perceptive than most people with your 5 senses.\n【例】 When you're out on a hike, you're caught up in what's happening right now all around you, feeling the urge to go up and touch a tree's bark, smell a flower, or stop to feel the sun on your skin.",
+    "trait": "Se"
+   },
+   "B": {
+    "text": "You vividly compare and contrast your current situation with what you've experienced in the past or with what you consider to be normal.\n【例】 When you're out on a hike, you find yourself focused on what's changed since last time you were here, or on how these types of trees remind you of another hike you went on years ago.",
+    "trait": "Si"
+   }
+  },
+  {
+   "type": "comparison",
+   "A": {
+    "text": "You objectively see what's there in the world around you without applying judgment, personal bias, or seeing hidden meanings. You can often see multiple sides of an issue.\n【例】 You like to be fully in the moment, diving in and improvising without planning, almost like your body is melding with your environment so you can fully experience all the sensations.",
+    "trait": "Se"
+   },
+   "B": {
+    "text": "You subjectively filter new information through your previous knowledge and experiences. Historical context is important—not only your own personal past, but also traditions, procedures, and laws.\n【例】 You're a little more cautious, moving slowly and steadily toward your goal through careful planning. You keep your distance a bit more as you relate things in your environment to what you've experienced in the past or to traditions or regulations you respect.",
+    "trait": "Si"
+   }
+  },
+  {
+   "type": "comparison",
+   "A": {
+    "text": "You're observant, and you follow concrete things happening around you: sights, smells, styles, trends, and what people around you are doing (including their non-verbal cues that others often miss).\n【例】 You tend to pick up on what people are doing with their bodies, whether it's noticing a colleague's new perfume or recognizing those trendy new shoes that everyone seems to be wearing.",
+    "trait": "Se"
+   },
+   "B": {
+    "text": "You like to remember and preserve the past, and you favor the tried and true. Your cherished things are routine and familiar, and new things can take a while to grow on you.\n【例】 You're the type of person who loves wearing a favorite sweater or eating a favorite meal often. If you don't like a new food the first time, you know that you might start to tolerate it or even like it if you keep trying.",
+    "trait": "Si"
+   }
+  },
+  {
+   "type": "comparison",
+   "A": {
+    "text": "You love the physical world, whether it's admiring beauty or experiencing new sensations. You might be a thrill seeker, fashion guru, or first responder.\n【例】 You're invigorated by physical stimulation, whether it's the adrenaline of an extreme sport, the playfulness of dance, or the texture of an interesting fabric. You're probably also good with tools or hands-on work.",
+    "trait": "Se"
+   },
+   "B": {
+    "text": "You're very in tune with your internal bodily sensations like pain, hunger, and thirst.\n【例】 You can describe in detail what it feels like in your body when you feel a certain emotion (such as a racing heart, tingling skin, etc.), and you often recall memories in vivid sensory detail.",
+    "trait": "Si"
+   }
+  },
+  {
+   "type": "comparison",
+   "A": {
+    "text": "You tend to live in the moment—you might be impulsive sometimes, and you might need a push from the outside world to take action on something you've been meaning to do but putting off. You'd rather focus on immediate needs rather than rules or obligations.\n【例】 You're good at adapting and thinking on your feet, whether that's improvising in a challenging sales situation or dealing with changing weather while out camping.",
+    "trait": "Se"
+   },
+   "B": {
+    "text": "You take in new information and carefully compare it to your own past behavior and experiences while minding your routines. There's a precision to your life, and you notice inconsistencies and details. Rules and precedents exist for a reason.\n【例】 You're cautious and tend to develop a plan before jumping right in. What worked well before? What is the right procedure here?",
+    "trait": "Si"
+   }
+  },
+  {
+   "type": "comparison",
+   "A": {
+    "text": "You're indecisive. You love brainstorming, and you juggle a lot of thoughts in your mind at once.\n【例】 The more ideas the better... until you have to make a decision. Your mind is like a tree with branches extending in every direction with growth that sometimes feels unstoppable.",
+    "trait": "Ne"
+   },
+   "B": {
+    "text": "You focus on a few good ideas and exclude other ones to avoid distraction.\n【例】 You're known for having a powerful vision, where you can cut to the heart of the matter and disregard all the extraneous information to focus down to what's truly important. It's better to eliminate the weaker ideas so you can focus your effort on really building out the best ones.",
+    "trait": "Ni"
+   }
+  },
+  {
+   "type": "comparison",
+   "A": {
+    "text": "You take in new facts from the outside world and connect the dots in imaginative or innovative ways to create new ideas and learning opportunities.\n【例】 Both of these are interested in the future, but for you that future is a lot more unpredictable. Your interests are always changing, and you love learning new things, so who knows how long you'll keep your current hobby before finding a new one that appeals to you more?",
+    "trait": "Ne"
+   },
+   "B": {
+    "text": "You're focused on your goals or dreams and look inward for ideas to make that future happen.\n【例】 Both of these are interested in the future and enjoy learning, but you tend to revisit the same ideas over and over, sharpening them and considering them from different perspectives.",
+    "trait": "Ni"
+   }
+  },
+  {
+   "type": "comparison",
+   "A": {
+    "text": "Your world is an explosion of ideas, consciously deconstructing things into their component parts, seeing symbolism, and drawing connections that others miss.\n【例】 Coming up with your best ideas tends to be a very active process for you, less about sitting on it for a while and more about making it happen by talking things out, drawing charts or mind maps, and working with things or people outside your mind.",
+    "trait": "Ne"
+   },
+   "B": {
+    "text": "It feels more like your brain is doing the processing unconsciously, and you tend to suddenly reach \"aha!\" moments that make you want to take action.\n【例】 It often feels like your best ideas come to you after they've been rolling around in your head for a while, then you reach a sudden epiphany.",
+    "trait": "Ni"
+   }
+  },
+  {
+   "type": "comparison",
+   "A": {
+    "text": "You have a variety of hobbies, and you like bouncing from subject to subject. You focus on exploring possibilities.\n【例】 For you, developing an idea tends to involve thinking out loud and \"tasting\" all the possibilities since actually speaking them helps you decide how you really feel about each one.",
+    "trait": "Ne"
+   },
+   "B": {
+    "text": "You dive deeper into fewer subjects and combine pieces of information to build toward a single cohesive idea.\n【例】 For you, developing an idea tends to involve looking down different paths in your head to consider how they might play out, and then finally revealing your well-sculpted idea out loud only when it's ready.",
+    "trait": "Ni"
+   }
+  },
+  {
+   "type": "comparison",
+   "A": {
+    "text": "You're open-minded and bored by routine. You hate situations that lack exciting mental inspiration.\n【例】 Even if you're an extrovert, you're energized not so much by just being around people but by learning, whether that's finding out who they truly are, understanding a different point of view, or challenging each other with stimulating conversation.",
+    "trait": "Ne"
+   },
+   "B": {
+    "text": "You like making a choice so you can get to work. You see situations from many perspectives and pay attention to how your internal world is impacted.\n【例】 You're great at just jumping in to get started, but sometimes you jump to conclusions too quickly and make a choice without having thoroughly explored the other options.",
+    "trait": "Ni"
+   }
+  },
+  {
+   "type": "finalFunctionComparison",
+   "pairs": [
+    {
+     "q": "How do you direct your energy outward into the world?",
+     "A": {
+      "text": "Toward other people and unity.\nIt's less about making sure everything operates effectively and more that you genuinely feel deep empathy for people and feel unsettled if you know someone feels excluded or unheard.\nYou're thinking:\n(1) What will best serve the group? What relationships and social dynamics are at play here?\n(2) How can I connect with people more deeply? How are we relating to one another?",
+      "trait": "Fe"
+     },
+     "B": {
+      "text": "Toward results and accomplishment.\nIt's not that you're a \"cold\" person, but that it's important to you to achieve outcomes and reach real solutions that actually solve problems.\nYou're thinking:\n(1) What will allow me to finish this project and achieve this goal (which could be anything from keeping the sink empty of dishes to reaching quarterly sales targets)? How can I check this item off my todo list?\n(2) How can I help this person or group (team, family, etc.) function most efficiently so that they'll succeed?",
+      "trait": "Te"
+     }
+    },
+    {
+     "q": "What do you focus on within yourself?",
+     "A": {
+      "text": "What feels authentic and aligned to your individual values.\nThis isn't a logical analysis of what makes sense, but rather what feels right to you.\nYou're thinking:\n(1) I might look at pros and cons too, but what's most important is trusting my instincts, emotions, and what I feel in my body.\n(2) What's right? What's ethically in line with the person I am and want to be?",
+      "trait": "Fi"
+     },
+     "B": {
+      "text": "What seems most logical and rational to you.\nYou feel feelings too, but you prioritize analytical thinking that feels more precise.\nYou're thinking:\n(1) What is most true and accurate here? What's unclear? Are there biases at play?\n(2) Which decision-making criteria are most important to me, and what are the pros and cons along those dimensions?",
+      "trait": "Ti"
+     }
+    },
+    {
+     "q": "What do you most love exploring?",
+     "A": {
+      "text": "Abstract ideas, patterns, and how things are connected.\n\"Things\" could be anything from technical data points to people's feelings.\nYou're thinking:\n(1) What does the future hold? What will the patterns I'm seeing lead to? How can I innovate?\n(2) How are all these pieces of information related? What are all the different ways we could handle this? Let's brainstorm as many ideas as we can, however crazy.",
+      "trait": "Ne"
+     },
+     "B": {
+      "text": "Physical sensations, and experiencing the tangible world around you via your senses.\nThat could be anything from hiking through the elements to noticing clothing trends or appreciating delicious foods.\nYou're thinking:\n(1) What's realistic and practical right now, not someday?\n(2) I hate planning too far ahead or sticking to big-picture goals. I'll just improvise and figure it out as I go.",
+      "trait": "Se"
+     }
+    },
+    {
+     "q": "What do you tend to pay most attention to?",
+     "A": {
+      "text": "What's really at play behind the scenes—whether we're talking about the economy, office politics, or a person's emotions.\nWhat does all this really mean? Are there hidden insights to be found here that other people miss?\nYou're thinking:\n(1) How does this fit into my goals and my clear vision for the future? Sometimes it feels like insights and epiphanies just bubble up from my subconscious like light bulbs going off.\n(2) Sure, I'll trust someone else's expertise—but I'm not at all tied to it if something better comes along (and that other person better not try to control me!).",
+      "trait": "Ni"
+     },
+     "B": {
+      "text": "Best practices—what's been proven to work before, and what trusted experts recommend (\"expert\" according to your definition, not necessarily famous mainstream experts).\nWhat's safe, comfortable, and repeatable?\nYou're thinking:\n(1) If I want to market a product, there's no sense in reinventing the wheel—I'll trust what's worked for our company before. If I want to make a nice dinner, I'll trust the recipe that's been passed down in my family.\n(2) I honor the past and appreciate rules and traditions. I'm a highly reliable person—you can count on me to do what I say I'm going to do.",
+      "trait": "Si"
+     }
+    }
+   ]
+  },
+  {
+   "type": "sectionIntro",
+   "title": "Type Families",
+   "note": "You're all finished with the 4 main cognitive functions. Now, to approach this from a different point of view, let's find your \"type family.\" There are 4 families, each containing 4 types with several key shared characteristics.\n\nSelect one if it's clearly you, or you can pick two if you're not sure. If none of them (or all of them) seem right, you can leave them blank and move on."
+  },
+  {
+   "type": "4waycomparison",
+   "name": "familyChoice",
+   "opts": [
+    {
+     "label": "A",
+     "text": "Traditionalist\n(Order, Details, Stability)\n\n· Driven by duty — doing things properly, being responsible, honoring your commitments\n· You appreciate structure, security, and set procedures. Less abstract theory and what-if, more focusing on what's real and tangible.\n· You value duty, service, responsibility, authority, and tradition. You work hard and take pride in the fact that you can be counted on to deliver on schedule every time.\n· Careful: This doesn't have to mean you're a strict \"rule-follower\" (though some Traditionalists are) — you get to decide which code you follow and which authority figures you respect.",
+     "trait": "Traditionalist"
+    },
+    {
+     "label": "B",
+     "text": "Experiencer\n(Physicality, Autonomy, Carpe Diem)\n\n· Driven by impulse — taking action now, making a tangible impact, having fun\n· You live in the moment, valuing immediate visible results. You're attuned to the physical, tangible world, and often skilled with it. You're likely drawn to activities where you directly feel and shape what's in front of you: building, design, sports, tools, music, performance.\n· You value personal autonomy, spontaneity, and adaptability. You dislike set structure and formal procedures, and you're good at improvising and working under pressure.\n· Careful: This doesn't have to mean you're reckless or flaky — many Experiencers are intensely disciplined in their craft. You just trust direct action over theory.",
+     "trait": "Experiencer"
+    },
+    {
+     "label": "C",
+     "text": "Idealist\n(People, Feelings, Values)\n\n· Driven by people — helping others grow, seeking meaning, being authentic\n· You love exploring feelings, values, and people—developing someone's potential, tuning into your emotional experience, and building authentic relationships.\n· You might be passionate about helping people around you, fighting for causes, discussing ethics, expressing yourself, or following your dreams (perhaps literally). But above all, you're drawn to ideals — what could be (or should be) over how things concretely are now.\n· Careful: This doesn't have to mean always focusing on helping others (though some Idealists do). Your own identity and personal growth are important to you too.",
+     "trait": "Idealist"
+    },
+    {
+     "label": "D",
+     "text": "Conceptualizer\n(Ideas, Big Picture, Objectivity)\n\n· Driven by ideas — exploring concepts, understanding, solving interesting problems\n· You're objective, logical, and skeptical. You seek knowledge, analyze the data, find patterns, and break decisions down into pros and cons.\n· You're more concerned with the big picture and the future than short-term practical details. You prefer to innovate, even if it means disregarding past approaches, rules, or tradition.\n· Careful: This doesn't have to mean being stuck in your head. You might want to apply your strategic analytical mind to people, causes, or hobbies.",
+     "trait": "Conceptualizer"
+    }
+   ]
+  },
+  {
+   "type": "sectionIntro",
+   "title": "Weaknesses",
+   "note": "What's your biggest weakness? Think of yourself at your worst or when you're feeling stressed — what do you struggle with?\n\nSince this might be difficult, you can select up to 3 that seem accurate. If none of them (or all of them) seem right, you can leave them blank and move on."
+  },
+  {
+   "type": "8waycomparison",
+   "name": "inferiorChoice",
+   "opts": [
+    {
+     "label": "A",
+     "text": "Hypersensitive, and\nDistrustful of Feelings\n\n· You see others as weak and inferior.\n· You distrust feelings and look down on emotional people.\n· You're hypersensitive to criticism.",
+     "trait": "Fi"
+    },
+    {
+     "label": "B",
+     "text": "Unconfident and Vicious\n\n· You make sweeping critical and vicious judgments.\n· You distrust others, or you conform to feel like part of a group.\n· You obsess over perfection and see things as black and white.",
+     "trait": "Ti"
+    },
+    {
+     "label": "C",
+     "text": "Depressed and Unmotivated\n\n· You withdraw and feel depressed, losing energy and motivation.\n· You feel nostalgic, emotional, and like no one understands you.\n· You decide that things need to be cleaned or reorganized, or you become a hypochondriac.",
+     "trait": "Si"
+    },
+    {
+     "label": "D",
+     "text": "Paranoid and Mystical\n\n· You feel flustered and afraid of ruining relationships or losing loved ones.\n· You're confused and paranoid, misinterpreting others' words as disapproving of you.\n· You start to see deep, prophetic significance in everything.",
+     "trait": "Ni"
+    },
+    {
+     "label": "E",
+     "text": "Sensitive and Lonely\n\n· You feel hypersensitive, unlovable, and separated from everyone.\n· You're far more emotional than usual, either crying or yelling.\n· You obsess over proving minor logical points.",
+     "trait": "Fe"
+    },
+    {
+     "label": "F",
+     "text": "Self-Critical and Judgmental\n\n· You make harsh, nitpicky judgments of others.\n· You feel the need to take action and correct what you perceive as wrongs.\n· You feel incompetent, but you try to bring order to the out-of-control world.",
+     "trait": "Te"
+    },
+    {
+     "label": "G",
+     "text": "Obsessed and Self-Indulgent\n\n· You worry that everyone is noticing something negative about you.\n· You feel haughty, critical of others, and like the world is against you.\n· You feel self-indulgent, seeking pleasure or danger... then you beat yourself up about it later.",
+     "trait": "Se"
+    },
+    {
+     "label": "H",
+     "text": "Reckless and Fearful\n\n· You feel anxious and less tolerant of the unfamiliar.\n· You're uncharacteristically spontaneous and reckless.\n· You can't help but imagine all the ways that catastrophe could be right around the corner.",
+     "trait": "Ne"
+    }
+   ]
+  },
+  {
+   "type": "sectionIntro",
+   "title": "Last Section",
+   "note": "Just to round out your results with a little more data, here's a short more traditional personality test where you'll pick broader dimensions instead of more specific cognitive functions."
+  },
+  {
+   "type": "traditional",
+   "pairs": [
+    {
+     "q": "Imagine that you just got home from a long day at work and you're feeling low on energy. What's usually the best way to get you re-energized?",
+     "A": {
+      "text": "Go out to be around people. Sure, some alone time can be nice now and then, but you're literally energized by people. When you're feeling sluggish or unmotivated, meeting up with friends can truly boost your energy.\nExamples:\n(1) You start to go stir crazy if you've been home alone for too long.\n(2) You love bouncing ideas off other people and talking through your thoughts and ideas (but, this doesn't necessarily mean you're loud or can't stand being alone; the question is whether people tend to energize you or drain you).",
+      "trait": "E"
+     },
+     "B": {
+      "text": "Get some alone time. Sure, hanging out with friends is great, but to truly recharge your energy you need some solid time with no one else around.\nExamples:\n(1) You need days to recharge after a big event.\n(2) You tend to think things through a bit before speaking and you like having a little time to prepare for a meeting to gather your thoughts (but, this doesn't necessarily mean you're shy or quiet; the question is whether people tend to energize you or drain you).",
+      "trait": "I"
+     }
+    },
+    {
+     "q": "Which way of making decisions comes most naturally to you? You probably use both of these methods, but which one do you go to first and feel is most important for you personally?",
+     "A": {
+      "text": "Lay out the pros and cons, and work out what's most logical (but, this doesn't mean that you're a robot without feelings).\nExamples:\n(1) You'd like to donate to a charity, so you research which ones are most effective and look for objective reviews and ratings.\n(2) Making decisions can feel like you're looking at a mind map of data points and assigning values to each one to arrive at an objectively correct choice that would be difficult to dispute (those data points might also include other people's feelings!).",
+      "trait": "T"
+     },
+     "B": {
+      "text": "Check how your gut feels, or choose what best aligns with your personal values (but, this doesn't mean that you're illogical and overly emotional).\nExamples:\n(1) You support causes you care about, so you find the charities that most resonate with you personally and share your values.\n(2) Making decisions can feel like you have a room full of advisors in your head each arguing in favor of different values that are important to you (like honesty or doing the right thing); or, they might represent different people who will be affected by your decision.",
+      "trait": "F"
+     }
+    },
+    {
+     "q": "Imagine you're walking around outside. Where does your attention tend to be focused?",
+     "A": {
+      "text": "On the future or the abstract — you're focused inside your head on ideas or possibilities, however impractical.\nExamples:\n(1) While out hiking, you realize you haven't been paying attention to your surroundings since you've been caught up thinking about philosophy or the future. Or, you find yourself thinking about how you would group the types of plant life around you.\n(2) As someone is giving a presentation at work, you're focused on connecting the insights in innovative ways, thinking about how the ideas connect to others you've had before, and projecting where this could take the company.",
+      "trait": "N"
+     },
+     "B": {
+      "text": "On the present or past — you're focused on what's real, practical, and actually happening in reality.\nExamples:\n(1) While out hiking, you notice all the varieties of plants and animals. You want to take it all in, either by smelling and touching everything or by doing something with your body like running or dancing. Or, you find yourself thinking about how these trails were laid out a hundred years ago.\n(2) As someone is giving a presentation at work, you're trying to figure out how their big ideas will actually look in reality. If we go this route, what concrete steps will it take to achieve that vision? Is it really practical or does it just sound nice?",
+      "trait": "S"
+     }
+    },
+    {
+     "q": "Compared to other people you know, which one sounds more like you?",
+     "A": {
+      "text": "You're a decisive decision-maker who sets specific goals and follows a plan.\nExamples:\n(1) Your emails or papers are nicely organized into folders.\n(2) You're good at finishing your todo lists (but, this doesn't necessarily mean you're never spontaneous).\n(3) Friends or colleagues would say that you're most valuable toward the end of projects since you're good at making sure things get done and decisions get made.",
+      "trait": "J"
+     },
+     "B": {
+      "text": "You're an indecisive over-analyzer who leaves options open to adapt along the way.\nExamples:\n(1) Your desk is covered in sticky notes.\n(2) You hang on to things just in case you need them someday (but, this doesn't necessarily mean you're messy or a hoarder).\n(3) Friends or colleagues would say that you're most valuable toward the beginning of projects to add your unique ideas and make sure all the different possibilities are explored.",
+      "trait": "P"
+     }
+    }
+   ]
+  },
+  {
+   "type": "finalCalculation"
+  }
+ ]
+}

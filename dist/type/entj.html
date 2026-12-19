@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ENTJ 指挥官 · Commander｜WKX2's MBTI</title>
 <meta name="description" content="ENTJ（指挥官）的完整解读：优势与劣势、恋爱、友谊、为人父母、职业路径、职场习惯与结语。">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
+<script>try{var t=localStorage.getItem('wkx2mbti.theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';}catch(e){document.documentElement.dataset.theme='dark';}</script>
 <link rel="icon" href="../assets/svg/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="../assets/fonts/fonts.css">
 <link rel="stylesheet" href="../assets/css/tokens.css">
 <link rel="stylesheet" href="../assets/css/typography.css">
 <link rel="stylesheet" href="../assets/css/components.css">
+<link rel="stylesheet" href="../assets/css/theme.css">
+<link rel="stylesheet" href="../assets/css/light.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -24,6 +27,30 @@
   </div>
   <div class="page-bg-vignette"></div>
 </div>
+<div class="psyche-bg" aria-hidden="true">
+  <div class="psyche-aurora pa1"></div>
+  <div class="psyche-aurora pa2"></div>
+  <svg class="psyche-mandala" viewBox="0 0 900 900" fill="none" stroke="currentColor" stroke-width="1">
+    <circle cx="450" cy="450" r="430" stroke-dasharray="2 10"/>
+    <circle cx="450" cy="450" r="388"/>
+    <circle cx="450" cy="450" r="360" stroke-dasharray="1 16"/>
+    <circle cx="450" cy="450" r="270" opacity=".7"/>
+    <circle cx="450" cy="450" r="176" stroke-dasharray="4 6"/>
+    <circle cx="450" cy="450" r="72"/>
+    <path d="M450 20v860M20 450h860M146 146l608 608M754 146 146 754" opacity=".6"/>
+    <rect x="278" y="278" width="344" height="344" transform="rotate(45 450 450)"/>
+    <rect x="278" y="278" width="344" height="344" opacity=".5"/>
+    <path d="M450 90 810 450 450 810 90 450Z" opacity=".55"/>
+    <path d="M450 176 724 450 450 724 176 450Z" opacity=".4"/>
+    <g fill="currentColor" stroke="none">
+      <circle cx="450" cy="90" r="5"/><circle cx="704.6" cy="195.4" r="5"/><circle cx="810" cy="450" r="5"/><circle cx="704.6" cy="704.6" r="5"/>
+      <circle cx="450" cy="810" r="5"/><circle cx="195.4" cy="704.6" r="5"/><circle cx="90" cy="450" r="5"/><circle cx="195.4" cy="195.4" r="5"/>
+      <circle cx="450" cy="274" r="3"/><circle cx="626" cy="450" r="3"/><circle cx="450" cy="626" r="3"/><circle cx="274" cy="450" r="3"/>
+    </g>
+    <circle cx="450" cy="450" r="10" fill="currentColor" stroke="none"/>
+  </svg>
+  <div class="psyche-grain"></div>
+</div>
 <div class="scroll-progress" data-progress aria-hidden="true"></div>
 <header class="site-header">
   <div class="header-inner">
@@ -34,6 +61,10 @@
 </a>
     <nav class="nav" aria-label="主导航"><a href="../types.html" aria-current="page">十六型</a><a href="../functions.html">八维</a><a href="../test.html">测试</a><a href="../method.html">方法论</a></nav>
     <div class="header-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换到亮色模式" title="切换到亮色模式" aria-pressed="false">
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
+      </button>
       <a class="btn btn-primary btn-sm" href="../test.html">开始测试</a>
       <details class="menu">
   <summary>菜单</summary>
@@ -41,6 +72,7 @@
     <a href="../index.html">首页</a>
     <a href="../types.html" aria-current="page">十六型</a>
     <a href="../functions.html">八维</a>
+    <a href="../functions-test.html">八维测试</a>
     <a href="../test.html">测试</a>
     <a href="../method.html">方法论</a>
     <a class="btn btn-primary btn-sm" href="../test.html">开始测试</a>
@@ -55,6 +87,7 @@
   <div class="type-hero" style="--card-accent: var(--type-entj);--prose-accent: var(--type-entj)">
     <div class="type-hero-inner">
       <div>
+        <span class="page-eyebrow type-eyebrow">ARCHETYPE PROFILE · 类型档案</span>
         <div class="code">ENTJ</div>
         <div class="names"><span class="name-zh">指挥官</span><span class="name-en">Commander</span></div>
         <p class="tagline">指挥官敢作敢为，富有想象力且意志坚定，总能找到出路，或自己开辟新路。</p>
@@ -322,6 +355,7 @@
           <li><a href="../index.html">首页</a></li>
           <li><a href="../types.html">十六型</a></li>
           <li><a href="../functions.html">荣格八维</a></li>
+          <li><a href="../functions-test.html">八维测试</a></li>
           <li><a href="../test.html">测试</a></li>
           <li><a href="../method.html">方法论</a></li>
         </ul>
@@ -344,7 +378,7 @@
           <li><span>字体 · SIL OFL 1.1</span></li>
           <li><span>GSAP 3.13 · 标准许可</span></li>
           <li><span>类型描述 · 非官方衍生</span></li>
-          <li><span>八维内容 · 本项目原创</span></li>
+          <li><span>八维内容与自测 · 本项目原创</span></li>
         </ul>
       </div>
     </div>

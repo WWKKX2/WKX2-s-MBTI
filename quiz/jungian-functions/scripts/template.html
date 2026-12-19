@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>荣格八维测试题库合集 · 9 套 756 题</title>
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@500;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+  :root{
+    --paper:#f4efe4;
+    --paper-2:#fbf8f1;
+    --card:#fffdf8;
+    --ink:#1f1c17;
+    --muted:#746a5b;
+    --faint:#a29785;
+    --line:#e0d6c4;
+    --line-strong:#cdc0a9;
+    --accent:#b23b2b;
+    --accent-soft:#f4e2dc;
+    --green:#2f5d54;
+    --green-soft:#e0ece8;
+    --sidebar:#201d18;
+    --sidebar-2:#2c2821;
+    --gold:#d9a441;
+    --serif:"Noto Serif SC","Songti SC","STSong","SimSun",serif;
+    --sans:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased;}
+
+  /* ---------- 顶部栏 ---------- */
+  .topbar{position:sticky;top:0;z-index:50;background:rgba(244,239,228,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+  .topbar-in{max-width:1480px;margin:0 auto;display:flex;align-items:center;gap:22px;padding:12px 28px;min-height:68px;}
+  .brand{display:flex;align-items:center;gap:12px;flex:0 0 auto;text-decoration:none;color:inherit;}
+  .seal{width:40px;height:40px;border-radius:9px;background:var(--accent);color:#fff8ee;display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;font-size:20px;box-shadow:inset 0 0 0 2px rgba(255,248,238,.35);flex:0 0 auto;}
+  .brand-title{display:block;font-family:var(--serif);font-weight:900;font-size:19px;letter-spacing:.02em;line-height:1.2;white-space:nowrap;}
+  .brand-sub{display:block;font-size:12px;color:var(--muted);letter-spacing:.06em;white-space:nowrap;margin-top:2px;}
+  .searchbox{position:relative;flex:1 1 auto;max-width:460px;margin-left:auto;}
+  .searchbox input{width:100%;height:40px;border-radius:20px;border:1px solid var(--line-strong);background:var(--card);padding:0 40px 0 40px;font:inherit;font-size:14px;color:var(--ink);outline:none;transition:border-color .15s, box-shadow .15s;}
+  .searchbox input:focus{border-color:var(--accent);box-shadow:0 0 0 3px rgba(178,59,43,.12);}
+  .searchbox .sicon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--faint);pointer-events:none;display:flex;}
+  .searchbox .clear{position:absolute;right:8px;top:50%;transform:translateY(-50%);border:0;background:transparent;cursor:pointer;color:var(--muted);font-size:18px;line-height:1;padding:6px;border-radius:50%;display:none;}
+  .searchbox .clear:hover{background:var(--paper);}
+  .searchbox.has-value .clear{display:block;}
+  .top-count{flex:0 0 auto;font-size:13px;color:var(--muted);white-space:nowrap;}
+  .top-count b{color:var(--ink);font-weight:700;}
+
+  /* ---------- 布局 ---------- */
+  .shell{max-width:1480px;margin:0 auto;display:grid;grid-template-columns:296px minmax(0,1fr);align-items:start;}
+
+  /* ---------- 侧栏 ---------- */
+  .sidebar{position:sticky;top:68px;height:calc(100vh - 68px);overflow-y:auto;background:var(--sidebar);color:#e9e0cf;padding:26px 0 20px;scrollbar-width:thin;scrollbar-color:#4b4335 transparent;}
+  .side-label{font-size:11px;letter-spacing:.22em;color:#9a8f7c;padding:0 24px 12px;font-weight:500;}
+  .nav-list{display:flex;flex-direction:column;}
+  .nav-item{display:flex;align-items:flex-start;gap:12px;width:100%;text-align:left;border:0;background:transparent;color:#cfc5b1;font:inherit;cursor:pointer;padding:12px 22px 12px 20px;border-left:3px solid transparent;transition:background .15s, color .15s, border-color .15s;}
+  .nav-item:hover{background:rgba(255,255,255,.045);color:#f4ecdc;}
+  .nav-item.active{background:var(--sidebar-2);border-left-color:var(--gold);color:#fff6e4;}
+  .nav-num{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11px;color:#8d816c;letter-spacing:.05em;padding-top:4px;width:20px;flex:0 0 auto;}
+  .nav-item.active .nav-num{color:var(--gold);}
+  .nav-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;}
+  .nav-name{font-size:14px;font-weight:500;line-height:1.4;}
+  .nav-meta{font-size:11px;color:#938772;line-height:1.4;}
+  .nav-count{flex:0 0 auto;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12px;background:rgba(255,255,255,.07);color:#d8ccb4;border-radius:10px;padding:2px 8px;margin-top:1px;}
+  .nav-item.active .nav-count{background:rgba(217,164,65,.18);color:#f0c66d;}
+  .side-foot{padding:22px 24px 0;margin-top:14px;border-top:1px solid rgba(255,255,255,.08);font-size:11.5px;line-height:1.7;color:#8d816c;}
+  .side-foot b{color:#c9bda6;font-weight:500;}
+  .side-total{display:flex;align-items:baseline;gap:8px;padding:0 24px 18px;}
+  .side-total .big{font-family:var(--serif);font-weight:900;font-size:34px;color:#f4e9d3;line-height:1;}
+  .side-total .unit{font-size:12px;color:#938772;}
+
+  /* ---------- 主区 ---------- */
+  .main{min-width:0;padding:34px 48px 70px;}
+
+  /* 测试抬头 */
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:30px 34px 26px;position:relative;overflow:hidden;margin-bottom:26px;}
+  .hero::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--accent);}
+  .hero-index{font-size:11.5px;letter-spacing:.2em;color:var(--accent);font-weight:700;margin-bottom:8px;}
+  .hero h1{font-family:var(--serif);font-weight:900;font-size:34px;line-height:1.25;margin:0 0 4px;letter-spacing:.01em;color:var(--ink);}
+  .hero-en{font-size:13.5px;color:var(--muted);font-style:italic;margin-bottom:14px;}
+  .tags{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px;}
+  .tag{display:inline-flex;align-items:center;font-size:12px;padding:3px 10px;border-radius:20px;background:var(--accent-soft);color:var(--accent);font-weight:500;line-height:1.5;}
+  .tag.alt{background:var(--green-soft);color:var(--green);}
+  .hero-desc{font-size:15px;color:#3c372f;line-height:1.8;margin:0 0 18px;max-width:860px;}
+  .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:18px;}
+  .fact{padding:13px 16px 12px 0;min-width:0;}
+  .fact + .fact{padding-left:16px;border-left:1px solid var(--line);}
+  .fact-k{font-size:11px;letter-spacing:.12em;color:var(--faint);margin-bottom:4px;}
+  .fact-v{font-size:14px;color:var(--ink);font-weight:500;line-height:1.5;overflow-wrap:anywhere;}
+  .hero-bottom{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;}
+  .source-link{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--accent);text-decoration:none;font-weight:500;border-bottom:1px solid rgba(178,59,43,.35);padding-bottom:1px;transition:border-color .15s;}
+  .source-link:hover{border-color:var(--accent);}
+  .reveal{display:none;align-items:center;gap:8px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none;margin-left:auto;}
+  .reveal.show{display:inline-flex;}
+  .reveal input{position:absolute;opacity:0;width:0;height:0;}
+  .switch{width:36px;height:20px;border-radius:20px;background:#d7ccb9;position:relative;transition:background .18s;flex:0 0 auto;}
+  .switch::after{content:"";position:absolute;left:2px;top:2px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .18s;box-shadow:0 1px 2px rgba(0,0,0,.2);}
+  .reveal input:checked + .switch{background:var(--accent);}
+  .reveal input:checked + .switch::after{transform:translateX(16px);}
+
+  /* 选项刻度说明 */
+  .scale-bar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 0;font-size:12px;color:var(--muted);margin:0 0 18px;padding:8px 12px;background:var(--paper-2);border-radius:10px;border:1px dashed var(--line-strong);}
+  .scale-bar .sk{font-weight:700;color:var(--ink);margin-right:10px;letter-spacing:.08em;font-size:11px;white-space:nowrap;}
+  .scale-bar .sv{display:inline-flex;align-items:center;white-space:nowrap;}
+  .scale-bar .sv + .sv::before{content:"·";margin:0 8px;color:var(--faint);}
+
+  /* 搜索结果条 */
+  .filter-note{display:none;align-items:center;gap:8px;font-size:13px;color:var(--accent);margin:-8px 0 16px;font-weight:500;}
+  .filter-note.show{display:flex;}
+
+  /* 分区标题（Caloz） */
+  .block-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:34px 0 12px;padding-bottom:8px;border-bottom:2px solid var(--ink);}
+  .block-head:first-child{margin-top:0;}
+  .block-head h2{font-family:var(--serif);font-size:19px;font-weight:700;margin:0;color:var(--ink);}
+  .block-head span{font-size:12.5px;color:var(--muted);}
+
+  /* 题目列表 */
+  .list{display:flex;flex-direction:column;gap:10px;}
+  .q{display:grid;grid-template-columns:56px minmax(0,1fr);background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px 16px 0;scroll-margin-top:90px;transition:border-color .15s, box-shadow .15s;}
+  .q:hover{border-color:var(--line-strong);box-shadow:0 2px 10px rgba(60,45,20,.05);}
+  .q-no{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:13px;color:var(--faint);text-align:right;padding-top:4px;padding-right:14px;user-select:none;font-variant-numeric:tabular-nums;}
+  .q-body{min-width:0;padding-left:14px;border-left:1px solid var(--line);}
+  .q-text{font-size:16.5px;line-height:1.75;color:var(--ink);white-space:pre-wrap;overflow-wrap:anywhere;}
+  .q-sub{font-size:14px;color:var(--muted);line-height:1.6;white-space:pre-wrap;margin-bottom:10px;}
+  .trait{display:none;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11px;font-weight:600;letter-spacing:.03em;background:var(--green-soft);color:var(--green);border-radius:6px;padding:1px 7px;margin-left:8px;vertical-align:2px;white-space:nowrap;}
+  .show-traits .trait{display:inline-block;}
+
+  /* Mistype 双极题 */
+  .mt-head{font-size:16px;font-weight:500;margin-bottom:12px;line-height:1.6;}
+  .mt-row{display:grid;grid-template-columns:minmax(0,1fr) 118px minmax(0,1fr);align-items:center;gap:14px;}
+  .mt-pole{font-size:14.5px;line-height:1.65;color:#353028;padding:11px 14px;border-radius:10px;background:var(--paper-2);border:1px solid var(--line);min-width:0;}
+  .mt-pole.left{text-align:right;}
+  .mt-pole.right{text-align:left;}
+  .mt-track{position:relative;height:22px;display:flex;align-items:center;justify-content:space-between;padding:0 3px;}
+  .mt-track::before{content:"";position:absolute;left:3px;right:3px;top:50%;height:2px;background:linear-gradient(90deg,var(--accent),var(--line-strong) 50%,var(--green));transform:translateY(-50%);border-radius:2px;opacity:.75;}
+  .mt-dot{width:9px;height:9px;border-radius:50%;background:var(--card);border:1.5px solid var(--line-strong);position:relative;z-index:1;flex:0 0 auto;}
+  .mt-dot:nth-child(3){width:12px;height:12px;border-color:var(--muted);}
+
+  /* Caloz 二选一 */
+  .cz-prompt{font-size:16.5px;font-weight:500;line-height:1.65;margin-bottom:10px;}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;}
+  .opt{position:relative;border:1px solid var(--line);border-radius:10px;background:var(--paper-2);padding:13px 15px 13px;min-width:0;}
+  .opt-a{background:#fdf6f2;border-color:#ecd3ca;}
+  .opt-b{background:#f3f8f5;border-color:#cfe0d8;}
+  .opt-head{display:flex;align-items:center;gap:6px;margin-bottom:6px;}
+  .opt-letter{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:11px;font-weight:700;color:#fff;background:var(--accent);border-radius:5px;padding:1px 7px;letter-spacing:.05em;line-height:1.6;}
+  .opt-b .opt-letter{background:var(--green);}
+  .opt-head .trait{margin-left:2px;}
+  .opt-text{font-size:14.5px;line-height:1.72;white-space:pre-wrap;overflow-wrap:anywhere;color:#2c2822;}
+
+  /* Caloz 多选一 */
+  .choice-grid{display:grid;gap:10px;}
+  .choice-grid.n4{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .choice-grid.n8{grid-template-columns:repeat(2,minmax(0,1fr));}
+  .choice-grid .opt{background:var(--paper-2);}
+  .choice-grid .opt-letter{background:var(--ink);}
+  .choice-grid .opt-text{font-size:14px;}
+
+  /* 空状态与页脚 */
+  .empty{display:none;text-align:center;padding:56px 20px;color:var(--muted);font-size:14.5px;background:var(--card);border:1px dashed var(--line-strong);border-radius:14px;}
+  .empty.show{display:block;}
+  .empty b{display:block;font-family:var(--serif);font-size:20px;color:var(--ink);margin-bottom:6px;}
+  .page-foot{margin-top:46px;padding-top:18px;border-top:1px solid var(--line);font-size:12px;line-height:1.8;color:var(--faint);}
+
+  /* 响应式 */
+  @media (max-width:1100px){
+    .shell{grid-template-columns:248px minmax(0,1fr);}
+    .main{padding:26px 28px 60px;}
+    .hero h1{font-size:29px;}
+    .facts{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .fact:nth-child(3){padding-left:0;border-left:0;border-top:1px solid var(--line);}
+    .fact:nth-child(4){border-top:1px solid var(--line);}
+  }
+  @media (max-width:860px){
+    .topbar-in{padding:10px 16px;gap:8px 12px;min-height:60px;flex-wrap:wrap;}
+    .brand-title{font-size:17px;}
+    .brand-sub,.top-count{display:none;}
+    .searchbox{order:5;flex:1 1 100%;max-width:none;margin-left:0;}
+    .searchbox input{height:36px;font-size:13.5px;}
+    .shell{grid-template-columns:minmax(0,1fr);}
+    .sidebar{position:static;height:auto;padding:12px 0;overflow:visible;}
+    .side-label,.side-total,.side-foot{display:none;}
+    .nav-list{flex-direction:row;overflow-x:auto;gap:6px;padding:0 14px 2px;scrollbar-width:none;}
+    .nav-list::-webkit-scrollbar{display:none;}
+    .nav-item{flex:0 0 auto;width:auto;border-left:0;border:1px solid rgba(255,255,255,.1);border-radius:22px;padding:7px 12px;align-items:center;gap:6px;}
+    .nav-item.active{border-color:var(--gold);}
+    .nav-num,.nav-meta{display:none;}
+    .nav-name{font-size:13px;white-space:nowrap;}
+    .nav-count{margin-top:0;font-size:11px;padding:1px 6px;}
+    .main{padding:20px 14px 50px;}
+    .hero{padding:22px 20px 20px;border-radius:14px;}
+    .hero h1{font-size:25px;}
+    .facts{grid-template-columns:repeat(2,minmax(0,1fr));}
+    .fact{padding:11px 10px 10px 0;}
+    .fact + .fact{padding-left:10px;}
+    .q{grid-template-columns:42px minmax(0,1fr);padding:13px 13px 13px 0;}
+    .q-no{padding-right:9px;font-size:12px;}
+    .q-body{padding-left:10px;}
+    .q-text{font-size:15.5px;}
+    .pair,.choice-grid.n4,.choice-grid.n8{grid-template-columns:minmax(0,1fr);}
+    .mt-row{grid-template-columns:minmax(0,1fr);gap:8px;}
+    .mt-pole.left{text-align:left;}
+    .mt-track{height:16px;}
+    .reveal{margin-left:0;}
+  }
+  @media print{
+    .topbar,.sidebar,.searchbox{display:none!important;}
+    .shell{display:block;}
+    .main{padding:0;}
+    .hero{break-inside:avoid;}
+    .q{break-inside:avoid;}
+  }
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="topbar-in">
+    <a class="brand" href="#top" onclick="return false;">
+      <span class="seal">维</span>
+      <span>
+        <span class="brand-title">荣格八维测试题库合集</span>
+        <span class="brand-sub">JUNGIAN COGNITIVE FUNCTIONS · QUESTION BANK</span>
+      </span>
+    </a>
+    <div class="searchbox" id="searchbox">
+      <span class="sicon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></span>
+      <input id="search" type="text" autocomplete="off" spellcheck="false" placeholder="搜索当前题库的题干…">
+      <button class="clear" id="clearSearch" aria-label="清空搜索" type="button">×</button>
+    </div>
+    <div class="top-count"><b>9</b> 套 · <b>756</b> 题</div>
+  </div>
+</header>
+
+<div class="shell" id="top">
+  <aside class="sidebar" aria-label="题库目录">
+    <div class="side-label">TESTS · 题库目录</div>
+    <div class="side-total"><span class="big">756</span><span class="unit">道题 · 9 套测试</span></div>
+    <nav class="nav-list" id="navList"></nav>
+    <div class="side-foot">
+      <b>抓取日期</b>　2026-12-19<br>
+      <b>内容</b>　各测试官网公开页面快照<br>
+      <b>用途</b>　个人离线对照与自测，版权归原作者所有
+    </div>
+  </aside>
+
+  <main class="main" id="main">
+    <section class="hero" id="hero"></section>
+    <div class="filter-note" id="filterNote"></div>
+    <div class="list" id="questionList"></div>
+    <div class="empty" id="emptyState"><b>没有匹配的题目</b>换个关键词试试，或清空搜索框查看全部题目。</div>
+    <div class="page-foot" id="pageFoot"></div>
+  </main>
+</div>
+
+<script id="bank-data" type="application/json">__BANK_DATA__</script>
+<script>
+(function(){
+  var DATA = JSON.parse(document.getElementById('bank-data').textContent);
+  var state = { active: DATA.tests[0].id, query: '', spoiler: false };
+  // 支持用 hash 直接定位到某套测试
+  function readHash(){
+    var h = decodeURIComponent((location.hash || '').replace(/^#/, ''));
+    if (DATA.tests.some(function(t){ return t.id === h; })) state.active = h;
+  }
+  readHash();
+
+  var $ = function(id){ return document.getElementById(id); };
+  var navList = $('navList'), hero = $('hero'), list = $('questionList'), empty = $('emptyState'), filterNote = $('filterNote'), pageFoot = $('pageFoot');
+  var searchInput = $('search'), searchBox = $('searchbox'), clearBtn = $('clearSearch');
+
+  function esc(s){
+    return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+  var LANG_SHORT = { 'sakinorva256':'官方中文', 'sakinorva96':'官方中文', 'caloz':'英文原版', 'mistype':'英文原版', 'k2c':'英文原版', 'idrlabs':'官方中文', 'apesk':'中文原题', 'jungus72':'中文原题', 'jungus34':'中文原题' };
+
+  function renderNav(){
+    var html = '';
+    DATA.tests.forEach(function(t, i){
+      var num = ('0' + (i + 1)).slice(-2);
+      html += '<button class="nav-item' + (t.id === state.active ? ' active' : '') + '" type="button" data-id="' + esc(t.id) + '"' + (t.id === state.active ? ' aria-current="true"' : '') + '>' +
+        '<span class="nav-num">' + num + '</span>' +
+        '<span class="nav-body"><span class="nav-name">' + esc(t.name) + '</span><span class="nav-meta">' + esc(LANG_SHORT[t.id] || t.lang) + '</span></span>' +
+        '<span class="nav-count">' + t.count + '</span>' +
+      '</button>';
+    });
+    navList.innerHTML = html;
+  }
+
+  function itemSearchText(it){
+    if (it.kind === 'pair') return [it.q || '', it.A.text, it.B.text, it.A.trait || '', it.B.trait || ''].join(' ');
+    if (it.kind === 'choice') return [it.name || ''].concat(it.opts.map(function(o){ return o.text + ' ' + (o.trait || ''); })).join(' ');
+    if (it.header !== undefined) return [it.header, it.left, it.right].join(' ');
+    return [it.text, it.trait || ''].join(' ');
+  }
+
+  function renderHero(t, idx, shown){
+    var isReveal = !!t.revealable;
+    var scaleHtml = '';
+    if (t.scale && t.scale.length){
+      scaleHtml = '<div class="scale-bar"><span class="sk">作答刻度</span>' + t.scale.map(function(s){ return '<span class="sv">' + esc(s) + '</span>'; }).join('') + '</div>';
+    }
+    var h = '';
+    h += '<div class="hero-index">TEST ' + ('0' + (idx + 1)).slice(-2) + ' / ' + DATA.tests.length + '　·　' + t.count + ' 题</div>';
+    h += '<h1>' + esc(t.name) + '</h1>';
+    h += '<div class="hero-en">' + esc(t.en || '') + '</div>';
+    h += '<div class="tags">' + t.tags.map(function(x, i){ return '<span class="tag' + (i % 2 ? ' alt' : '') + '">' + esc(x) + '</span>'; }).join('') + '</div>';
+    h += '<p class="hero-desc">' + esc(t.desc) + '</p>';
+    h += '<div class="facts">' +
+         '<div class="fact"><div class="fact-k">题量</div><div class="fact-v">' + t.count + ' 题</div></div>' +
+         '<div class="fact"><div class="fact-k">语言</div><div class="fact-v">' + esc(t.lang) + '</div></div>' +
+         '<div class="fact"><div class="fact-k">作者 / 来源</div><div class="fact-v">' + esc(t.author) + '</div></div>' +
+         '<div class="fact"><div class="fact-k">选项形式</div><div class="fact-v">' + esc(t.scale ? t.scale.length + ' 级／档' : '—') + '</div></div>' +
+         '</div>';
+    if (scaleHtml) h += scaleHtml;
+    h += '<div class="hero-bottom">';
+    h += '<a class="source-link" href="' + esc(t.url) + '" target="_blank" rel="noopener noreferrer">在原作者站查看原始测试 <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M9 7h8v8"/></svg></a>';
+    if (isReveal){
+      h += '<label class="reveal show" title="显示选项对应的功能代码"><input type="checkbox" id="spoilerToggle"' + (state.spoiler ? ' checked' : '') + '><span class="switch"></span><span>显示功能标签（会剧透）</span></label>';
+    }
+    h += '</div>';
+    hero.innerHTML = h;
+    var sp = $('spoilerToggle');
+    if (sp) sp.addEventListener('change', function(){ state.spoiler = sp.checked; syncSpoiler(); });
+    syncSpoiler();
+  }
+
+  function syncSpoiler(){
+    document.body.classList.toggle('show-traits', !!state.spoiler);
+  }
+
+  function renderStatement(it){
+    var html = '<div class="q-text">' + esc(it.text) + '</div>';
+    if (it.trait) html += '<span class="trait" title="该题测量的认知功能">' + esc(it.trait) + '</span>';
+    return '<div class="q" id="q-' + it.no + '"><div class="q-no">' + it.no + '</div><div class="q-body">' + html + '</div></div>';
+  }
+
+  function renderMistype(it){
+    return '<div class="q" id="q-' + it.no + '"><div class="q-no">' + it.no + '</div><div class="q-body">' +
+      '<div class="mt-head">' + esc(it.header) + '</div>' +
+      '<div class="mt-row">' +
+        '<div class="mt-pole left">' + esc(it.left) + '</div>' +
+        '<div class="mt-track" aria-hidden="true"><span class="mt-dot"></span><span class="mt-dot"></span><span class="mt-dot"></span><span class="mt-dot"></span><span class="mt-dot"></span></div>' +
+        '<div class="mt-pole right">' + esc(it.right) + '</div>' +
+      '</div>' +
+    '</div></div>';
+  }
+
+  function optHtml(o, side){
+    return '<div class="opt' + (side === 'A' ? ' opt-a' : (side === 'B' ? ' opt-b' : '')) + '">' +
+      '<div class="opt-head"><span class="opt-letter">' + esc(o.label || side) + '</span>' + (o.trait ? '<span class="trait">' + esc(o.trait) + '</span>' : '') + '</div>' +
+      '<div class="opt-text">' + esc(o.text) + '</div>' +
+    '</div>';
+  }
+
+  function renderCaloz(it){
+    var inner = '';
+    if (it.kind === 'pair'){
+      inner = (it.q ? '<div class="cz-prompt">' + esc(it.q) + '</div>' : '') +
+        '<div class="pair">' + optHtml(it.A, 'A') + optHtml(it.B, 'B') + '</div>';
+    } else {
+      var n = it.opts.length;
+      inner = '<div class="choice-grid ' + (n <= 4 ? 'n4' : 'n8') + '">' +
+        it.opts.map(function(o){ return optHtml({ label: o.label, text: o.text, trait: o.trait }, ''); }).join('') +
+      '</div>';
+    }
+    return '<div class="q" id="q-' + it.no + '"><div class="q-no">' + it.no + '</div><div class="q-body">' + inner + '</div></div>';
+  }
+
+  function renderItem(it){
+    if (it.kind === 'pair' || it.kind === 'choice') return renderCaloz(it);
+    if (it.header !== undefined) return renderMistype(it);
+    return renderStatement(it);
+  }
+
+  function renderList(t){
+    var q = state.query.trim().toLowerCase();
+    var items = t.items;
+    if (q) items = items.filter(function(it){ return itemSearchText(it).toLowerCase().indexOf(q) !== -1; });
+    var html = '';
+    var lastBlock = null;
+    items.forEach(function(it){
+      if (it.block && it.block !== lastBlock){
+        lastBlock = it.block;
+        var b = (t.blocks || []).filter(function(x){ return x.key === it.block; })[0];
+        if (b && !q) html += '<div class="block-head"><h2 style="margin:0;font-family:var(--serif);font-size:19px;">' + esc(b.title) + '</h2><span>' + esc(b.note) + '</span></div>';
+      }
+      html += renderItem(it);
+    });
+    list.innerHTML = html;
+    empty.classList.toggle('show', items.length === 0);
+    if (q){
+      filterNote.classList.add('show');
+      filterNote.innerHTML = '当前题库匹配 <b>「' + esc(state.query.trim()) + '」</b> 的共 ' + items.length + ' / ' + t.count + ' 题';
+    } else {
+      filterNote.classList.remove('show');
+    }
+  }
+
+  function renderFooter(){
+    pageFoot.innerHTML = '题目与题干版权归各原作者及平台所有，本页是 ' + esc(DATA.generated) + ' 从各测试官网公开页面抓取的个人学习用快照，仅供离线对照与自测，请勿用于商业用途。<br>各测试的计分算法与结果解释均以原站为准，本页不提供自动计分。';
+  }
+
+  function render(){
+    var idx = 0, t = DATA.tests[0];
+    DATA.tests.forEach(function(x, i){ if (x.id === state.active){ idx = i; t = x; } });
+    renderNav();
+    renderHero(t, idx);
+    renderList(t);
+    document.title = t.name + ' · 荣格八维题库合集';
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  navList.addEventListener('click', function(e){
+    var btn = e.target.closest('.nav-item');
+    if (!btn) return;
+    state.active = btn.getAttribute('data-id');
+    state.query = '';
+    searchInput.value = '';
+    searchBox.classList.remove('has-value');
+    if (history.replaceState) history.replaceState(null, '', '#' + state.active);
+    render();
+  });
+
+  searchInput.addEventListener('input', function(){
+    state.query = searchInput.value;
+    searchBox.classList.toggle('has-value', searchInput.value.length > 0);
+    var idx = 0, t = DATA.tests[0];
+    DATA.tests.forEach(function(x, i){ if (x.id === state.active){ idx = i; t = x; } });
+    renderList(t);
+  });
+  clearBtn.addEventListener('click', function(){
+    searchInput.value = '';
+    state.query = '';
+    searchBox.classList.remove('has-value');
+    var idx = 0, t = DATA.tests[0];
+    DATA.tests.forEach(function(x, i){ if (x.id === state.active){ idx = i; t = x; } });
+    renderList(t);
+    searchInput.focus();
+  });
+
+  renderFooter();
+  render();
+})();
+</script>
+</body>
+</html>

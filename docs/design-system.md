@@ -157,3 +157,29 @@
 2. **组件 CSS 尚未写**（P6 的事）。本阶段只交付变量与文字排版，页面上还看不到卡片、按钮、量表的外观。
 3. **字阶收敛会带来 ≤2px 的版面位移**，属 P2 已声明的可接受微调。
 4. `--ds-color-brand-deep` 名字与值不符（值是 `#fff`），是模板原命名。**保留不改**，避免破坏与模板的对应关系；使用时按注释理解。
+
+---
+
+## 10. 2026-12-19 主题深化：「心灵星图 / Psyche Atlas」
+
+- 目标：让站点从通用暗色星空升级为贴合 MBTI / 荣格分析心理学的视觉气质——深夜靛蓝底、紫罗兰星云、哑金星盘细线、星盘曼陀罗与带光晕的玻璃卡片。
+- 文件结构：`tokens.css` 追加 30 个主题 token（总数 225，颜色 79）；新增 `theme.css`（约 40 KB，全部颜色引用 `--ds-*`，0 处硬编码颜色），在 `components.css` 之后加载做主题化覆盖（结尾处按钮/开始选项不覆盖，沿用原扁平样式）；`check_css.py` 自动纳入校验。
+- 视觉语汇：
+  - 背景：`head()` 注入 `.psyche-bg`（极光 + 240s 慢转 8 节点曼陀罗 SVG + 星尘颗粒），与既有星图 canvas / 光斑叠加；`prefers-reduced-motion` 与 `@media print` 下降级。
+  - 字体：新增 `--ds-font-serif`（Georgia / Times / Songti 栈），只用于英文眉题、题记、卡片序数与金色页脚小节标题；中文正文仍用无衬线。
+  - 眉题：各页 `test-head` 增加 `page-eyebrow`（如 `JUNGIAN FUNCTIONS · 认知功能图谱`），类型页增加 `ARCHETYPE PROFILE · 类型档案`。
+  - 首页：Hero 标题双行分层与紫→蓝→金渐变、`原型 · 潜意识 · 个体化` 题记、预览窗加功能栈四枚胶囊与轨道环、`.window-title` 改 `psyche atlas / type 01`。Hero 背景 `.hero-bg` 使用多段 `mask-image` 渐隐（不透明到 48%，66% / 81% / 92% 逐级衰减，100% 全透明），`.hero-mask` 底部不再铺不透明底色，星野在底部约一半高度柔化融入下方连续的固定星图背景，消除与下一板块的拼接硬边。
+- 按钮：**保持美化前的扁平样式**——主按钮为纯白胶囊（`--ds-btn-primary-bg` + 深色文字），次按钮为深色半透明胶囊 + 细边框，开始卡的版本选项同样平直；不使用蓝紫渐变、珐琅描边或主题光晕（用户确认扁平观感更好）。
+  - 卡片：类型卡 / 功能卡按 `--card-accent` / `--fn-color` 染顶部渐变线、径向光晕与序号衬线水印；功能图标加圆形轨道光晕；角色分组线与计数改为角色色 + 哑金；四维与姊妹对照行改独立玻璃条。
+  - 页面：类型详情 Hero 大字渐变 + 图标同心环（实线 + 虚线）；测试与八维测试的 `.test-note` 改左侧金线手记样式，`.start-card` 加顶部星标与径向光，选项改玻璃/渐变卡，`scale` 选中点改发光星体；题库、方法论、页脚同步换肤。
+- 验证：`build.py` 8 项自检全过（24 页、外链 0、死链 0 / 1905 条）；`check_css.py` 225 token、硬编码色 0、2033 处 `var()` 全解析；Chromium 1440 / 390 宽九页截图目检无溢出、控制台 0 报错，旧 `cdp_verify.js` 与 `cdp_verify_jungian_bank.js` 回归全过。
+
+---
+
+## 11. 2026-12-19 亮色主题：「晨光纸页 / Morning Paper」
+
+- 目标：不改默认暗色体验，新增一套可在顶栏一键切换的亮色视觉——暖象牙纸底（`#f5f2ea`）、深墨蓝文字（`#1d2136`）、深紫罗兰与古金点缀，与暗色「心灵星图」共享同一套版式与组件，不跟随系统 `prefers-color-scheme`（延续 D14 的显式切换思路，由 D24 取代）。
+- Token：`tokens.css` 末尾启用完整 `[data-theme="light"]` 覆盖块（约 80 个浅色值，并入原有 225 个变量名，总数不变）：纸色底 / 近白玻璃面与边框、墨蓝主按钮 + 象牙白字、纸白玻璃次按钮 + 深字（保持扁平，无渐变）、墨色文字三级、浅色星云与光晕；16 型色、4 个角色色与 8 个八维功能色在亮底上整体压深一档（如 `--role-analysts #5f3f75`、`--role-diplomats #176b49`、`--role-sentinels #236b86`、`--role-explorers #7e5f12`），保证浅底小字对比；`[data-theme="light"]` 同时写 `color-scheme: light`。
+- 视觉层：新增 `build/assets/css/light.css`（约 4 KB，0 硬编码颜色，加载在 `theme.css` 之后）：亮色下隐藏白色星点 canvas、暗色星尘与颗粒；首页 Hero 的暗色银河图 `display:none`，改为日光纸页渐变天光（保留 `.hero-bg` 底部多段 `mask-image` 羽化，与下方纸面无缝衔接）；`.hero-mask` 去掉左侧暗雾，标题去掉暗底阴影；星盘曼陀罗降权；卡片 / 功能条 / 测试卡阴影收轻；量表选中星体改为深墨紫珠；顶栏新增 36px 圆按钮 `.theme-toggle`（太阳 / 月亮双 SVG 按主题切换显隐）。
+- 切换逻辑：`build.py` 在 `<head>` 内联脚本中先读 `localStorage['wkx2mbti.theme']`（`light` / `dark`，缺省 `dark`）写 `<html data-theme>` 再加载样式防闪烁；`site.js` 末尾绑定 `[data-theme-toggle]` 点击切换、写入存储、同步 `aria-label` / `title` / `aria-pressed` 与 `<meta name="color-scheme">`，并监听 `storage` 事件做跨标签页同步。
+- 验证：`check_css.py` 全过（225 token、5 份 CSS 0 硬编码色、2049 处 `var()` 全解析）；`build.py` 8 项自检通过（24 页、死链 0 / 1929 条、HTML 1680.8 KB + 资源 1310.4 KB = 2.92 MB / 82 文件）；Chromium CDP 1440 / 390 亮色与暗色各九页截图无溢出、控制台 0 报错；`cdp_theme_verify.js` 17 项全过（默认暗色、点击切亮、localStorage、刷新保持、跨页保持、meta 同步、切回暗色）；旧 `cdp_verify.js` 与 `cdp_verify_jungian_bank.js` 回归 `errors=[]`；`build.bat` 重建 `MBTI-16.exe` 10,397,696 字节（9.92 MB），`dist` 与 `pack/dist` 82 文件哈希 0 差异。

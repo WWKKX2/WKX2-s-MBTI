@@ -5,12 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>方法论与来源｜WKX2's MBTI</title>
 <meta name="description" content="这个站点是什么、内容从哪来、荣格八维怎么与类型结合、测试怎么算分、许可与免责。">
-<meta name="color-scheme" content="dark">
+<meta name="color-scheme" content="dark light">
+<script>try{var t=localStorage.getItem('wkx2mbti.theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';}catch(e){document.documentElement.dataset.theme='dark';}</script>
 <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/fonts/fonts.css">
 <link rel="stylesheet" href="assets/css/tokens.css">
 <link rel="stylesheet" href="assets/css/typography.css">
 <link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/theme.css">
+<link rel="stylesheet" href="assets/css/light.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -24,6 +27,30 @@
   </div>
   <div class="page-bg-vignette"></div>
 </div>
+<div class="psyche-bg" aria-hidden="true">
+  <div class="psyche-aurora pa1"></div>
+  <div class="psyche-aurora pa2"></div>
+  <svg class="psyche-mandala" viewBox="0 0 900 900" fill="none" stroke="currentColor" stroke-width="1">
+    <circle cx="450" cy="450" r="430" stroke-dasharray="2 10"/>
+    <circle cx="450" cy="450" r="388"/>
+    <circle cx="450" cy="450" r="360" stroke-dasharray="1 16"/>
+    <circle cx="450" cy="450" r="270" opacity=".7"/>
+    <circle cx="450" cy="450" r="176" stroke-dasharray="4 6"/>
+    <circle cx="450" cy="450" r="72"/>
+    <path d="M450 20v860M20 450h860M146 146l608 608M754 146 146 754" opacity=".6"/>
+    <rect x="278" y="278" width="344" height="344" transform="rotate(45 450 450)"/>
+    <rect x="278" y="278" width="344" height="344" opacity=".5"/>
+    <path d="M450 90 810 450 450 810 90 450Z" opacity=".55"/>
+    <path d="M450 176 724 450 450 724 176 450Z" opacity=".4"/>
+    <g fill="currentColor" stroke="none">
+      <circle cx="450" cy="90" r="5"/><circle cx="704.6" cy="195.4" r="5"/><circle cx="810" cy="450" r="5"/><circle cx="704.6" cy="704.6" r="5"/>
+      <circle cx="450" cy="810" r="5"/><circle cx="195.4" cy="704.6" r="5"/><circle cx="90" cy="450" r="5"/><circle cx="195.4" cy="195.4" r="5"/>
+      <circle cx="450" cy="274" r="3"/><circle cx="626" cy="450" r="3"/><circle cx="450" cy="626" r="3"/><circle cx="274" cy="450" r="3"/>
+    </g>
+    <circle cx="450" cy="450" r="10" fill="currentColor" stroke="none"/>
+  </svg>
+  <div class="psyche-grain"></div>
+</div>
 <div class="scroll-progress" data-progress aria-hidden="true"></div>
 <header class="site-header">
   <div class="header-inner">
@@ -34,6 +61,10 @@
 </a>
     <nav class="nav" aria-label="主导航"><a href="types.html">十六型</a><a href="functions.html">八维</a><a href="test.html">测试</a><a href="method.html" aria-current="page">方法论</a></nav>
     <div class="header-actions">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换到亮色模式" title="切换到亮色模式" aria-pressed="false">
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
+      </button>
       <a class="btn btn-primary btn-sm" href="test.html">开始测试</a>
       <details class="menu">
   <summary>菜单</summary>
@@ -41,6 +72,7 @@
     <a href="index.html">首页</a>
     <a href="types.html">十六型</a>
     <a href="functions.html">八维</a>
+    <a href="functions-test.html">八维测试</a>
     <a href="test.html">测试</a>
     <a href="method.html" aria-current="page">方法论</a>
     <a class="btn btn-primary btn-sm" href="test.html">开始测试</a>
@@ -53,6 +85,7 @@
 <div class="container">
   <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">首页</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">方法论</span></nav>
   <div class="test-head">
+    <span class="page-eyebrow">METHOD &amp; SOURCES · 方法与来源</span>
     <h1 class="ds-text-heading1">方法论与来源</h1>
     <p class="hero-sub" style="margin-bottom:0">这个站点做什么、不做什么，内容与题目各从哪来，分数怎么算。</p>
   </div>
@@ -60,7 +93,7 @@
   <article class="doc-article" style="padding:var(--ds-space-6) 0 var(--ds-space-9)">
     <h2 id="what">一、这个站点是什么</h2>
     <div class="prose">
-      <p>这是一份十六型人格的图鉴：十六个类型，每一型八个板块，从引言、优势与劣势，一路写到恋爱、友谊、为人父母、职业路径、职场习惯和结语。它同时也带两档测试——简版 32 题（OEJTS 1.2）与完整版 82 题（OEJTS 1.2 + IPIP-50），答完可以直接跳到对应类型的解读。</p>
+      <p>这是一份十六型人格的图鉴：十六个类型，每一型八个板块，从引言、优势与劣势，一路写到恋爱、友谊、为人父母、职业路径、职场习惯和结语。它同时也带三套测试——简版 32 题（OEJTS 1.2）、完整版 82 题（OEJTS 1.2 + IPIP-50），以及独立的荣格八维自测（长版 96 题 / 精简版 48 题 / Caloz 原版 30 题）；另有一份收录 9 套原站题面（756 题）的扩展题库供阅读对照。答完可以直接跳到对应类型的解读。</p>
       <p>它不是一个账号系统，不是在线服务，也不是心理测量工具。整站是一个静态文件夹，双击就能打开；打包成 exe 之后同样离线运行，不发起任何网络请求。</p>
       <p>它的目标很朴素：让你在不被广告和弹窗打断的情况下，把一种人格类型从头读到尾。</p>
     </div>
@@ -83,15 +116,17 @@
     <div class="prose">
       <p>十六型用四个字母描述"你是哪一型"；荣格八维则进一步问：这一型在感知世界与做判断时，最常用的是哪几种心理功能，它们的先后次序如何。八种功能由四种心理功能（直觉 N、感觉 S、思考 T、情感 F）乘以两种态度（内倾 i、外倾 e）构成：Ni / Ne、Si / Se、Ti / Te、Fi / Fe。</p>
       <p>每一型的阳面功能栈按"主导 → 辅助 → 第三 → 劣势"排列，例如 INTJ 为 Ni → Te → Fi → Se；阴影功能按同一顺序取相反态度的对宫功能（Ne → Ti → Fe → Si），名称采用 Beebe 八功能模型。类型详情页的「认知功能栈」、测试结果页与八维页的总表，都使用这同一套对应关系。</p>
-      <p>需要说明的是：本站的 OEJTS 32 题与 IPIP-50 都只测四个二分维度（IPIP-50 另附一个情绪稳定性参考分，不参与四字母），测不出八维；页面上的功能栈是由四字母类型按通行理论推导出来的，并非八维实测结果。八维页与类型页的功能文案为本项目原创整理，理论依据为 C. G. Jung《心理类型》(1921) 及通行的功能栈与阴影功能模型，不摘抄第三方站点文案。</p>
+      <p>需要说明的是：本站的 OEJTS 32 题与 IPIP-50 都只测四个二分维度（IPIP-50 另附一个情绪稳定性参考分，不参与四字母），测不出八维；十六型测试结果页里的功能栈是由四字母类型按通行理论推导出来的，并非八维实测结果。</p>
+      <p>为了让八维也有一份可直接做的自测，本站另设了独立的「荣格八维测试」，提供三种版本：<b>精简版 48 题</b>（本站原创，八项功能各 6 道自评陈述，3 道正向、3 道反向）、<b>长版 96 题</b>（原创 48 题 + Keys2Cognition CPA 48 题，英文原题配本项目中文对照）和 <b>Caloz 原版 30 题</b>（Michael Caloz 认知功能测试英文原版）。作答时隐藏题目归属的功能标签；结果给出八项功能的原始分与相对强弱，并用每型的功能栈权重（主导 4、辅助 3、第三 2、劣势 1）对八项得分加权，排出最接近的三个类型——匹配指数只是相对排序的换算，不是概率或准确率。本站原创的 48 题与加权公式没有经过独立信效度检验；第三方题本（Keys2Cognition、Michael Caloz 及其余 7 套扩展题库）的题面版权归原作者 / 平台所有，其常模与官方计分流程未收录，只作个人非商业的学习与自测。八维页、类型页与自编文案为本项目原创整理，理论依据为 C. G. Jung《心理类型》(1921) 及通行的功能栈与阴影功能模型。</p>
     </div>
 
     <h2 id="score">五、测试怎么算分</h2>
     <div class="prose">
-      <p>测试有两档，共用同一套五点评分：</p>
+      <p>测试有三档，共用一套五点作答方向：</p>
       <ul>
         <li><strong>简版 · 32 题</strong>：OEJTS 1.2 全部 32 题。每题给出一对短语，五个选项从"完全偏左"到"完全偏右"，中间是"两者皆可"，记 1 到 5 分；每道题只归入一个维度，四个维度各 8 题。</li>
         <li><strong>完整版 · 82 题</strong>：OEJTS 1.2 的 32 题，加上 IPIP-50（Goldberg 1992）全部 50 道陈述题。陈述题从"非常不符合"到"非常符合"记 1 到 5 分，负向题按"6 − 作答"反向计分。IPIP 的 5 个因子中，外向性（E）对应 E/I、开放性/智力想象力（O）对应 S/N、宜人性（A）对应 T/F、尽责性（C）对应 J/P；第五个因子情绪稳定性（ES）只作为附加参考分展示，不参与四字母。</li>
+        <li><strong>荣格八维自测 · 三种版本</strong>：独立页面，不计入四字母，三档共用 1–5 计分题标尺。八项认知功能（Ni、Ne、Si、Se、Ti、Te、Fi、Fe）在每个版本里的计分题数相同：精简版 48 题为原创 48 题（每项 6 题，3 正 3 反，原始分 6–30，中点 18）；长版 96 题再加 Keys2Cognition 48 题（每项 6 题，按符合程度记 1–5，正向计入，每项共 12 题，原始分 12–60，中点 36）；Caloz 原版 30 题中前 24 道两两对比题计入功能分（A 端功能记 v、B 端功能记 6 − v，每项 6 题，原始分 6–30，中点 18），第 25–30 题只记录作答、不计入功能分。</li>
       </ul>
       <p>两种版本每次开始答题时，题目顺序都会用 Fisher–Yates 算法随机打乱；题号与跳转条按当前显示顺序重排，计分仍按每道题自己的编号，所以同一套作答无论出现顺序如何，结果不变。</p>
       <p><strong>简版计分</strong>：每个维度按 OEJTS 1.2 官方给定的方程求和，正负号决定该题偏向哪一端：</p>
@@ -102,7 +137,8 @@ JP  18 + Q1 + Q5 - Q9 + Q13 - Q17 + Q21 - Q25 + Q29</code></pre>
       <p>每个维度的原始分落在 8 到 40 之间，中点 24。高于 24 取该维度的高极，否则取低极——这正是官方"more than 24"的措辞。四个字母拼起来，就是你的类型码。全部 32 题都选"两者皆可"时，四个维度会精确落在 24，这是校验方程没有错位的方法。</p>
       <p><strong>完整版计分</strong>：每个维度先各自标准化，再等权平均。OEJTS 一侧取 z₁ =（原始分 − 24）/ 16，范围 −1 到 +1，正方向为 OEJTS 该维高极；IPIP 一侧取 z₂ =（因子分 − 30）/ 20，因子分是该因子 10 题反向计分后的和，范围 10 到 50，正方向为对应的四字母一端（E、N、F、J）。合成分 z =（z₁ + z₂）/ 2，再换算为 0–100 的位置：50 + 50 × z。位置高于 50 取高极，否则取低极；全部选 3 时两表都落在中点，合成分精确为 50。</p>
       <p>需要强调：这个"两表等权合成"只在本站定义，没有经过独立信效度检验；IPIP-50 测的是大五因子而不是 MBTI 本身，四维映射依据的是 McCrae &amp; Costa (1989) 的经典对应关系。它更适合当作交叉参考，不是官方 MBTI 分数。</p>
-      <p>计分在浏览器里完成，题目数据随页面一起下发，没有请求，也没有服务端。每次做完测试，结果（版本、OEJTS 与 IPIP 分数、合成分与逐题作答）会写进你浏览器的 localStorage（键名 <code>wkx2mbti.history.v1</code>，最多保留 20 条），用来支撑「测试历史」；旧版简版记录仍可回看。它不离开这台设备，可以在测试页上逐条删除或一键清空。答题过程中的答案只活在内存里，刷新即清空。</p>
+      <p><strong>八维自测计分</strong>：设某功能有 n 道计分题（精简版 6、长版 12、Caloz 6），每道计分题统一换算为 1–5 分（陈述题正向记 v、反向记 6 − v；Caloz 对比题 A 端功能记 v、B 端功能记 6 − v），计分和为 S，先算每小题平均分 m = S / n，再减去八项平均分的总平均 m̄，得到相对分 c = m − m̄（正值表示该功能相对你自己八项平均更强，负值更弱）。对每个类型 T，取其阳面功能栈 [主导, 辅助, 第三, 劣势] = [f₁, f₂, f₃, f₄]，计算加权拟合 fit(T) = (4c₁ + 3c₂ + 2c₃ + 1c₄) / 10；匹配指数 = 50 + 25 × fit(T)，截断到 0–100，按匹配指数从高到低排前三。之所以先做个人中心化，是为了抵消「逢题就选符合」或「普遍选不符合」的作答风格：排序看的是八项之间的相对轮廓，而不是绝对高低。全部选「中立」时八项 c 全为 0、所有类型匹配指数都是 50（精简版八项各 18 分、长版各 36 分、Caloz 各 18 分），这是校验计分没有错位的方法。这套权重与公式只在本站定义，未经过独立信效度检验，匹配指数不是概率，也不代表分类准确率；长版与 Caloz 的题面来自第三方，本站按题目功能标签计分，不是原站官方算法，也未使用原站常模。</p>
+      <p>计分在浏览器里完成，题目数据随页面一起下发，没有请求，也没有服务端。每次做完十六型测试或八维自评，结果会写进你浏览器的 localStorage（十六型测试键名 <code>wkx2mbti.history.v1</code>，八维自评键名 <code>wkx2mbti.jungian8.v1</code>，各最多保留 20 条），用来支撑「测试历史」；旧版简版记录仍可回看。它不离开这台设备，可以在测试页上逐条删除或一键清空。答题过程中的答案只活在内存里，刷新即清空。</p>
     </div>
 
     <h2 id="license">六、许可与署名</h2>
@@ -118,22 +154,24 @@ JP  18 + Q1 + Q5 - Q9 + Q13 - Q17 + Q21 - Q25 + Q29</code></pre>
       <dd>SIL Open Font License 1.1，允许嵌入与再分发。四个字族的许可原文随站点一同提供，位于 assets/fonts/ 目录。</dd>
       <dt>GSAP 3.13.0 + ScrollTrigger（动效库）</dt>
       <dd>GreenSock 标准"无收费"许可：自 3.13 起（被 Webflow 收购后）包括 ScrollTrigger 在内的全部插件对任何项目免费，允许随站点再分发。许可以本地文件形式提供，位于 assets/js/vendor/LICENSE-GSAP.txt。本站未使用任何 Club 付费插件。</dd>
-      <dt>荣格八维文案（functions.json / type_functions.json）</dt>
-      <dd>本项目原创整理，依据 C. G. Jung《心理类型》(1921) 与通行认知功能模型（Grant/Brownsword、Beebe），不摘抄第三方站点；功能图形为本项目自制几何 SVG。</dd>
+      <dt>荣格八维文案与自编题目（functions.json / type_functions.json / jungian8_items.json）</dt>
+      <dd>本项目原创整理：功能文案、精简版 48 道自编题目、中文对照与加权匹配公式均为本站编写。理论依据为 C. G. Jung《心理类型》(1921) 与通行认知功能模型（Grant/Brownsword、Beebe）；功能图形为本项目自制几何 SVG。自编题目与公式未经独立信效度检验。</dd>
+      <dt>第三方八维题本（quiz/jungian-functions/ 与 quiz/jungian_k2c_zh.json）</dt>
+      <dd>题目文本版权归各原作者 / 平台所有，<b>不属于本项目 MIT 许可</b>，仅作个人、非商业的学习整理与离线自测；若公开分发或商用需自行确认来源条款。本站接入范围：Keys2Cognition CPA 48 题（Radiance House / Dario Nardi；英文原题，中文对照为本项目翻译）用于长版 96 题；Michael Caloz 30 题（英文原版，michaelcaloz.com）作为 Caloz 模式；扩展题库页（functions-bank.html）以只读题面形式收录全部 9 套共 756 题（Sakinorva 256 / 96、Michael Caloz 30、Mistype Investigator 80、Keys2Cognition 48、IDR Labs 48、才储 92、荣格斯专业版 72、标准版 34）。各套原站的计分流程、常模与解读未收录；本站不臆造未公开的功能标签，未公开计分键的 7 套只提供题面阅读。除精简版外，八维测试的计分都只是本站按题面标签换算的探索性结果。</dd>
       <dt>类型描述文本</dt>
       <dd>来自 16personalities.com，版权归 NERIS Analytics Limited。本站为非官方衍生作品，与其没有隶属关系，未获授权或背书，不使用其商标、插画、动画与字体。若权利人提出异议，相关内容将下架。</dd>
     </dl>
 
     <h2 id="limits">七、局限与免责</h2>
     <div class="prose">
-      <p>这不是心理诊断，也不是心理测量工具。OEJTS 的作者本人就写明不提供任何可靠性或准确性保证；完整版的合成分是本站在两套公开量表之上做的二次换算，同样没有独立验证；MBTI 与"十六型人格"这套框架在学术界的效度也一直有争议。请把它当成一面镜子，而不是一张判决书。</p>
+      <p>这不是心理诊断，也不是心理测量工具。OEJTS 的作者本人就写明不提供任何可靠性或准确性保证；完整版的合成分是本站在两套公开量表之上做的二次换算，同样没有独立验证；MBTI 与"十六型人格"这套框架在学术界的效度也一直有争议。八维测试的精简版 48 题和加权匹配公式完全由本站自编，没有做过因子分析、重测信度或常模检验；长版 96 题与 Caloz 30 题使用的是第三方公开题本，本站只按题面已有的功能标签套用自己的加权公式，既不是原站官方计分，也没有做过效标关联。三种模式都容易受作答风格、当下心情与对「理想自我」的期待影响，结果只适合对照八维词条做自我观察，不要把它当成测出了某种「真实功能强度」。扩展题库中的 9 套题面仅作阅读与对照，第三方题本的重测信度与效度同样有限。请把它当成一面镜子，而不是一张判决书。</p>
       <p>类型描述是刻板印象的系统化整理：它描述某一群人的常见倾向，不能预测某一个具体的人。读到"不像自己"的段落，那很正常——十六型本来就只有十六个格子，装不下所有人。</p>
       <p>如果你正在经历持续的情绪困扰，这个站点帮不上忙，请找专业人士。</p>
     </div>
 
     <h2 id="tech">八、技术说明</h2>
     <div class="prose">
-      <p>全站 22 个 HTML 页面，由 Python 脚本从结构化数据生成，没有前端框架、没有打包器、没有前端路由。所有链接与资源都是相对路径，因此放在任何目录、用任何方式打开都能工作。</p>
+      <p>全站 24 个 HTML 页面，由 Python 脚本从结构化数据生成，没有前端框架、没有打包器、没有前端路由。所有链接与资源都是相对路径，因此放在任何目录、用任何方式打开都能工作。</p>
       <p>没有 CDN，没有远程字体，没有运行时请求，没有统计脚本。动效库 GSAP 与 ScrollTrigger 以本地文件形式随站点分发（assets/js/vendor/），同样不产生任何网络请求。禁用 JavaScript 之后，除"测试结果计算"与装饰性动效之外的一切功能照常可用：正文完整、目录可跳、菜单可开。</p>
       <p>图形全部自制：类型图形是按四个字母分层生成的几何图形；八种认知功能各有独立的几何母题（内联 SVG，颜色只来自 tokens.css）；首页星空底图由 AI 生成后经本地调色压缩为两档 WebP（2048 / 1024 宽，合计约 461 KB），随站点一同分发；页面背景的星点是 Canvas 实时绘制的。没有任何一张素材来自第三方图库，也没有任何远程图片请求。</p>
     </div>
@@ -157,6 +195,7 @@ JP  18 + Q1 + Q5 - Q9 + Q13 - Q17 + Q21 - Q25 + Q29</code></pre>
           <li><a href="index.html">首页</a></li>
           <li><a href="types.html">十六型</a></li>
           <li><a href="functions.html">荣格八维</a></li>
+          <li><a href="functions-test.html">八维测试</a></li>
           <li><a href="test.html">测试</a></li>
           <li><a href="method.html">方法论</a></li>
         </ul>
@@ -179,7 +218,7 @@ JP  18 + Q1 + Q5 - Q9 + Q13 - Q17 + Q21 - Q25 + Q29</code></pre>
           <li><span>字体 · SIL OFL 1.1</span></li>
           <li><span>GSAP 3.13 · 标准许可</span></li>
           <li><span>类型描述 · 非官方衍生</span></li>
-          <li><span>八维内容 · 本项目原创</span></li>
+          <li><span>八维内容与自测 · 本项目原创</span></li>
         </ul>
       </div>
     </div>

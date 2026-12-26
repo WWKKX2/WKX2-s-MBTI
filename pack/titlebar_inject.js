@@ -12,7 +12,7 @@
   var doc = document;
 
   var TITLE = "WKX2's MBTI｜十六型人格图谱";
-  var EDGE = 5; // 边缘缩放热区（CSS px）
+  var EDGE = 10; // 边缘缩放热区（CSS px；原 5px 太窄难瞄，2026-12-26 按用户反馈放大到 10px）
 
   var CSS = [
     'html[data-mac="1"]{',

@@ -981,6 +981,9 @@ def check_docs_agents(root):
         if not re.search(r"\.(py|md|bat|cmd|js|json|yml|html|css)$", tok):
             continue
         if not (root / tok).exists():
+            # promo-video/ 是本地工程、不入库：CI 里目录本身不存在时跳过
+            if tok.startswith("promo-video/") and not (root / "promo-video").exists():
+                continue
             v.append("AGENTS.md 引用了不存在的路径 `%s`" % raw_tok.strip())
     return v
 
@@ -1026,6 +1029,9 @@ def check_docs_readme_facts(root):
         "%d 套" % f["bank_sets"],
         "%d 个正文块" % f["blocks"],
     ]
+    # exe 不入库：CI 等工作区里没有 MBTI-16.exe 时，facts() 会把它算成 0 字节，跳过这两条
+    if not (root / "MBTI-16.exe").exists():
+        need = [n for n in need if "字节" not in n]
     return ["README.md 缺与实测一致的事实串：%r" % n for n in need if n not in rd]
 
 

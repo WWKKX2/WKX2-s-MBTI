@@ -1,0 +1,220 @@
+/* transitions.css — 页面间转场 · 加载反馈 · 站内界面切换（P13，2026-12-26）
+   ------------------------------------------------------------------------
+   仅作增强，不改任何导航语义：
+   · 离场（html.pt-leaving，由 site.js 在捕获站内链接点击后挂上）：
+       旧页内容（main / 顶栏 / 页脚）淡出 + 轻微上移 + 失焦，星盘遮罩 .pt-veil 合上。
+   · 到达（html.pt-boot，由 build.py 写进 <head> 的内联脚本在首帧前挂上）：
+       伪元素幕布 + 旋转加载环自动揭开（纯 CSS 关键帧，both 终态为透明），
+       main 在幕布后渐清；全程 pointer-events:none，site.js 不在也不会挡住页面。
+   · 顶部加载条 .pt-bar（site.js 懒创建）：首次加载按真实进度推进，
+       站内转场时与遮罩同步走完再淡出。
+   · 站内界面切换：一题一屏的题卡步进、开始卡 / 结果卡 / 题库 tab 出入场。
+   颜色一律取 tokens.css 变量；硬编码色值 0；reduced-motion 下全部关闭。 */
+
+/* ══ 1. 顶部加载条 ═══════════════════════════════════════════════════════ */
+.pt-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  z-index: calc(var(--ds-z-header) + 60);
+  pointer-events: none;
+  background: linear-gradient(90deg, var(--ds-color-brand), var(--ds-color-brand-light) 55%, var(--ds-psyche-hairline));
+  box-shadow: 0 0 12px var(--ds-psyche-glow-azure);
+  transform-origin: 0 50%;
+  transform: scaleX(0);
+  opacity: 0;
+  transition: transform .24s var(--ds-ease), opacity .3s var(--ds-ease);
+}
+.pt-bar.is-on { opacity: 1; }
+.pt-bar::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -1px;
+  width: 14px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--ds-color-brand-light);
+  box-shadow: 0 0 10px 2px var(--ds-psyche-glow-azure);
+  opacity: .85;
+}
+/* exe 宿主：站内仿 mac 标题栏占 38px（--wb-tb-h 由 pack/titlebar_inject.js 注入），加载条贴到标题栏下沿 */
+html[data-mac="1"] .pt-bar { top: var(--wb-tb-h, 0px); }
+
+/* ══ 2. 到达页引导遮罩（纯 CSS 伪元素：首帧即盖住新页，防止闪切）═══════════ */
+html.pt-boot::before,
+html.pt-boot::after {
+  content: "";
+  position: fixed;
+  z-index: var(--ds-z-veil);
+  pointer-events: none;
+}
+html.pt-boot::before {
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 46%, var(--ds-psyche-glow-violet), transparent 44%),
+    radial-gradient(circle at 50% 46%, var(--ds-psyche-glow-azure), transparent 62%),
+    var(--ds-color-bg-page);
+  animation: pt-curtain var(--ds-dur-boot) var(--ds-ease) both;
+}
+html.pt-boot::after {
+  left: 50%;
+  top: 50%;
+  width: 58px;
+  height: 58px;
+  margin: -29px 0 0 -29px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 2px solid var(--ds-psyche-ring);
+  border-top-color: var(--ds-color-brand-light);
+  border-right-color: var(--ds-color-brand);
+  z-index: calc(var(--ds-z-veil) + 1);
+  animation:
+    pt-spin .9s var(--ds-ease-linear) infinite,
+    pt-curtain var(--ds-dur-boot) var(--ds-ease) both;
+}
+html.pt-boot main {
+  animation: pt-reveal var(--ds-dur-reveal) var(--ds-ease) .06s backwards;
+}
+
+/* ══ 3. 离场：旧页淡出（site.js 挂上 html.pt-leaving）══════════════════════ */
+html.pt-leaving main,
+html.pt-leaving .site-header,
+html.pt-leaving .site-footer {
+  opacity: 0;
+  filter: blur(5px);
+  transform: translateY(-8px) scale(.992);
+  transition:
+    opacity var(--ds-dur-leave) var(--ds-ease),
+    transform var(--ds-dur-leave) var(--ds-ease),
+    filter var(--ds-dur-leave) var(--ds-ease);
+  pointer-events: none;
+}
+
+/* ══ 4. 离场遮罩：星盘加载环（site.js 懒创建，与到达页加载环同语言）══════════ */
+.pt-veil {
+  position: fixed;
+  inset: 0;
+  z-index: var(--ds-z-veil);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--ds-space-5);
+  padding: 0 var(--ds-space-5);
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(circle at 50% 46%, var(--ds-psyche-glow-violet), transparent 44%),
+    radial-gradient(circle at 50% 46%, var(--ds-psyche-glow-azure), transparent 62%),
+    var(--ds-color-bg-page);
+  transition: opacity var(--ds-dur-leave) var(--ds-ease);
+  will-change: opacity;
+}
+html.pt-leaving .pt-veil { opacity: 1; }
+.pt-orb {
+  position: relative;
+  width: 66px;
+  height: 66px;
+  flex: 0 0 auto;
+}
+.pt-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid var(--ds-psyche-ring);
+  border-top-color: var(--ds-color-brand-light);
+  border-right-color: var(--ds-color-brand);
+  animation: pt-spin .9s var(--ds-ease-linear) infinite;
+}
+.pt-ring-in {
+  inset: 10px;
+  border-width: 1px;
+  border-style: dashed;
+  border-color: var(--ds-psyche-hairline);
+  animation: pt-spin-rev 2.6s var(--ds-ease-linear) infinite;
+}
+.pt-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 7px;
+  height: 7px;
+  margin: -3.5px 0 0 -3.5px;
+  border-radius: 50%;
+  background: var(--ds-color-brand-light);
+  box-shadow: 0 0 16px 2px var(--ds-psyche-glow-azure);
+  animation: pt-pulse 1.1s var(--ds-ease) infinite alternate;
+}
+.pt-veil-label {
+  margin: 0;
+  font-family: var(--ds-font-mono);
+  font-size: var(--ds-text-xs);
+  letter-spacing: var(--ds-tracking-widest);
+  color: var(--ds-color-text-secondary);
+}
+
+/* ══ 5. 关键帧 ════════════════════════════════════════════════════════════ */
+@keyframes pt-curtain {
+  0% { opacity: 1; }
+  22% { opacity: 1; }
+  100% { opacity: 0; }
+}
+@keyframes pt-spin { to { transform: rotate(360deg); } }
+@keyframes pt-spin-rev { to { transform: rotate(-360deg); } }
+@keyframes pt-pulse {
+  from { opacity: .45; transform: scale(.72); }
+  to { opacity: 1; transform: scale(1.12); }
+}
+@keyframes pt-reveal {
+  from { opacity: 0; filter: blur(8px); }
+  to { opacity: 1; filter: blur(0); }
+}
+
+/* ══ 6. 站内界面切换（增强 · 纯 CSS，selector 只命中「显示状态」的变化）══════ */
+@keyframes pt-step-in {
+  from { opacity: 0; transform: translateY(14px) scale(.985); filter: blur(5px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes pt-result-in {
+  from { opacity: 0; transform: translateY(22px) scale(.982); filter: blur(6px); }
+  to { opacity: 1; transform: none; filter: blur(0); }
+}
+@keyframes pt-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* 一题一屏：题卡步进（is-current 重新挂上即重播）*/
+.quiz[data-mode="stepper"] .q.is-current { animation: pt-step-in var(--ds-dur-base) var(--ds-ease) backwards; }
+/* 十六型 / 八维测试：开始卡、结果卡（结果从 hidden 变为可见时重播）*/
+.start-card:not([hidden]) { animation: pt-step-in .42s var(--ds-ease) backwards; }
+.result:not([hidden]) .result-card { animation: pt-result-in .58s var(--ds-ease) backwards; }
+/* 扩展题库：切换题库 tab（.jb-set 显隐）*/
+.jb-set:not([hidden]) { animation: pt-fade-in var(--ds-dur-base) var(--ds-ease) backwards; }
+
+/* ══ 7. 降级 ══════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  .pt-bar, .pt-veil, html.pt-boot::before, html.pt-boot::after { display: none !important; }
+  html.pt-boot main { animation: none !important; }
+  html.pt-leaving main,
+  html.pt-leaving .site-header,
+  html.pt-leaving .site-footer {
+    opacity: 1 !important;
+    filter: none !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .pt-ring, .pt-ring-in, .pt-core { animation: none !important; }
+  .quiz[data-mode="stepper"] .q.is-current,
+  .start-card:not([hidden]),
+  .result:not([hidden]) .result-card,
+  .jb-set:not([hidden]) { animation: none !important; }
+}
+@media print {
+  .pt-bar, .pt-veil, html.pt-boot::before, html.pt-boot::after { display: none !important; }
+  html.pt-boot main { animation: none !important; }
+}

@@ -34,7 +34,10 @@
 不依赖后端、不请求 CDN、不写 Cookie，双击 `dist/index.html` 就能读完全部正文——把 JS 全禁掉也一样完整。
 
 同一份 `dist/` 被 Go 的 `//go:embed` 打进 `MBTI-16.exe`，用 WebView2 起一个独立窗口，
-断网、中文路径、含空格目录、端口被占这四种情况下都能正常启动。
+断网、中文路径、含空格目录、端口被占这四种情况下都能正常启动。窗口外框由 Go 去掉了原生标题栏，
+换成自绘的仿 macOS 标题栏：左上红黄绿「红绿灯」（悬停出 × / − / ⤢、失焦变灰）、居中标题、空白处拖动 / 双击最大化、
+四边四角 5px 热区缩放，窗口四角为仿 macOS 圆角（半径 10px，随 DPI 缩放：Win11 走系统 DWM 抗锯齿圆角，Win10 走窗口区域裁剪，最大化时自动变直角），右侧页面滚动条也被隐藏（仿 macOS 覆盖式滚动条：不占宽度、不可见；滚轮 / 键盘 / 触控板滚动与顶部阅读进度条照常）。这套标题栏只在 exe 宿主注入，
+静态站、GitHub Pages 与导出报告不受影响。
 
 ## 能做什么
 
@@ -49,10 +52,11 @@
 | 测试历史 | `localStorage` 保留最近 20 条快照（`wkx2mbti.history.v1` 十六型、`wkx2mbti.jungian8.v1` 八维，记录带 `mode` 区分 48/96/Caloz；回看用当时快照，不随改版走样；旧版无 `mode` 的 48 题记录按精简版回看），可单删 / 清空 |
 | 断网可用 | 字体、GSAP、图形、底图全部本地化，运行时外部请求 **0** 条 |
 | 无 JS 可读 | 正文为服务端预渲染 HTML，脚本只负责动效与交互 |
-| 单文件 exe | Go 静态二进制 + WebView2，9.92 MB（10,397,696 字节），冷启动约 120–158 ms，关窗即退，单实例锁 |
+| 单文件 exe | Go 静态二进制 + WebView2，10.45 MB（10,450,432 字节），冷启动约 120–158 ms，关窗即退，单实例锁；无原生标题栏，左上角仿 macOS 红绿灯标题栏 + 圆角边框 |
 | 亮暗主题 | 默认暗色「心灵星图」，顶栏太阳 / 月亮按钮切换亮色「晨光纸页」；偏好写入 `localStorage`（`wkx2mbti.theme`），`<head>` 内联脚本先设 `data-theme` 防闪烁，不跟随系统 |
+| 页面转场 · 加载反馈 | 多页静态站上的连续转场：点击站内链接旧页淡出失焦 → 星盘加载遮罩合上（标注目的地，如「正在前往 · 十六型人格」）→ 到达页引导遮罩自动揭开 + 新页渐清；顶部 2px 加载条按真实加载进度推进；测试题卡步进、开始卡 / 结果卡、题库 tab 切换均有轻入场。`prefers-reduced-motion` 下不拦截点击、不播任何动画；修饰键 / 新标签 / 下载 / 同页锚点原样放行；无 JS 仍整页可读 |
 
-设计语言照用户提供的暗色模板重建，并深化为「心灵星图 / Psyche Atlas」深度心理学主题；2026-12-19 追加亮色「晨光纸页 / Morning Paper」（`light.css` + `[data-theme="light"]` token 覆盖）：225 个 `--ds-*` 设计变量、8 个本地 woff2 字体、
+设计语言照用户提供的暗色模板重建，并深化为「心灵星图 / Psyche Atlas」深度心理学主题；2026-12-19 追加亮色「晨光纸页 / Morning Paper」（`light.css` + `[data-theme="light"]` token 覆盖）：229 个 `--ds-*` 设计变量、8 个本地 woff2 字体、
 27 个自制几何 SVG（16 型图形 + 8 个八维功能图形 + 品牌标 / favicon / 星云，全部 `currentColor`，不引用任何第三方插画），动效走 GSAP 3.13 本地 vendor + 三路降级。
 
 ![16 型几何图形](docs/assets/type-glyphs.png)
@@ -120,6 +124,8 @@ WKX2-s-MBTI/
 │  └─ score.py               计分脚本，无第三方依赖
 ├─ pack/                     Go 外壳
 │  ├─ main.go                WebView2 窗口 + 内置 HTTP 服务 + 单实例锁
+│  ├─ titlebar.go            仿 macOS 标题栏：窗口子类化、工作区最大化、窗口命令与原生拖拽循环
+│  ├─ titlebar_inject.js     注入 exe 宿主的标题栏 CSS / DOM / JS（红绿灯与缩放热区）
 │  ├─ winres/                图标、版本号、manifest
 │  └─ dist/                  构建时从 ../dist 镜像（.gitignore）
 ├─ dist/                     构建产物：24 页 + 资源，82 个文件 / 2.92 MB（跟随仓库，Pages 直接发布它）
@@ -142,7 +148,7 @@ WKX2-s-MBTI/
 |---|---|---|
 | 站点生成 | Python 3 标准库 | 零第三方依赖，幂等重建，自检不过就报错 |
 | 前端 | 原生 HTML / CSS / JS | 多页静态生成，不用 SPA 路由，`file://`、本地服务、exe 三种宿主行为一致 |
-| 动效 | GSAP 3.13 + ScrollTrigger（本地 vendor） | 用户的 `prefers-reduced-motion` 与不支持时整体降级 |
+| 动效 | GSAP 3.13 + ScrollTrigger（本地 vendor）+ CSS 转场（`transitions.css`） | 滚动叙事 / 指针交互走 GSAP；页面间转场、加载条、题卡 / 结果卡步进走 CSS 关键帧 + `site.js` 点击委托；`prefers-reduced-motion` 与不支持时整体降级 |
 | 外壳 | Go 1.22+、`jchv/go-webview2` | 静态二进制 + `//go:embed`，无需 C 编译器 |
 | CI/CD | GitHub Actions | push 校验 dist 与源码同步；dist 变更自动发布 Pages |
 

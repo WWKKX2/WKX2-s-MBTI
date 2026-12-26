@@ -133,7 +133,8 @@ def main() -> int:
     #   --card-accent / --role-color 由 build.py 写在 style 上
     # 以及由 site.js 在运行时按元素写入的"指针状态变量"（CSS 里均带缺省值）：
     #   --bx / --by 按钮径向扩散原点；--gx / --gy 卡片眩光位置
-    INLINE_VARS = {"--card-accent", "--role-color", "--bx", "--by", "--gx", "--gy", "--btn-fill-d"}
+    # 以及 exe 宿主变量：--wb-tb-h 由 pack/titlebar_inject.js 只在 exe 内注入（CSS 里均带缺省值）
+    INLINE_VARS = {"--card-accent", "--role-color", "--bx", "--by", "--gx", "--gy", "--btn-fill-d", "--wb-tb-h"}
     local_defs: set[str] = set()
     for p in css_files:
         local_defs |= {m.group(1) for m in DEF_RE.finditer(strip_comments(read(p)))}

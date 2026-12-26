@@ -490,4 +490,195 @@
 
     sync();
   })();
+
+  /* ── 页面转场 · 加载反馈（P13）────────────────────────────────────────────
+     多页静态站没有前端路由，翻页本来是硬切。这里在增强层上把它做成连续转场：
+     · 点击站内链接：旧页淡出 + 星盘遮罩合上（约 0.26s）→ 记下时间戳再跳转；
+     · 到达页：<head> 内联脚本在首帧前给 <html> 挂 .pt-boot，transitions.css 的
+       伪元素遮罩自动揭开（同色同环，纯 CSS 终态为透明，不依赖本脚本）；
+     · 顶部加载条：首次进入按真实 load 进度推进，到达页等遮罩揭开后走完再淡出。
+     不改变导航语义、不发任何请求：
+     · prefers-reduced-motion：完全不拦截，浏览器原生跳转
+     · 新标签 / 下载 / 外链 / mailto / 同页锚点 / 修饰键点击：原样放行
+     · 后退缓存（bfcache）恢复：pageshow 时清掉残留状态与未触发的跳转定时器 */
+  (function () {
+    var PT_KEY = 'wkx2mbti.pt';
+    var root = doc.documentElement;
+    var reduceMQ = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    var isReduced = function () { return !!(reduceMQ && reduceMQ.matches); };
+    var nowMs = function () { return (window.performance && performance.now) ? performance.now() : Date.now(); };
+    var LEAVE_MS = 300; /* 与 --ds-dur-leave（.26s）对齐，多留 40ms 让遮罩完全合上再跳 */
+
+    /* — 顶部加载条（懒创建在 body 末尾，fixed 定位，样式见 transitions.css）— */
+    var bar = doc.createElement('div');
+    bar.className = 'pt-bar';
+    bar.setAttribute('aria-hidden', 'true');
+    doc.body.appendChild(bar);
+    var barTimers = [];
+    function barLater(fn, ms) { barTimers.push(window.setTimeout(fn, ms)); }
+    function barStop() {
+      for (var i = 0; i < barTimers.length; i++) { clearTimeout(barTimers[i]); }
+      barTimers = [];
+    }
+    function barSet(p) { bar.style.transform = 'scaleX(' + Math.max(0, Math.min(1, p)).toFixed(4) + ')'; }
+    function barBegin() {
+      barStop();
+      bar.style.transition = 'none';
+      barSet(0);
+      void bar.offsetWidth;
+      bar.style.transition = '';
+      root.classList.add('pt-loading');
+      bar.classList.add('is-on');
+      barLater(function () { barSet(.16); }, 0);
+      barLater(function () { barSet(.46); }, 110);
+    }
+    function barComplete() {
+      barStop();
+      barSet(1);
+      barLater(function () {
+        bar.classList.remove('is-on');
+        root.classList.remove('pt-loading');
+        barLater(function () {
+          bar.style.transition = 'none';
+          barSet(0);
+          void bar.offsetWidth;
+          bar.style.transition = '';
+        }, 340);
+      }, 250);
+    }
+
+    var leaving = false;
+    var navTimer = 0;
+    var veil = null;
+
+    function ensureVeil() {
+      if (veil) { return veil; }
+      veil = doc.createElement('div');
+      veil.className = 'pt-veil';
+      veil.setAttribute('aria-hidden', 'true');
+      veil.innerHTML = '<div class="pt-orb"><i class="pt-ring"></i><i class="pt-ring pt-ring-in"></i><i class="pt-core"></i></div><p class="pt-veil-label"></p>';
+      doc.body.appendChild(veil);
+      return veil;
+    }
+
+    var PAGE_LABEL = {
+      'index.html': '首页',
+      'types.html': '十六型人格',
+      'functions.html': '荣格八维',
+      'functions-test.html': '八维测试',
+      'functions-bank.html': '扩展题库',
+      'test.html': '人格测试',
+      'method.html': '方法论',
+      '404.html': '404'
+    };
+    function labelFor(a, url) {
+      var custom = a.getAttribute('data-pt-label');
+      if (custom) { return custom; }
+      try {
+        var segs = url.pathname.split('/');
+        var file = segs[segs.length - 1] || 'index.html';
+        if (segs[segs.length - 2] === 'type') {
+          var code = file.replace(/\.html$/, '').toUpperCase();
+          if (/^[EI][NS][TF][JP]$/.test(code)) { return code + ' · 类型档案'; }
+        }
+        if (PAGE_LABEL[file]) { return PAGE_LABEL[file]; }
+      } catch (e) { /* 路径解析失败时退回链接文字 */ }
+      var text = (a.textContent || '').replace(/[\s→←↗↓↑·]+/g, ' ').trim();
+      return text ? text.slice(0, 14) : '下一页';
+    }
+
+    /* — 站内链接：离场动画 → 记时间戳 → 跳转 — */
+    doc.addEventListener('click', function (e) {
+      if (!e.isTrusted || e.defaultPrevented) { return; }
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) { return; }
+      if (isReduced()) { return; }
+      var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+      if (!a) { return; }
+      if (a.hasAttribute('download') || a.hasAttribute('data-no-transition')) { return; }
+      if (a.closest && a.closest('[data-no-transition]')) { return; }
+      var target = a.getAttribute('target');
+      if (target && target !== '_self') { return; }
+      var raw = a.getAttribute('href');
+      if (!raw || raw.charAt(0) === '#') { return; }
+      if (/^(mailto:|tel:|javascript:|blob:|data:)/i.test(raw)) { return; }
+      var url;
+      try { url = new URL(a.href, location.href); } catch (err) { return; }
+      if (url.protocol !== location.protocol || url.host !== location.host) { return; }
+      /* 同页（只差 hash 或完全相同）：交给浏览器默认滚动 / 刷新语义 */
+      if (url.pathname === location.pathname && url.search === location.search) { return; }
+      e.preventDefault();
+      if (leaving) { return; }
+      leaving = true;
+      var v = ensureVeil();
+      var lbl = v.querySelector('.pt-veil-label');
+      if (lbl) { lbl.textContent = '正在前往 · ' + labelFor(a, url); }
+      root.classList.remove('pt-boot');
+      void v.offsetWidth; /* 先让浏览器吃到 opacity:0 的初值，遮罩淡入才会走过渡 */
+      root.classList.add('pt-leaving');
+      barBegin();
+      barLater(function () { barSet(.86); }, 120);
+      var dest = url.href;
+      navTimer = window.setTimeout(function () {
+        navTimer = 0;
+        try { sessionStorage.setItem(PT_KEY, String(Date.now())); } catch (err) { /* 存储不可用：到达页无引导遮罩，直接显示 */ }
+        window.location.href = dest;
+      }, LEAVE_MS);
+    });
+
+    /* — 后退 / 前进缓存恢复：把残留的离场、遮罩、定时器全部清掉 — */
+    window.addEventListener('pageshow', function (e) {
+      if (!e.persisted) { return; }
+      if (navTimer) { clearTimeout(navTimer); navTimer = 0; }
+      leaving = false;
+      barStop();
+      root.classList.remove('pt-leaving', 'pt-boot', 'pt-loading');
+      bar.classList.remove('is-on');
+      bar.style.transition = 'none';
+      barSet(0);
+      void bar.offsetWidth;
+      bar.style.transition = '';
+      try { sessionStorage.removeItem(PT_KEY); } catch (err) { /* 忽略 */ }
+    });
+    window.addEventListener('pagehide', function () {
+      if (navTimer) { clearTimeout(navTimer); navTimer = 0; }
+    });
+
+    /* — 进入本页时的加载反馈 — */
+    if (root.classList.contains('pt-boot')) {
+      /* 站内转场到达：加载条陪遮罩走完（遮罩自动揭开约 0.78s），到点把 .pt-boot 摘掉 */
+      var tBoot = nowMs();
+      var bootDone = false;
+      barBegin();
+      var finishBoot = function () {
+        if (bootDone || leaving) { return; }
+        bootDone = true;
+        barLater(function () {
+          if (leaving) { return; }
+          barSet(.92);
+          barComplete();
+          root.classList.remove('pt-boot');
+        }, Math.max(0, 760 - (nowMs() - tBoot)));
+      };
+      if (doc.readyState === 'complete') { finishBoot(); }
+      window.addEventListener('load', finishBoot, { once: true });
+      barLater(finishBoot, 1600); /* 兜底：个别资源卡住也不让状态滞留 */
+    } else {
+      /* 首次进入 / 外部进入：等真实 load 后补满（至少露脸约 0.42s，避免一闪而过看不清）*/
+      var tLoad = nowMs();
+      var loadDone = false;
+      barBegin();
+      var finishLoad = function () {
+        if (loadDone || leaving) { return; }
+        loadDone = true;
+        barLater(function () {
+          if (leaving) { return; }
+          barSet(.92);
+          barComplete();
+        }, Math.max(0, 420 - (nowMs() - tLoad)));
+      };
+      if (doc.readyState === 'complete') { finishLoad(); }
+      window.addEventListener('load', finishLoad, { once: true });
+      barLater(finishLoad, 2200); /* 兜底 */
+    }
+  })();
 })();

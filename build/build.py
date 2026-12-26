@@ -106,6 +106,16 @@ AXIS_NAME_ZH = {a["key"]: a["name_zh"] for a in AXIS_META}
 AXIS_NAME_EN = {a["key"]: a["name_en"] for a in AXIS_META}
 
 
+# 页面转场：站内跳转后到达页在首帧前挂上 .pt-boot，由 transitions.css 的伪元素遮罩自动揭开；
+# 2.5s 内的时间戳才生效，避开手动输入地址 / 强制刷新时残留的旧标记。
+PT_BOOT_SCRIPT = (
+    "<script>(function(){try{var pt=sessionStorage.getItem('wkx2mbti.pt');"
+    "if(!pt){return;}sessionStorage.removeItem('wkx2mbti.pt');"
+    "var d=Date.now()-(+pt||0);if(d>=0&&d<2500){document.documentElement.classList.add('pt-boot');}"
+    "}catch(e){}})();</script>"
+)
+
+
 # ── 局部模板 ──────────────────────────────────────────────────────────────
 def head(title: str, desc: str, root: str, extra: str = "") -> str:
     return f"""<!DOCTYPE html>
@@ -117,6 +127,7 @@ def head(title: str, desc: str, root: str, extra: str = "") -> str:
 <meta name="description" content="{attr(desc)}">
 <meta name="color-scheme" content="dark light">
 <script>try{{var t=localStorage.getItem('wkx2mbti.theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';}}catch(e){{document.documentElement.dataset.theme='dark';}}</script>
+{PT_BOOT_SCRIPT}
 <link rel="icon" href="{root}assets/svg/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="{root}assets/fonts/fonts.css">
 <link rel="stylesheet" href="{root}assets/css/tokens.css">
@@ -124,6 +135,7 @@ def head(title: str, desc: str, root: str, extra: str = "") -> str:
 <link rel="stylesheet" href="{root}assets/css/components.css">
 <link rel="stylesheet" href="{root}assets/css/theme.css">
 <link rel="stylesheet" href="{root}assets/css/light.css">
+<link rel="stylesheet" href="{root}assets/css/transitions.css">
 <script>document.documentElement.classList.add('js');</script>
 {extra}</head>
 <body>

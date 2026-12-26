@@ -200,22 +200,6 @@ func sameExe(pid uint32, base string) bool {
 	return strings.EqualFold(filepath.Base(syscall.UTF16ToString(buf[:size])), base)
 }
 
-// darkTitleBar：WebView2 标题栏默认浅色，暗色站点上太割裂，能改就改。
-func darkTitleBar(hwnd uintptr) {
-	if hwnd == 0 || procDwmSetAttr.Find() != nil {
-		return
-	}
-	var on int32 = 1
-	// 20 = DWMWA_USE_IMMERSIVE_DARK_MODE（Win10 20H1+），19 = 更早版本的同义属性
-	procDwmSetAttr.Call(hwnd, 20, uintptr(unsafe.Pointer(&on)), 4)
-	procDwmSetAttr.Call(hwnd, 19, uintptr(unsafe.Pointer(&on)), 4)
-	// 顺手把标题栏/文字颜色压到站点底色（Win11，失败无害）
-	var caption uint32 = 0x00180f0b // COLORREF: 0x00BBGGRR
-	var text uint32 = 0x00e8ecef
-	procDwmSetAttr.Call(hwnd, 35, uintptr(unsafe.Pointer(&caption)), 4)
-	procDwmSetAttr.Call(hwnd, 36, uintptr(unsafe.Pointer(&text)), 4)
-}
-
 // windowSize 按屏幕尺寸收一点，避免小屏上窗口超出工作区。
 func windowSize() (uint, uint) {
 	w, h := uint(wantW), uint(wantH)
@@ -350,7 +334,15 @@ func runApp() bool {
 	// Init 的回调只在页面加载完成后执行一次，用来确认"真的画出来了"。
 	w.Init(readyMarker)
 
-	darkTitleBar(uintptr(w.Window()))
+	// 仿 macOS 标题栏：Go 分子类化窗口（去原生标题栏 / 最大化补偿 / 圆角 / 窗口命令），
+	// 红绿灯由注入到页面里的标题栏绘制（只在 exe 宿主内生效）。
+	if tb := installTitleBar(w); tb != nil {
+		if err := w.Bind("__wbWinCmd", tb.command); err != nil {
+			logf("绑定窗口控制失败：%v", err)
+		}
+	}
+	w.Init(titleBarScript)
+
 	w.Navigate(url)
 	logf("navigate %s (窗口 %dx%d)", url, wid, hei)
 

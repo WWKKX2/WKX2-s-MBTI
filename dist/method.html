@@ -9,13 +9,7 @@
 <script>try{var t=localStorage.getItem('wkx2mbti.theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';}catch(e){document.documentElement.dataset.theme='dark';}</script>
 <script>(function(){try{var pt=sessionStorage.getItem('wkx2mbti.pt');if(!pt){return;}sessionStorage.removeItem('wkx2mbti.pt');var d=Date.now()-(+pt||0);if(d>=0&&d<2500){document.documentElement.classList.add('pt-boot');}}catch(e){}})();</script>
 <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/typography.css">
-<link rel="stylesheet" href="assets/css/components.css">
-<link rel="stylesheet" href="assets/css/theme.css">
-<link rel="stylesheet" href="assets/css/light.css">
-<link rel="stylesheet" href="assets/css/transitions.css">
+<link rel="stylesheet" href="assets/css/app.min.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -32,6 +26,8 @@
 <div class="psyche-bg" aria-hidden="true">
   <div class="psyche-aurora pa1"></div>
   <div class="psyche-aurora pa2"></div>
+  <div class="psyche-grid"></div>
+  <svg class="psyche-constellation" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false"><g stroke-dasharray="3 6" opacity=".85"><path d="M96 196 164 248 232 182 304 258 384 206"/><path d="M1218 736 1310 812 1418 768M1310 812 1354 904"/><path d="M64 596 138 668 98 756"/></g><g stroke-dasharray="2 5" opacity=".7"><circle cx="232" cy="182" r="44"/><circle cx="1310" cy="812" r="124"/><circle cx="1354" cy="904" r="34"/><circle cx="138" cy="668" r="30"/></g><g class="pc-dots" stroke="none"><path d="M94 194h4v4h-4zM162 246h4v4h-4zM230 180h4v4h-4zM302 256h4v4h-4zM382 204h4v4h-4zM1216 734h4v4h-4zM1308 810h4v4h-4zM1416 766h4v4h-4zM1352 902h4v4h-4zM62 594h4v4h-4zM136 666h4v4h-4zM96 754h4v4h-4z"/></g></svg>
   <svg class="psyche-mandala" viewBox="0 0 900 900" fill="none" stroke="currentColor" stroke-width="1">
     <circle cx="450" cy="450" r="430" stroke-dasharray="2 10"/>
     <circle cx="450" cy="450" r="388"/>
@@ -63,6 +59,7 @@
 </a>
     <nav class="nav" aria-label="主导航"><a href="types.html">十六型</a><a href="functions.html">八维</a><a href="test.html">测试</a><a href="method.html" aria-current="page">方法论</a></nav>
     <div class="header-actions">
+      <a class="gh-home" href="https://wwkkx2.github.io" target="_blank" rel="noopener noreferrer" title="GitHub 主页 · wwkkx2.github.io" aria-label="作者 GitHub 主页 wwkkx2.github.io（新标签页打开）"><svg class="gh-home-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.88-.76-3.88-.76-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span class="gh-home-text">wwkkx2.github.io</span></a>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换到亮色模式" title="切换到亮色模式" aria-pressed="false">
         <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
         <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
@@ -77,6 +74,7 @@
     <a href="functions-test.html">八维测试</a>
     <a href="test.html">测试</a>
     <a href="method.html" aria-current="page">方法论</a>
+    <a class="gh-menu-link" href="https://wwkkx2.github.io" target="_blank" rel="noopener noreferrer">作者主页 · wwkkx2.github.io ↗</a>
     <a class="btn btn-primary btn-sm" href="test.html">开始测试</a>
   </div>
 </details>
@@ -154,8 +152,8 @@ JP  18 + Q1 + Q5 - Q9 + Q13 - Q17 + Q21 - Q25 + Q29</code></pre>
       <dd>公有领域（Public domain），可自由复制、修改、翻译与使用。英文原题与计分键来自 IPIP 官网（ipip.ori.org，Goldberg 1992 的 50 项 Big-Five Factor Markers）；中文采用官网收录的 Sih-Ci Jhu 繁体译本，仅做一一对应的繁转简，措辞未改。四维映射与合成公式由本站在第五节定义。</dd>
       <dt>字体（DM Sans / Host Grotesk / Fragment Mono / Montserrat）</dt>
       <dd>SIL Open Font License 1.1，允许嵌入与再分发。四个字族的许可原文随站点一同提供，位于 assets/fonts/ 目录。</dd>
-      <dt>GSAP 3.13.0 + ScrollTrigger（动效库）</dt>
-      <dd>GreenSock 标准"无收费"许可：自 3.13 起（被 Webflow 收购后）包括 ScrollTrigger 在内的全部插件对任何项目免费，允许随站点再分发。许可以本地文件形式提供，位于 assets/js/vendor/LICENSE-GSAP.txt。本站未使用任何 Club 付费插件。</dd>
+      <dt>动效与构建压缩（本项目原生实现）</dt>
+      <dd>全站动效由本地 <code>site.js</code> 以原生 IntersectionObserver / Canvas / requestAnimationFrame 实现，不使用任何第三方动画库；样式与脚本在构建期由 <code>build/minify.py</code> 折叠压缩并合并为单文件（<code>assets/css/app.min.css</code> 与 <code>assets/js/*.js</code>），无外部依赖、无运行时请求。</dd>
       <dt>荣格八维文案与自编题目（functions.json / type_functions.json / jungian8_items.json）</dt>
       <dd>本项目原创整理：功能文案、精简版 48 道自编题目、中文对照与加权匹配公式均为本站编写。理论依据为 C. G. Jung《心理类型》(1921) 与通行认知功能模型（Grant/Brownsword、Beebe）；功能图形为本项目自制几何 SVG。自编题目与公式未经独立信效度检验。</dd>
       <dt>第三方八维题本（quiz/jungian-functions/ 与 quiz/jungian_k2c_zh.json）</dt>
@@ -174,8 +172,8 @@ JP  18 + Q1 + Q5 - Q9 + Q13 - Q17 + Q21 - Q25 + Q29</code></pre>
     <h2 id="tech">八、技术说明</h2>
     <div class="prose">
       <p>全站 24 个 HTML 页面，由 Python 脚本从结构化数据生成，没有前端框架、没有打包器、没有前端路由。所有链接与资源都是相对路径，因此放在任何目录、用任何方式打开都能工作。</p>
-      <p>没有 CDN，没有远程字体，没有运行时请求，没有统计脚本。动效库 GSAP 与 ScrollTrigger 以本地文件形式随站点分发（assets/js/vendor/），同样不产生任何网络请求。禁用 JavaScript 之后，除"测试结果计算"与装饰性动效之外的一切功能照常可用：正文完整、目录可跳、菜单可开。</p>
-      <p>图形全部自制：类型图形是按四个字母分层生成的几何图形；八种认知功能各有独立的几何母题（内联 SVG，颜色只来自 tokens.css）；首页星空底图由 AI 生成后经本地调色压缩为两档 WebP（2048 / 1024 宽，合计约 461 KB），随站点一同分发；页面背景的星点是 Canvas 实时绘制的。没有任何一张素材来自第三方图库，也没有任何远程图片请求。</p>
+      <p>没有 CDN，没有远程字体，没有运行时请求，没有统计脚本。动效由本地原生脚本实现，不依赖任何第三方动画库，同样不产生任何网络请求。禁用 JavaScript 之后，除"测试结果计算"与装饰性动效之外的一切功能照常可用：正文完整、目录可跳、菜单可开。</p>
+      <p>图形全部自制：类型图形是按四个字母分层生成的几何图形；八种认知功能各有独立的几何母题（内联 SVG，颜色只来自 tokens.css）；首页星空底图由 AI 生成后经本地调色压缩为两档 WebP（1600 / 800 宽，合计约 153 KB），随站点一同分发；页面背景的星点是 Canvas 实时绘制的。没有任何一张素材来自第三方图库，也没有任何远程图片请求。</p>
     </div>
   </article>
 </div>
@@ -189,7 +187,8 @@ JP  18 + Q1 + Q5 - Q9 + Q13 - Q17 + Q21 - Q25 + Q29</code></pre>
   <span class="brand-word">WKX2's MBTI</span>
   <span class="brand-chip">16</span>
 </a>
-        <p>一个能离线读完的十六型人格图鉴。类型描述取自公开存档，测试用公开量表，全站不联网。</p>
+        <p>一个能离线读完的十六型人格图鉴。类型描述取自公开存档，测试用公开量表；页面运行零外部请求。</p>
+        <p class="footer-author">作者 GitHub 主页 · <a href="https://wwkkx2.github.io" target="_blank" rel="noopener noreferrer">wwkkx2.github.io ↗</a></p>
       </div>
       <div class="footer-col">
         <h4>目录</h4>
@@ -218,7 +217,7 @@ JP  18 + Q1 + Q5 - Q9 + Q13 - Q17 + Q21 - Q25 + Q29</code></pre>
           <li><span>OEJTS 1.2 · CC BY-NC-SA 4.0</span></li>
           <li><span>IPIP · 公有领域</span></li>
           <li><span>字体 · SIL OFL 1.1</span></li>
-          <li><span>GSAP 3.13 · 标准许可</span></li>
+          <li><span>动效 · 原生零依赖</span></li>
           <li><span>类型描述 · 非官方衍生</span></li>
           <li><span>八维内容与自测 · 本项目原创</span></li>
         </ul>
@@ -227,12 +226,10 @@ JP  18 + Q1 + Q5 - Q9 + Q13 - Q17 + Q21 - Q25 + Q29</code></pre>
     <div class="footer-legal">
       <p>本站为非官方衍生作品。十六型人格的类型描述来自 16personalities.com（NERIS Analytics Limited），本站与其没有隶属关系，也未获得其授权或背书；不使用其商标、插画、动画与字体。</p>
       <p>本站不提供心理诊断、医疗建议或人格评测服务。测试结果仅供自我探索参考，不构成任何专业意见。</p>
-      <p>全站离线运行：不发起网络请求、不采集任何数据、不使用 cookie。测试历史只写在你自己的浏览器里（localStorage），可以随时删除。© 2026 WKX2's MBTI</p>
+      <p>本站页面与资源全部本地加载：浏览与测试过程不发起任何外部请求、不采集数据、不使用 cookie（页眉 / 页脚的作者主页链接仅在你点击时在新标签页打开 wwkkx2.github.io）。测试历史只写在你自己的浏览器里（localStorage），可以随时删除。© 2026 WKX2's MBTI</p>
     </div>
   </div>
 </footer>
-<script src="assets/js/vendor/gsap.min.js" defer></script>
-<script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>

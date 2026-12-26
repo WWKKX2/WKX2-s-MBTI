@@ -50,14 +50,16 @@
 | 在线测试 | 简版 OEJTS 32 组双极题，或完整版 82 题（OEJTS 32 + IPIP-50 50 句陈述题，附加情绪稳定性参考分）；每次开始随机打乱题序，一题一屏，本机 JS 计分，不出网 |
 | 结果导出 | 单文件 HTML 报告 + 1080×1350 PNG 分享卡片（十六型测试，均含认知功能栈）；八维自测三档均可导出单文件 HTML 报告（文件名带题量，如 `MBTI-八维-ENFP-96题-报告.html`）；全部在浏览器 Blob 里生成 |
 | 测试历史 | `localStorage` 保留最近 20 条快照（`wkx2mbti.history.v1` 十六型、`wkx2mbti.jungian8.v1` 八维，记录带 `mode` 区分 48/96/Caloz；回看用当时快照，不随改版走样；旧版无 `mode` 的 48 题记录按精简版回看），可单删 / 清空 |
-| 断网可用 | 字体、GSAP、图形、底图全部本地化，运行时外部请求 **0** 条 |
+| 断网可用 | 字体、图形、底图与全部动效脚本本地化，运行时外部请求 **0** 条 |
 | 无 JS 可读 | 正文为服务端预渲染 HTML，脚本只负责动效与交互 |
-| 单文件 exe | Go 静态二进制 + WebView2，10.45 MB（10,454,016 字节），冷启动约 120–158 ms，关窗即退，单实例锁；无原生标题栏，左上角仿 macOS 红绿灯标题栏 + 圆角边框 |
-| 亮暗主题 | 默认暗色「心灵星图」，顶栏太阳 / 月亮按钮切换亮色「晨光纸页」；偏好写入 `localStorage`（`wkx2mbti.theme`），`<head>` 内联脚本先设 `data-theme` 防闪烁，不跟随系统 |
+| 单文件 exe | Go 静态二进制 + WebView2，9.87 MB（9,867,776 字节），冷启动约 120–158 ms，关窗即退，单实例锁；无原生标题栏，左上角仿 macOS 红绿灯标题栏 + 圆角边框 |
+| 首屏呼吸标题 | 首页「十六型 / 人格图谱」两行大标题由 canvas 粒子点阵拼成（按真实字形栅格化，点间距 ≈2px、点半径 ≈0.7px）：参数照参考页滑杆（密度 4 / 流场 0 / 拖尾 0.42 / 斥力 1.0）——静置时干净的点阵只有整体明暗在约 10s 呼吸，指针靠近按距离推开笔画、离开沿弹簧聚回字形，点击释放一次径向脉冲 + 扩散金环、高速粒子闪金；画布四边比标题外扩 250px（小屏 150px），金环与飞出的粒子完整可见不被裁；配色从亮暗主题 token 读取，`prefers-reduced-motion` / 无 JS / 打印自动回退为普通文字 |
+| 亮暗主题 | 默认暗色「心灵星图」，顶栏太阳 / 月亮按钮切换亮色「晨光纸页」；支持 View Transitions 的浏览器从按钮中心圆形揭示过渡，其余直接切换；偏好写入 `localStorage`（`wkx2mbti.theme`），`<head>` 内联脚本先设 `data-theme` 防闪烁，不跟随系统 |
 | 页面转场 · 加载反馈 | 多页静态站上的连续转场：点击站内链接旧页淡出失焦 → 星盘加载遮罩合上（标注目的地，如「正在前往 · 十六型人格」）→ 到达页引导遮罩自动揭开 + 新页渐清；顶部 2px 加载条按真实加载进度推进；测试题卡步进、开始卡 / 结果卡、题库 tab 切换均有轻入场。`prefers-reduced-motion` 下不拦截点击、不播任何动画；修饰键 / 新标签 / 下载 / 同页锚点原样放行；无 JS 仍整页可读 |
 
-设计语言照用户提供的暗色模板重建，并深化为「心灵星图 / Psyche Atlas」深度心理学主题；2026-12-19 追加亮色「晨光纸页 / Morning Paper」（`light.css` + `[data-theme="light"]` token 覆盖）：229 个 `--ds-*` 设计变量、8 个本地 woff2 字体、
-27 个自制几何 SVG（16 型图形 + 8 个八维功能图形 + 品牌标 / favicon / 星云，全部 `currentColor`，不引用任何第三方插画），动效走 GSAP 3.13 本地 vendor + 三路降级。
+设计语言照用户提供的暗色模板重建，并深化为「心灵星图 / Psyche Atlas」深度心理学主题；2026-12-19 追加亮色「晨光纸页 / Morning Paper」（`light.css` + `[data-theme="light"]` token 覆盖）：229 个 `--ds-*` 设计变量、8 个本地 woff2 字体（按站点实际用字做子集化，235 KB → 96 KB）、
+27 个自制几何 SVG（16 型图形 + 8 个八维功能图形 + 品牌标 / favicon / 星云，全部 `currentColor`，不引用任何第三方插画）。动效全部原生实现（零第三方运行时）：IntersectionObserver 入场、单 rAF 指针交互（3D 倾斜 / 磁吸 / 视差）、Canvas 星点与呼吸粒子标题，`prefers-reduced-motion` / 无 JS / 打印三路降级。
+亮色「晨光纸页」背景叠加纸面点阵与坐标细格、内联星座连线与方点星标、左右同心星环及 `multiply` 细纸纹（纯静态 CSS / SVG，零运行时开销、亮色 token 保持 229 个不变）；首页所有卡片（Hero 预览窗、4 张特色卡、16 张类型卡、4 张理论速查卡、演示题卡、八维横幅，共 27 张 `[data-tilt]`）统一使用同一套倾角、抬升、眩光与 rAF 补间，并在入场结束后清理 `transform` 过渡避免滞后。页眉、移动菜单与页脚提供作者主页链接 `https://wwkkx2.github.io`（仅用户点击时在新标签页打开的 `<a href>` 导航；页面加载仍然 0 外部资源请求，`dist.offline` 白名单只放行这一条精确 `<a href>` 并拒绝同域资源引用）。
 
 ![16 型几何图形](docs/assets/type-glyphs.png)
 
@@ -83,7 +85,12 @@ python -m http.server 8642 --directory dist
 ```bash
 python build/build.py          # content/*.json + quiz/*.json → dist/，跑完自动 8 项自检
 python build/check_css.py      # 设计 token 自检：变量闭包 / 对比度 / 字号阶梯
+python build/check_repo.py     # 不变量总检（数据 schema / 计分黄金向量 / dist / exe 策略 / 文档数字）
+python -m unittest discover -s build/tests   # 变异测试：逐条注入违规，证明每条规则真的会报错
 ```
+
+`python build/check_repo.py --facts` 输出仓库当前实测数字（页数 / token / exe 字节 / 题库题数），是文档数字的唯一真值。
+`build.py` 构建资源阶段会把 6 份 CSS 合并压缩为单文件 `assets/css/app.min.css`、把 4 个运行时 JS 去注释压缩，字体子集化由 `build/subset_fonts.py` 完成（需 `fonttools` + `brotli`，生成物已入库，日常构建无需安装）。
 
 连 exe 一起重建（Windows，需 Python 3.10+ 与 Go 1.22+）：
 
@@ -102,10 +109,14 @@ WKX2-s-MBTI/
 ├─ build/                    构建期代码与站点源资产
 │  ├─ build.py               JSON + 模板 → 24 页 HTML，含死链/无JS/八维/三档八维测试/扩展题库自检
 │  ├─ check_css.py           设计 token 自检
+│  ├─ check_repo.py          仓库不变量规则（38 条，--list / --facts / --json）
+│  ├─ tests/                 check_repo 的测试 + 变异证明
 │  ├─ make_assets.py         16 型 + 8 个八维功能几何 SVG + 品牌标 + favicon
 │  ├─ make_ico.py            exe 图标（多尺寸 ico）
-│  ├─ make_starfield.py      星空底图调色压缩（PNG → 两档 WebP）
-│  └─ assets/                css / js(+gsap vendor) / fonts / svg / img
+│  ├─ make_starfield.py      星空底图调色压缩（PNG → 1600 / 800 两档 WebP）
+│  ├─ minify.py              CSS / JS 压缩器（纯标准库，供 build.py 打包产物）
+│  ├─ subset_fonts.py        woff2 字体子集化（fonttools，原始字体存 assets/preview/fonts-full）
+│  └─ assets/                css / js（零第三方运行时） / fonts（子集 woff2） / svg / img
 ├─ content/                  结构化内容
 │  ├─ types.json             16 型总表：代号 / 别名 / 角色色 / 四维倾向
 │  ├─ types/*.json           每型 8 板块正文（16 份）
@@ -128,10 +139,10 @@ WKX2-s-MBTI/
 │  ├─ titlebar_inject.js     注入 exe 宿主的标题栏 CSS / DOM / JS（红绿灯与缩放热区）
 │  ├─ winres/                图标、版本号、manifest
 │  └─ dist/                  构建时从 ../dist 镜像（.gitignore）
-├─ dist/                     构建产物：24 页 + 资源，82 个文件 / 2.92 MB（跟随仓库，Pages 直接发布它）
+├─ dist/                     构建产物：24 页 + 资源，74 个文件 / 2.39 MB（跟随仓库，Pages 直接发布它）
 ├─ docs/                     文档
-│  ├─ project.md             项目文档：决策表 / 实测数据 / 风险登记（最值得读）
-│  ├─ design-system.md       225 个设计 token 与「心灵星图 / 晨光纸页」双主题层说明
+│  ├─ project.md             项目文档：决策表 / 带日期的历史台账（快照，不是当前真值）
+│  ├─ design-system.md       229 个设计 token 与「心灵星图 / 晨光纸页」双主题层说明
 │  ├─ wireframe.md           桌面与移动线框
 │  ├─ design-audit.md        模板解剖
 │  ├─ visual-assets.md       视觉资产清单
@@ -148,7 +159,8 @@ WKX2-s-MBTI/
 |---|---|---|
 | 站点生成 | Python 3 标准库 | 零第三方依赖，幂等重建，自检不过就报错 |
 | 前端 | 原生 HTML / CSS / JS | 多页静态生成，不用 SPA 路由，`file://`、本地服务、exe 三种宿主行为一致 |
-| 动效 | GSAP 3.13 + ScrollTrigger（本地 vendor）+ CSS 转场（`transitions.css`） | 滚动叙事 / 指针交互走 GSAP；页面间转场、加载条、题卡 / 结果卡步进走 CSS 关键帧 + `site.js` 点击委托；`prefers-reduced-motion` 与不支持时整体降级 |
+| 动效 | 原生 rAF + IntersectionObserver + CSS 转场（`transitions.css`） | 零第三方库（已移除 116 KB 的 GSAP / ScrollTrigger）：入场观察器、3D 倾斜 / 磁吸 / 视差共用一个按需启停的 rAF 循环，静止即停表；页面间转场、加载条、题卡 / 结果卡步进走 CSS 关键帧 + `site.js` 点击委托；`prefers-reduced-motion` 与不支持时整体降级 |
+| 构建优化 | 纯标准库压缩 + 字体子集 + WebP 重压 | CSS 6 合 1 压缩、JS 去注释压缩、woff2 子集化、星空底图 1600 / 800 两档 CSS 背景（亮色主题不下载底图）；改动前后对比见 [docs/performance.md](docs/performance.md) |
 | 外壳 | Go 1.22+、`jchv/go-webview2` | 静态二进制 + `//go:embed`，无需 C 编译器 |
 | CI/CD | GitHub Actions | push 校验 dist 与源码同步；dist 变更自动发布 Pages |
 
@@ -162,7 +174,7 @@ WKX2-s-MBTI/
 - **OEJTS 1.2 题项**：CC BY-NC-SA 4.0，**不得商用**，衍生作品沿用同许可。
 - **IPIP-50 / Mini-IPIP（IPIP）**：公有领域；IPIP-50 中文采用 IPIP 官网收录的 Sih-Ci Jhu 繁体译本（仅繁转简，措辞未改）。
 - 完整版的「OEJTS + IPIP 等权合成」与四维映射由本站定义，未经独立信效度验证，详见方法论页。
-- 字体 OFL 1.1、GSAP 标准许可、Go 与 WebView2 的许可：明细见 [NOTICE.md](NOTICE.md)。
+- 字体 OFL 1.1、Go 与 WebView2 的许可：明细见 [NOTICE.md](NOTICE.md)。站点运行时不包含任何第三方 JavaScript。
 
 > 抓取存档 `16personalities_pages/`（25 MB / 334 文件）**不随仓库分发**。
 > 想从零重建 `content/` 的话，按 `content/extract.py` 里的路径约定自行准备该目录。
@@ -172,6 +184,7 @@ WKX2-s-MBTI/
 
 ## 已知限制
 
+- 首屏粒子标题用它自己的 2D 画布逐帧绘制（桌面约 5000 颗可见粒子、上限 6000，画布四边比标题外扩 250px / 小屏 150px），只在标题进入视口且页面在前台时运行；物理按真实时间推进（低帧率自动拆子步），静置且无交互时跳过物理循环、缓存 Path2D 以约 25fps 只重绘呼吸，交互 / 聚回时回到 60fps；高分屏（dpr 2）下约 2300×1400 的画布开销未在低端设备实测。流场拨到 0 后静置时粒子不漂移、只有明暗在呼吸，想让粒子缓慢流动可把 `site.js` 里 `CFG.flow` 改为大于 0。亮色主题下粒子改为深墨色，观感比暗色更素。
 - 默认暗色，可点顶栏按钮切到亮色「晨光纸页」并用 `localStorage` 记忆；不自动跟随系统 `prefers-color-scheme`。导出的离线 HTML 报告仍为暗色单主题。
 - 中文只覆盖标题、引言与要点，正文保留英文原文——这是存档里中文内容的实际覆盖度决定的。
 - 测试为 OEJTS / IPIP-50 自报式量表，OEJTS 原作者声明不作可靠性保证；完整版合成分也没有经过独立验证，结果页已注明。

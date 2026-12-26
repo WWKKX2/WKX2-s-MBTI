@@ -1,5 +1,7 @@
 # 设计系统（P4）
 
+> **给 agent 的读法（2026-12-26）**：本文是 P4（2026-12-12）起的设计依据与当时实测记录，文中 164 / 225 等数字是历史快照；当前规范由 `python build/check_css.py` 与 `python build/check_repo.py --only css` 执行，当前数字用 `python build/check_repo.py --facts`。
+
 - 依据：`design-audit.md`（P2 实测）、`wireframe.md`（P3 定稿，含用户改选的「一题一屏」）
 - 产物：`build/assets/css/tokens.css`、`build/assets/css/typography.css`、`build/check_css.py`
 - 自检命令：`python build\check_css.py`（退出码 0 = 全通过）

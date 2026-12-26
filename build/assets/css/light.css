@@ -7,15 +7,73 @@
    亮色 token 定义在 tokens.css 的 [data-theme="light"] 块。
    ========================================================================== */
 
-/* ── 固定星图背景：隐藏白色星点 canvas 与暗色墨纹，留下低对比环纹 ───────── */
+/* ── 固定星图纸面背景：点阵 + 坐标细格 + 星座连线 + 双侧星环 + 细纸纹 ───────
+   全部静态 CSS / 内联 SVG，不跑 rAF、不发请求；颜色只引用 token 或 color-mix(token)。
+   网格和细线在卡片之间清晰可见，在毛玻璃卡片底下被 blur 成柔和纸纹，正文对比度不受影响。 */
+[data-theme="light"] body {
+  background:
+    radial-gradient(105% 62% at 88% -8%, var(--ds-nebula-3) 0%, transparent 66%) fixed,
+    radial-gradient(92% 58% at -10% 34%, var(--ds-nebula-4) 0%, transparent 64%) fixed,
+    radial-gradient(86% 54% at 54% 106%, var(--ds-nebula-7) 0%, transparent 68%) fixed,
+    linear-gradient(180deg, var(--ds-ink-0) 0%, var(--ds-ink-1) 52%, var(--ds-ink-0) 100%) fixed;
+}
 [data-theme="light"] .page-bg-stars { display: none; }
-[data-theme="light"] .psyche-grain { display: none; }
-[data-theme="light"] .page-bg-vignette { opacity: .55; }
+[data-theme="light"] .page-bg-vignette { opacity: .45; }
+[data-theme="light"] .psyche-aurora { opacity: .78; }
+[data-theme="light"] .psyche-grid {
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--ds-violet-500) 6.5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--ds-violet-500) 6.5%, transparent) 1px, transparent 1px),
+    radial-gradient(circle, color-mix(in srgb, var(--ds-violet-500) 17%, transparent) 1px, transparent 1.6px);
+  background-size: 144px 144px, 144px 144px, 24px 24px;
+}
+[data-theme="light"] .psyche-constellation {
+  display: block;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  color: var(--ds-violet-500);
+  opacity: .22;
+  pointer-events: none;
+}
+[data-theme="light"] .psyche-constellation .pc-dots { fill: currentColor; stroke: none; }
+/* 左侧第二个同心星环（原 ::after 在左下），让长页面左右两侧都有星图结构 */
+[data-theme="light"] .psyche-bg::before {
+  content: "";
+  position: absolute;
+  left: -13vw; top: 30vh;
+  width: min(46vw, 660px); aspect-ratio: 1;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle, transparent 36%, var(--ds-psyche-ring) 36.2% 36.5%, transparent 36.7%),
+    repeating-radial-gradient(circle, transparent 0 52px, var(--ds-psyche-ring) 52px 53px);
+  opacity: .9;
+  mask-image: radial-gradient(circle, var(--ds-color-text-primary) 28%, transparent 70%);
+  -webkit-mask-image: radial-gradient(circle, var(--ds-color-text-primary) 28%, transparent 70%);
+}
 [data-theme="light"] .psyche-mandala {
-  opacity: .15;
+  opacity: .26;
   filter: none;
 }
-[data-theme="light"] .psyche-bg::after { opacity: .5; }
+[data-theme="light"] .psyche-bg::after { opacity: .95; }
+/* 纸纹：screen 在浅底上无效，亮底改 multiply 叠出极细纸纤维 */
+[data-theme="light"] .psyche-grain {
+  display: block;
+  opacity: .32;
+  mix-blend-mode: multiply;
+}
+[data-theme="light"] .section-head {
+  padding-bottom: var(--ds-space-3);
+  border-bottom: 1px solid color-mix(in srgb, var(--ds-violet-500) 11%, transparent);
+}
+[data-theme="light"] .axis-row {
+  box-shadow: 0 12px 30px color-mix(in srgb, var(--ds-psyche-shadow) 45%, transparent), inset 0 1px 0 var(--ds-psyche-inner-hi);
+}
 
 /* ── 首页 Hero：暗色银河图替换为日间纸页天光，保留底部羽化 mask ────────── */
 [data-theme="light"] .hero-bg {
@@ -25,7 +83,7 @@
     radial-gradient(52% 58% at 58% 78%, var(--ds-psyche-glow-gold), transparent 70%),
     linear-gradient(180deg, var(--ds-ink-1) 0%, var(--ds-ink-0) 100%);
 }
-[data-theme="light"] .hero-bg img { display: none; }
+[data-theme="light"] .hero-bg-img { display: none; }
 [data-theme="light"] .hero-mask {
   background:
     radial-gradient(60% 54% at 26% 34%, var(--ds-psyche-glow-violet), transparent 72%),

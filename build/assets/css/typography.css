@@ -41,6 +41,10 @@ ul, ol { padding: 0; list-style: none; }
 img, svg, canvas { display: block; max-width: 100%; }
 button, input, select, textarea { font: inherit; color: inherit; }
 
+/* 现代换行：标题避免孤字 / 单字成行，正文段落更均匀（不支持的浏览器自动忽略） */
+h1, h2, h3, .hero-line { text-wrap: balance; }
+.hero-sub, .lead { text-wrap: pretty; }
+
 ::selection {
   background: var(--ds-color-brand);
   color: var(--ds-btn-primary-text);

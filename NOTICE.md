@@ -48,14 +48,13 @@
 
 `quiz/mini_ipip_items.json` 的 20 个题项同属 IPIP、**公有领域**（未接入网站，保留备查）。
 
-## 4. GSAP 3.13 + ScrollTrigger 3.13
+## 4. 运行时 JavaScript
 
-`build/assets/js/vendor/` 下的两个压缩文件为 GreenSock 官方发行版，按其标准许可
-免费随站点分发；原始许可全文见 `build/assets/js/vendor/LICENSE-GSAP.txt`。
+`build/assets/js/` 下的 `site.js`、`quiz.js`、`jungian-quiz.js`、`jungian-bank.js` 均为本项目原创实现（原生 rAF / IntersectionObserver / Canvas），随代码一同按 MIT 发布；站点不再包含任何第三方 JavaScript 库或 vendor 目录。
 
 ## 5. 字体 —— SIL Open Font License 1.1
 
-`build/assets/fonts/` 下 8 个 woff2 与对应的 `LICENSE-OFL-*.txt`：
+`build/assets/fonts/` 下 8 个 woff2 与对应的 `LICENSE-OFL-*.txt`（原始未裁剪字体留档在 `build/assets/preview/fonts-full/`，不进 dist）：
 
 | 字族 | 用途 |
 |---|---|
@@ -64,7 +63,7 @@
 | Fragment Mono | 代码 / 数字 |
 | Montserrat | 强调 |
 
-字体在构建期从公开 CDN 下载后本地化，**运行时零外部请求**；OFL 允许随软件再分发。
+字体在构建期从公开 CDN 下载后本地化，并用 `build/subset_fonts.py` 按站点实际用字做子集化（8 个文件 235,264 → 96,180 字节），**运行时零外部请求**；OFL 允许随软件再分发。
 
 ## 6. 运行时与依赖
 

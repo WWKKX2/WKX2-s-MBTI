@@ -9,13 +9,7 @@
 <script>try{var t=localStorage.getItem('wkx2mbti.theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';}catch(e){document.documentElement.dataset.theme='dark';}</script>
 <script>(function(){try{var pt=sessionStorage.getItem('wkx2mbti.pt');if(!pt){return;}sessionStorage.removeItem('wkx2mbti.pt');var d=Date.now()-(+pt||0);if(d>=0&&d<2500){document.documentElement.classList.add('pt-boot');}}catch(e){}})();</script>
 <link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/fonts/fonts.css">
-<link rel="stylesheet" href="assets/css/tokens.css">
-<link rel="stylesheet" href="assets/css/typography.css">
-<link rel="stylesheet" href="assets/css/components.css">
-<link rel="stylesheet" href="assets/css/theme.css">
-<link rel="stylesheet" href="assets/css/light.css">
-<link rel="stylesheet" href="assets/css/transitions.css">
+<link rel="stylesheet" href="assets/css/app.min.css">
 <script>document.documentElement.classList.add('js');</script>
 </head>
 <body>
@@ -32,6 +26,8 @@
 <div class="psyche-bg" aria-hidden="true">
   <div class="psyche-aurora pa1"></div>
   <div class="psyche-aurora pa2"></div>
+  <div class="psyche-grid"></div>
+  <svg class="psyche-constellation" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false"><g stroke-dasharray="3 6" opacity=".85"><path d="M96 196 164 248 232 182 304 258 384 206"/><path d="M1218 736 1310 812 1418 768M1310 812 1354 904"/><path d="M64 596 138 668 98 756"/></g><g stroke-dasharray="2 5" opacity=".7"><circle cx="232" cy="182" r="44"/><circle cx="1310" cy="812" r="124"/><circle cx="1354" cy="904" r="34"/><circle cx="138" cy="668" r="30"/></g><g class="pc-dots" stroke="none"><path d="M94 194h4v4h-4zM162 246h4v4h-4zM230 180h4v4h-4zM302 256h4v4h-4zM382 204h4v4h-4zM1216 734h4v4h-4zM1308 810h4v4h-4zM1416 766h4v4h-4zM1352 902h4v4h-4zM62 594h4v4h-4zM136 666h4v4h-4zM96 754h4v4h-4z"/></g></svg>
   <svg class="psyche-mandala" viewBox="0 0 900 900" fill="none" stroke="currentColor" stroke-width="1">
     <circle cx="450" cy="450" r="430" stroke-dasharray="2 10"/>
     <circle cx="450" cy="450" r="388"/>
@@ -63,6 +59,7 @@
 </a>
     <nav class="nav" aria-label="主导航"><a href="types.html">十六型</a><a href="functions.html">八维</a><a href="test.html">测试</a><a href="method.html">方法论</a></nav>
     <div class="header-actions">
+      <a class="gh-home" href="https://wwkkx2.github.io" target="_blank" rel="noopener noreferrer" title="GitHub 主页 · wwkkx2.github.io" aria-label="作者 GitHub 主页 wwkkx2.github.io（新标签页打开）"><svg class="gh-home-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.88-.76-3.88-.76-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span class="gh-home-text">wwkkx2.github.io</span></a>
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换到亮色模式" title="切换到亮色模式" aria-pressed="false">
         <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
         <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
@@ -77,6 +74,7 @@
     <a href="functions-test.html">八维测试</a>
     <a href="test.html">测试</a>
     <a href="method.html">方法论</a>
+    <a class="gh-menu-link" href="https://wwkkx2.github.io" target="_blank" rel="noopener noreferrer">作者主页 · wwkkx2.github.io ↗</a>
     <a class="btn btn-primary btn-sm" href="test.html">开始测试</a>
   </div>
 </details>
@@ -86,9 +84,7 @@
 <main id="main">
 <section class="hero">
   <div class="hero-bg" data-hero-bg aria-hidden="true">
-    <img src="assets/img/starfield-2048.webp"
-srcset="assets/img/starfield-1024.webp 1024w, assets/img/starfield-2048.webp 2048w"
-sizes="100vw" alt="" width="2048" height="1152" decoding="async" fetchpriority="high">
+    <div class="hero-bg-img"></div>
     <div class="hero-mask"></div>
   </div>
   <div class="hero-inner">
@@ -297,10 +293,10 @@ sizes="100vw" alt="" width="2048" height="1152" decoding="async" fetchpriority="
       <h2>先测一次，再读一型</h2>
       <a class="more" href="test.html">开始测试 →</a>
     </div>
-    <div class="quiz" style="max-width:640px">
-      <fieldset class="q">
+    <div class="quiz q-showcase" style="max-width:640px">
+      <div class="q q-demo enter" data-tilt role="group" aria-label="第 1 题：做事爱列清单 还是 靠记性">
         <div class="q-head"><span class="q-index">第 1 题</span><span class="q-axis">JP</span></div>
-        <legend class="visually-hidden">第 1 题：做事爱列清单 还是 靠记性</legend>
+        <span class="visually-hidden">第 1 题：做事爱列清单 还是 靠记性</span>
         <div class="q-pair">
           <div class="q-side"><span class="zh">做事爱列清单</span><span class="en">makes lists</span></div>
           <span class="q-vs" aria-hidden="true">or</span>
@@ -308,7 +304,7 @@ sizes="100vw" alt="" width="2048" height="1152" decoding="async" fetchpriority="
         </div>
         <div class="scale"><label><input type="radio" name="demo" value="1" disabled><span class="dot"></span></label><label><input type="radio" name="demo" value="2" disabled><span class="dot"></span></label><label><input type="radio" name="demo" value="3" disabled><span class="dot"></span></label><label><input type="radio" name="demo" value="4" disabled><span class="dot"></span></label><label><input type="radio" name="demo" value="5" disabled><span class="dot"></span></label></div>
         <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
-      </fieldset>
+      </div>
       <p class="q-echo">这是第 1 题的原样呈现。真实测试里，一次只出现一题。</p>
     </div>
   </div>
@@ -317,19 +313,19 @@ sizes="100vw" alt="" width="2048" height="1152" decoding="async" fetchpriority="
 <section class="section-tight">
   <div class="container">
     <div class="section-head"><h2>理论速查</h2></div>
-    <div class="axis-table" data-stagger><div class="axis-row">
+    <div class="axis-table" data-stagger><div class="axis-row" data-tilt>
       <div class="axis-name"><span class="zh">能量方向</span><span class="en">Energy</span></div>
       <div class="axis-poles"><span class="pole">I 内向</span><span class="arrow" aria-hidden="true"></span><span class="pole">E 外向</span></div>
       <p class="axis-desc">注意力更愿意投向外部世界，还是收回自己的内心。</p>
-    </div><div class="axis-row">
+    </div><div class="axis-row" data-tilt>
       <div class="axis-name"><span class="zh">信息获取</span><span class="en">Mind</span></div>
       <div class="axis-poles"><span class="pole">S 实感</span><span class="arrow" aria-hidden="true"></span><span class="pole">N 直觉</span></div>
       <p class="axis-desc">更相信看得见的具体经验，还是更相信事物之间的联系与可能。</p>
-    </div><div class="axis-row">
+    </div><div class="axis-row" data-tilt>
       <div class="axis-name"><span class="zh">决策方式</span><span class="en">Nature</span></div>
       <div class="axis-poles"><span class="pole">F 情感</span><span class="arrow" aria-hidden="true"></span><span class="pole">T 思考</span></div>
       <p class="axis-desc">更依循逻辑与一致性，还是更依循价值与他人的感受。</p>
-    </div><div class="axis-row">
+    </div><div class="axis-row" data-tilt>
       <div class="axis-name"><span class="zh">生活方式</span><span class="en">Tactics</span></div>
       <div class="axis-poles"><span class="pole">P 随机</span><span class="arrow" aria-hidden="true"></span><span class="pole">J 计划</span></div>
       <p class="axis-desc">更愿意保留选择的余地，还是尽早把事情定下来。</p>
@@ -375,7 +371,8 @@ sizes="100vw" alt="" width="2048" height="1152" decoding="async" fetchpriority="
   <span class="brand-word">WKX2's MBTI</span>
   <span class="brand-chip">16</span>
 </a>
-        <p>一个能离线读完的十六型人格图鉴。类型描述取自公开存档，测试用公开量表，全站不联网。</p>
+        <p>一个能离线读完的十六型人格图鉴。类型描述取自公开存档，测试用公开量表；页面运行零外部请求。</p>
+        <p class="footer-author">作者 GitHub 主页 · <a href="https://wwkkx2.github.io" target="_blank" rel="noopener noreferrer">wwkkx2.github.io ↗</a></p>
       </div>
       <div class="footer-col">
         <h4>目录</h4>
@@ -404,7 +401,7 @@ sizes="100vw" alt="" width="2048" height="1152" decoding="async" fetchpriority="
           <li><span>OEJTS 1.2 · CC BY-NC-SA 4.0</span></li>
           <li><span>IPIP · 公有领域</span></li>
           <li><span>字体 · SIL OFL 1.1</span></li>
-          <li><span>GSAP 3.13 · 标准许可</span></li>
+          <li><span>动效 · 原生零依赖</span></li>
           <li><span>类型描述 · 非官方衍生</span></li>
           <li><span>八维内容与自测 · 本项目原创</span></li>
         </ul>
@@ -413,12 +410,10 @@ sizes="100vw" alt="" width="2048" height="1152" decoding="async" fetchpriority="
     <div class="footer-legal">
       <p>本站为非官方衍生作品。十六型人格的类型描述来自 16personalities.com（NERIS Analytics Limited），本站与其没有隶属关系，也未获得其授权或背书；不使用其商标、插画、动画与字体。</p>
       <p>本站不提供心理诊断、医疗建议或人格评测服务。测试结果仅供自我探索参考，不构成任何专业意见。</p>
-      <p>全站离线运行：不发起网络请求、不采集任何数据、不使用 cookie。测试历史只写在你自己的浏览器里（localStorage），可以随时删除。© 2026 WKX2's MBTI</p>
+      <p>本站页面与资源全部本地加载：浏览与测试过程不发起任何外部请求、不采集数据、不使用 cookie（页眉 / 页脚的作者主页链接仅在你点击时在新标签页打开 wwkkx2.github.io）。测试历史只写在你自己的浏览器里（localStorage），可以随时删除。© 2026 WKX2's MBTI</p>
     </div>
   </div>
 </footer>
-<script src="assets/js/vendor/gsap.min.js" defer></script>
-<script src="assets/js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>

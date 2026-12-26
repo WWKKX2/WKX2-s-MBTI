@@ -27,6 +27,8 @@ body {
 }
 
 .psyche-bg { position: fixed; inset: 0; z-index: var(--ds-z-base); overflow: hidden; pointer-events: none; }
+/* 亮色纸面网格与星座连线：暗色默认不渲染，由 light.css 开启 */
+.psyche-grid, .psyche-constellation { display: none; }
 .psyche-bg::after {
   content: "";
   position: absolute;
@@ -182,7 +184,7 @@ a.chip:hover {
   -webkit-mask-size: 100% 100%;
   mask-size: 100% 100%;
 }
-.hero-bg img {
+.hero-bg-img {
   filter: saturate(128%) hue-rotate(-8deg) brightness(.9);
   transform: scale(1.03);
 }
@@ -221,6 +223,55 @@ a.chip:hover {
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: var(--ds-violet-300);
+}
+
+/* ── Hero 呼吸字体（P14 / D27）────────────────────────────────────────────
+   标题字形先由 site.js 栅格化成粒子（笔画上的每一粒都有一个「家」），再画进
+   .hero-particle 画布：弹簧拉回家、流场慢慢吹散（呼吸）、指针推开、点击脉冲。
+   DOM 文本一直都在，只是视觉上让位给画布：
+   · 无 JS / 画布不可用：不挂 .is-breath-type，就是原来的文字标题
+   · prefers-reduced-motion：不启用（JS 不建画布），文字原样
+   · 打印：画布与光晕隐藏，文字恢复为黑色 */
+.hero h1 { position: relative; isolation: isolate; }
+.hero h1.is-breath-type { text-shadow: none; -webkit-user-select: none; user-select: none; }
+.hero h1.is-breath-type .hero-line {
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+.hero h1.is-breath-type .hero-line-accent { background: none; }
+.hero h1.is-breath-type::before {
+  content: "";
+  position: absolute;
+  inset: -16% -18% -20% -16%;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(58% 62% at 26% 36%, var(--ds-psyche-glow-violet), transparent 70%),
+    radial-gradient(52% 56% at 74% 76%, var(--ds-psyche-glow-gold), transparent 72%);
+  opacity: .55;
+  animation: hb-aura 9s ease-in-out infinite alternate;
+}
+/* 画布比标题四边各外扩一圈（尺寸与负偏移由 JS 按标题实测写入，见 site.js 的 PAD），
+   这样被指针推出去 / 被脉冲炸出去的点、扩散金环都画得下，不会被画布边框裁掉 */
+.hero-particle {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: auto;
+  bottom: auto;
+  z-index: 1;
+  display: block;
+  /* 盖掉 typography.css 里 `canvas { max-width: 100% }`：否则外扩后的画布会被压回标题宽度 */
+  max-width: none;
+  pointer-events: none;
+}
+@keyframes hb-aura {
+  from { opacity: .36; transform: scale(.97); }
+  to { opacity: .78; transform: scale(1.03); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero h1.is-breath-type::before { animation: none; }
 }
 .hero-epigraph {
   display: flex; align-items: center; gap: 12px;
@@ -843,5 +894,12 @@ a.chip:hover {
     color: var(--ds-color-absolute-black) !important;
     background: none !important;
     filter: none !important;
+  }
+  /* 呼吸字体：画布与光晕不进纸面，标题文字恢复黑色可读 */
+  .hero-particle, .hero h1.is-breath-type::before { display: none !important; }
+  .hero h1.is-breath-type .hero-line {
+    color: var(--ds-color-absolute-black) !important;
+    -webkit-text-fill-color: currentColor !important;
+    text-shadow: none !important;
   }
 }

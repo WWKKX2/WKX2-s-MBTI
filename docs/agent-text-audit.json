@@ -1,0 +1,1058 @@
+{
+  "generated": "2026-12-26 20:55:45",
+  "tokenizer": "tiktoken/cl100k_base",
+  "tokenizer_exact": true,
+  "baseline_zip": "D:\\AI\\Deepseekharness\\_backups\\WKX2s-MBTI_backup_20261226.zip",
+  "facts": {
+    "pages": 24,
+    "dist_files": 74,
+    "dist_bytes": 2501827,
+    "dist_mb": 2.39,
+    "tokens": 229,
+    "css_files": 6,
+    "woff2": 8,
+    "svg": 27,
+    "types": 16,
+    "blocks": 1264,
+    "block_types": {
+      "quote": 25,
+      "p": 770,
+      "h2": 253,
+      "pullquote": 184,
+      "list": 32
+    },
+    "bank_sets": 9,
+    "bank_items": 756,
+    "oejts_items": 32,
+    "ipip_items": 50,
+    "jungian8_items": 48,
+    "exe_bytes": 9867776,
+    "exe_mb": 9.87,
+    "exe_sha256": "27D3A4500242AD513D13BB5B161B237F7B43DB10FFE3447D5BAED3DFADA09F31"
+  },
+  "corpus": [
+    {
+      "file": "AGENTS.md",
+      "role": "instruction",
+      "note": "agent 入口（新建，机器校验命令与路径）",
+      "before_tokens": 0,
+      "before_chars": 0,
+      "after_tokens": 663,
+      "after_chars": 1216,
+      "existed_before": false,
+      "exists_after": true
+    },
+    {
+      "file": "promo-video/AGENTS.md",
+      "role": "instruction",
+      "note": "宣传片 agent 规则（原 8.2 KB 框架手册）",
+      "before_tokens": 1890,
+      "before_chars": 8228,
+      "after_tokens": 400,
+      "after_chars": 637,
+      "existed_before": true,
+      "exists_after": true
+    },
+    {
+      "file": "promo-video/CLAUDE.md",
+      "role": "instruction",
+      "note": "Claude 入口（原与 AGENTS.md 近乎逐字重复）",
+      "before_tokens": 1890,
+      "before_chars": 8222,
+      "after_tokens": 28,
+      "after_chars": 120,
+      "existed_before": true,
+      "exists_after": true
+    },
+    {
+      "file": "README.md",
+      "role": "user+agent",
+      "note": "功能 / 构建 / 仓库结构 / 数字",
+      "before_tokens": 6884,
+      "before_chars": 10869,
+      "after_tokens": 7880,
+      "after_chars": 12184,
+      "existed_before": true,
+      "exists_after": true
+    },
+    {
+      "file": "docs/project.md",
+      "role": "spec+log",
+      "note": "决策 + 带日期实测台账 + 变更历史",
+      "before_tokens": 54864,
+      "before_chars": 83276,
+      "after_tokens": 58671,
+      "after_chars": 89124,
+      "existed_before": true,
+      "exists_after": true
+    },
+    {
+      "file": "docs/design-system.md",
+      "role": "spec+log",
+      "note": "设计系统与各阶段实测记录",
+      "before_tokens": 6618,
+      "before_chars": 9594,
+      "after_tokens": 6681,
+      "after_chars": 9617,
+      "existed_before": true,
+      "exists_after": true
+    },
+    {
+      "file": "docs/wireframe.md",
+      "role": "spec",
+      "note": "区块与线框",
+      "before_tokens": 13543,
+      "before_chars": 25859,
+      "after_tokens": 13543,
+      "after_chars": 25859,
+      "existed_before": true,
+      "exists_after": true
+    },
+    {
+      "file": "docs/design-audit.md",
+      "role": "spec",
+      "note": "模板解剖（P2）",
+      "before_tokens": 10906,
+      "before_chars": 16909,
+      "after_tokens": 10906,
+      "after_chars": 16909,
+      "existed_before": true,
+      "exists_after": true
+    },
+    {
+      "file": "docs/visual-assets.md",
+      "role": "spec",
+      "note": "视觉资产清单",
+      "before_tokens": 2430,
+      "before_chars": 3398,
+      "after_tokens": 2430,
+      "after_chars": 3398,
+      "existed_before": true,
+      "exists_after": true
+    },
+    {
+      "file": "docs/brief.md",
+      "role": "spec",
+      "note": "需求原点",
+      "before_tokens": 2176,
+      "before_chars": 2622,
+      "after_tokens": 2176,
+      "after_chars": 2622,
+      "existed_before": true,
+      "exists_after": true
+    },
+    {
+      "file": "promo-video/SPEC.md",
+      "role": "spec",
+      "note": "宣传片分镜与规格",
+      "before_tokens": 2411,
+      "before_chars": 3012,
+      "after_tokens": 2411,
+      "after_chars": 3009,
+      "existed_before": true,
+      "exists_after": true
+    },
+    {
+      "file": "promo-video/STORYLINES.md",
+      "role": "spec",
+      "note": "三条候选故事线",
+      "before_tokens": 1146,
+      "before_chars": 1257,
+      "after_tokens": 1146,
+      "after_chars": 1255,
+      "existed_before": true,
+      "exists_after": true
+    },
+    {
+      "file": "promo-video/REVIEW.md",
+      "role": "spec",
+      "note": "宣传片验收记录",
+      "before_tokens": 3745,
+      "before_chars": 5356,
+      "after_tokens": 3745,
+      "after_chars": 5354,
+      "existed_before": true,
+      "exists_after": true
+    },
+    {
+      "file": "quiz/README.md",
+      "role": "reference",
+      "note": "题库来源 / 计分 / 许可",
+      "before_tokens": 2614,
+      "before_chars": 3518,
+      "after_tokens": 2614,
+      "after_chars": 3518,
+      "existed_before": true,
+      "exists_after": true
+    },
+    {
+      "file": "quiz/jungian-functions/README.md",
+      "role": "reference",
+      "note": "八维题库整理说明",
+      "before_tokens": 4060,
+      "before_chars": 6752,
+      "after_tokens": 4060,
+      "after_chars": 6752,
+      "existed_before": true,
+      "exists_after": true
+    },
+    {
+      "file": "quiz/问卷-中文版.md",
+      "role": "reference",
+      "note": "纸质问卷版",
+      "before_tokens": 2249,
+      "before_chars": 2643,
+      "after_tokens": 2249,
+      "after_chars": 2643,
+      "existed_before": true,
+      "exists_after": true
+    },
+    {
+      "file": "build/assets/fonts/README.md",
+      "role": "reference",
+      "note": "字体来源与 OFL",
+      "before_tokens": 1042,
+      "before_chars": 1921,
+      "after_tokens": 1426,
+      "after_chars": 2697,
+      "existed_before": true,
+      "exists_after": true
+    },
+    {
+      "file": "content/extraction-report.md",
+      "role": "reference",
+      "note": "抓取抽取报告",
+      "before_tokens": 2856,
+      "before_chars": 5663,
+      "after_tokens": 2856,
+      "after_chars": 5663,
+      "existed_before": true,
+      "exists_after": true
+    },
+    {
+      "file": "NOTICE.md",
+      "role": "reference",
+      "note": "版权归属",
+      "before_tokens": 1485,
+      "before_chars": 2411,
+      "after_tokens": 1568,
+      "after_chars": 2577,
+      "existed_before": true,
+      "exists_after": true
+    }
+  ],
+  "totals": {
+    "before_tokens_same_files": 122809,
+    "after_tokens_same_files": 124790,
+    "after_tokens_with_new_agents": 125453,
+    "default_loaded_tokens": 663
+  },
+  "promo_agents_duplication": {
+    "agents_lines": 91,
+    "claude_lines": 91,
+    "shared_unique_lines": 82
+  },
+  "rules": [
+    {
+      "id": "data.types",
+      "area": "data",
+      "title": "content/types.json：16 型、4 角色、8 板块、四维字母",
+      "optional": false,
+      "replaces": "types.json 的 16 型 / 4 角色 / 8 板块结构约定（README 仓库结构、project.md §3）"
+    },
+    {
+      "id": "data.type_files",
+      "area": "data",
+      "title": "content/types/*.json：每型 8 板块、块类型白名单、非空正文",
+      "optional": false,
+      "replaces": "「每型 8 个板块、正文块类型白名单、非空」的抽取与校验口径"
+    },
+    {
+      "id": "data.functions",
+      "area": "data",
+      "title": "content/functions.json：8 功能 × 4 节、分组/态度/颜色 token 合法",
+      "optional": false,
+      "replaces": "「8 功能 × 4 节、颜色 token 必须 --ds-fn-*」"
+    },
+    {
+      "id": "data.type_functions",
+      "area": "data",
+      "title": "content/type_functions.json：阳面/阴影栈必须能由四字母推导",
+      "optional": false,
+      "replaces": "「16 型功能栈与阴影功能总表（理论推导）」——改为由四字母现场推导比对"
+    },
+    {
+      "id": "data.oejts",
+      "area": "data",
+      "title": "quiz/oejts_items.json：32 题、计分方程与题项系数/常数/区间一致",
+      "optional": false,
+      "replaces": "「OEJTS 16 个正负号不能错位 / 常数与区间」纠错记录（§12.13）"
+    },
+    {
+      "id": "data.ipip50",
+      "area": "data",
+      "title": "quiz/ipip50_items.json：50 题 × 5 因子各 10、正反向键与官方计数一致",
+      "optional": false,
+      "replaces": "「IPIP-50 五因子正反向键计数、中点 30、范围 10–50」"
+    },
+    {
+      "id": "data.jungian8",
+      "area": "data",
+      "title": "quiz/jungian8_items.json：48 题、8 功能 × 正反各 3、计分常数",
+      "optional": false,
+      "replaces": "「8 功能 × 6 题（正反各 3）、权重 4/3/2/1、clamp(50+25·fit)」"
+    },
+    {
+      "id": "data.k2c_zh",
+      "area": "data",
+      "title": "quiz/jungian_k2c_zh.json：48 条中文对照键 1..48 齐全",
+      "optional": false,
+      "replaces": "「Keys2Cognition 48 题中文对照齐全」"
+    },
+    {
+      "id": "data.question_bank",
+      "area": "data",
+      "title": "question-bank.json：9 套 756 题、各套题数、K2C/Caloz 功能标签分布",
+      "optional": false,
+      "replaces": "「9 套 756 题；K2C 48 / Caloz 30 接入计分；Caloz 24 计分 + 4 对照 + 2 选择」"
+    },
+    {
+      "id": "score.oejts",
+      "area": "score",
+      "title": "quiz/score.py 黄金向量：全 5→INFP 20/32/20/28、全 1→ESTJ 28/16/28/20、全 3→ISFJ 24×4、示例→INTJ",
+      "optional": false,
+      "replaces": "「全 5→INFP 20/32/20/28、全 1→ESTJ 28/16/28/20、全 3→ISFJ 24×4、示例→INTJ」黄金向量"
+    },
+    {
+      "id": "score.ipip50",
+      "area": "score",
+      "title": "IPIP-50 计分：全选 3 → 每因子 30（中点），反向公式 6-v",
+      "optional": false,
+      "replaces": "「全选 3 每因子 30 分（中点）」"
+    },
+    {
+      "id": "score.jungian8",
+      "area": "score",
+      "title": "八维自评参考实现：全选 3 → 全型 50；Fi/Ne/Si/Te 极端向量 → ENFP 100",
+      "optional": false,
+      "replaces": "「全选 3 全型 50；Fi/Ne/Si/Te 极端向量 → ENFP 100 且四型并列」"
+    },
+    {
+      "id": "score.balance",
+      "area": "score",
+      "title": "三档八维测试每功能计分题数：精简 6 / 长版 12 / Caloz 6",
+      "optional": false,
+      "replaces": "「三档每功能题数：精简 6 / 长版 12 / Caloz 6」"
+    },
+    {
+      "id": "css.tokens",
+      "area": "css",
+      "title": "tokens.css：229 个唯一 token、亮色覆盖块、关键 token 齐全、无 prefers-color-scheme",
+      "optional": false,
+      "replaces": "「229 个 --ds-* 变量、亮色只由 data-theme 切换、不用 prefers-color-scheme」"
+    },
+    {
+      "id": "css.hardcoded",
+      "area": "css",
+      "title": "tokens.css 之外不得出现硬编码颜色",
+      "optional": false,
+      "replaces": "「tokens.css 之外 0 处硬编码颜色」"
+    },
+    {
+      "id": "css.closure",
+      "area": "css",
+      "title": "全部 var() 引用可解析（含页面注入/运行时/宿主变量白名单）",
+      "optional": false,
+      "replaces": "「全部 var() 引用可解析（含注入/宿主白名单）」"
+    },
+    {
+      "id": "css.external",
+      "area": "css",
+      "title": "CSS 不得含 http(s) 外链、前导 / 绝对路径、@import",
+      "optional": false,
+      "replaces": "「CSS 零外链、无 @import、相对路径」"
+    },
+    {
+      "id": "css.self_check",
+      "area": "css",
+      "title": "python build/check_css.py 退出码 0（对比度 / 字体存在 / 变量统计）",
+      "optional": false,
+      "replaces": "「python build/check_css.py 退出码 0」"
+    },
+    {
+      "id": "dist.pages",
+      "area": "dist",
+      "title": "dist/ 恰好 24 页：8 个根页面 + 16 个类型详情页",
+      "optional": false,
+      "replaces": "「共 24 个 HTML 页面」"
+    },
+    {
+      "id": "dist.clean",
+      "area": "dist",
+      "title": "dist 的 HTML/JS 不含禁用词（TODO/FIXME/示例/占位/待接入/lorem）",
+      "optional": false,
+      "replaces": "「产出里没有 TODO / 示例 / 占位 / lorem」"
+    },
+    {
+      "id": "dist.offline",
+      "area": "dist",
+      "title": "dist 零外部资源请求：仅放行作者主页 <a href> 白名单，禁外部资源/绝对路径/fetch，运行时 JS 无网络 API",
+      "optional": false,
+      "replaces": "「零外部请求：无外链、无绝对路径、运行时 JS 无网络 API」"
+    },
+    {
+      "id": "dist.links",
+      "area": "dist",
+      "title": "dist 本地相对链接全部可解析（零死链；外部链接由 dist.offline 白名单看守）",
+      "optional": false,
+      "replaces": "「零死链（1905→1953 条）」"
+    },
+    {
+      "id": "dist.nojs",
+      "area": "dist",
+      "title": "无 JS 可读：16 个类型页各 8 板块，正文块 ≥ 期望块数 95%",
+      "optional": false,
+      "replaces": "「无 JS 仍整页可读：每型 8 板块」"
+    },
+    {
+      "id": "dist.assets_mirror",
+      "area": "dist",
+      "title": "dist/assets 静态资源镜像 build/assets（字体/SVG/图），CSS/JS 为编译压缩产物",
+      "optional": false,
+      "replaces": "「dist 资源是 build/assets 的镜像」"
+    },
+    {
+      "id": "dist.js_syntax",
+      "area": "dist",
+      "title": "node --check：site/quiz/jungian-quiz/jungian-bank 源文件 + dist 压缩产物 + titlebar_inject.js",
+      "optional": false,
+      "replaces": "「运行时 JS 语法有效」（原先只靠浏览器手测）"
+    },
+    {
+      "id": "pack.policy",
+      "area": "pack",
+      "title": "Go 外壳：embed all:dist、127.0.0.1:0、禁止 Terminate()、windowsgui 静态单文件",
+      "optional": false,
+      "replaces": "「Go 静态单文件 + 仅回环随机端口；关闭只允许 Dispatch + Destroy，禁止 Terminate()」"
+    },
+    {
+      "id": "pack.titlebar",
+      "area": "pack",
+      "title": "仿 macOS 标题栏契约：EDGE=10、三色交通灯、激活态真值、sync 命令",
+      "optional": false,
+      "replaces": "「EDGE=10、三色交通灯 #ff5f57/#febc2e/#28c840、激活态与 sync 命令契约」"
+    },
+    {
+      "id": "pack.exe",
+      "area": "pack",
+      "title": "MBTI-16.exe 存在且 ≤ 12 MB（体积预算）",
+      "optional": true,
+      "replaces": "「exe ≤ 12 MB 体积预算」"
+    },
+    {
+      "id": "pack.dist_sync",
+      "area": "pack",
+      "title": "pack/dist 与 dist 逐文件 SHA-256 一致（exe 内嵌的是最新站点）",
+      "optional": true,
+      "replaces": "「pack/dist 每次从 dist /MIR，exe 内嵌的是最新站点」"
+    },
+    {
+      "id": "repo.gitignore",
+      "area": "repo",
+      "title": ".gitignore 必须继续忽略归档/镜像/二进制/宣传片工程",
+      "optional": false,
+      "replaces": "「归档 / 加工产物 / exe / 宣传片工程不入库」"
+    },
+    {
+      "id": "repo.ci",
+      "area": "repo",
+      "title": "CI 必须执行 build.py / check_css.py / check_repo.py / unittest 与 dist 漂移检查",
+      "optional": false,
+      "replaces": "「CI 必须跑 build.py、check_css.py、check_repo.py、unittest 并检查 dist 漂移」"
+    },
+    {
+      "id": "docs.agents",
+      "area": "docs",
+      "title": "AGENTS.md 存在、≤ 3000 字符、反引号里的每个仓库路径都真实存在",
+      "optional": false,
+      "replaces": "「AGENTS.md 只写能被解析验证的命令与路径，≤ 3000 字符」"
+    },
+    {
+      "id": "docs.promo_pointer",
+      "area": "docs",
+      "title": "promo-video/AGENTS.md ≤ 1500 字符；CLAUDE.md 只是一行指向 AGENTS.md 的指针",
+      "optional": false,
+      "replaces": "「框架手册交给已安装的 skill，promo AGENTS ≤ 1500 字符、CLAUDE 只做指针」"
+    },
+    {
+      "id": "docs.readme_facts",
+      "area": "docs",
+      "title": "README 的关键数字与仓库实测一致（页数 / token / 文件数 / exe 字节 / 题库 / 正文块）",
+      "optional": false,
+      "replaces": "「README 数字必须与实测一致（页数 / token / 文件数 / exe 字节 / 题库 / 正文块）」"
+    },
+    {
+      "id": "docs.local_links",
+      "area": "docs",
+      "title": "README / AGENTS / NOTICE / 设计文档里的本地 Markdown 链接都指向存在的文件",
+      "optional": false,
+      "replaces": "「文档内本地链接不失效」"
+    },
+    {
+      "id": "promo.structure",
+      "area": "promo",
+      "title": "宣传片：37.5 s / 1920×1080 / 8 场景首尾相接；确定性（无 Math.random / Date.now / fetch）；素材存在",
+      "optional": true,
+      "replaces": "「37.5 s / 1920×1080 / 8 场景首尾相接 / 确定性无随机与时间 API / 素材存在」"
+    },
+    {
+      "id": "promo.facts",
+      "area": "promo",
+      "title": "宣传片画面里的数字与仓库实测一致（exe MB / 9 套 756 题 / 96·48·30 / 24 页）",
+      "optional": true,
+      "replaces": "「画面数字与实测一致：exe 10.48 MB、9 套 756 题、96·48·30、24 页」"
+    },
+    {
+      "id": "promo.artifact",
+      "area": "promo",
+      "title": "成片 WKX2-MBTI-promo.mp4 存在且 ≥ 40 MB（十进制）",
+      "optional": true,
+      "replaces": "「成片 ≥ 40 MB」"
+    }
+  ],
+  "mutation": {
+    "total": 38,
+    "caught": 38,
+    "uncaught": [],
+    "skipped": [],
+    "seconds": 2.0,
+    "results": [
+      {
+        "id": "data.types",
+        "mutation": "删掉最后一个类型",
+        "caught": true
+      },
+      {
+        "id": "data.type_files",
+        "mutation": "INTJ 少一个板块",
+        "caught": true
+      },
+      {
+        "id": "data.functions",
+        "mutation": "Ni 颜色 token 写错",
+        "caught": true
+      },
+      {
+        "id": "data.type_functions",
+        "mutation": "INTJ 辅助功能 Te 改成 Ti",
+        "caught": true
+      },
+      {
+        "id": "data.oejts",
+        "mutation": "Q1 系数 +1 改 -1",
+        "caught": true
+      },
+      {
+        "id": "data.ipip50",
+        "mutation": "P1 正反向键 + 改 -",
+        "caught": true
+      },
+      {
+        "id": "data.jungian8",
+        "mutation": "J01 dir 1 改 -1",
+        "caught": true
+      },
+      {
+        "id": "data.k2c_zh",
+        "mutation": "删掉第 48 条中文对照",
+        "caught": true
+      },
+      {
+        "id": "data.question_bank",
+        "mutation": "题库少一道题",
+        "caught": true
+      },
+      {
+        "id": "score.oejts",
+        "mutation": "score.py 的 EI 常数 30→29",
+        "caught": true
+      },
+      {
+        "id": "score.ipip50",
+        "mutation": "IPIP-50 中点 30→31",
+        "caught": true
+      },
+      {
+        "id": "score.jungian8",
+        "mutation": "主导权重 4→3",
+        "caught": true
+      },
+      {
+        "id": "score.balance",
+        "mutation": "K2C 一题标签改成 Ni（分布失衡）",
+        "caught": true
+      },
+      {
+        "id": "css.tokens",
+        "mutation": "删掉 --ds-z-veil 定义",
+        "caught": true
+      },
+      {
+        "id": "css.hardcoded",
+        "mutation": "light.css 硬编码 #abcdef",
+        "caught": true
+      },
+      {
+        "id": "css.closure",
+        "mutation": "light.css 引用不存在的变量",
+        "caught": true
+      },
+      {
+        "id": "css.external",
+        "mutation": "transitions.css 加 @import",
+        "caught": true
+      },
+      {
+        "id": "css.self_check",
+        "mutation": "fonts.css 引用不存在的字体文件",
+        "caught": true
+      },
+      {
+        "id": "dist.pages",
+        "mutation": "删掉 dist/404.html",
+        "caught": true
+      },
+      {
+        "id": "dist.clean",
+        "mutation": "dist/method.html 塞入 TODO",
+        "caught": true
+      },
+      {
+        "id": "dist.offline",
+        "mutation": "dist/index.html 加外链",
+        "caught": true
+      },
+      {
+        "id": "dist.links",
+        "mutation": "dist/method.html 加死链",
+        "caught": true
+      },
+      {
+        "id": "dist.nojs",
+        "mutation": "INTJ 详情页少一个板块",
+        "caught": true
+      },
+      {
+        "id": "dist.assets_mirror",
+        "mutation": "dist/assets/css 多出源 light.css（未打包产物）",
+        "caught": true
+      },
+      {
+        "id": "dist.js_syntax",
+        "mutation": "quiz.js 语法损坏",
+        "caught": true
+      },
+      {
+        "id": "pack.policy",
+        "mutation": "main.go 里调用 Terminate()",
+        "caught": true
+      },
+      {
+        "id": "pack.titlebar",
+        "mutation": "EDGE 10→5",
+        "caught": true
+      },
+      {
+        "id": "pack.exe",
+        "mutation": "exe 膨胀到 13 MB",
+        "caught": true
+      },
+      {
+        "id": "pack.dist_sync",
+        "mutation": "pack/dist 落后于 dist",
+        "caught": true
+      },
+      {
+        "id": "repo.gitignore",
+        "mutation": ".gitignore 去掉 /deepseek_harness/",
+        "caught": true
+      },
+      {
+        "id": "repo.ci",
+        "mutation": "ci.yml 去掉 check_repo 步骤",
+        "caught": true
+      },
+      {
+        "id": "docs.agents",
+        "mutation": "AGENTS.md 引用不存在的脚本",
+        "caught": true
+      },
+      {
+        "id": "docs.promo_pointer",
+        "mutation": "promo-video/AGENTS.md 膨胀 1600 字",
+        "caught": true
+      },
+      {
+        "id": "docs.readme_facts",
+        "mutation": "README 把 229 个 token 写成 225",
+        "caught": true
+      },
+      {
+        "id": "docs.local_links",
+        "mutation": "README 的 LICENSE 链接失效",
+        "caught": true
+      },
+      {
+        "id": "promo.structure",
+        "mutation": "s1 场景混入 Math.random",
+        "caught": true
+      },
+      {
+        "id": "promo.facts",
+        "mutation": "s7 把 9.87 MB 写回旧值 9.42 MB",
+        "caught": true
+      },
+      {
+        "id": "promo.artifact",
+        "mutation": "成片被截成 1 字节",
+        "caught": true
+      }
+    ]
+  },
+  "baseline_rules": [
+    {
+      "id": "data.types",
+      "area": "data",
+      "title": "content/types.json：16 型、4 角色、8 板块、四维字母",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "data.type_files",
+      "area": "data",
+      "title": "content/types/*.json：每型 8 板块、块类型白名单、非空正文",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "data.functions",
+      "area": "data",
+      "title": "content/functions.json：8 功能 × 4 节、分组/态度/颜色 token 合法",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "data.type_functions",
+      "area": "data",
+      "title": "content/type_functions.json：阳面/阴影栈必须能由四字母推导",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "data.oejts",
+      "area": "data",
+      "title": "quiz/oejts_items.json：32 题、计分方程与题项系数/常数/区间一致",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "data.ipip50",
+      "area": "data",
+      "title": "quiz/ipip50_items.json：50 题 × 5 因子各 10、正反向键与官方计数一致",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "data.jungian8",
+      "area": "data",
+      "title": "quiz/jungian8_items.json：48 题、8 功能 × 正反各 3、计分常数",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "data.k2c_zh",
+      "area": "data",
+      "title": "quiz/jungian_k2c_zh.json：48 条中文对照键 1..48 齐全",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "data.question_bank",
+      "area": "data",
+      "title": "question-bank.json：9 套 756 题、各套题数、K2C/Caloz 功能标签分布",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "score.oejts",
+      "area": "score",
+      "title": "quiz/score.py 黄金向量：全 5→INFP 20/32/20/28、全 1→ESTJ 28/16/28/20、全 3→ISFJ 24×4、示例→INTJ",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "score.ipip50",
+      "area": "score",
+      "title": "IPIP-50 计分：全选 3 → 每因子 30（中点），反向公式 6-v",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "score.jungian8",
+      "area": "score",
+      "title": "八维自评参考实现：全选 3 → 全型 50；Fi/Ne/Si/Te 极端向量 → ENFP 100",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "score.balance",
+      "area": "score",
+      "title": "三档八维测试每功能计分题数：精简 6 / 长版 12 / Caloz 6",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "css.tokens",
+      "area": "css",
+      "title": "tokens.css：229 个唯一 token、亮色覆盖块、关键 token 齐全、无 prefers-color-scheme",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "css.hardcoded",
+      "area": "css",
+      "title": "tokens.css 之外不得出现硬编码颜色",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "css.closure",
+      "area": "css",
+      "title": "全部 var() 引用可解析（含页面注入/运行时/宿主变量白名单）",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "css.external",
+      "area": "css",
+      "title": "CSS 不得含 http(s) 外链、前导 / 绝对路径、@import",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "css.self_check",
+      "area": "css",
+      "title": "python build/check_css.py 退出码 0（对比度 / 字体存在 / 变量统计）",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "dist.pages",
+      "area": "dist",
+      "title": "dist/ 恰好 24 页：8 个根页面 + 16 个类型详情页",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "dist.clean",
+      "area": "dist",
+      "title": "dist 的 HTML/JS 不含禁用词（TODO/FIXME/示例/占位/待接入/lorem）",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "dist.offline",
+      "area": "dist",
+      "title": "dist 零外部资源请求：仅放行作者主页 <a href> 白名单，禁外部资源/绝对路径/fetch，运行时 JS 无网络 API",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "dist.links",
+      "area": "dist",
+      "title": "dist 本地相对链接全部可解析（零死链；外部链接由 dist.offline 白名单看守）",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "dist.nojs",
+      "area": "dist",
+      "title": "无 JS 可读：16 个类型页各 8 板块，正文块 ≥ 期望块数 95%",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "dist.assets_mirror",
+      "area": "dist",
+      "title": "dist/assets 静态资源镜像 build/assets（字体/SVG/图），CSS/JS 为编译压缩产物",
+      "status": "fail",
+      "violations": [
+        "dist/assets/css 应只有 app.min.css，实际 ['components.css', 'light.css', 'theme.css', 'tokens.css', 'transitions.css', 'typography.css']",
+        "dist/assets/js/jungian-bank.js 未压缩（2320 ≥ 源 2320）",
+        "dist/assets/js/jungian-bank.js 仍含块注释",
+        "dist/assets/js/jungian-quiz.js 未压缩（43840 ≥ 源 43840）",
+        "dist/assets/js/jungian-quiz.js 仍含块注释",
+        "dist/assets/js/quiz.js 未压缩（56779 ≥ 源 56779）"
+      ]
+    },
+    {
+      "id": "dist.js_syntax",
+      "area": "dist",
+      "title": "node --check：site/quiz/jungian-quiz/jungian-bank 源文件 + dist 压缩产物 + titlebar_inject.js",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "pack.policy",
+      "area": "pack",
+      "title": "Go 外壳：embed all:dist、127.0.0.1:0、禁止 Terminate()、windowsgui 静态单文件",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "pack.titlebar",
+      "area": "pack",
+      "title": "仿 macOS 标题栏契约：EDGE=10、三色交通灯、激活态真值、sync 命令",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "pack.exe",
+      "area": "pack",
+      "title": "MBTI-16.exe 存在且 ≤ 12 MB（体积预算）",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "pack.dist_sync",
+      "area": "pack",
+      "title": "pack/dist 与 dist 逐文件 SHA-256 一致（exe 内嵌的是最新站点）",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "repo.gitignore",
+      "area": "repo",
+      "title": ".gitignore 必须继续忽略归档/镜像/二进制/宣传片工程",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "repo.ci",
+      "area": "repo",
+      "title": "CI 必须执行 build.py / check_css.py / check_repo.py / unittest 与 dist 漂移检查",
+      "status": "fail",
+      "violations": [
+        "ci.yml 缺步骤：['python build/check_repo.py', 'unittest']"
+      ]
+    },
+    {
+      "id": "docs.agents",
+      "area": "docs",
+      "title": "AGENTS.md 存在、≤ 3000 字符、反引号里的每个仓库路径都真实存在",
+      "status": "fail",
+      "violations": [
+        "缺根目录 AGENTS.md"
+      ]
+    },
+    {
+      "id": "docs.promo_pointer",
+      "area": "docs",
+      "title": "promo-video/AGENTS.md ≤ 1500 字符；CLAUDE.md 只是一行指向 AGENTS.md 的指针",
+      "status": "fail",
+      "violations": [
+        "promo-video/AGENTS.md 8228 字符，超出 1500 预算（框架手册交给已安装的 skill）",
+        "promo-video/AGENTS.md 未指向 ../build/check_repo.py",
+        "promo-video/CLAUDE.md 必须是指向 AGENTS.md 的指针（≤3 行、≤240 字符）"
+      ]
+    },
+    {
+      "id": "docs.readme_facts",
+      "area": "docs",
+      "title": "README 的关键数字与仓库实测一致（页数 / token / 文件数 / exe 字节 / 题库 / 正文块）",
+      "status": "fail",
+      "violations": [
+        "README.md 缺与实测一致的事实串：'83 个文件 / 2.97 MB'"
+      ]
+    },
+    {
+      "id": "docs.local_links",
+      "area": "docs",
+      "title": "README / AGENTS / NOTICE / 设计文档里的本地 Markdown 链接都指向存在的文件",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "promo.structure",
+      "area": "promo",
+      "title": "宣传片：37.5 s / 1920×1080 / 8 场景首尾相接；确定性（无 Math.random / Date.now / fetch）；素材存在",
+      "status": "pass",
+      "violations": []
+    },
+    {
+      "id": "promo.facts",
+      "area": "promo",
+      "title": "宣传片画面里的数字与仓库实测一致（exe MB / 9 套 756 题 / 96·48·30 / 24 页）",
+      "status": "fail",
+      "violations": [
+        "s7-facts.html 写的 10.42 MB ≠ 当前 exe 10.48 MB",
+        "s8-end.html 写的 10.42 MB ≠ 当前 exe 10.48 MB",
+        "s7-facts.html 缺 '10.48 MB'",
+        "s8-end.html 事实行应为 'MBTI-16.exe · 10.48 MB · 24 页离线站点 · 0 外部请求'"
+      ]
+    },
+    {
+      "id": "promo.artifact",
+      "area": "promo",
+      "title": "成片 WKX2-MBTI-promo.mp4 存在且 ≥ 40 MB（十进制）",
+      "status": "pass",
+      "violations": []
+    }
+  ],
+  "task_packs": {
+    "新会话入门（先读什么）": {
+      "before_tokens": 61748,
+      "after_files_tokens": 663,
+      "after_output_tokens": 1716,
+      "after_tokens": 2379,
+      "after_inputs": [
+        "AGENTS.md",
+        "check_repo 输出:facts,list"
+      ]
+    },
+    "改样式 / 设计 token": {
+      "before_tokens": 68366,
+      "after_files_tokens": 663,
+      "after_output_tokens": 396,
+      "after_tokens": 1059,
+      "after_inputs": [
+        "AGENTS.md",
+        "check_repo 输出:list_css,facts"
+      ]
+    },
+    "改计分 / 题库 / 八维数据": {
+      "before_tokens": 68422,
+      "after_files_tokens": 663,
+      "after_output_tokens": 756,
+      "after_tokens": 1419,
+      "after_inputs": [
+        "AGENTS.md",
+        "check_repo 输出:facts,list_data_score"
+      ]
+    },
+    "改宣传片（promo-video）": {
+      "before_tokens": 11082,
+      "after_files_tokens": 400,
+      "after_output_tokens": 135,
+      "after_tokens": 535,
+      "after_inputs": [
+        "promo-video/AGENTS.md",
+        "check_repo 输出:list_promo"
+      ]
+    }
+  },
+  "outputs": {
+    "facts_tokens": 237,
+    "list_tokens": 1479
+  }
+}

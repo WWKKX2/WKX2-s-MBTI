@@ -58,6 +58,12 @@ jobs:
             exit 1
           }
 
+      - name: 仓库不变量校验（数据 schema / 计分黄金向量 / dist / 文档数字与实测一致）
+        run: python build/check_repo.py
+
+      - name: 规则变异测试（逐条注入违规，证明规则不是空转）
+        run: python -m unittest discover -s build/tests -v
+
       - name: 校验 dist/ 与源码同步
         run: |
           $drift = git status --porcelain -- dist

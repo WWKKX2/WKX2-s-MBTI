@@ -57,7 +57,7 @@
   position: absolute; inset: 0;
   background: radial-gradient(120% 90% at 50% 40%, transparent 55%, var(--ds-bg-vignette) 100%);
 }
-/* 指针视差容器：site.js 用 GSAP 写 x/y，与辉光自身的漂移动画分层不打架 */
+/* 指针视差容器：site.js 原生 rAF 写 transform，与辉光自身的漂移动画分层不打架 */
 .page-bg-parallax { position: absolute; inset: -30px; will-change: transform; }
 
 main { position: relative; z-index: 1; }
@@ -76,10 +76,13 @@ main { position: relative; z-index: 1; }
 /* 页面加载 / 转场进行中：让位给同名位置的顶部加载条（transitions.css .pt-bar） */
 .pt-loading .scroll-progress { opacity: 0; }
 
-/* ══ 3D 倾斜卡片（data-tilt；倾角/眩光由 site.js 驱动）═════════════════════ */
-[data-tilt] { will-change: transform; }
-.type-card[data-tilt], .card[data-tilt], .window[data-tilt] { position: relative; }
-.type-card[data-tilt]::after, .card[data-tilt]::after, .window[data-tilt]::after {
+/* ══ 3D 倾斜卡片（data-tilt；倾角/眩光由 site.js 驱动）═════════════════════
+   所有 [data-tilt] 卡片共用同一套倾角、抬升、透视与径向眩光，不再按 class 挑三拣四；
+   is-tilting 期间强制摘掉 transform / filter 的 CSS transition，避免与 rAF 补间叠加出滞后。 */
+[data-tilt] { position: relative; }
+.js-motion [data-tilt].is-tilting,
+.js-motion .window[data-hero-window] { will-change: transform; }
+[data-tilt]::after {
   content: "";
   position: absolute;
   inset: 0;
@@ -90,12 +93,15 @@ main { position: relative; z-index: 1; }
   pointer-events: none;
 }
 @media (hover: hover) {
-  .type-card[data-tilt]:hover::after,
-  .card[data-tilt]:hover::after,
-  .window[data-tilt]:hover::after { opacity: 1; }
+  [data-tilt]:hover::after { opacity: 1; }
 }
-/* GSAP 接管 transform 后，CSS 不能再对 transform 挂 transition（会拖慢补间），
-   hover 上浮改由 site.js 的 quickTo 完成；无 JS / 触屏时保留原 CSS 上浮 */
+[data-tilt].is-tilting {
+  transition-property: border-color, background-color, box-shadow, color, opacity !important;
+  transition-duration: var(--ds-dur-fast) !important;
+  transition-delay: 0s !important;
+}
+/* site.js 接管 transform 后，CSS 不能再对 transform 挂 transition（会拖慢补间），
+   hover 上浮改由 site.js 的 rAF 缓动完成；无 JS / 触屏时保留原 CSS 上浮 */
 .js-motion .type-card {
   transition: border-color var(--ds-dur-fast) var(--ds-ease),
               background-color var(--ds-dur-fast) var(--ds-ease);
@@ -168,6 +174,41 @@ main { position: relative; z-index: 1; }
 
 .header-actions { margin-left: auto; display: flex; align-items: center; gap: var(--ds-space-3); }
 
+/* 作者 GitHub 主页链接（页眉胶囊 + 页脚文字链；仅用户点击时在新标签页打开） */
+.gh-home {
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 13px;
+  border: 1px solid var(--ds-psyche-border);
+  border-radius: var(--ds-radius-pill);
+  background: var(--ds-psyche-surface-soft);
+  color: var(--ds-color-text-secondary);
+  font-family: var(--ds-font-mono);
+  font-size: 11.5px;
+  letter-spacing: .01em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--ds-dur-fast) var(--ds-ease-out),
+              border-color var(--ds-dur-fast) var(--ds-ease-out),
+              background-color var(--ds-dur-fast) var(--ds-ease-out);
+}
+.gh-home-icon { width: 16px; height: 16px; flex: 0 0 auto; display: block; }
+.gh-home:hover {
+  color: var(--ds-color-text-primary);
+  border-color: var(--ds-psyche-border-strong);
+  background: var(--ds-psyche-surface);
+}
+.gh-home:focus-visible { outline: 2px solid var(--ds-focus-ring); outline-offset: 2px; }
+@media (min-width: 900px) and (max-width: 1179px) {
+  .gh-home { width: 36px; padding: 0; justify-content: center; }
+  .gh-home-text { display: none; }
+}
+@media (max-width: 899px) {
+  .gh-home { display: none; }
+}
+
 /* 移动端菜单：原生 details，零 JS */
 .menu { position: relative; }
 .menu > summary {
@@ -232,7 +273,7 @@ main { position: relative; z-index: 1; }
 }
 
 /* ══ 按钮（模板签名交互：胶囊 + 径向扩散 hover；按下陷落用独立 scale 属性，
-      不与 GSAP 磁吸写的 transform 打架）═══════════════════════════════════ */
+      不与磁吸写的 transform 打架）══════════════════════════════════════════ */
 .btn {
   --btn-h: 44px;
   position: relative;
@@ -334,12 +375,17 @@ main { position: relative; z-index: 1; }
 .hero { position: relative; padding: var(--ds-space-9) 0 var(--ds-space-9); overflow: hidden; }
 /* 注意：这里不能用 z-index:-1 —— 会掉到 body 背景之下而完全不可见 */
 .hero-bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
-.hero-bg img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 42%;
-  opacity: 1;
+/* 星野底图用 CSS 背景：亮色主题 .hero-bg-img{display:none} 时浏览器完全不下载底图 */
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  background-image: url('../img/starfield-1600.webp');
+  background-repeat: no-repeat;
+  background-position: 50% 42%;
+  background-size: cover;
+}
+@media (max-width: 720px) {
+  .hero-bg-img { background-image: url('../img/starfield-800.webp'); }
 }
 .hero-mask {
   position: absolute;
@@ -1624,6 +1670,15 @@ a.chip:hover { color: var(--ds-color-text-primary); border-color: var(--ds-color
 .footer-col a { font-size: var(--ds-text-caption); color: var(--ds-color-text-description); text-decoration: none; }
 .footer-col a:hover { color: var(--ds-color-text-primary); }
 .footer-col li span { font-size: var(--ds-text-caption); color: var(--ds-color-text-description); }
+.footer-author { margin-top: var(--ds-space-3); font-size: var(--ds-text-caption); color: var(--ds-color-text-secondary); }
+.footer-author a {
+  font-family: var(--ds-font-mono);
+  color: var(--ds-color-brand);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--ds-dur-fast) var(--ds-ease), color var(--ds-dur-fast) var(--ds-ease);
+}
+.footer-author a:hover { border-bottom-color: currentColor; color: var(--ds-color-text-primary); }
 .footer-legal {
   padding: var(--ds-space-4) 0 var(--ds-space-6);
   border-top: 1px solid var(--ds-color-border-subtle);
@@ -1636,23 +1691,61 @@ a.chip:hover { color: var(--ds-color-text-primary); border-color: var(--ds-color
   .footer-main { grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: var(--ds-space-7); }
 }
 
-/* ══ 动效 ══════════════════════════════════════════════════════════════════ */
-@keyframes enter-up {
-  from { opacity: 0; transform: translateY(var(--ds-enter-y)); filter: blur(var(--ds-enter-blur)); }
-  to { opacity: 1; transform: none; filter: blur(0); }
-}
+/* ══ 动效（原生：IntersectionObserver + CSS 过渡，零第三方运行时）══════════
+   初始隐藏只在 html.js / html.js-motion 下生效——无 JS、禁用动效时内容直接可见；
+   入场用 transition 而不是 animation：过渡结束后回到自然样式（没有 fill 残留），
+   hover 上浮与 3D 倾斜的内联 transform 才能正常接管。 */
 .enter { opacity: 1; }
-.js .enter { opacity: 0; }
-/* 无 GSAP 时的回退：IntersectionObserver + CSS 关键帧（模板材质） */
-.js .enter.is-in { animation: enter-up var(--ds-dur-enter) var(--ds-ease) forwards; }
-/* 有 GSAP 时（html.js-motion）：初始态与补间全部由 site.js 内联写入，
-   CSS 不再挂动画，避免两套系统同时写 opacity/transform */
-.js-motion .enter.is-in { animation: none; }
-
-/* 角色色线：随滚动从左画出（GSAP scaleX；无 JS 时静态显示） */
+.js .enter {
+  opacity: 0;
+  transform: translateY(var(--ds-enter-y));
+  filter: blur(var(--ds-enter-blur));
+}
+.js .enter.is-in {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+  transition: opacity var(--ds-dur-enter) var(--ds-ease),
+              transform var(--ds-dur-enter) var(--ds-ease),
+              filter var(--ds-dur-enter) var(--ds-ease);
+}
+/* 分组入场：容器进视口后子项按 --i 顺序 60ms 交错 */
+.js-motion [data-stagger] > * {
+  opacity: 0;
+  transform: translateY(var(--ds-enter-y));
+  filter: blur(var(--ds-enter-blur));
+}
+.js-motion [data-stagger].is-in > * {
+  opacity: 1;
+  transform: none;
+  filter: blur(0);
+  transition: opacity .85s var(--ds-ease) calc(var(--i, 0) * 60ms),
+              transform .85s var(--ds-ease) calc(var(--i, 0) * 60ms),
+              filter .85s var(--ds-ease) calc(var(--i, 0) * 60ms);
+}
+/* 小节标题轻量上浮 / 角色色线从左画出（site.js 只负责加 .is-in） */
+.js-motion .section-head,
+.js-motion .test-head {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .7s var(--ds-ease), transform .7s var(--ds-ease);
+}
+.js-motion .section-head.is-in,
+.js-motion .test-head.is-in { opacity: 1; transform: none; }
+.js-motion .role-line { transform: scaleX(0); transition: transform .7s var(--ds-ease); }
+.js-motion .role-line.is-in { transform: none; }
 .role-line { transform-origin: 0 50%; }
 
-/* 量表选中圆点：落位过冲（CSS 版；与 GSAP 无关，reduced-motion 下关闭） */
+/* 入场收尾后移除 transform / filter 过渡与 --i 延迟：
+   否则 rAF 每帧写入的 3D 倾斜会被残留 0.85s 过渡不断重插值，导致部分卡片倾斜严重滞后或看似不动。 */
+.js .enter.is-in.is-done,
+.js-motion [data-stagger].is-in > .is-done {
+  transition-property: border-color, background-color, box-shadow, color, opacity;
+  transition-duration: var(--ds-dur-fast);
+  transition-delay: 0s;
+}
+
+/* 量表选中圆点：落位过冲（纯 CSS 关键帧，reduced-motion 下关闭） */
 @keyframes dot-pop {
   0% { transform: scale(.4); }
   60% { transform: scale(1.25); }
@@ -1661,7 +1754,10 @@ a.chip:hover { color: var(--ds-color-text-primary); border-color: var(--ds-color
 .scale input:checked + .dot { animation: dot-pop .34s var(--ds-ease-spring); }
 
 @media (prefers-reduced-motion: reduce) {
-  .js .enter { opacity: 1; animation: none !important; }
+  .js .enter { opacity: 1; transform: none; filter: none; animation: none !important; transition: none !important; }
+  .js-motion [data-stagger] > *,
+  .js-motion .section-head, .js-motion .test-head,
+  .js-motion .role-line { opacity: 1 !important; transform: none !important; filter: none !important; }
   .page-bg-glow { animation: none !important; }
   .scale input:checked + .dot { animation: none !important; }
   [data-tilt] { transform: none !important; }

@@ -27,9 +27,11 @@
 - `latin-ext` 是必需的——正文有 `ł`（"Marie Skłodowska-Curie"）等字符；
 - 中文**不下载**：模板字体栈本来就以 `Noto Sans SC / PingFang SC / Microsoft YaHei` 兜底，本项目中文策略也定为系统栈（详见 `design-audit.md` §3.1）。
 
-## 文件清单
+## 二次子集化（2026-12-26）
 
-| 文件 | 字节 |
+在 `latin` / `latin-ext` 两份原始文件基础上，`build/subset_fonts.py` 用 fonttools 按站点实际用字再做一次子集化（未裁剪的原始 8 个文件留档在 `build/assets/preview/fonts-full/`，不进 dist）。当前入库的 8 个 woff2 合计 **96,180 B**（原 235,264 B，约 −59%）：dm-sans-latin 26,448 / dm-sans-latin-ext 1,400 / fragment-mono-latin 19,896 / fragment-mono-latin-ext 2,816 / host-grotesk-latin 13,460 / host-grotesk-latin-ext 1,580 / montserrat-latin 26,480 / montserrat-latin-ext 4,100。缺字由 `fonts.css` 的 `unicode-range` 与系统字体栈自然兜底；行内中文仍走系统字体。
+
+## 文件清单（原始字体，未子集化）
 |---|---|
 | `dm-sans-latin.woff2` | 36,932 |
 | `dm-sans-latin-ext.woff2` | 18,228 |
@@ -50,10 +52,11 @@
 ## 重建方法
 
 ```bash
-python build/assets/fonts/fetch_fonts.py
+python build/assets/fonts/fetch_fonts.py   # 重新下载原始 8 个 woff2
+python build/subset_fonts.py               # 按站点实际用字重新子集化（需 fonttools + brotli）
 ```
 
-需要联网。脚本按 SHA-256 去重，重复执行幂等；`fonts-manifest.json` 记录每个文件的 sha256 前 16 位与实际字节数，可用于校验。
+`fetch_fonts.py` 需要联网，按 SHA-256 去重，重复执行幂等；`fonts-manifest.json` 记录原始文件的 sha256 前 16 位与实际字节数。`subset_fonts.py` 首次运行会自动把当前 woff2 备份到 `preview/fonts-full/`，之后收集 `dist/**/*.html`、JS、CSS、`build/*.py`、`content/**/*.json`、`quiz/**/*.json` 等出现过的全部码位并重写 `fonts/*.woff2`。
 
 ## 视觉影响
 

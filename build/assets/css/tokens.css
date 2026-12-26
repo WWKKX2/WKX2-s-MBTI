@@ -451,9 +451,9 @@
   --ds-teal-400: #267870;
   --ds-gold-400: #80622a;
   --ds-rose-400: #a84f7d;
-  --ds-psyche-surface: rgba(255, 253, 247, .76);
-  --ds-psyche-surface-strong: rgba(255, 253, 247, .94);
-  --ds-psyche-surface-soft: rgba(255, 255, 255, .52);
+  --ds-psyche-surface: rgba(255, 253, 247, .82);
+  --ds-psyche-surface-strong: rgba(255, 253, 247, .95);
+  --ds-psyche-surface-soft: rgba(255, 255, 255, .58);
   --ds-psyche-border: rgba(64, 56, 120, .16);
   --ds-psyche-border-strong: rgba(64, 56, 120, .32);
   --ds-psyche-hairline: rgba(128, 98, 42, .34);

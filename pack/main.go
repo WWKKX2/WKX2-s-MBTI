@@ -54,6 +54,9 @@ var (
 	user32   = syscall.NewLazyDLL("user32.dll")
 	kernel32 = syscall.NewLazyDLL("kernel32.dll")
 	dwmapi   = syscall.NewLazyDLL("dwmapi.dll")
+	shell32  = syscall.NewLazyDLL("shell32.dll")
+
+	procShellExecuteW    = shell32.NewProc("ShellExecuteW")
 
 	procCreateMutexW     = kernel32.NewProc("CreateMutexW")
 	procOpenProcess      = kernel32.NewProc("OpenProcess")
@@ -334,6 +337,12 @@ func runApp() bool {
 	// Init 的回调只在页面加载完成后执行一次，用来确认"真的画出来了"。
 	w.Init(readyMarker)
 
+	// 作者主页外链：在 exe 里由系统默认浏览器打开，不在 WebView2 内弹 _blank 小窗，
+	// 也不把离线窗口导航离开。函数不接参数，只能打开这一个固定地址。
+	if err := w.Bind("__wbOpenAuthor", openAuthorPage); err != nil {
+		logf("绑定作者主页打开失败：%v", err)
+	}
+
 	// 仿 macOS 标题栏：Go 分子类化窗口（去原生标题栏 / 最大化补偿 / 圆角 / 窗口命令），
 	// 红绿灯由注入到页面里的标题栏绘制（只在 exe 宿主内生效）。
 	if tb := installTitleBar(w); tb != nil {
@@ -349,6 +358,17 @@ func runApp() bool {
 	w.Run()
 	logf("消息循环正常退出")
 	return true
+}
+
+func openAuthorPage() {
+	op, err1 := syscall.UTF16PtrFromString("open")
+	u, err2 := syscall.UTF16PtrFromString("https://wwkkx2.github.io")
+	if err1 != nil || err2 != nil {
+		return
+	}
+	// ShellExecuteW(hwnd, "open", url, nil, nil, SW_SHOWNORMAL=1)
+	r, _, _ := procShellExecuteW.Call(0, uintptr(unsafe.Pointer(op)), uintptr(unsafe.Pointer(u)), 0, 0, 1)
+	logf("openAuthorPage ShellExecute r=%d", r)
 }
 
 func main() {

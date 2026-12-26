@@ -9,7 +9,8 @@
     python build/build.py --no-check  # 只生成
 
 约定：
-    · 所有资源与链接用相对路径，根页面无前缀，type/ 下统一 "../"
+    · 本地资源与站内链接用相对路径，根页面无前缀，type/ 下统一 "../"；
+      唯一外链例外是作者主页 https://wwkkx2.github.io（仅 <a> 点击跳转，不加载任何外部资源）
     · 颜色只出现在 tokens.css；页面只注入 --card-accent / --prose-accent 两个变量
     · 禁用运行时 fetch：题库在构建期内联为 <script type="application/json">
 """
@@ -25,6 +26,8 @@ import sys
 import time
 from pathlib import Path
 
+from minify import minify_css, minify_js
+
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 QUIZ = ROOT / "quiz" / "oejts_items.json"
@@ -37,6 +40,15 @@ DIST = ROOT / "dist"
 
 SITE_NAME = "WKX2's MBTI"
 SITE_TAGLINE = "十六型人格图谱"
+AUTHOR_URL = "https://wwkkx2.github.io"
+AUTHOR_HREFS = ("https://wwkkx2.github.io", "https://wwkkx2.github.io/")
+GH_MARK_PATH = ("M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.88-.76-3.88-.76-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z")
+GH_HOME_LINK = (f'<a class="gh-home" href="{AUTHOR_URL}" target="_blank" rel="noopener noreferrer" '
+                f'title="GitHub 主页 · wwkkx2.github.io" aria-label="作者 GitHub 主页 wwkkx2.github.io（新标签页打开）">'
+                f'<svg class="gh-home-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="{GH_MARK_PATH}"/></svg>'
+                f'<span class="gh-home-text">wwkkx2.github.io</span></a>')
+GH_MENU_LINK = (f'<a class="gh-menu-link" href="{AUTHOR_URL}" target="_blank" rel="noopener noreferrer">'
+                f'作者主页 · wwkkx2.github.io ↗</a>')
 
 SECTIONS_ORDER = ["introduction", "strengths", "relationships", "friends",
                   "parents", "careers", "work", "conclusion"]
@@ -129,13 +141,7 @@ def head(title: str, desc: str, root: str, extra: str = "") -> str:
 <script>try{{var t=localStorage.getItem('wkx2mbti.theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';}}catch(e){{document.documentElement.dataset.theme='dark';}}</script>
 {PT_BOOT_SCRIPT}
 <link rel="icon" href="{root}assets/svg/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="{root}assets/fonts/fonts.css">
-<link rel="stylesheet" href="{root}assets/css/tokens.css">
-<link rel="stylesheet" href="{root}assets/css/typography.css">
-<link rel="stylesheet" href="{root}assets/css/components.css">
-<link rel="stylesheet" href="{root}assets/css/theme.css">
-<link rel="stylesheet" href="{root}assets/css/light.css">
-<link rel="stylesheet" href="{root}assets/css/transitions.css">
+<link rel="stylesheet" href="{root}assets/css/app.min.css">
 <script>document.documentElement.classList.add('js');</script>
 {extra}</head>
 <body>
@@ -152,6 +158,8 @@ def head(title: str, desc: str, root: str, extra: str = "") -> str:
 <div class="psyche-bg" aria-hidden="true">
   <div class="psyche-aurora pa1"></div>
   <div class="psyche-aurora pa2"></div>
+  <div class="psyche-grid"></div>
+  <svg class="psyche-constellation" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false"><g stroke-dasharray="3 6" opacity=".85"><path d="M96 196 164 248 232 182 304 258 384 206"/><path d="M1218 736 1310 812 1418 768M1310 812 1354 904"/><path d="M64 596 138 668 98 756"/></g><g stroke-dasharray="2 5" opacity=".7"><circle cx="232" cy="182" r="44"/><circle cx="1310" cy="812" r="124"/><circle cx="1354" cy="904" r="34"/><circle cx="138" cy="668" r="30"/></g><g class="pc-dots" stroke="none"><path d="M94 194h4v4h-4zM162 246h4v4h-4zM230 180h4v4h-4zM302 256h4v4h-4zM382 204h4v4h-4zM1216 734h4v4h-4zM1308 810h4v4h-4zM1416 766h4v4h-4zM1352 902h4v4h-4zM62 594h4v4h-4zM136 666h4v4h-4zM96 754h4v4h-4z"/></g></svg>
   <svg class="psyche-mandala" viewBox="0 0 900 900" fill="none" stroke="currentColor" stroke-width="1">
     <circle cx="450" cy="450" r="430" stroke-dasharray="2 10"/>
     <circle cx="450" cy="450" r="388"/>
@@ -204,6 +212,7 @@ def header(active: str, root: str) -> str:
     <a href="{root}functions-test.html"{cur("functions-test")}>八维测试</a>
     <a href="{root}test.html"{cur("test")}>测试</a>
     <a href="{root}method.html"{cur("method")}>方法论</a>
+    {GH_MENU_LINK}
     <a class="btn btn-primary btn-sm" href="{root}test.html">开始测试</a>
   </div>
 </details>"""
@@ -212,6 +221,7 @@ def header(active: str, root: str) -> str:
     {brand(root)}
     {nav}
     <div class="header-actions">
+      {GH_HOME_LINK}
       <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换到亮色模式" title="切换到亮色模式" aria-pressed="false">
         <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
         <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
@@ -230,7 +240,8 @@ def footer(root: str) -> str:
     <div class="footer-main">
       <div class="footer-brand">
         {brand(root)}
-        <p>一个能离线读完的十六型人格图鉴。类型描述取自公开存档，测试用公开量表，全站不联网。</p>
+        <p>一个能离线读完的十六型人格图鉴。类型描述取自公开存档，测试用公开量表；页面运行零外部请求。</p>
+        <p class="footer-author">作者 GitHub 主页 · <a href="{AUTHOR_URL}" target="_blank" rel="noopener noreferrer">wwkkx2.github.io ↗</a></p>
       </div>
       <div class="footer-col">
         <h4>目录</h4>
@@ -259,7 +270,7 @@ def footer(root: str) -> str:
           <li><span>OEJTS 1.2 · CC BY-NC-SA 4.0</span></li>
           <li><span>IPIP · 公有领域</span></li>
           <li><span>字体 · SIL OFL 1.1</span></li>
-          <li><span>GSAP 3.13 · 标准许可</span></li>
+          <li><span>动效 · 原生零依赖</span></li>
           <li><span>类型描述 · 非官方衍生</span></li>
           <li><span>八维内容与自测 · 本项目原创</span></li>
         </ul>
@@ -268,7 +279,7 @@ def footer(root: str) -> str:
     <div class="footer-legal">
       <p>本站为非官方衍生作品。十六型人格的类型描述来自 16personalities.com（NERIS Analytics Limited），本站与其没有隶属关系，也未获得其授权或背书；不使用其商标、插画、动画与字体。</p>
       <p>本站不提供心理诊断、医疗建议或人格评测服务。测试结果仅供自我探索参考，不构成任何专业意见。</p>
-      <p>全站离线运行：不发起网络请求、不采集任何数据、不使用 cookie。测试历史只写在你自己的浏览器里（localStorage），可以随时删除。© 2026 {SITE_NAME}</p>
+      <p>本站页面与资源全部本地加载：浏览与测试过程不发起任何外部请求、不采集数据、不使用 cookie（页眉 / 页脚的作者主页链接仅在你点击时在新标签页打开 wwkkx2.github.io）。测试历史只写在你自己的浏览器里（localStorage），可以随时删除。© 2026 {SITE_NAME}</p>
     </div>
   </div>
 </footer>
@@ -276,9 +287,7 @@ def footer(root: str) -> str:
 
 
 def tail(root: str, extra_js: str = "") -> str:
-    return f"""<script src="{root}assets/js/vendor/gsap.min.js" defer></script>
-<script src="{root}assets/js/vendor/ScrollTrigger.min.js" defer></script>
-<script src="{root}assets/js/site.js" defer></script>
+    return f"""<script src="{root}assets/js/site.js" defer></script>
 {extra_js}</body>
 </html>
 """
@@ -422,7 +431,7 @@ def page_index() -> str:
                     for v in range(1, 6))
 
     axis_rows = "".join(
-        f"""<div class="axis-row">
+        f"""<div class="axis-row" data-tilt>
       <div class="axis-name"><span class="zh">{esc(AXIS_NAME_ZH[key])}</span><span class="en">{esc(AXIS_NAME_EN[key])}</span></div>
       <div class="axis-poles"><span class="pole">{esc(la)} {esc(a)}</span><span class="arrow" aria-hidden="true"></span><span class="pole">{esc(lb)} {esc(b)}</span></div>
       <p class="axis-desc">{esc(desc)}</p>
@@ -440,9 +449,7 @@ def page_index() -> str:
         header("home", "") + f"""<main id="main">
 <section class="hero">
   <div class="hero-bg" data-hero-bg aria-hidden="true">
-    <img src="assets/img/starfield-2048.webp"
-srcset="assets/img/starfield-1024.webp 1024w, assets/img/starfield-2048.webp 2048w"
-sizes="100vw" alt="" width="2048" height="1152" decoding="async" fetchpriority="high">
+    <div class="hero-bg-img"></div>
     <div class="hero-mask"></div>
   </div>
   <div class="hero-inner">
@@ -507,10 +514,10 @@ sizes="100vw" alt="" width="2048" height="1152" decoding="async" fetchpriority="
       <h2>先测一次，再读一型</h2>
       <a class="more" href="test.html">开始测试 →</a>
     </div>
-    <div class="quiz" style="max-width:640px">
-      <fieldset class="q">
+    <div class="quiz q-showcase" style="max-width:640px">
+      <div class="q q-demo enter" data-tilt role="group" aria-label="第 1 题：{attr(first['left_zh'])} 还是 {attr(first['right_zh'])}">
         <div class="q-head"><span class="q-index">第 1 题</span><span class="q-axis">{esc(first['axis'])}</span></div>
-        <legend class="visually-hidden">第 1 题：{esc(first['left_zh'])} 还是 {esc(first['right_zh'])}</legend>
+        <span class="visually-hidden">第 1 题：{esc(first['left_zh'])} 还是 {esc(first['right_zh'])}</span>
         <div class="q-pair">
           <div class="q-side"><span class="zh">{esc(first['left_zh'])}</span><span class="en">{esc(first['left_en'])}</span></div>
           <span class="q-vs" aria-hidden="true">or</span>
@@ -518,7 +525,7 @@ sizes="100vw" alt="" width="2048" height="1152" decoding="async" fetchpriority="
         </div>
         <div class="scale">{scale}</div>
         <div class="scale-legend"><span>完全偏左</span><span>两者皆可</span><span>完全偏右</span></div>
-      </fieldset>
+      </div>
       <p class="q-echo">这是第 1 题的原样呈现。真实测试里，一次只出现一题。</p>
     </div>
   </div>
@@ -634,7 +641,7 @@ def page_functions() -> str:
 
     # 四对姊妹功能对照
     pair_rows = "".join(
-        f"""<div class="axis-row">
+        f"""<div class="axis-row" data-tilt>
       <div class="axis-name"><span class="zh">{esc(p['name_zh'])}</span><span class="en">{esc(p['name_en'])}</span></div>
       <div class="axis-poles"><span class="pole">{p['left']} · {esc(FUNC_BY_ID[p['left']]['name_zh'])}</span><span class="arrow" aria-hidden="true"></span><span class="pole">{p['right']} · {esc(FUNC_BY_ID[p['right']]['name_zh'])}</span></div>
       <p class="axis-desc">{esc(p['desc'])}</p>
@@ -1440,7 +1447,7 @@ def page_jungian_bank() -> str:
     <span class="page-eyebrow">SOURCE ARCHIVE · 原站题本</span>
     <h1 class="ds-text-heading1">荣格八维扩展题库</h1>
     <div class="test-meta">
-      <span>9 套</span><span>{bank_total} 题</span><span>2 套可计分</span><span>7 套仅题面</span><span>零外链</span>
+      <span>9 套</span><span>{bank_total} 题</span><span>2 套可计分</span><span>7 套仅题面</span><span>零外部请求</span>
     </div>
     <p class="test-note">这里收录工作区整理的全部 9 套荣格八维题面（共 {bank_total} 题），按题库切换、可按题干搜索。其中 <b>Keys2Cognition 48 题</b> 与 <b>Michael Caloz 30 题</b> 已接入<a href="functions-test.html">八维测试</a>并参与计分；其余 7 套的原站计分键没有随题面公开，本站不臆造功能归属，只提供题面阅读与对照。题目文本版权归各原作者 / 平台所有，仅作个人非商业学习使用（非 MIT 许可）。</p>
   </div>
@@ -1543,8 +1550,8 @@ def page_method() -> str:
       <dd>公有领域（Public domain），可自由复制、修改、翻译与使用。英文原题与计分键来自 IPIP 官网（ipip.ori.org，Goldberg 1992 的 50 项 Big-Five Factor Markers）；中文采用官网收录的 Sih-Ci Jhu 繁体译本，仅做一一对应的繁转简，措辞未改。四维映射与合成公式由本站在第五节定义。</dd>
       <dt>字体（DM Sans / Host Grotesk / Fragment Mono / Montserrat）</dt>
       <dd>SIL Open Font License 1.1，允许嵌入与再分发。四个字族的许可原文随站点一同提供，位于 assets/fonts/ 目录。</dd>
-      <dt>GSAP 3.13.0 + ScrollTrigger（动效库）</dt>
-      <dd>GreenSock 标准"无收费"许可：自 3.13 起（被 Webflow 收购后）包括 ScrollTrigger 在内的全部插件对任何项目免费，允许随站点再分发。许可以本地文件形式提供，位于 assets/js/vendor/LICENSE-GSAP.txt。本站未使用任何 Club 付费插件。</dd>
+      <dt>动效与构建压缩（本项目原生实现）</dt>
+      <dd>全站动效由本地 <code>site.js</code> 以原生 IntersectionObserver / Canvas / requestAnimationFrame 实现，不使用任何第三方动画库；样式与脚本在构建期由 <code>build/minify.py</code> 折叠压缩并合并为单文件（<code>assets/css/app.min.css</code> 与 <code>assets/js/*.js</code>），无外部依赖、无运行时请求。</dd>
       <dt>荣格八维文案与自编题目（functions.json / type_functions.json / jungian8_items.json）</dt>
       <dd>本项目原创整理：功能文案、精简版 48 道自编题目、中文对照与加权匹配公式均为本站编写。理论依据为 C. G. Jung《心理类型》(1921) 与通行认知功能模型（Grant/Brownsword、Beebe）；功能图形为本项目自制几何 SVG。自编题目与公式未经独立信效度检验。</dd>
       <dt>第三方八维题本（quiz/jungian-functions/ 与 quiz/jungian_k2c_zh.json）</dt>
@@ -1563,8 +1570,8 @@ def page_method() -> str:
     <h2 id="tech">八、技术说明</h2>
     <div class="prose">
       <p>全站 24 个 HTML 页面，由 Python 脚本从结构化数据生成，没有前端框架、没有打包器、没有前端路由。所有链接与资源都是相对路径，因此放在任何目录、用任何方式打开都能工作。</p>
-      <p>没有 CDN，没有远程字体，没有运行时请求，没有统计脚本。动效库 GSAP 与 ScrollTrigger 以本地文件形式随站点分发（assets/js/vendor/），同样不产生任何网络请求。禁用 JavaScript 之后，除"测试结果计算"与装饰性动效之外的一切功能照常可用：正文完整、目录可跳、菜单可开。</p>
-      <p>图形全部自制：类型图形是按四个字母分层生成的几何图形；八种认知功能各有独立的几何母题（内联 SVG，颜色只来自 tokens.css）；首页星空底图由 AI 生成后经本地调色压缩为两档 WebP（2048 / 1024 宽，合计约 461 KB），随站点一同分发；页面背景的星点是 Canvas 实时绘制的。没有任何一张素材来自第三方图库，也没有任何远程图片请求。</p>
+      <p>没有 CDN，没有远程字体，没有运行时请求，没有统计脚本。动效由本地原生脚本实现，不依赖任何第三方动画库，同样不产生任何网络请求。禁用 JavaScript 之后，除"测试结果计算"与装饰性动效之外的一切功能照常可用：正文完整、目录可跳、菜单可开。</p>
+      <p>图形全部自制：类型图形是按四个字母分层生成的几何图形；八种认知功能各有独立的几何母题（内联 SVG，颜色只来自 tokens.css）；首页星空底图由 AI 生成后经本地调色压缩为两档 WebP（1600 / 800 宽，合计约 153 KB），随站点一同分发；页面背景的星点是 Canvas 实时绘制的。没有任何一张素材来自第三方图库，也没有任何远程图片请求。</p>
     </div>
   </article>
 </div>
@@ -1593,9 +1600,38 @@ def page_404() -> str:
 
 
 # ── 输出 ──────────────────────────────────────────────────────────────────
+# 样式合并顺序（与原 <link> 顺序一致；fonts.css 里的 woff2 相对路径改写到 ../fonts/）
+CSS_BUNDLE_ORDER = [
+    ("fonts", "fonts.css"),
+    ("css", "tokens.css"),
+    ("css", "typography.css"),
+    ("css", "components.css"),
+    ("css", "theme.css"),
+    ("css", "light.css"),
+    ("css", "transitions.css"),
+]
+JS_FILES = ["site.js", "quiz.js", "jungian-quiz.js", "jungian-bank.js"]
+
+
+def read_text(path: Path) -> str:
+    with io.open(path, "r", encoding="utf-8") as f:
+        return f.read()
+
+
 def write(path: Path, text: str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
-    io.open(path, "w", encoding="utf-8", newline="\n").write(text)
+    with io.open(path, "w", encoding="utf-8", newline="\n") as f:
+        f.write(text)
+
+
+def build_css_bundle() -> str:
+    chunks = []
+    for sub, name in CSS_BUNDLE_ORDER:
+        css = minify_css(read_text(ASSETS / sub / name)).strip()
+        if sub == "fonts":
+            css = re.sub(r"url\((['\"]?)([^'\")]+\.woff2)\1\)", r"url('../fonts/\2')", css)
+        chunks.append(css)
+    return "\n".join(chunks) + "\n"
 
 
 def build() -> list[Path]:
@@ -1641,20 +1677,31 @@ def build() -> list[Path]:
         write(p, page_type(code))
         written.append(p)
 
-    # 资源：字体、CSS、JS、SVG 全量复制（预览图与构建期脚本不进 dist）
-    SKIP_PARTS = {("preview",)}
-    SKIP_FILES = {"README.md", "fetch_fonts.py", "fonts-manifest.json"}
+    # 资源：字体 / SVG / 图片等静态文件原样复制（preview、构建期脚本不进 dist）。
+    # CSS 与 JS 不进 dist 源目录，而是在下方编译成单文件压缩产物（dist/assets/css、dist/assets/js）。
+    STATIC_SKIP_TOP = {"preview", "css", "js"}
+    SKIP_FILES = {"README.md", "fetch_fonts.py", "fonts-manifest.json", "fonts.css"}
     for src in sorted(ASSETS.rglob("*")):
         if not src.is_file():
             continue
         rel = src.relative_to(ASSETS)
-        if rel.parts and rel.parts[0] in {"preview"}:
+        if rel.parts and rel.parts[0] in STATIC_SKIP_TOP:
             continue
         if src.name in SKIP_FILES:
             continue
         dst = DIST / "assets" / rel
         dst.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(src, dst)
+
+    # 样式：7 份源 CSS 合并 + 压缩为单请求 app.min.css
+    (DIST / "assets" / "css").mkdir(parents=True, exist_ok=True)
+    (DIST / "assets" / "css" / "app.min.css").write_text(build_css_bundle(), encoding="utf-8", newline="\n")
+
+    # 脚本：删注释 / 缩进后输出为同名文件（页面里的 <script src> 引用保持不变）
+    (DIST / "assets" / "js").mkdir(parents=True, exist_ok=True)
+    for name in JS_FILES:
+        src_js = read_text(ASSETS / "js" / name)
+        (DIST / "assets" / "js" / name).write_text(minify_js(src_js), encoding="utf-8", newline="\n")
 
     # GitHub Pages 用：关掉 Jekyll，避免下划线开头的资源被吞；两种部署模式都兼容
     (DIST / ".nojekyll").write_bytes(b"")
@@ -1664,6 +1711,7 @@ def build() -> list[Path]:
 # ── 自检 ──────────────────────────────────────────────────────────────────
 FORBIDDEN = ["TODO", "FIXME", "示例", "占位", "待接入", "lorem"]
 LINK_RE = re.compile(r'(?:href|src)="([^"]+)"')
+TAG_LINK_RE = re.compile(r'<([a-zA-Z][a-zA-Z0-9:-]*)\b[^<>]*?(?<![\w:-])(href|src)\s*=\s*"([^"]+)"', re.I)
 
 
 def self_check() -> int:
@@ -1687,14 +1735,15 @@ def self_check() -> int:
         print("   ✓ 全部页面干净")
 
     print("=" * 70)
-    print("3. 外链 / 绝对路径 / 内联远程资源")
+    print("3. 外链 / 绝对路径 / 内联远程资源（仅放行作者主页 <a> 点击链接）")
     for p in html_files:
         text = io.open(p, encoding="utf-8").read()
-        for m in LINK_RE.finditer(text):
-            u = m.group(1)
+        for m in TAG_LINK_RE.finditer(text):
+            tag, a, u = m.group(1).lower(), m.group(2).lower(), m.group(3)
             if u.startswith(("http://", "https://", "//")):
-                fails.append("%s 引用外链 %s" % (p.relative_to(DIST), u))
-            if u.startswith("/"):
+                if not (tag == "a" and a == "href" and u in AUTHOR_HREFS):
+                    fails.append("%s 引用未许可外链 %s" % (p.relative_to(DIST), u))
+            elif u.startswith("/"):
                 fails.append("%s 使用绝对路径 %s" % (p.relative_to(DIST), u))
         if "fetch(" in text:
             fails.append("%s 含 fetch(" % p.relative_to(DIST))
@@ -1707,7 +1756,7 @@ def self_check() -> int:
         text = io.open(p, encoding="utf-8").read()
         for m in LINK_RE.finditer(text):
             u = m.group(1)
-            if u.startswith(("#", "mailto:", "data:")):
+            if u.startswith(("#", "mailto:", "data:", "http://", "https://", "//")):
                 continue
             path = u.split("#")[0].split("?")[0]
             if not path:

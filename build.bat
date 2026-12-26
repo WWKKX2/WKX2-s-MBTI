@@ -55,6 +55,9 @@ if defined GOWINRES (
   set "RC=!errorlevel!"
   popd
   if not "!RC!"=="0" goto :fail
+  rem go build 只会嵌入包目录 pack\ 下的 syso，把刚生成的那份同步过去
+  copy /y pack\winres\rsrc_windows_amd64.syso pack\rsrc_windows_amd64.syso >nul
+  if errorlevel 1 goto :fail
 ) else (
   echo [!] 未找到 go-winres，沿用已有 rsrc_windows_amd64.syso
 )

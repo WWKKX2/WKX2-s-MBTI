@@ -196,8 +196,16 @@ html.pt-leaving .pt-veil { opacity: 1; }
 /* 扩展题库：切换题库 tab（.jb-set 显隐）*/
 .jb-set:not([hidden]) { animation: pt-fade-in var(--ds-dur-base) var(--ds-ease) backwards; }
 
+/* ══ 6.5 主题切换 · 圆形揭示（View Transitions API；site.js 只在支持且未禁动效时启用）
+   旧快照垫底，新快照由 JS 用 clip-path 圆形动画揭开；不支持的浏览器直接换主题。 */
+::view-transition-old(root),
+::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
+
 /* ══ 7. 降级 ══════════════════════════════════════════════════════════════ */
 @media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
   .pt-bar, .pt-veil, html.pt-boot::before, html.pt-boot::after { display: none !important; }
   html.pt-boot main { animation: none !important; }
   html.pt-leaving main,

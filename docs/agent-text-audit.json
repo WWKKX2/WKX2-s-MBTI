@@ -1,13 +1,13 @@
 {
-  "generated": "2026-12-26 20:55:45",
+  "generated": "2026-12-26 22:21:19",
   "tokenizer": "tiktoken/cl100k_base",
   "tokenizer_exact": true,
   "baseline_zip": "D:\\AI\\Deepseekharness\\_backups\\WKX2s-MBTI_backup_20261226.zip",
   "facts": {
-    "pages": 24,
-    "dist_files": 74,
-    "dist_bytes": 2501827,
-    "dist_mb": 2.39,
+    "pages": 26,
+    "dist_files": 78,
+    "dist_bytes": 2887598,
+    "dist_mb": 2.75,
     "tokens": 229,
     "css_files": 6,
     "woff2": 8,
@@ -26,9 +26,9 @@
     "oejts_items": 32,
     "ipip_items": 50,
     "jungian8_items": 48,
-    "exe_bytes": 9867776,
-    "exe_mb": 9.87,
-    "exe_sha256": "27D3A4500242AD513D13BB5B161B237F7B43DB10FFE3447D5BAED3DFADA09F31"
+    "exe_bytes": 10253824,
+    "exe_mb": 10.25,
+    "exe_sha256": "8E25493422138D291A677673E82264A37BB873B9CD80C589CC431A1E19CF362C"
   },
   "corpus": [
     {
@@ -49,7 +49,7 @@
       "before_tokens": 1890,
       "before_chars": 8228,
       "after_tokens": 400,
-      "after_chars": 637,
+      "after_chars": 638,
       "existed_before": true,
       "exists_after": true
     },
@@ -70,8 +70,8 @@
       "note": "功能 / 构建 / 仓库结构 / 数字",
       "before_tokens": 6884,
       "before_chars": 10869,
-      "after_tokens": 7880,
-      "after_chars": 12184,
+      "after_tokens": 8996,
+      "after_chars": 13739,
       "existed_before": true,
       "exists_after": true
     },
@@ -148,7 +148,7 @@
       "before_tokens": 2411,
       "before_chars": 3012,
       "after_tokens": 2411,
-      "after_chars": 3009,
+      "after_chars": 3012,
       "existed_before": true,
       "exists_after": true
     },
@@ -159,7 +159,7 @@
       "before_tokens": 1146,
       "before_chars": 1257,
       "after_tokens": 1146,
-      "after_chars": 1255,
+      "after_chars": 1257,
       "existed_before": true,
       "exists_after": true
     },
@@ -170,7 +170,7 @@
       "before_tokens": 3745,
       "before_chars": 5356,
       "after_tokens": 3745,
-      "after_chars": 5354,
+      "after_chars": 5356,
       "existed_before": true,
       "exists_after": true
     },
@@ -243,8 +243,8 @@
   ],
   "totals": {
     "before_tokens_same_files": 122809,
-    "after_tokens_same_files": 124790,
-    "after_tokens_with_new_agents": 125453,
+    "after_tokens_same_files": 125906,
+    "after_tokens_with_new_agents": 126569,
     "default_loaded_tokens": 663
   },
   "promo_agents_duplication": {
@@ -382,9 +382,9 @@
     {
       "id": "dist.pages",
       "area": "dist",
-      "title": "dist/ 恰好 24 页：8 个根页面 + 16 个类型详情页",
+      "title": "dist/ 恰好 26 页：10 个根页面 + 16 个类型详情页",
       "optional": false,
-      "replaces": "「共 24 个 HTML 页面」"
+      "replaces": "「共 26 个 HTML 页面」"
     },
     {
       "id": "dist.clean",
@@ -424,7 +424,7 @@
     {
       "id": "dist.js_syntax",
       "area": "dist",
-      "title": "node --check：site/quiz/jungian-quiz/jungian-bank 源文件 + dist 压缩产物 + titlebar_inject.js",
+      "title": "node --check：6 个运行时源文件 + dist 压缩产物 + titlebar_inject.js",
       "optional": false,
       "replaces": "「运行时 JS 语法有效」（原先只靠浏览器手测）"
     },
@@ -481,7 +481,7 @@
       "id": "docs.promo_pointer",
       "area": "docs",
       "title": "promo-video/AGENTS.md ≤ 1500 字符；CLAUDE.md 只是一行指向 AGENTS.md 的指针",
-      "optional": false,
+      "optional": true,
       "replaces": "「框架手册交给已安装的 skill，promo AGENTS ≤ 1500 字符、CLAUDE 只做指针」"
     },
     {
@@ -508,9 +508,9 @@
     {
       "id": "promo.facts",
       "area": "promo",
-      "title": "宣传片画面里的数字与仓库实测一致（exe MB / 9 套 756 题 / 96·48·30 / 24 页）",
+      "title": "宣传片画面里的数字与仓库实测一致（exe MB / 9 套 756 题 / 96·48·30 / 26 页）",
       "optional": true,
-      "replaces": "「画面数字与实测一致：exe 10.48 MB、9 套 756 题、96·48·30、24 页」"
+      "replaces": "「画面数字与实测一致：exe MB、9 套 756 题、96·48·30、26 页」"
     },
     {
       "id": "promo.artifact",
@@ -518,14 +518,28 @@
       "title": "成片 WKX2-MBTI-promo.mp4 存在且 ≥ 40 MB（十进制）",
       "optional": true,
       "replaces": "「成片 ≥ 40 MB」"
+    },
+    {
+      "id": "pair.contract",
+      "area": "pair",
+      "title": "配对实验室：参考模型 256 组合覆盖 5 形态且对称无虚假分数；pair.html 内嵌 16×4 数据与 SSR/无 JS 双视图",
+      "optional": false,
+      "replaces": "「配对功能页与 5 种结构形态、非打分承诺」（原设计意图仅散见于规划文本）"
+    },
+    {
+      "id": "dist.local_data",
+      "area": "localdata",
+      "title": "本地数据跨页契约：4 个业务键名跨页一致、续答/键盘监听接线、导入 schema 校验、原文跳转链接与主题键隔离",
+      "optional": false,
+      "replaces": "「续答/摘抄/收藏跨页 localStorage 键名一致、导入备份格式与隐私说明一致」"
     }
   ],
   "mutation": {
-    "total": 38,
-    "caught": 38,
+    "total": 40,
+    "caught": 40,
     "uncaught": [],
     "skipped": [],
-    "seconds": 2.0,
+    "seconds": 3.4,
     "results": [
       {
         "id": "data.types",
@@ -709,12 +723,22 @@
       },
       {
         "id": "promo.facts",
-        "mutation": "s7 把 9.87 MB 写回旧值 9.42 MB",
+        "mutation": "s8 把 26 页离线站点写成 25 页",
         "caught": true
       },
       {
         "id": "promo.artifact",
         "mutation": "成片被截成 1 字节",
+        "caught": true
+      },
+      {
+        "id": "pair.contract",
+        "mutation": "把主导互通形态分支错分为双轨并行",
+        "caught": true
+      },
+      {
+        "id": "dist.local_data",
+        "mutation": "压缩后的档案备份 schema 版本被改坏",
         "caught": true
       }
     ]
@@ -849,9 +873,12 @@
     {
       "id": "dist.pages",
       "area": "dist",
-      "title": "dist/ 恰好 24 页：8 个根页面 + 16 个类型详情页",
-      "status": "pass",
-      "violations": []
+      "title": "dist/ 恰好 26 页：10 个根页面 + 16 个类型详情页",
+      "status": "fail",
+      "violations": [
+        "缺页面：['archive.html', 'pair.html']",
+        "HTML 数 24（应 26）"
+      ]
     },
     {
       "id": "dist.clean",
@@ -888,19 +915,21 @@
       "status": "fail",
       "violations": [
         "dist/assets/css 应只有 app.min.css，实际 ['components.css', 'light.css', 'theme.css', 'tokens.css', 'transitions.css', 'typography.css']",
+        "dist/assets/js 应只有 ['archive.js', 'jungian-bank.js', 'jungian-quiz.js', 'pair.js', 'quiz.js', 'site.js']，实际 ['jungian-bank.js', 'jungian-quiz.js', 'quiz.js', 'site.js']",
         "dist/assets/js/jungian-bank.js 未压缩（2320 ≥ 源 2320）",
         "dist/assets/js/jungian-bank.js 仍含块注释",
         "dist/assets/js/jungian-quiz.js 未压缩（43840 ≥ 源 43840）",
-        "dist/assets/js/jungian-quiz.js 仍含块注释",
-        "dist/assets/js/quiz.js 未压缩（56779 ≥ 源 56779）"
+        "dist/assets/js/jungian-quiz.js 仍含块注释"
       ]
     },
     {
       "id": "dist.js_syntax",
       "area": "dist",
-      "title": "node --check：site/quiz/jungian-quiz/jungian-bank 源文件 + dist 压缩产物 + titlebar_inject.js",
-      "status": "pass",
-      "violations": []
+      "title": "node --check：6 个运行时源文件 + dist 压缩产物 + titlebar_inject.js",
+      "status": "fail",
+      "violations": [
+        "缺 JS 文件：['build/assets/js/pair.js', 'build/assets/js/archive.js', 'dist/assets/js/pair.js', 'dist/assets/js/archive.js']"
+      ]
     },
     {
       "id": "pack.policy",
@@ -992,7 +1021,7 @@
     {
       "id": "promo.facts",
       "area": "promo",
-      "title": "宣传片画面里的数字与仓库实测一致（exe MB / 9 套 756 题 / 96·48·30 / 24 页）",
+      "title": "宣传片画面里的数字与仓库实测一致（exe MB / 9 套 756 题 / 96·48·30 / 26 页）",
       "status": "fail",
       "violations": [
         "s7-facts.html 写的 10.42 MB ≠ 当前 exe 10.48 MB",
@@ -1007,14 +1036,34 @@
       "title": "成片 WKX2-MBTI-promo.mp4 存在且 ≥ 40 MB（十进制）",
       "status": "pass",
       "violations": []
+    },
+    {
+      "id": "pair.contract",
+      "area": "pair",
+      "title": "配对实验室：参考模型 256 组合覆盖 5 形态且对称无虚假分数；pair.html 内嵌 16×4 数据与 SSR/无 JS 双视图",
+      "status": "fail",
+      "violations": [
+        "缺配对功能文件：build/pair_model.py",
+        "缺配对功能文件：build/assets/js/pair.js",
+        "缺配对功能文件：dist/pair.html"
+      ]
+    },
+    {
+      "id": "dist.local_data",
+      "area": "localdata",
+      "title": "本地数据跨页契约：4 个业务键名跨页一致、续答/键盘监听接线、导入 schema 校验、原文跳转链接与主题键隔离",
+      "status": "fail",
+      "violations": [
+        "缺文件：build/assets/js/pair.js"
+      ]
     }
   ],
   "task_packs": {
     "新会话入门（先读什么）": {
       "before_tokens": 61748,
       "after_files_tokens": 663,
-      "after_output_tokens": 1716,
-      "after_tokens": 2379,
+      "after_output_tokens": 1834,
+      "after_tokens": 2497,
       "after_inputs": [
         "AGENTS.md",
         "check_repo 输出:facts,list"
@@ -1023,8 +1072,8 @@
     "改样式 / 设计 token": {
       "before_tokens": 68366,
       "after_files_tokens": 663,
-      "after_output_tokens": 396,
-      "after_tokens": 1059,
+      "after_output_tokens": 393,
+      "after_tokens": 1056,
       "after_inputs": [
         "AGENTS.md",
         "check_repo 输出:list_css,facts"
@@ -1033,8 +1082,8 @@
     "改计分 / 题库 / 八维数据": {
       "before_tokens": 68422,
       "after_files_tokens": 663,
-      "after_output_tokens": 756,
-      "after_tokens": 1419,
+      "after_output_tokens": 753,
+      "after_tokens": 1416,
       "after_inputs": [
         "AGENTS.md",
         "check_repo 输出:facts,list_data_score"
@@ -1052,7 +1101,7 @@
     }
   },
   "outputs": {
-    "facts_tokens": 237,
-    "list_tokens": 1479
+    "facts_tokens": 234,
+    "list_tokens": 1600
   }
 }

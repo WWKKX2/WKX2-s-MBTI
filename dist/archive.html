@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>本地档案室与摘抄笔记｜WKX2's MBTI</title>
+<meta name="description" content="在本机汇总十六型与荣格八维测试历史趋势、八维雷达对比、段落摘抄与备注、收藏配对，并支持 JSON 全量备份与导入恢复。">
+<meta name="color-scheme" content="dark light">
+<script>try{var t=localStorage.getItem('wkx2mbti.theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';}catch(e){document.documentElement.dataset.theme='dark';}</script>
+<script>(function(){try{var pt=sessionStorage.getItem('wkx2mbti.pt');if(!pt){return;}sessionStorage.removeItem('wkx2mbti.pt');var d=Date.now()-(+pt||0);if(d>=0&&d<2500){document.documentElement.classList.add('pt-boot');}}catch(e){}})();</script>
+<link rel="icon" href="assets/svg/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/app.min.css">
+<script>document.documentElement.classList.add('js');</script>
+<noscript><style>.arc-js-only{display:none!important}</style></noscript></head>
+<body>
+<a class="skip-link" href="#main">跳到主内容</a>
+<div class="page-bg" aria-hidden="true">
+  <div class="page-bg-parallax" data-bg-parallax>
+    <div class="page-bg-glow g1"></div>
+    <div class="page-bg-glow g2"></div>
+    <div class="page-bg-glow g3"></div>
+    <canvas class="page-bg-stars" data-stars></canvas>
+  </div>
+  <div class="page-bg-vignette"></div>
+</div>
+<div class="psyche-bg" aria-hidden="true">
+  <div class="psyche-aurora pa1"></div>
+  <div class="psyche-aurora pa2"></div>
+  <div class="psyche-grid"></div>
+  <svg class="psyche-constellation" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice" fill="none" stroke="currentColor" stroke-width="1" aria-hidden="true" focusable="false"><g stroke-dasharray="3 6" opacity=".85"><path d="M96 196 164 248 232 182 304 258 384 206"/><path d="M1218 736 1310 812 1418 768M1310 812 1354 904"/><path d="M64 596 138 668 98 756"/></g><g stroke-dasharray="2 5" opacity=".7"><circle cx="232" cy="182" r="44"/><circle cx="1310" cy="812" r="124"/><circle cx="1354" cy="904" r="34"/><circle cx="138" cy="668" r="30"/></g><g class="pc-dots" stroke="none"><path d="M94 194h4v4h-4zM162 246h4v4h-4zM230 180h4v4h-4zM302 256h4v4h-4zM382 204h4v4h-4zM1216 734h4v4h-4zM1308 810h4v4h-4zM1416 766h4v4h-4zM1352 902h4v4h-4zM62 594h4v4h-4zM136 666h4v4h-4zM96 754h4v4h-4z"/></g></svg>
+  <svg class="psyche-mandala" viewBox="0 0 900 900" fill="none" stroke="currentColor" stroke-width="1">
+    <circle cx="450" cy="450" r="430" stroke-dasharray="2 10"/>
+    <circle cx="450" cy="450" r="388"/>
+    <circle cx="450" cy="450" r="360" stroke-dasharray="1 16"/>
+    <circle cx="450" cy="450" r="270" opacity=".7"/>
+    <circle cx="450" cy="450" r="176" stroke-dasharray="4 6"/>
+    <circle cx="450" cy="450" r="72"/>
+    <path d="M450 20v860M20 450h860M146 146l608 608M754 146 146 754" opacity=".6"/>
+    <rect x="278" y="278" width="344" height="344" transform="rotate(45 450 450)"/>
+    <rect x="278" y="278" width="344" height="344" opacity=".5"/>
+    <path d="M450 90 810 450 450 810 90 450Z" opacity=".55"/>
+    <path d="M450 176 724 450 450 724 176 450Z" opacity=".4"/>
+    <g fill="currentColor" stroke="none">
+      <circle cx="450" cy="90" r="5"/><circle cx="704.6" cy="195.4" r="5"/><circle cx="810" cy="450" r="5"/><circle cx="704.6" cy="704.6" r="5"/>
+      <circle cx="450" cy="810" r="5"/><circle cx="195.4" cy="704.6" r="5"/><circle cx="90" cy="450" r="5"/><circle cx="195.4" cy="195.4" r="5"/>
+      <circle cx="450" cy="274" r="3"/><circle cx="626" cy="450" r="3"/><circle cx="450" cy="626" r="3"/><circle cx="274" cy="450" r="3"/>
+    </g>
+    <circle cx="450" cy="450" r="10" fill="currentColor" stroke="none"/>
+  </svg>
+  <div class="psyche-grain"></div>
+</div>
+<div class="scroll-progress" data-progress aria-hidden="true"></div>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html" aria-label="WKX2's MBTI 首页">
+  <img class="brand-mark" src="assets/svg/brand-mark.svg" alt="" width="26" height="26">
+  <span class="brand-word">WKX2's MBTI</span>
+  <span class="brand-chip">16</span>
+</a>
+    <nav class="nav" aria-label="主导航"><a href="types.html">十六型</a><a href="functions.html">八维</a><a href="test.html">测试</a><a href="pair.html">配对</a><a href="archive.html" aria-current="page">档案</a><a href="method.html">方法论</a></nav>
+    <div class="header-actions">
+      <a class="gh-home" href="https://wwkkx2.github.io" target="_blank" rel="noopener noreferrer" title="GitHub 主页 · wwkkx2.github.io" aria-label="作者 GitHub 主页 wwkkx2.github.io（新标签页打开）"><svg class="gh-home-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.88-.76-3.88-.76-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg><span class="gh-home-text">wwkkx2.github.io</span></a>
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="切换到亮色模式" title="切换到亮色模式" aria-pressed="false">
+        <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
+        <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a7 7 0 0 0 10.7 10.7Z"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm" href="test.html">开始测试</a>
+      <details class="menu">
+  <summary>菜单</summary>
+  <div class="menu-panel">
+    <a href="index.html">首页</a>
+    <a href="types.html">十六型</a>
+    <a href="functions.html">八维</a>
+    <a href="functions-test.html">八维测试</a>
+    <a href="pair.html">配对实验室</a>
+    <a href="test.html">测试</a>
+    <a href="archive.html" aria-current="page">本地档案</a>
+    <a href="method.html">方法论</a>
+    <a class="gh-menu-link" href="https://wwkkx2.github.io" target="_blank" rel="noopener noreferrer">作者主页 · wwkkx2.github.io ↗</a>
+    <a class="btn btn-primary btn-sm" href="test.html">开始测试</a>
+  </div>
+</details>
+    </div>
+  </div>
+</header>
+<main id="main">
+<div class="container arc-shell">
+  <nav class="breadcrumb" aria-label="面包屑"><a href="index.html">首页</a><span class="sep" aria-hidden="true">/</span><span aria-current="page">本地档案室</span></nav>
+  <div class="test-head">
+    <span class="page-eyebrow">LOCAL ARCHIVE · 只属于你的记录</span>
+    <h1 class="ds-text-heading1">本地档案室</h1>
+    <div class="test-meta">
+      <span>四维倾向轨迹</span><span>八维雷达对比</span><span>段落摘抄与备注</span><span>收藏配对管理</span><span>JSON 导入导出</span><span>零上传</span>
+    </div>
+    <p class="test-note">这一页把散落在两套测试里的历史、你在类型详情页点「☆ 摘抄」收下的段落与写的备注、以及配对实验室里收藏的组合全部汇总到本机浏览器里。所有数据只读这台设备的 localStorage，不上传、不联网；换电脑或清浏览器缓存前，记得先点下方「导出 JSON 备份」。</p>
+  </div>
+
+  <noscript>
+    <p class="p-noscript-note">当前浏览器禁用了 JavaScript：测试历史、摘抄备注与收藏配对都保存在本机 localStorage，必须靠浏览器脚本读取，因此无法在禁用脚本时列出。你仍然可以正常使用本站全部阅读功能，或前往 <a href="test.html">十六型测试</a>、<a href="functions-test.html">荣格八维测试</a>、<a href="pair.html">配对实验室</a> 查看静态内容。</p>
+  </noscript>
+
+  <section class="arc-stats" aria-label="本地数据概览">
+    <div class="arc-stat card"><span>十六型测试</span><b id="stat-type">0</b><small>次记录</small></div>
+    <div class="arc-stat card"><span>八维测试</span><b id="stat-j8">0</b><small>次记录</small></div>
+    <div class="arc-stat card"><span>段落摘抄</span><b id="stat-clips">0</b><small>条（含备注）</small></div>
+    <div class="arc-stat card"><span>收藏配对</span><b id="stat-pairs">0</b><small>组</small></div>
+    <div class="arc-stat arc-stat-size card"><span>本机存储占用</span><b id="arc-storage-size">0.0 KB</b><small>仅统计本站 4 个业务键</small></div>
+  </section>
+
+  <p class="arc-status" id="arc-status" role="status" aria-live="polite"></p>
+
+  <section class="arc-section" id="trend" aria-labelledby="arc-trend-h">
+    <div class="section-head"><h2 id="arc-trend-h">一、十六型四维倾向轨迹</h2>
+      <p class="p-head-note">把每次测试的四维结果换算为 0–100 的位置（越靠上越偏 E / N / T / P 高极，50 为量表中点）；简版用 OEJTS 原始分线性换算，完整版用两表等权合成分，所以跨版本连线只作趋势参考。鼠标悬停在圆点上可看精确时间与分数。</p></div>
+    <div class="card arc-panel" id="arc-type-chart"><p class="arc-muted">正在读取本机测试记录…</p></div>
+  </section>
+
+  <section class="arc-section" id="radar" aria-labelledby="arc-radar-h">
+    <div class="section-head"><h2 id="arc-radar-h">二、荣格八维雷达与均值增减</h2>
+      <p class="p-head-note">自动读取本机最近一次与上一次八维测试的逐题答案，用与测试页完全相同的规则现场重算八项均值（跨档位比较的是个人内部的相对轮廓，不同档位题本不同，绝对均值差仅供参考）。</p></div>
+    <div class="card arc-panel" id="arc-j8-radar"><p class="arc-muted">正在读取本机八维记录…</p></div>
+  </section>
+
+  <section class="arc-section" id="clips" aria-labelledby="arc-clips-h">
+    <div class="section-head"><h2 id="arc-clips-h">三、我的段落摘抄与备注</h2>
+      <p class="p-head-note">在任意类型详情页：中文导读小标题块与 8 个板块的「中文要点」旁有点击即存的「☆ 摘抄」按钮；英文正文或任意段落可直接用鼠标选中文字后点弹出的「☆ 摘抄选中内容」。这里支持全文搜索、按类型/板块筛选、写个人备注（自动保存），并一键导出 Markdown。</p></div>
+    <div class="arc-clip-toolbar arc-js-only">
+      <div class="arc-clip-filters">
+        <input type="search" id="arc-clip-q" class="arc-input" placeholder="搜索摘抄原文或备注关键词…" aria-label="搜索摘抄或备注">
+        <select id="arc-clip-type" class="arc-select" aria-label="按类型筛选"></select>
+        <select id="arc-clip-sec" class="arc-select" aria-label="按板块筛选"></select>
+      </div>
+      <div class="arc-clip-opsbar">
+        <span class="arc-muted" id="arc-clip-count">共 0 条</span>
+        <button class="btn btn-secondary btn-sm" type="button" id="btn-arc-clips-md">导出 Markdown</button>
+      </div>
+    </div>
+    <div id="arc-clip-list" class="arc-clip-list"></div>
+  </section>
+
+  <section class="arc-section" id="fav-pairs" aria-labelledby="arc-fav-h">
+    <div class="section-head"><h2 id="arc-fav-h">四、收藏的类型配对</h2>
+      <p class="p-head-note">与 <a href="pair.html">配对实验室</a> 共用同一组本地收藏；点「打开这组配对」会自动切回当时收藏的 A 方、B 方与语境（URL 参数同步，可以直接复制网址分享给别人）。</p></div>
+    <div id="arc-fav-list"></div>
+  </section>
+
+  <section class="arc-section" id="backup" aria-labelledby="arc-backup-h">
+    <div class="section-head"><h2 id="arc-backup-h">五、备份、迁移与清空</h2>
+      <p class="p-head-note">备份文件是带版本标识的普通 JSON 文本，内容只有上面四类本地记录，不含主题偏好。导入时脚本会先校验结构与每个字段的取值范围，不合法的记录会被剔除或拒绝，写入失败会自动回滚到导入前的值。</p></div>
+    <div class="card arc-backup-card arc-js-only">
+      <div class="arc-backup-grid">
+        <div class="arc-backup-cell">
+          <h3>导出全部本地档案</h3>
+          <p>把测试历史、摘抄与备注、收藏配对打包为一个 <code>.json</code> 文件下载到本地。建议换设备或清理浏览器数据前先导出一份。</p>
+          <button class="btn btn-primary btn-sm" type="button" id="btn-arc-export">导出 JSON 备份</button>
+        </div>
+        <div class="arc-backup-cell">
+          <h3>从备份文件恢复</h3>
+          <p>选择之前导出的 JSON 文件。「合并去重」保留本机已有内容并并入备份里的新记录（历史仍按时间最多各留 20 条）；「覆盖恢复」会用备份内容替换这四类本地记录。</p>
+          <div class="arc-import-controls">
+            <select id="arc-import-mode" class="arc-select" aria-label="导入方式">
+              <option value="merge">合并去重（推荐）</option>
+              <option value="replace">覆盖恢复（替换现有）</option>
+            </select>
+            <input type="file" id="arc-file" accept=".json,application/json" hidden>
+            <button class="btn btn-secondary btn-sm" type="button" id="btn-arc-import">选择备份文件导入…</button>
+          </div>
+        </div>
+        <div class="arc-backup-cell arc-backup-danger">
+          <h3>清空本机业务记录</h3>
+          <p>删除这 4 类记录以及两套测试的断点续答暂存进度。<b>不会改动你的亮/暗主题设置</b>。为防止误触，需要 4.5 秒内连点两次确认；建议先导出备份。</p>
+          <button class="btn btn-ghost btn-sm arc-danger-btn" type="button" id="btn-arc-clear">清空本地档案数据</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+<script type="application/json" id="archive-data">{"order":["INTJ","INTP","ENTJ","ENTP","INFJ","INFP","ENFJ","ENFP","ISTJ","ISFJ","ESTJ","ESFJ","ISTP","ISFP","ESTP","ESFP"],"types":{"INTJ":{"slug":"intj","name_zh":"架构师","role_name_zh":"分析家"},"INTP":{"slug":"intp","name_zh":"逻辑学家","role_name_zh":"分析家"},"ENTJ":{"slug":"entj","name_zh":"指挥官","role_name_zh":"分析家"},"ENTP":{"slug":"entp","name_zh":"辩论家","role_name_zh":"分析家"},"INFJ":{"slug":"infj","name_zh":"提倡者","role_name_zh":"外交家"},"INFP":{"slug":"infp","name_zh":"调停者","role_name_zh":"外交家"},"ENFJ":{"slug":"enfj","name_zh":"主人公","role_name_zh":"外交家"},"ENFP":{"slug":"enfp","name_zh":"活动家","role_name_zh":"外交家"},"ISTJ":{"slug":"istj","name_zh":"物流师","role_name_zh":"守护者"},"ISFJ":{"slug":"isfj","name_zh":"守护者","role_name_zh":"守护者"},"ESTJ":{"slug":"estj","name_zh":"管理者","role_name_zh":"守护者"},"ESFJ":{"slug":"esfj","name_zh":"执政官","role_name_zh":"守护者"},"ISTP":{"slug":"istp","name_zh":"鉴赏家","role_name_zh":"探险家"},"ISFP":{"slug":"isfp","name_zh":"冒险家","role_name_zh":"探险家"},"ESTP":{"slug":"estp","name_zh":"企业家","role_name_zh":"探险家"},"ESFP":{"slug":"esfp","name_zh":"表演者","role_name_zh":"探险家"}},"axes":{"EI":{"constant":30,"high_pole":"E","low_pole":"I","name_zh":"能量方向"},"SN":{"constant":12,"high_pole":"N","low_pole":"S","name_zh":"信息获取"},"TF":{"constant":30,"high_pole":"T","low_pole":"F","name_zh":"决策方式"},"JP":{"constant":18,"high_pole":"P","low_pole":"J","name_zh":"生活方式"}},"range":[8,40],"functions":{"Ni":{"name_zh":"内倾直觉","short_zh":"内直"},"Ne":{"name_zh":"外倾直觉","short_zh":"外直"},"Si":{"name_zh":"内倾感觉","short_zh":"内感"},"Se":{"name_zh":"外倾感觉","short_zh":"外感"},"Ti":{"name_zh":"内倾思考","short_zh":"内思"},"Te":{"name_zh":"外倾思考","short_zh":"外思"},"Fi":{"name_zh":"内倾情感","short_zh":"内情"},"Fe":{"name_zh":"外倾情感","short_zh":"外情"}},"function_order":["Ni","Ne","Si","Se","Ti","Te","Fi","Fe"],"j8_modes":{"quick":{"label":"精简版 · 48 题","short":"48 题","items":[["s","Ni",1],["s","Ni",1],["s","Ni",1],["s","Ni",-1],["s","Ni",-1],["s","Ni",-1],["s","Ne",1],["s","Ne",1],["s","Ne",1],["s","Ne",-1],["s","Ne",-1],["s","Ne",-1],["s","Si",1],["s","Si",1],["s","Si",1],["s","Si",-1],["s","Si",-1],["s","Si",-1],["s","Se",1],["s","Se",1],["s","Se",1],["s","Se",-1],["s","Se",-1],["s","Se",-1],["s","Ti",1],["s","Ti",1],["s","Ti",1],["s","Ti",-1],["s","Ti",-1],["s","Ti",-1],["s","Te",1],["s","Te",1],["s","Te",1],["s","Te",-1],["s","Te",-1],["s","Te",-1],["s","Fi",1],["s","Fi",1],["s","Fi",1],["s","Fi",-1],["s","Fi",-1],["s","Fi",-1],["s","Fe",1],["s","Fe",1],["s","Fe",1],["s","Fe",-1],["s","Fe",-1],["s","Fe",-1]]},"full":{"label":"长版 · 96 题","short":"96 题","items":[["s","Ni",1],["s","Ni",1],["s","Ni",1],["s","Ni",-1],["s","Ni",-1],["s","Ni",-1],["s","Ne",1],["s","Ne",1],["s","Ne",1],["s","Ne",-1],["s","Ne",-1],["s","Ne",-1],["s","Si",1],["s","Si",1],["s","Si",1],["s","Si",-1],["s","Si",-1],["s","Si",-1],["s","Se",1],["s","Se",1],["s","Se",1],["s","Se",-1],["s","Se",-1],["s","Se",-1],["s","Ti",1],["s","Ti",1],["s","Ti",1],["s","Ti",-1],["s","Ti",-1],["s","Ti",-1],["s","Te",1],["s","Te",1],["s","Te",1],["s","Te",-1],["s","Te",-1],["s","Te",-1],["s","Fi",1],["s","Fi",1],["s","Fi",1],["s","Fi",-1],["s","Fi",-1],["s","Fi",-1],["s","Fe",1],["s","Fe",1],["s","Fe",1],["s","Fe",-1],["s","Fe",-1],["s","Fe",-1],["s","Se",1],["s","Ne",1],["s","Te",1],["s","Fe",1],["s","Ni",1],["s","Si",1],["s","Ti",1],["s","Fi",1],["s","Fe",1],["s","Te",1],["s","Ni",1],["s","Si",1],["s","Fi",1],["s","Ti",1],["s","Se",1],["s","Ne",1],["s","Fe",1],["s","Te",1],["s","Fi",1],["s","Ti",1],["s","Ni",1],["s","Si",1],["s","Ne",1],["s","Se",1],["s","Fi",1],["s","Ti",1],["s","Si",1],["s","Ni",1],["s","Se",1],["s","Ne",1],["s","Te",1],["s","Fe",1],["s","Te",1],["s","Fe",1],["s","Ti",1],["s","Fi",1],["s","Ne",1],["s","Se",1],["s","Ni",1],["s","Si",1],["s","Fe",1],["s","Te",1],["s","Fi",1],["s","Ti",1],["s","Ni",1],["s","Si",1],["s","Ne",1],["s","Se",1]]},"caloz":{"label":"Caloz 原版 · 30 题","short":"Caloz 30","items":[["p","Te","Ti",1],["p","Te","Ti",1],["p","Te","Ti",1],["p","Te","Ti",1],["p","Te","Ti",1],["p","Fe","Fi",1],["p","Fe","Fi",1],["p","Fe","Fi",1],["p","Fe","Fi",1],["p","Fe","Fi",1],["p","Se","Si",1],["p","Se","Si",1],["p","Se","Si",1],["p","Se","Si",1],["p","Se","Si",1],["p","Ne","Ni",1],["p","Ne","Ni",1],["p","Ne","Ni",1],["p","Ne","Ni",1],["p","Ne","Ni",1],["p","Fe","Te",1],["p","Fi","Ti",1],["p","Ne","Se",1],["p","Ni","Si",1],["c"],["c"],["p","","",0],["p","","",0],["p","","",0],["p","","",0]]}},"contexts":[{"key":"relationships","name_zh":"亲密关系","name_en":"Romantic Relationships","short":"亲密","intro":"把各自的节奏、表达与情感需求摆在台面上看"},{"key":"friends","name_zh":"友谊相处","name_en":"Friendship","short":"友谊","intro":"看友情里的亲近方式、相处密度与边界感"},{"key":"work","name_zh":"职场协作","name_en":"Work Habits","short":"职场","intro":"看协作分工、决策节奏、反馈与执行习惯"},{"key":"careers","name_zh":"职业方向","name_en":"Career Paths","short":"职业","intro":"对照彼此看重的工作环境、动机与路径偏好"}],"sections":[{"key":"introduction","title_zh":"引言"},{"key":"strengths","title_zh":"优势与劣势"},{"key":"relationships","title_zh":"恋爱关系"},{"key":"friends","title_zh":"友谊"},{"key":"parents","title_zh":"为人父母"},{"key":"careers","title_zh":"职业路径"},{"key":"work","title_zh":"职场习惯"},{"key":"conclusion","title_zh":"结语"}]}</script>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-main">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="WKX2's MBTI 首页">
+  <img class="brand-mark" src="assets/svg/brand-mark.svg" alt="" width="26" height="26">
+  <span class="brand-word">WKX2's MBTI</span>
+  <span class="brand-chip">16</span>
+</a>
+        <p>一个能离线读完的十六型人格图鉴。类型描述取自公开存档，测试用公开量表；页面运行零外部请求。</p>
+        <p class="footer-author">作者 GitHub 主页 · <a href="https://wwkkx2.github.io" target="_blank" rel="noopener noreferrer">wwkkx2.github.io ↗</a></p>
+      </div>
+      <div class="footer-col">
+        <h4>目录</h4>
+        <ul>
+          <li><a href="index.html">首页</a></li>
+          <li><a href="types.html">十六型</a></li>
+          <li><a href="functions.html">荣格八维</a></li>
+          <li><a href="functions-test.html">八维测试</a></li>
+          <li><a href="pair.html">配对实验室</a></li>
+          <li><a href="test.html">测试</a></li>
+          <li><a href="archive.html">本地档案</a></li>
+          <li><a href="method.html">方法论</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>关于</h4>
+        <ul>
+          <li><a href="method.html#origin">内容来源</a></li>
+          <li><a href="method.html#functions">八维与类型</a></li>
+          <li><a href="method.html#license">许可与署名</a></li>
+          <li><a href="method.html#limits">局限与免责</a></li>
+          <li><a href="method.html#tech">技术说明</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>许可</h4>
+        <ul>
+          <li><span>OEJTS 1.2 · CC BY-NC-SA 4.0</span></li>
+          <li><span>IPIP · 公有领域</span></li>
+          <li><span>字体 · SIL OFL 1.1</span></li>
+          <li><span>动效 · 原生零依赖</span></li>
+          <li><span>类型描述 · 非官方衍生</span></li>
+          <li><span>八维内容与自测 · 本项目原创</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-legal">
+      <p>本站为非官方衍生作品。十六型人格的类型描述来自 16personalities.com（NERIS Analytics Limited），本站与其没有隶属关系，也未获得其授权或背书；不使用其商标、插画、动画与字体。</p>
+      <p>本站不提供心理诊断、医疗建议或人格评测服务。测试结果仅供自我探索参考，不构成任何专业意见。</p>
+      <p>本站页面与资源全部本地加载：浏览与测试过程不发起任何外部请求、不采集数据、不使用 cookie（页眉 / 页脚的作者主页链接仅在你点击时在新标签页打开 wwkkx2.github.io）。测试历史只写在你自己的浏览器里（localStorage），可以随时删除。© 2026 WKX2's MBTI</p>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/site.js" defer></script>
+<script src="assets/js/archive.js" defer></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 读 content/*.json + quiz/oejts_items.json + quiz/ipip50_items.json + quiz/jungian8_items.json
 + quiz/jungian-functions/data/question-bank.json + quiz/jungian_k2c_zh.json
-→ 渲染 24 个 HTML 到 dist/。纯标准库，无第三方依赖。
+→ 渲染 26 个 HTML 到 dist/。纯标准库，无第三方依赖。
 
 用法：
     python build/build.py             # 生成并自检
@@ -11,7 +11,7 @@
 约定：
     · 本地资源与站内链接用相对路径，根页面无前缀，type/ 下统一 "../"；
       唯一外链例外是作者主页 https://wwkkx2.github.io（仅 <a> 点击跳转，不加载任何外部资源）
-    · 颜色只出现在 tokens.css；页面只注入 --card-accent / --prose-accent 两个变量
+    · 颜色只出现在 tokens.css；页面只注入 --card-accent 变量
     · 禁用运行时 fetch：题库在构建期内联为 <script type="application/json">
 """
 
@@ -26,7 +26,10 @@ import sys
 import time
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
 from minify import minify_css, minify_js
+import pair_model
 
 ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
@@ -42,6 +45,19 @@ SITE_NAME = "WKX2's MBTI"
 SITE_TAGLINE = "十六型人格图谱"
 AUTHOR_URL = "https://wwkkx2.github.io"
 AUTHOR_HREFS = ("https://wwkkx2.github.io", "https://wwkkx2.github.io/")
+ROOT_PAGES = [
+    "index.html", "types.html", "functions.html", "functions-test.html",
+    "functions-bank.html", "pair.html", "test.html", "archive.html",
+    "method.html", "404.html",
+]
+PAIR_MODEL: dict | None = None
+
+
+def get_pair_model() -> dict:
+    global PAIR_MODEL
+    if PAIR_MODEL is None:
+        PAIR_MODEL = pair_model.load_model(ROOT)
+    return PAIR_MODEL
 GH_MARK_PATH = ("M12 .5C5.65.5.5 5.65.5 12c0 5.09 3.29 9.4 7.86 10.92.58.11.79-.25.79-.55 0-.27-.01-1.16-.02-2.1-3.2.7-3.88-.76-3.88-.76-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.35.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.69 5.38-5.26 5.67.41.35.78 1.05.78 2.12 0 1.53-.01 2.76-.01 3.14 0 .3.2.66.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z")
 GH_HOME_LINK = (f'<a class="gh-home" href="{AUTHOR_URL}" target="_blank" rel="noopener noreferrer" '
                 f'title="GitHub 主页 · wwkkx2.github.io" aria-label="作者 GitHub 主页 wwkkx2.github.io（新标签页打开）">'
@@ -201,6 +217,8 @@ def header(active: str, root: str) -> str:
            f'<a href="{root}types.html"{cur("types")}>十六型</a>'
            f'<a href="{root}functions.html"{cur("functions")}>八维</a>'
            f'<a href="{root}test.html"{cur("test")}>测试</a>'
+           f'<a href="{root}pair.html"{cur("pair")}>配对</a>'
+           f'<a href="{root}archive.html"{cur("archive")}>档案</a>'
            f'<a href="{root}method.html"{cur("method")}>方法论</a>'
            f'</nav>')
     menu = f"""<details class="menu">
@@ -210,7 +228,9 @@ def header(active: str, root: str) -> str:
     <a href="{root}types.html"{cur("types")}>十六型</a>
     <a href="{root}functions.html"{cur("functions")}>八维</a>
     <a href="{root}functions-test.html"{cur("functions-test")}>八维测试</a>
+    <a href="{root}pair.html"{cur("pair")}>配对实验室</a>
     <a href="{root}test.html"{cur("test")}>测试</a>
+    <a href="{root}archive.html"{cur("archive")}>本地档案</a>
     <a href="{root}method.html"{cur("method")}>方法论</a>
     {GH_MENU_LINK}
     <a class="btn btn-primary btn-sm" href="{root}test.html">开始测试</a>
@@ -250,7 +270,9 @@ def footer(root: str) -> str:
           <li><a href="{root}types.html">十六型</a></li>
           <li><a href="{root}functions.html">荣格八维</a></li>
           <li><a href="{root}functions-test.html">八维测试</a></li>
+          <li><a href="{root}pair.html">配对实验室</a></li>
           <li><a href="{root}test.html">测试</a></li>
+          <li><a href="{root}archive.html">本地档案</a></li>
           <li><a href="{root}method.html">方法论</a></li>
         </ul>
       </div>
@@ -853,6 +875,7 @@ def page_type(code: str) -> str:
     toc_html = ('<nav class="toc" aria-label="本页目录" data-toc><div class="toc-inner">'
                 '<div class="toc-title">本页目录</div><ol>' + "".join(toc_items) + '</ol>'
                 '<button class="btn btn-secondary btn-sm toc-toggle" type="button" data-zh-toggle aria-pressed="false" hidden>中文速览</button>'
+                '<a class="toc-archive-link" href="../archive.html#clips">☆ 我的摘抄档案 →</a>'
                 '</div></nav>')
     chips_html = ('<nav class="toc-chips" aria-label="板块跳转" data-toc-chips><ul>'
                   + '<li><a href="#cog">认知功能</a></li>'
@@ -1076,8 +1099,10 @@ def page_test() -> str:
         <span class="choice-desc">OEJTS 1.2 · 约 6 分钟</span>
       </button>
     </div>
+    <div id="resume-banner" class="resume-banner" hidden></div>
     <a class="start-history" id="start-history" href="#history" hidden>查看测试历史（<span id="history-count">0</span> 条）</a>
     <a class="start-cross" href="functions-test.html">想做荣格八维自测？长版 96 / 精简 48 / Caloz 30 题 →</a>
+    <a class="start-cross" href="archive.html">去本地档案室看四维趋势图、摘抄笔记与 JSON 备份 →</a>
     <noscript><p class="ds-text-sm" style="margin-top:var(--ds-space-4)">你的浏览器禁用了 JavaScript：结果计算不可用，但下面 82 道题（OEJTS 32 题 + IPIP-50）仍可正常阅读与作答。你也可以直接<a href="types.html">浏览十六型</a>。</p></noscript>
   </div>
 
@@ -1096,6 +1121,7 @@ def page_test() -> str:
       <span class="spacer"></span>
       <button class="btn btn-primary btn-sm" type="button" id="btn-next">下一题 →</button>
     </div>
+    <div class="q-keys-hint"><kbd>1</kbd>–<kbd>5</kbd> 选答 · <kbd>←</kbd><kbd>→</kbd> 翻题 · 进度自动存在本机</div>
     <div class="jump" id="jump" role="group" aria-label="题号跳转"></div>
   </div>
 
@@ -1301,6 +1327,7 @@ def page_jungian_test() -> str:
 
   <div class="start-card card" id="jt-start-card">
     <h2>选一个版本开始</h2>
+    <div id="jt-resume-banner" class="resume-banner" hidden></div>
     <ul class="jt-rules">
       <li><b>长版 96 题</b>：原创 48 题 + Keys2Cognition 48 题（每项功能 12 题），英文原题配中文对照，约 14 分钟。</li>
       <li><b>精简版 48 题</b>：原创中文，每项功能 6 题（正反各 3），约 7 分钟。</li>
@@ -1323,6 +1350,7 @@ def page_jungian_test() -> str:
     </div>
     <p class="jt-bank-link">想先浏览更多题？<a href="functions-bank.html">扩展题库</a>收录工作区整理的 9 套原站题面（共 756 题）；其中 Keys2Cognition 与 Michael Caloz 已接入本测试，其余 7 套仅提供题面阅读与对照，不自动计分。</p>
     <a class="start-history" id="start-history" href="#history" hidden>查看测试历史（<span id="history-count">0</span> 条）</a>
+    <a class="start-cross" href="archive.html">去本地档案室看八维雷达图与历次均值增减 →</a>
     <noscript><p class="ds-text-sm" style="margin-top:var(--ds-space-4)">你的浏览器禁用了 JavaScript：结果计算与三档切换不可用，下面平铺的是精简版 48 道原创题，仍可阅读与作答。你也可以直接<a href="functions.html">阅读荣格八维</a>或前往<a href="functions-bank.html">扩展题库</a>。</p></noscript>
   </div>
 
@@ -1339,6 +1367,7 @@ def page_jungian_test() -> str:
       <span class="spacer"></span>
       <button class="btn btn-primary btn-sm" type="button" id="btn-next">下一题 →</button>
     </div>
+    <div class="q-keys-hint"><kbd>1</kbd>–<kbd>5</kbd>（选择题可到 <kbd>8</kbd>）选答 · <kbd>←</kbd><kbd>→</kbd> 翻题 · 自动存进度</div>
     <div class="jump" id="jump" role="group" aria-label="题号跳转"></div>
   </div>
 
@@ -1536,7 +1565,7 @@ def page_method() -> str:
       <p><strong>完整版计分</strong>：每个维度先各自标准化，再等权平均。OEJTS 一侧取 z₁ =（原始分 − 24）/ 16，范围 −1 到 +1，正方向为 OEJTS 该维高极；IPIP 一侧取 z₂ =（因子分 − 30）/ 20，因子分是该因子 10 题反向计分后的和，范围 10 到 50，正方向为对应的四字母一端（E、N、F、J）。合成分 z =（z₁ + z₂）/ 2，再换算为 0–100 的位置：50 + 50 × z。位置高于 50 取高极，否则取低极；全部选 3 时两表都落在中点，合成分精确为 50。</p>
       <p>需要强调：这个"两表等权合成"只在本站定义，没有经过独立信效度检验；IPIP-50 测的是大五因子而不是 MBTI 本身，四维映射依据的是 McCrae &amp; Costa (1989) 的经典对应关系。它更适合当作交叉参考，不是官方 MBTI 分数。</p>
       <p><strong>八维自测计分</strong>：设某功能有 n 道计分题（精简版 6、长版 12、Caloz 6），每道计分题统一换算为 1–5 分（陈述题正向记 v、反向记 6 − v；Caloz 对比题 A 端功能记 v、B 端功能记 6 − v），计分和为 S，先算每小题平均分 m = S / n，再减去八项平均分的总平均 m̄，得到相对分 c = m − m̄（正值表示该功能相对你自己八项平均更强，负值更弱）。对每个类型 T，取其阳面功能栈 [主导, 辅助, 第三, 劣势] = [f₁, f₂, f₃, f₄]，计算加权拟合 fit(T) = (4c₁ + 3c₂ + 2c₃ + 1c₄) / 10；匹配指数 = 50 + 25 × fit(T)，截断到 0–100，按匹配指数从高到低排前三。之所以先做个人中心化，是为了抵消「逢题就选符合」或「普遍选不符合」的作答风格：排序看的是八项之间的相对轮廓，而不是绝对高低。全部选「中立」时八项 c 全为 0、所有类型匹配指数都是 50（精简版八项各 18 分、长版各 36 分、Caloz 各 18 分），这是校验计分没有错位的方法。这套权重与公式只在本站定义，未经过独立信效度检验，匹配指数不是概率，也不代表分类准确率；长版与 Caloz 的题面来自第三方，本站按题目功能标签计分，不是原站官方算法，也未使用原站常模。</p>
-      <p>计分在浏览器里完成，题目数据随页面一起下发，没有请求，也没有服务端。每次做完十六型测试或八维自评，结果会写进你浏览器的 localStorage（十六型测试键名 <code>wkx2mbti.history.v1</code>，八维自评键名 <code>wkx2mbti.jungian8.v1</code>，各最多保留 20 条），用来支撑「测试历史」；旧版简版记录仍可回看。它不离开这台设备，可以在测试页上逐条删除或一键清空。答题过程中的答案只活在内存里，刷新即清空。</p>
+      <p>计分在浏览器里完成，题目数据随页面一起下发，没有请求，也没有服务端。每次做完十六型测试或八维自评，结果会写进你浏览器的 localStorage（十六型测试键名 <code>wkx2mbti.history.v1</code>，八维自评键名 <code>wkx2mbti.jungian8.v1</code>，各最多保留 20 条），用来支撑「测试历史」；旧版简版记录仍可回看。它不离开这台设备，可以在测试页上逐条删除或一键清空。作答中途的未完成进度也会暂存在本机（键名 <code>wkx2mbti.resume.type.v1</code> 与 <code>wkx2mbti.resume.jungian.v1</code>），刷新或关掉页面后下次进入测试页可一键接着原来的随机题序与答案继续；出结果、主动放弃或在档案室清空后自动删除。你在类型详情页摘抄的段落与备注（<code>wkx2mbti.clips.v1</code>）以及收藏的配对组合（<code>wkx2mbti.pairs.v1</code>）同样只留在本机，可在<a href="archive.html">本地档案室</a>统一检索、写备注、导出 JSON 备份或导入恢复。</p>
     </div>
 
     <h2 id="license">六、许可与署名</h2>
@@ -1569,8 +1598,8 @@ def page_method() -> str:
 
     <h2 id="tech">八、技术说明</h2>
     <div class="prose">
-      <p>全站 24 个 HTML 页面，由 Python 脚本从结构化数据生成，没有前端框架、没有打包器、没有前端路由。所有链接与资源都是相对路径，因此放在任何目录、用任何方式打开都能工作。</p>
-      <p>没有 CDN，没有远程字体，没有运行时请求，没有统计脚本。动效由本地原生脚本实现，不依赖任何第三方动画库，同样不产生任何网络请求。禁用 JavaScript 之后，除"测试结果计算"与装饰性动效之外的一切功能照常可用：正文完整、目录可跳、菜单可开。</p>
+      <p>全站 26 个 HTML 页面（含配对实验室与本地档案室），由 Python 脚本从结构化数据生成，没有前端框架、没有打包器、没有前端路由。所有链接与资源都是相对路径，因此放在任何目录、用任何方式打开都能工作。</p>
+      <p>没有 CDN，没有远程字体，没有运行时请求，没有统计脚本。动效由本地原生脚本实现，不依赖任何第三方动画库，同样不产生任何网络请求。禁用 JavaScript 之后，除"测试结果计算""配对实时切换""本地存储聚合"与装饰性动效之外的一切功能照常可用：正文完整、目录可跳、菜单可开，配对页默认组合的静态报告与双语对照也完整可读。</p>
       <p>图形全部自制：类型图形是按四个字母分层生成的几何图形；八种认知功能各有独立的几何母题（内联 SVG，颜色只来自 tokens.css）；首页星空底图由 AI 生成后经本地调色压缩为两档 WebP（1600 / 800 宽，合计约 153 KB），随站点一同分发；页面背景的星点是 Canvas 实时绘制的。没有任何一张素材来自第三方图库，也没有任何远程图片请求。</p>
     </div>
   </article>
@@ -1591,12 +1620,297 @@ def page_404() -> str:
       <div class="err-actions">
         <a class="btn btn-primary" href="index.html">回首页</a>
         <a class="btn btn-secondary" href="types.html">浏览十六型</a>
+        <a class="btn btn-ghost" href="pair.html">配对实验室</a>
       </div>
     </div>
   </div>
 </div>
 </main>
 """ + footer("") + tail("")
+
+
+
+# ── 配对实验室（pair.html）与本地档案室（archive.html）─────────────────────
+def page_pair() -> str:
+    m = get_pair_model()
+    a0, b0, c0 = "INTJ", "ENFP", "relationships"
+    ctx0 = pair_model.CONTEXT_BY_KEY[c0]
+
+    def stack_mini(code: str) -> str:
+        tf = m["tf"][code]
+        items = []
+        for i, fid in enumerate(tf["stack"]):
+            f = m["functions"][fid]
+            items.append(
+                f'<span class="pm-item" style="--fn-color: var({attr(f["color_token"])})">'
+                f'<i>{esc(pair_model.STACK_POS_SHORT[i])}</i><b>{esc(fid)}</b></span>'
+            )
+        return '<span class="pm-sep" aria-hidden="true">·</span>'.join(items)
+
+    def summary_card(code: str, side: str) -> str:
+        t = m["types"][code]
+        badge = "A 方" if side == "a" else "B 方"
+        return (
+            f'<article class="pair-side card" id="pair-card-{side}" style="--card-accent: var(--type-{attr(t["slug"])})">'
+            f'<div class="pair-side-top"><span class="pair-side-badge">{badge}</span>'
+            f'<span class="pair-side-role" id="pa-role-{side}">{esc(t["role_name_zh"])}</span></div>'
+            f'<div class="pair-side-title"><b class="pair-side-code" id="pa-code-{side}">{esc(code)}</b>'
+            f'<span class="pair-side-name" id="pa-name-{side}">{esc(t["name_zh"])} · {esc(t["nickname_en"])}</span></div>'
+            f'<p class="pair-side-tag" id="pa-tag-{side}">{esc(t["tagline_zh"])}</p>'
+            f'<div class="pm-stack" id="pa-stack-{side}">{stack_mini(code)}</div>'
+            f'<a class="pair-side-link" id="pa-link-{side}" href="type/{attr(t["slug"])}.html">打开 {esc(code)} 完整图鉴 →</a>'
+            f'</article>'
+        )
+
+    def chip_row(side: str, sel: str) -> str:
+        btns = []
+        for code in m["order"]:
+            t = m["types"][code]
+            on = code == sel
+            label = f'{code} · {t["name_zh"]}（{t["role_name_zh"]}）'
+            btns.append(
+                f'<button type="button" class="pair-chip{" is-active" if on else ""}" data-pick="{code}" '
+                f'aria-pressed="{"true" if on else "false"}" style="--card-accent: var(--type-{attr(t["slug"])})" '
+                f'title="{attr(label)}">{esc(code)}</button>'
+            )
+        who = "A 方" if side == "a" else "B 方"
+        return f'<div class="pair-chip-row" id="pair-row-{side}" role="group" aria-label="选择 {who}类型">' + "".join(btns) + '</div>'
+
+    ctx_btns = "".join(
+        f'<button type="button" class="pair-ctx-btn{" is-active" if c["key"] == c0 else ""}" data-ctx="{c["key"]}" '
+        f'aria-pressed="{"true" if c["key"] == c0 else "false"}"><b>{esc(c["name_zh"])}</b>'
+        f'<span>{esc(c["short"])}语境</span></button>'
+        for c in pair_model.CONTEXTS
+    )
+
+    presets = [
+        ("INTJ", "ENFP", "relationships"),
+        ("INTJ", "INFJ", "relationships"),
+        ("INTJ", "INTJ", "relationships"),
+        ("ENTJ", "INFP", "relationships"),
+        ("ENTJ", "INTP", "work"),
+        ("ESFJ", "ISTP", "work"),
+        ("ISFJ", "ESTJ", "friends"),
+        ("ENFJ", "INTJ", "careers"),
+    ]
+    preset_parts = []
+    for pa, pb, pc in presets:
+        pr = pair_model.analyze(m, pa, pb, pc)
+        preset_parts.append(
+            f'<button type="button" class="pair-preset" data-preset="{pa},{pb},{pc}">'
+            f'<b>{esc(pa)} × {esc(pb)}</b><span>{esc(pair_model.CONTEXT_BY_KEY[pc]["short"])} · {esc(pr["shape"]["label"])}</span></button>'
+        )
+
+    default_rel = pair_model.render_rel_view(m, pair_model.analyze(m, a0, b0, c0), "")
+    default_cmp = pair_model.render_compare_html(m, a0, b0)
+    payload_json = json.dumps(pair_model.build_payload(m), ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    ctx_desc0 = ctx0["intro"]
+
+    return head(f"配对实验室与类型对照｜{SITE_NAME}",
+                "任意两个类型的四字母与认知功能栈交叉对照、四种关系语境下的存档原文、逐段并排比较，支持导出配对报告与卡片。", "",
+                extra='<noscript><style>.pair-js-only{display:none!important}</style></noscript>') + \
+        header("pair", "") + f"""<main id="main">
+<div class="container pair-shell">
+  {breadcrumb([('首页', 'index.html'), ('配对实验室', None)])}
+  <div class="test-head">
+    <span class="page-eyebrow">PAIR LAB · 结构交叉与逐段对照</span>
+    <h1 class="ds-text-heading1">配对实验室</h1>
+    <div class="test-meta">
+      <span>256 种类型组合</span><span>4 种相处语境</span><span>功能栈交叉矩阵</span><span>存档原文引注</span><span>零虚假配对率</span><span>纯本机计算</span>
+    </div>
+    <p class="test-note">选任意两型、挑一个语境，并排看四字母同向/分歧数、阳面功能栈、4×4 功能交叉矩阵、由具体字母与功能关系触发的相处提示，以及两型在 16personalities 存档里该板块的中文要点译文与英文金句。<b>本站不编「配对成功率」或「适配百分比」</b>——两个人能不能相处好，远比四个字母复杂；这里给的是可逐项核对的结构事实和出处原文。</p>
+  </div>
+
+  <noscript>
+    <p class="p-noscript-note">当前浏览器禁用了 JavaScript：下方静态展示默认组合 <b>INTJ × ENFP</b>（亲密关系语境）的完整结构报告，并在其后附上两型「中文导读原文 + 8 板块中文要点」的逐段并排对照。开启 JavaScript 后可自由切换 256 种组合、4 种语境与视图模式，并导出 HTML 报告与 PNG 卡片。</p>
+  </noscript>
+
+  <div class="pair-picker">
+    <div class="pair-summary-row">
+      {summary_card(a0, "a")}
+      <div class="pair-swap-mid pair-js-only">
+        <button class="btn btn-secondary btn-sm pair-swap-btn" type="button" id="btn-pair-swap" title="交换 A、B 两方位置" aria-label="交换 A、B 两方位置">⇄<span class="pair-swap-word">交换</span></button>
+      </div>
+      {summary_card(b0, "b")}
+    </div>
+
+    <div class="pair-controls card pair-js-only">
+      <div class="pair-chip-line">
+        <span class="pair-line-label">A 方选择</span>
+        {chip_row("a", a0)}
+      </div>
+      <div class="pair-chip-line">
+        <span class="pair-line-label">B 方选择</span>
+        {chip_row("b", b0)}
+      </div>
+
+      <div class="pair-ctx-row">
+        <div class="pair-ctx-group" role="group" aria-label="选择相处语境">{ctx_btns}</div>
+        <div class="pair-mode-seg" role="group" aria-label="查看模式">
+          <button type="button" class="is-active" data-pmode="rel" aria-pressed="true">结构对照报告</button>
+          <button type="button" data-pmode="compare" aria-pressed="false">逐段并排对照</button>
+        </div>
+      </div>
+      <p class="pair-ctx-desc" id="pair-ctx-desc">{esc(ctx_desc0)}</p>
+
+      <div class="pair-actions">
+        <button class="btn btn-secondary btn-sm" type="button" id="btn-pair-random">随机抽一组</button>
+        <button class="btn btn-secondary btn-sm" type="button" id="btn-pair-fav" aria-pressed="false">☆ 收藏这组配对</button>
+        <button class="btn btn-ghost btn-sm" type="button" id="btn-pair-share">复制分享链接</button>
+        <span class="pair-actions-sep" aria-hidden="true"></span>
+        <button class="btn btn-primary btn-sm" type="button" id="btn-pair-report">导出打印报告</button>
+        <button class="btn btn-primary btn-sm" type="button" id="btn-pair-card">导出配对卡片图</button>
+      </div>
+      <p class="pair-note" id="pair-note" aria-live="polite"></p>
+      <div class="pair-favs" id="pair-favs" hidden></div>
+    </div>
+
+    <div class="pair-presets pair-js-only">
+      <span class="pair-presets-label">精选结构组合（标签为该组合真实的结构形态）：</span>
+      <div class="pair-presets-list">{''.join(preset_parts)}</div>
+    </div>
+  </div>
+
+  <div id="pair-view" class="pair-view" aria-live="polite">{default_rel}</div>
+  <noscript>
+    <div class="pair-noscript-cmp">
+      <div class="section-head"><h2>INTJ × ENFP · 逐段并排对照（无脚本静态版）</h2>
+      <p class="p-head-note">中文导读来自存档中文站原文，8 板块要点为本项目译文；开启 JavaScript 后此区随所选两型实时切换。</p></div>
+      {default_cmp}
+    </div>
+  </noscript>
+</div>
+</main>
+<script type="application/json" id="pair-data">{payload_json}</script>
+""" + footer("") + tail("", '<script src="assets/js/pair.js" defer></script>\n')
+
+
+def page_archive() -> str:
+    modes_raw = jungian_modes()["modes"]
+    j8_modes = {}
+    for mid, md in modes_raw.items():
+        compact = []
+        for it in md["items"]:
+            kind = it.get("kind")
+            if kind == "stmt":
+                compact.append(["s", it["fn"], it.get("dir", 1)])
+            elif kind == "pair":
+                compact.append(["p", it["A"]["fn"], it["B"]["fn"], 1 if it.get("scored") else 0])
+            else:
+                compact.append(["c"])
+        j8_modes[mid] = {"label": md["label"], "short": md["short"], "items": compact}
+
+    payload = {
+        "order": ORDER,
+        "types": {t["code"]: {"slug": t["slug"], "name_zh": t["name_zh"], "role_name_zh": t["role_name_zh"]} for t in TYPES},
+        "axes": QUIZ_DOC["scoring"]["axes"],
+        "range": QUIZ_DOC["scoring"]["range"],
+        "functions": {f["id"]: {"name_zh": f["name_zh"], "short_zh": f["short_zh"]} for f in FUNCTIONS},
+        "function_order": JUNG_DOC["function_order"],
+        "j8_modes": j8_modes,
+        "contexts": pair_model.CONTEXTS,
+        "sections": [{"key": k, "title_zh": SECTIONS_META[k]["title_zh"]} for k in SECTIONS_ORDER],
+    }
+    payload_json = json.dumps(payload, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+
+    return head(f"本地档案室与摘抄笔记｜{SITE_NAME}",
+                "在本机汇总十六型与荣格八维测试历史趋势、八维雷达对比、段落摘抄与备注、收藏配对，并支持 JSON 全量备份与导入恢复。", "",
+                extra='<noscript><style>.arc-js-only{display:none!important}</style></noscript>') + \
+        header("archive", "") + f"""<main id="main">
+<div class="container arc-shell">
+  {breadcrumb([('首页', 'index.html'), ('本地档案室', None)])}
+  <div class="test-head">
+    <span class="page-eyebrow">LOCAL ARCHIVE · 只属于你的记录</span>
+    <h1 class="ds-text-heading1">本地档案室</h1>
+    <div class="test-meta">
+      <span>四维倾向轨迹</span><span>八维雷达对比</span><span>段落摘抄与备注</span><span>收藏配对管理</span><span>JSON 导入导出</span><span>零上传</span>
+    </div>
+    <p class="test-note">这一页把散落在两套测试里的历史、你在类型详情页点「☆ 摘抄」收下的段落与写的备注、以及配对实验室里收藏的组合全部汇总到本机浏览器里。所有数据只读这台设备的 localStorage，不上传、不联网；换电脑或清浏览器缓存前，记得先点下方「导出 JSON 备份」。</p>
+  </div>
+
+  <noscript>
+    <p class="p-noscript-note">当前浏览器禁用了 JavaScript：测试历史、摘抄备注与收藏配对都保存在本机 localStorage，必须靠浏览器脚本读取，因此无法在禁用脚本时列出。你仍然可以正常使用本站全部阅读功能，或前往 <a href="test.html">十六型测试</a>、<a href="functions-test.html">荣格八维测试</a>、<a href="pair.html">配对实验室</a> 查看静态内容。</p>
+  </noscript>
+
+  <section class="arc-stats" aria-label="本地数据概览">
+    <div class="arc-stat card"><span>十六型测试</span><b id="stat-type">0</b><small>次记录</small></div>
+    <div class="arc-stat card"><span>八维测试</span><b id="stat-j8">0</b><small>次记录</small></div>
+    <div class="arc-stat card"><span>段落摘抄</span><b id="stat-clips">0</b><small>条（含备注）</small></div>
+    <div class="arc-stat card"><span>收藏配对</span><b id="stat-pairs">0</b><small>组</small></div>
+    <div class="arc-stat arc-stat-size card"><span>本机存储占用</span><b id="arc-storage-size">0.0 KB</b><small>仅统计本站 4 个业务键</small></div>
+  </section>
+
+  <p class="arc-status" id="arc-status" role="status" aria-live="polite"></p>
+
+  <section class="arc-section" id="trend" aria-labelledby="arc-trend-h">
+    <div class="section-head"><h2 id="arc-trend-h">一、十六型四维倾向轨迹</h2>
+      <p class="p-head-note">把每次测试的四维结果换算为 0–100 的位置（越靠上越偏 E / N / T / P 高极，50 为量表中点）；简版用 OEJTS 原始分线性换算，完整版用两表等权合成分，所以跨版本连线只作趋势参考。鼠标悬停在圆点上可看精确时间与分数。</p></div>
+    <div class="card arc-panel" id="arc-type-chart"><p class="arc-muted">正在读取本机测试记录…</p></div>
+  </section>
+
+  <section class="arc-section" id="radar" aria-labelledby="arc-radar-h">
+    <div class="section-head"><h2 id="arc-radar-h">二、荣格八维雷达与均值增减</h2>
+      <p class="p-head-note">自动读取本机最近一次与上一次八维测试的逐题答案，用与测试页完全相同的规则现场重算八项均值（跨档位比较的是个人内部的相对轮廓，不同档位题本不同，绝对均值差仅供参考）。</p></div>
+    <div class="card arc-panel" id="arc-j8-radar"><p class="arc-muted">正在读取本机八维记录…</p></div>
+  </section>
+
+  <section class="arc-section" id="clips" aria-labelledby="arc-clips-h">
+    <div class="section-head"><h2 id="arc-clips-h">三、我的段落摘抄与备注</h2>
+      <p class="p-head-note">在任意类型详情页：中文导读小标题块与 8 个板块的「中文要点」旁有点击即存的「☆ 摘抄」按钮；英文正文或任意段落可直接用鼠标选中文字后点弹出的「☆ 摘抄选中内容」。这里支持全文搜索、按类型/板块筛选、写个人备注（自动保存），并一键导出 Markdown。</p></div>
+    <div class="arc-clip-toolbar arc-js-only">
+      <div class="arc-clip-filters">
+        <input type="search" id="arc-clip-q" class="arc-input" placeholder="搜索摘抄原文或备注关键词…" aria-label="搜索摘抄或备注">
+        <select id="arc-clip-type" class="arc-select" aria-label="按类型筛选"></select>
+        <select id="arc-clip-sec" class="arc-select" aria-label="按板块筛选"></select>
+      </div>
+      <div class="arc-clip-opsbar">
+        <span class="arc-muted" id="arc-clip-count">共 0 条</span>
+        <button class="btn btn-secondary btn-sm" type="button" id="btn-arc-clips-md">导出 Markdown</button>
+      </div>
+    </div>
+    <div id="arc-clip-list" class="arc-clip-list"></div>
+  </section>
+
+  <section class="arc-section" id="fav-pairs" aria-labelledby="arc-fav-h">
+    <div class="section-head"><h2 id="arc-fav-h">四、收藏的类型配对</h2>
+      <p class="p-head-note">与 <a href="pair.html">配对实验室</a> 共用同一组本地收藏；点「打开这组配对」会自动切回当时收藏的 A 方、B 方与语境（URL 参数同步，可以直接复制网址分享给别人）。</p></div>
+    <div id="arc-fav-list"></div>
+  </section>
+
+  <section class="arc-section" id="backup" aria-labelledby="arc-backup-h">
+    <div class="section-head"><h2 id="arc-backup-h">五、备份、迁移与清空</h2>
+      <p class="p-head-note">备份文件是带版本标识的普通 JSON 文本，内容只有上面四类本地记录，不含主题偏好。导入时脚本会先校验结构与每个字段的取值范围，不合法的记录会被剔除或拒绝，写入失败会自动回滚到导入前的值。</p></div>
+    <div class="card arc-backup-card arc-js-only">
+      <div class="arc-backup-grid">
+        <div class="arc-backup-cell">
+          <h3>导出全部本地档案</h3>
+          <p>把测试历史、摘抄与备注、收藏配对打包为一个 <code>.json</code> 文件下载到本地。建议换设备或清理浏览器数据前先导出一份。</p>
+          <button class="btn btn-primary btn-sm" type="button" id="btn-arc-export">导出 JSON 备份</button>
+        </div>
+        <div class="arc-backup-cell">
+          <h3>从备份文件恢复</h3>
+          <p>选择之前导出的 JSON 文件。「合并去重」保留本机已有内容并并入备份里的新记录（历史仍按时间最多各留 20 条）；「覆盖恢复」会用备份内容替换这四类本地记录。</p>
+          <div class="arc-import-controls">
+            <select id="arc-import-mode" class="arc-select" aria-label="导入方式">
+              <option value="merge">合并去重（推荐）</option>
+              <option value="replace">覆盖恢复（替换现有）</option>
+            </select>
+            <input type="file" id="arc-file" accept=".json,application/json" hidden>
+            <button class="btn btn-secondary btn-sm" type="button" id="btn-arc-import">选择备份文件导入…</button>
+          </div>
+        </div>
+        <div class="arc-backup-cell arc-backup-danger">
+          <h3>清空本机业务记录</h3>
+          <p>删除这 4 类记录以及两套测试的断点续答暂存进度。<b>不会改动你的亮/暗主题设置</b>。为防止误触，需要 4.5 秒内连点两次确认；建议先导出备份。</p>
+          <button class="btn btn-ghost btn-sm arc-danger-btn" type="button" id="btn-arc-clear">清空本地档案数据</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+<script type="application/json" id="archive-data">{payload_json}</script>
+""" + footer("") + tail("", '<script src="assets/js/archive.js" defer></script>\n')
 
 
 # ── 输出 ──────────────────────────────────────────────────────────────────
@@ -1610,7 +1924,7 @@ CSS_BUNDLE_ORDER = [
     ("css", "light.css"),
     ("css", "transitions.css"),
 ]
-JS_FILES = ["site.js", "quiz.js", "jungian-quiz.js", "jungian-bank.js"]
+JS_FILES = ["site.js", "quiz.js", "jungian-quiz.js", "jungian-bank.js", "pair.js", "archive.js"]
 
 
 def read_text(path: Path) -> str:
@@ -1663,10 +1977,13 @@ def build() -> list[Path]:
         "functions.html": page_functions(),
         "functions-test.html": page_jungian_test(),
         "functions-bank.html": page_jungian_bank(),
+        "pair.html": page_pair(),
         "test.html": page_test(),
+        "archive.html": page_archive(),
         "method.html": page_method(),
         "404.html": page_404(),
     }
+    assert sorted(pages) == sorted(ROOT_PAGES), "pages 与 ROOT_PAGES 不一致"
     for name, html_text in pages.items():
         p = DIST / name
         write(p, html_text)
@@ -1720,9 +2037,10 @@ def self_check() -> int:
     html_files = sorted(DIST.rglob("*.html"))
     print("=" * 70)
     print("1. 页面数量")
-    print("   HTML %d 个（应为 24）" % len(html_files))
-    if len(html_files) != 24:
-        fails.append("HTML 数量不是 24")
+    expected_pages = len(ROOT_PAGES) + len(ORDER)
+    print("   HTML %d 个（应为 %d）" % (len(html_files), expected_pages))
+    if len(html_files) != expected_pages:
+        fails.append("HTML 数量不是 %d" % expected_pages)
 
     print("=" * 70)
     print("2. 禁用词（TODO / 示例 / 占位 / 待接入 / lorem）")
@@ -1938,6 +2256,35 @@ def self_check() -> int:
         jb_ok = False
     ok7 = jt_ok and jb_ok
     print("   %s" % ("✓ 三档模式（48/96/30）payload 齐全 + 9 套 756 题扩展题库完整" if ok7 else "✗ 见失败项"))
+
+    print("=" * 70)
+    print("7b. 新功能落点（pair.html 静态报告与 payload / 续答容器 / archive.html 骨架）")
+    pk_ok = True
+    pk_checks = [
+        ("pair.html", ['id="pair-data"', 'id="pair-view"', 'data-view="rel"', 'id="pair-row-a"', 'id="pair-row-b"',
+                       'data-pmode="compare"', 'src="assets/js/pair.js"', 'data-view="compare"', 'type="application/json"']),
+        ("test.html", ['id="resume-banner"', 'class="q-keys-hint"', 'href="archive.html"']),
+        ("functions-test.html", ['id="jt-resume-banner"', 'class="q-keys-hint"', 'href="archive.html"']),
+        ("archive.html", ['id="archive-data"', 'id="arc-type-chart"', 'id="arc-j8-radar"', 'id="arc-clip-list"',
+                          'id="arc-fav-list"', 'id="arc-file"', 'src="assets/js/archive.js"', 'type="application/json"']),
+        ("index.html", ['href="pair.html"', 'href="archive.html"', 'href="method.html"']),
+    ]
+    for rel, needles in pk_checks:
+        p = DIST / rel
+        if not p.exists():
+            fails.append("缺页面 " + rel)
+            pk_ok = False
+            continue
+        body = io.open(p, encoding="utf-8").read()
+        for n in needles:
+            if n not in body:
+                fails.append("%s 缺标记 %s" % (rel, n))
+                pk_ok = False
+    pk_pair = io.open(DIST / "pair.html", encoding="utf-8").read() if (DIST / "pair.html").exists() else ""
+    if pk_pair.count("data-pick=") != 32:
+        fails.append("pair.html 两行 16 型选择按钮数异常：%d（应 32）" % pk_pair.count("data-pick="))
+        pk_ok = False
+    print("   %s" % ("✓ 配对页默认报告与无 JS 对照直出 + 两页续答容器 + 档案室结构齐全" if pk_ok else "✗ 见失败项"))
 
     print("=" * 70)
     print("8. 计量")

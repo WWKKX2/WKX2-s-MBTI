@@ -482,7 +482,13 @@
       var k = 1 - Math.exp(-dt * rate);
       return cur + (target - cur) * k;
     }
-    toArray('[data-tilt]').forEach(function (card) {
+    window.__siteBindTilt = function (scope) {
+      var els = (scope || doc).querySelectorAll('[data-tilt]');
+      for (var n = 0; n < els.length; n++) { bindOneTilt(els[n]); }
+    };
+    function bindOneTilt(card) {
+      if (!card || card.getAttribute('data-tilt-bound') === '1') { return; }
+      card.setAttribute('data-tilt-bound', '1');
       var st = { el: card, rx: 0, ry: 0, lift: 0, trx: 0, try_: 0, tlift: 0, p: 0, rect: null, hover: false };
       if (card === heroWin) { winTilt = st; }
       var stepTilt = function (dt) {
@@ -524,7 +530,8 @@
         addTask(stepTilt);
       });
       card.addEventListener('pointerleave', function () { st.hover = false; st.trx = 0; st.try_ = 0; st.tlift = 0; addTask(stepTilt); });
-    });
+    }
+    toArray('[data-tilt]').forEach(bindOneTilt);
 
     /* 2b) 主 CTA 磁吸 */
     toArray('.hero-cta .btn-primary').forEach(function (btn) {
@@ -1277,5 +1284,286 @@
         else if (!canvas) { setup(); }
       });
     }
+  })();
+
+  /* ── 段落摘抄与原文高亮（类型详情页专用增强；不修改任何静态文案）─────────
+     · 中文导读每个小标题块、8 个板块的中文要点旁各加一个轻量摘抄按钮；
+     · 鼠标选中英文/中文任意片段 → 浮动「摘抄选中内容」条（单次选择只动 1 个浮层 DOM）；
+     · 记录写 localStorage（wkx2mbti.clips.v1），在「档案室」统一检索、写备注、导出。 */
+  (function () {
+    var docMain = doc.querySelector('.doc-main');
+    var introBlock = doc.querySelector('.intro-block');
+    if (!docMain || !introBlock) { return; }
+
+    var CKEY = 'wkx2mbti.clips.v1';
+    var CMAX = 500;
+
+    function clean(s) { return String(s || '').replace(/\s+\n/g, '\n').trim(); }
+
+    var codeEl = doc.querySelector('.type-hero .code');
+    var code = codeEl ? codeEl.textContent.trim() : '';
+    var mPath = location.pathname.match(/type\/([^\/]+)\.html$/i);
+    var slug = mPath ? decodeURIComponent(mPath[1]) : (code.toLowerCase());
+    if (!code) { return; }
+
+    function lsRead() {
+      try {
+        var v = JSON.parse(localStorage.getItem(CKEY) || '[]');
+        return Object.prototype.toString.call(v) === '[object Array]' ? v : [];
+      } catch (e) { return []; }
+    }
+    function lsWrite(list) {
+      try { localStorage.setItem(CKEY, JSON.stringify(list.slice(0, CMAX))); return true; }
+      catch (e) { return false; }
+    }
+
+    var inlineBtns = [];
+    function clipIdFor(anchor) { return code + '|' + anchor; }
+
+    function syncInlineBtns() {
+      var list = lsRead(), has = {};
+      list.forEach(function (c) { if (c && c.id) { has[c.id] = true; } });
+      inlineBtns.forEach(function (rec) {
+        var on = !!has[rec.cid];
+        rec.btn.classList.toggle('is-clipped', on);
+        rec.btn.setAttribute('aria-pressed', on ? 'true' : 'false');
+        rec.btn.textContent = on ? '★ 已摘抄' : '☆ 摘抄';
+      });
+    }
+
+    function makeBar(targetEl, info) {
+      var id = targetEl.id || info.anchor;
+      targetEl.id = id;
+      var bar = doc.createElement('div');
+      bar.className = 'clip-bar';
+      var btn = doc.createElement('button');
+      btn.type = 'button';
+      btn.className = 'clip-btn';
+      btn.textContent = '☆ 摘抄';
+      btn.setAttribute('aria-pressed', 'false');
+      btn.setAttribute('aria-label', '摘抄：' + info.sec_title);
+      bar.appendChild(btn);
+      targetEl.parentNode.insertBefore(bar, targetEl.nextSibling);
+      var rec = { cid: clipIdFor(id), btn: btn };
+      inlineBtns.push(rec);
+      btn.addEventListener('click', function () {
+        var list = lsRead();
+        var cid = clipIdFor(id);
+        var idx = -1;
+        for (var i = 0; i < list.length; i++) { if (list[i] && list[i].id === cid) { idx = i; break; } }
+        if (idx >= 0) {
+          list.splice(idx, 1);
+          if (lsWrite(list)) { showToast('已移除这条摘抄。', false); }
+          else { showToast('当前浏览器不允许写入本地存储。', true); }
+        } else {
+          list.unshift({
+            id: cid, type: code, slug: slug, anchor: id,
+            section: info.section, sec_title: info.sec_title, kind: info.kind,
+            text: info.text(), note: '', ts: Date.now()
+          });
+          if (lsWrite(list)) { showToast('已摘抄到本机。', true); }
+          else { showToast('摘抄失败：本地存储不可用或已满。', true); }
+        }
+        syncInlineBtns();
+      });
+    }
+
+    /* 1) 中文导读各小标题块 */
+    toArray('.intro-item', introBlock).forEach(function (item, i) {
+      var h = item.querySelector('h3');
+      var heading = h ? h.textContent.trim() : '';
+      makeBar(item, {
+        anchor: 'clip-intro-' + i,
+        section: 'intro',
+        sec_title: heading ? ('中文导读 · ' + heading) : '中文导读',
+        kind: 'zh_intro',
+        text: function () {
+          return toArray('p', item).map(function (p) { return p.textContent.trim(); }).filter(Boolean).join('\n\n');
+        }
+      });
+    });
+
+    /* 2) 8 个板块的中文要点（在 .prose-en 外，中文速览模式下也可见可摘） */
+    toArray('.sec[id^="s-"]', docMain).forEach(function (sec) {
+      var lead = sec.querySelector('.prose-lead');
+      if (!lead) { return; }
+      var key = sec.id.slice(2);
+      var titleEl = sec.querySelector('.sec-title .zh');
+      var titleZh = titleEl ? titleEl.textContent.trim() : key;
+      makeBar(lead, {
+        anchor: 'clip-lead-' + key,
+        section: key,
+        sec_title: titleZh,
+        kind: 'zh_lead',
+        text: function () { return lead.textContent.trim(); }
+      });
+    });
+
+    syncInlineBtns();
+
+    /* 3) 轻提示条（含可选跳转链接） */
+    var toastEl = null, toastTimer = 0;
+    function showToast(msg, withLink) {
+      if (!toastEl) {
+        toastEl = doc.createElement('div');
+        toastEl.className = 'clip-toast';
+        toastEl.setAttribute('role', 'status');
+        doc.body.appendChild(toastEl);
+      }
+      toastEl.innerHTML = '';
+      var span = doc.createElement('span');
+      span.textContent = msg + (withLink ? ' ' : '');
+      toastEl.appendChild(span);
+      if (withLink) {
+        var a = doc.createElement('a');
+        a.href = '../archive.html#clips';
+        a.textContent = '去档案室写备注 →';
+        toastEl.appendChild(a);
+      }
+      toastEl.classList.add('is-show');
+      window.clearTimeout(toastTimer);
+      toastTimer = window.setTimeout(function () { toastEl.classList.remove('is-show'); }, withLink ? 4600 : 2400);
+    }
+
+    /* 4) 选中即摘浮动按钮 */
+    var pop = doc.createElement('div');
+    pop.className = 'clip-sel-pop';
+    pop.hidden = true;
+    pop.innerHTML = '<button type="button" class="clip-sel-btn">☆ 摘抄选中内容</button>';
+    doc.body.appendChild(pop);
+
+    var pendingSel = null;
+    function hidePop() { pop.hidden = true; pendingSel = null; }
+
+    function inspectSelection() {
+      var sel = window.getSelection();
+      if (!sel || sel.rangeCount < 1 || sel.isCollapsed) { hidePop(); return; }
+      var txt = clean(sel.toString());
+      if (txt.length < 6 || txt.length > 6000) { hidePop(); return; }
+      var an = sel.anchorNode;
+      var el = an ? (an.nodeType === 1 ? an : an.parentElement) : null;
+      if (!el || !el.closest || !el.closest('.prose, .intro-block')) { hidePop(); return; }
+      if (el.closest('.clip-bar, .prose-lead')) {
+        /* .prose-lead 整段已有专属按钮，选中也允许摘短句，这里只排除按钮本身 */
+        if (el.closest('.clip-bar')) { hidePop(); return; }
+      }
+      var range = sel.getRangeAt(0);
+      var rect = range.getBoundingClientRect();
+      if (!rect || (!rect.width && !rect.height)) { hidePop(); return; }
+
+      var secEl = el.closest('.sec');
+      var key = secEl ? secEl.id.slice(2) : 'intro';
+      var tEl = secEl ? secEl.querySelector('.sec-title .zh') : null;
+      var secTitle = tEl ? tEl.textContent.trim() : '中文导读';
+      var anchor = secEl ? secEl.id : (el.closest('.intro-item') && el.closest('.intro-item').id) || 'intro';
+      var kind = el.closest('.prose-en') ? 'en_sel' : (el.closest('.prose-lead') ? 'zh_lead' : 'zh_intro');
+      var container = el.closest('.sec, .intro-item');
+      var secId = container && container.id ? container.id : anchor;
+
+      pendingSel = { text: txt.slice(0, 6000), section: key, sec_title: secTitle, anchor: secId, kind: kind };
+      pop.hidden = false;
+      var pw = pop.offsetWidth || 140;
+      var left = Math.max(10, Math.min(window.innerWidth - pw - 10, rect.left + rect.width / 2 - pw / 2));
+      var top = rect.top - 46;
+      if (top < 10) { top = Math.min(window.innerHeight - 52, rect.bottom + 10); }
+      pop.style.left = Math.round(left) + 'px';
+      pop.style.top = Math.round(top) + 'px';
+    }
+
+    doc.addEventListener('mouseup', function (e) {
+      if (pop.contains(e.target)) { return; }
+      window.setTimeout(inspectSelection, 12);
+    });
+    doc.addEventListener('keyup', function (e) {
+      if (e.key === 'Shift' || e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+        window.setTimeout(inspectSelection, 12);
+      }
+    });
+    window.addEventListener('scroll', function () { if (!pop.hidden) { hidePop(); } }, { passive: true });
+    doc.addEventListener('mousedown', function (e) {
+      if (!pop.hidden && !pop.contains(e.target)) {
+        window.setTimeout(function () {
+          var sel = window.getSelection();
+          if (!sel || sel.isCollapsed) { hidePop(); }
+        }, 30);
+      }
+    });
+
+    function doSaveSelection() {
+      if (!pendingSel) { hidePop(); return; }
+      var h = 0, s = pendingSel.text;
+      for (var i = 0; i < s.length; i++) { h = ((h << 5) - h + s.charCodeAt(i)) | 0; }
+      var cid = code + '|sel|' + Math.abs(h) + '|' + pendingSel.anchor;
+      var list = lsRead();
+      for (var k = 0; k < list.length; k++) {
+        if (list[k] && list[k].id === cid) {
+          hidePop();
+          showToast('这段文字已经在你的摘抄里了。', true);
+          return;
+        }
+      }
+      list.unshift({
+        id: cid, type: code, slug: slug, anchor: pendingSel.anchor,
+        section: pendingSel.section, sec_title: pendingSel.sec_title, kind: pendingSel.kind,
+        text: pendingSel.text, note: '', ts: Date.now()
+      });
+      var ok = lsWrite(list);
+      var sel = window.getSelection();
+      if (sel && sel.removeAllRanges) { sel.removeAllRanges(); }
+      hidePop();
+      if (ok) { showToast('已摘抄选中文段。', true); }
+      else { showToast('摘抄失败：本地存储不可用或已满。', false); }
+    }
+
+    var popBtn = pop.querySelector('.clip-sel-btn');
+    popBtn.addEventListener('mousedown', function (e) { e.preventDefault(); });
+    popBtn.addEventListener('click', doSaveSelection);
+
+    /* 5) 从档案室跳回原文锚点：
+       · clip-* 是摘抄模块专属锚点（页面目录从不引用），始终精确居中高亮；
+       · s-* 同时被本页目录使用——只在携带一次性 sessionStorage 令牌（由档案室点击写入）时
+         才高亮，且仅对英文选段退出中文速览，绝不干扰用户在本页点目录切中文速览。 */
+    var JUMP_KEY = 'wkx2mbti.clipJump.v1';
+    function takeJumpToken(hash) {
+      try {
+        var raw = window.sessionStorage.getItem(JUMP_KEY);
+        if (!raw) { return null; }
+        var t = JSON.parse(raw);
+        if (!t || t.hash !== hash || (Date.now() - (t.ts || 0)) > 15000) { return null; }
+        window.sessionStorage.removeItem(JUMP_KEY);
+        return t;
+      } catch (e) { return null; }
+    }
+    function expandEnglish() {
+      toArray('.prose[data-zh-only]', doc).forEach(function (p) { p.setAttribute('data-zh-only', 'false'); });
+      var zt = doc.querySelector('[data-zh-toggle]');
+      if (zt) { zt.setAttribute('aria-pressed', 'false'); zt.textContent = '中文速览'; }
+    }
+    function flashHashTarget() {
+      var raw = location.hash || '';
+      if (raw.length < 2) { return; }
+      var id = raw.slice(1);
+      try { id = decodeURIComponent(id); } catch (e) { /* 原样使用 */ }
+      var flashEl = null;
+      if (id.indexOf('clip-') === 0) {
+        flashEl = doc.getElementById(id);
+      } else if (id.indexOf('s-') === 0) {
+        var tok = takeJumpToken(raw);
+        if (!tok) { return; }
+        if (tok.en) { expandEnglish(); }
+        var sec = doc.getElementById(id);
+        if (sec) {
+          flashEl = tok.en ? (sec.querySelector('.prose-en p') || sec) : (sec.querySelector('.prose-lead') || sec);
+        }
+      }
+      if (!flashEl) { return; }
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      flashEl.classList.remove('clip-flash');
+      flashEl.scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
+      window.setTimeout(function () { flashEl.classList.add('clip-flash'); }, reduce ? 0 : 180);
+      window.setTimeout(function () { flashEl.classList.remove('clip-flash'); }, 2800);
+    }
+    window.addEventListener('hashchange', flashHashTarget);
+    window.setTimeout(flashHashTarget, 160);
   })();
 })();

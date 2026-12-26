@@ -174,9 +174,13 @@ MUTATIONS = [
     ("docs.local_links", "README 的 LICENSE 链接失效", lambda m: m.replace("README.md", "](LICENSE)", "](LICENSE-MISSING)")),
     ("promo.structure", "s1 场景混入 Math.random", lambda m: m.write(
         "promo-video/compositions/s1-home.html", m.read("promo-video/compositions/s1-home.html") + "\n<script>Math.random();</script>\n")),
-    ("promo.facts", "s7 把 9.87 MB 写回旧值 9.42 MB", lambda m: m.replace(
-        "promo-video/compositions/s7-facts.html", "9.87 MB", "9.42 MB")),
+    ("promo.facts", "s8 把 26 页离线站点写成 25 页", lambda m: m.replace(
+        "promo-video/compositions/s8-end.html", "26 页离线站点", "25 页离线站点")),
     ("promo.artifact", "成片被截成 1 字节", lambda m: m.write_bytes("promo-video/WKX2-MBTI-promo.mp4", b"x")),
+    ("pair.contract", "把主导互通形态分支错分为双轨并行", lambda m: m.replace(
+        "build/pair_model.py", 'shape_key = "dom_bridge"', 'shape_key = "dual_track"')),
+    ("dist.local_data", "压缩后的档案备份 schema 版本被改坏", lambda m: m.replace(
+        "dist/assets/js/archive.js", "wkx2mbti.backup.v1", "wkx2mbti.backup.v0")),
 ]
 
 
@@ -201,7 +205,7 @@ class TestRepoRules(unittest.TestCase):
 
     def test_facts_are_measurable(self):
         f = cr.facts(ROOT)
-        self.assertEqual(24, f["pages"])
+        self.assertEqual(26, f["pages"])
         self.assertEqual(16, f["types"])
         self.assertEqual(229, f["tokens"])
         self.assertEqual(9, f["bank_sets"])

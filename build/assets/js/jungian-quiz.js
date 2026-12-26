@@ -242,6 +242,7 @@
         if (first) { first.focus({ preventScroll: true }); }
       }
     }
+    saveResume();
   }
 
   /* ── 历史记录（本机 localStorage）───────────────────────────────────── */
@@ -572,6 +573,8 @@
   }
 
   function renderResult() {
+    sessionActive = false;
+    clearResume();
     var rec = makeRecord();
     paintResult(rec, {});
     histSave(rec);
@@ -858,6 +861,7 @@
   }
 
   function begin(focus, mId) {
+    sessionActive = false;
     if (mId && MODES[mId]) { modeId = mId; }
     MODE = MODES[modeId];
     ITEMS = MODE.items || [];
@@ -878,6 +882,7 @@
     resultWrap.hidden = true;
     resultWrap.innerHTML = '';
     begin(focus !== false, mId);
+    sessionActive = true;
     window.scrollTo({ top: Math.max(0, quizWrap.offsetTop - 80), behavior: 'smooth' });
   }
 
@@ -908,6 +913,7 @@
       var left = TOTAL - answered;
       hintEl.textContent = left > 0 ? ('还有 ' + left + ' 题未答') : ('已答完 ' + TOTAL + ' 题');
     }
+    saveResume(pos >= 0 && pos < TOTAL - 1 ? pos + 1 : pos);
     if (pos >= 0 && pos < TOTAL - 1) {
       var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       var go = function () { if (current === pos) { show(pos + 1, true); } };
@@ -934,10 +940,154 @@
     });
   }
 
+  /* ── 断点续答 + 键盘快捷键（只写本机 localStorage，不改计分）────────── */
+  var RKEY = 'wkx2mbti.resume.jungian.v1';
+  var sessionActive = false;
+
+  function clearResume() {
+    try { localStorage.removeItem(RKEY); } catch (e) { /* 静默降级 */ }
+  }
+
+  function saveResume(atPos) {
+    if (!sessionActive || !quizWrap || quizWrap.hidden) { return; }
+    var answered = 0;
+    for (var i = 0; i < answer.length; i++) { if (answer[i] > 0) { answered++; } }
+    if (answered < 1) { return; }
+    try {
+      localStorage.setItem(RKEY, JSON.stringify({
+        v: 1, mode: modeId, order: order.slice(), answer: answer.slice(),
+        current: typeof atPos === 'number' ? atPos : current, ts: Date.now()
+      }));
+    } catch (e) { /* 容量受限时跳过 */ }
+  }
+
+  function validResume(r) {
+    if (!r || r.v !== 1 || !MODES[r.mode]) { return false; }
+    var need = (MODES[r.mode].items || []).length;
+    if (!need || !Array.isArray(r.order) || r.order.length !== need) { return false; }
+    if (!Array.isArray(r.answer) || r.answer.length !== need) { return false; }
+    var seen = {}, answered = 0;
+    for (var i = 0; i < need; i++) {
+      var x = r.order[i];
+      if (typeof x !== 'number' || x !== Math.floor(x) || x < 0 || x >= need || seen[x]) { return false; }
+      seen[x] = true;
+      var v = r.answer[i];
+      if (typeof v !== 'number' || v !== Math.floor(v) || v < 0 || v > 10) { return false; }
+      if (v > 0) { answered++; }
+    }
+    return answered >= 1;
+  }
+
+  function loadResume() {
+    try {
+      var r = JSON.parse(localStorage.getItem(RKEY) || 'null');
+      return validResume(r) ? r : null;
+    } catch (e) { return null; }
+  }
+
+  function renderResumeBanner() {
+    var box = document.getElementById('jt-resume-banner');
+    if (!box) { return; }
+    var r = loadResume();
+    if (!r) { box.hidden = true; box.innerHTML = ''; return; }
+    box.hidden = false;
+    var M = MODES[r.mode];
+    var totalR = M.items.length;
+    var done = r.answer.filter(function (x) { return x > 0; }).length;
+    var d = new Date(typeof r.ts === 'number' ? r.ts : Date.now());
+    var stamp = pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()) + ' ' + pad2(d.getHours()) + ':' + pad2(d.getMinutes());
+    var pos = Math.max(0, Math.min(totalR - 1, typeof r.current === 'number' ? r.current : 0));
+    box.innerHTML =
+      '<div class="resume-card-inner">' +
+        '<div class="resume-head"><span class="resume-pill">未完成进度 · 可断点续答</span><span class="resume-ts">保存于 ' + stamp + '</span></div>' +
+        '<p class="resume-line">上次在答<b>' + escHtml(M.label) + '</b>，已完成 <b>' + done + ' / ' + totalR + '</b> 题，停在第 <b>' + (pos + 1) + '</b> 题。长版中途休息也不会丢进度。</p>' +
+        '<div class="resume-actions">' +
+          '<button class="btn btn-primary btn-sm" type="button" id="btn-jt-resume-go">继续上次作答 →</button>' +
+          '<button class="btn btn-ghost btn-sm" type="button" id="btn-jt-resume-drop">放弃这份进度</button>' +
+        '</div>' +
+        '<p class="resume-tip">也可以直接在下方另选版本重新开始，会替换这份进度。</p>' +
+      '</div>';
+    document.getElementById('btn-jt-resume-go').addEventListener('click', function () {
+      resumeSession(r);
+    });
+    document.getElementById('btn-jt-resume-drop').addEventListener('click', function () {
+      clearResume();
+      renderResumeBanner();
+    });
+  }
+
+  function resumeSession(r) {
+    sessionActive = false;
+    modeId = r.mode;
+    MODE = MODES[modeId];
+    ITEMS = MODE.items || [];
+    TOTAL = ITEMS.length;
+    buildQuizDom();
+    order = r.order.slice();
+    answer = r.answer.slice();
+    decorateOrder();
+    buildJump();
+    for (var ci = 0; ci < TOTAL; ci++) {
+      var v = answer[ci];
+      if (v > 0 && domByCi[ci]) {
+        var inp = domByCi[ci].querySelector('input[value="' + v + '"]');
+        if (inp) { inp.checked = true; }
+        if (echoEls[ci]) { echoEls[ci].innerHTML = '你选的是：<b>' + escHtml(readLabel(ITEMS[ci], v)) + '</b>'; }
+      }
+    }
+    quiz.querySelectorAll('input[type="radio"]').forEach(function (el) { el.tabIndex = -1; });
+    startCard.hidden = true;
+    quizWrap.hidden = false;
+    resultWrap.hidden = true;
+    resultWrap.innerHTML = '';
+    sessionActive = true;
+    var pos = Math.max(0, Math.min(TOTAL - 1, typeof r.current === 'number' ? r.current : 0));
+    show(pos, true);
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: Math.max(0, quizWrap.offsetTop - 80), behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (!quizWrap || quizWrap.hidden || !startCard.hidden || !resultWrap.hidden) { return; }
+    if (quiz.getAttribute('data-mode') !== 'stepper') { return; }
+    if (e.ctrlKey || e.metaKey || e.altKey) { return; }
+    var t = e.target;
+    var tag = t && t.tagName;
+    if (tag === 'TEXTAREA' || tag === 'SELECT' || (t && t.isContentEditable) ||
+        (tag === 'INPUT' && t.type !== 'radio' && t.type !== 'button')) { return; }
+    if (e.key === 'ArrowLeft') {
+      e.preventDefault();
+      if (prevBtn && !prevBtn.disabled) { prevBtn.click(); }
+      return;
+    }
+    if (e.key === 'ArrowRight') {
+      e.preventDefault();
+      if (nextBtn) { nextBtn.click(); }
+      return;
+    }
+    if (e.key >= '1' && e.key <= '9') {
+      var ci = order[current];
+      var fs = domByCi[ci];
+      if (!fs) { return; }
+      var radios = fs.querySelectorAll('input[type="radio"]');
+      var inp = radios[parseInt(e.key, 10) - 1];
+      if (!inp || inp.disabled) { return; }
+      e.preventDefault();
+      inp.checked = true;
+      inp.focus({ preventScroll: true });
+      var ev = document.createEvent('Event');
+      ev.initEvent('change', true, true);
+      inp.dispatchEvent(ev);
+    }
+  });
+
+  window.addEventListener('pageshow', function () { renderResumeBanner(); });
+
   /* 启动：清空无 JS 兜底题面（保留在源码里供禁用脚本时阅读），按需动态生成 */
   quiz.innerHTML = '';
   quiz.removeAttribute('data-mode');
   quizWrap.hidden = true;
   resultWrap.hidden = true;
   bindHistoryUI();
+  renderResumeBanner();
 })();

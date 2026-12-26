@@ -75,7 +75,7 @@ REPLACES = {
     "css.closure": "「全部 var() 引用可解析（含注入/宿主白名单）」",
     "css.external": "「CSS 零外链、无 @import、相对路径」",
     "css.self_check": "「python build/check_css.py 退出码 0」",
-    "dist.pages": "「共 24 个 HTML 页面」",
+    "dist.pages": "「共 26 个 HTML 页面」",
     "dist.clean": "「产出里没有 TODO / 示例 / 占位 / lorem」",
     "dist.offline": "「零外部请求：无外链、无绝对路径、运行时 JS 无网络 API」",
     "dist.links": "「零死链（1905→1953 条）」",
@@ -93,8 +93,10 @@ REPLACES = {
     "docs.readme_facts": "「README 数字必须与实测一致（页数 / token / 文件数 / exe 字节 / 题库 / 正文块）」",
     "docs.local_links": "「文档内本地链接不失效」",
     "promo.structure": "「37.5 s / 1920×1080 / 8 场景首尾相接 / 确定性无随机与时间 API / 素材存在」",
-    "promo.facts": "「画面数字与实测一致：exe 10.48 MB、9 套 756 题、96·48·30、24 页」",
+    "promo.facts": "「画面数字与实测一致：exe MB、9 套 756 题、96·48·30、26 页」",
     "promo.artifact": "「成片 ≥ 40 MB」",
+    "pair.contract": "「配对功能页与 5 种结构形态、非打分承诺」（原设计意图仅散见于规划文本）",
+    "dist.local_data": "「续答/摘抄/收藏跨页 localStorage 键名一致、导入备份格式与隐私说明一致」",
     "promo.no_sensitive": "",
 }
 REPLACES.pop("promo.no_sensitive")

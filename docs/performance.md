@@ -7,7 +7,7 @@
 没有「全项 100×」这回事，也不该那样宣传。实测能站得住的是：
 
 - **首屏资源字节**：9 页平均 **−39.4%**（5,367,760 → 3,250,555 B，每页 −30.8% ~ −51.1%）。
-- **请求数**：**−48.0%**（150 → 78，中位 17 → 9）；CSS 7 → 1，JS 4 个各自压缩。
+- **请求数**：**−48.0%**（150 → 78，中位 17 → 9）；CSS 7 → 1，JS 拆分并按页按需加载、各自压缩（当前共 6 个运行时 JS，基准 9 页不加载 `pair.js`/`archive.js`）。
 - **DOMContentLoaded 中位**：**289.9 → 64.9 ms**（4.5× 更快）；`load` 中位 **359.9 → 250.7 ms**（−30.3%）。
 - **加载完成后的 3 秒空闲 JS**：均值 **368.7 → 90.2 ms**（**4.1× 更少**，中位 231.0 → 70.6 ms，3.3×）；首页 **1052.3 → 60.0 ms（17.5×）**。空闲 3 秒主线程总耗时均值 675.6 → 385.3 ms。
 - 特定热点是数量级改善：星点 `drawImage` 自耗时约 **73–99 ms → 4–10 ms**（预渲染 64×64 精灵 + 300 颗上限 + 约 20 fps），首页呼吸标题静态 `Path2D` 合批并缓存，静置时跳过物理循环。
@@ -43,7 +43,7 @@
 1. **移除 GSAP / ScrollTrigger（约 116 KB 运行时）**，`site.js` 重写为零第三方原生实现：IntersectionObserver 入场 / 交错（CSS 过渡 + `--i` 延迟）、单 rAF 按需指针动效（3D 倾斜、CTA 磁吸、背景视差、hero 景深，全部只写 transform，静止即停表）、星点 Canvas 用预渲染 64×64 精灵、上限 300 颗、约 20 fps（`STAR_FRAME=48`）。
 2. **Hero 呼吸粒子标题**：`Path2D.rect` 合批（比逐点 arc 快约 3.7×），静置时跳过物理循环并缓存 `idleBatch`，只重绘呼吸（约 25 fps）；`rasterize()` 与星画布初始化都推迟到首帧内容绘制之后（rAF + setTimeout），不挡 FCP；主题切换用 `document.startViewTransition` 圆形揭示（不支持则直切），`prefers-reduced-motion` 运行中切换即时收尾。
 3. **去掉强制同步布局**：删掉 `barBegin` / `barComplete` / `pageshow` 里的 `void offsetWidth`；滚动进度写入做 `lastProgress` 去重；滚动测量延迟到滚动 / ResizeObserver / resize 时；星画布尺寸直接用 `innerWidth/innerHeight + 60`，不再 `getBoundingClientRect`。
-4. **构建期合并压缩（`build/minify.py`，纯标准库）**：6 份源 CSS 合并为 `dist/assets/css/app.min.css`（193.8 → 142.6 KB，字体 `@font-face` 随包内联）；4 个 JS 各自去注释 / 压空行，保留换行以不破坏 ASI；压缩器刻意保留 `and (` / `:not(` / `.a :hover` 这类分词空格。
+4. **构建期合并压缩（`build/minify.py`，纯标准库）**：6 份源 CSS 合并为 `dist/assets/css/app.min.css`（193.8 → 142.6 KB，字体 `@font-face` 随包内联）；各运行时 JS（当前 6 个，每页只引所需的 1–2 个）各自去注释 / 压空行，保留换行以不破坏 ASI；压缩器刻意保留 `and (` / `:not(` / `.a :hover` 这类分词空格。
 5. **字体子集化（`build/subset_fonts.py`，fonttools）**：8 个本地 woff2 按站点实际用字裁剪，235,264 → 96,180 B；原始全量字体备份在 `build/assets/preview/fonts-full/`，缺字回退系统字体。
 6. **星空底图**：`starfield-2048.webp` 改为 `starfield-1600.webp`（130 KB）+ `starfield-800.webp`（26 KB）两档，作为首页 hero 的 CSS 背景（≤720px 用 800）；亮色主题 `display:none`，不下载。
 7. **规则与测试同步**：`check_repo.py` 的编译产物镜像 / 离线 / 语法规则按新结构更新，`build/tests/test_check_repo.py` 的变异用例同步；所有 38 条不变量与变异测试保持通过。

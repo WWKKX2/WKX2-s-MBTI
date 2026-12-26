@@ -43,7 +43,7 @@ SECTIONS8 = ["introduction", "strengths", "relationships", "friends",
 BLOCK_TYPES = {"p", "h2", "pullquote", "list", "quote"}
 FORBIDDEN = ["TODO", "FIXME", "示例", "占位", "待接入", "lorem"]
 ROOT_PAGES = ["index.html", "types.html", "functions.html", "functions-test.html",
-              "functions-bank.html", "test.html", "method.html", "404.html"]
+              "functions-bank.html", "test.html", "pair.html", "archive.html", "method.html", "404.html"]
 BANK_SETS = {"sakinorva256": 256, "sakinorva96": 96, "caloz": 30, "mistype": 80, "k2c": 48,
              "idrlabs": 48, "apesk": 92, "jungus72": 72, "jungus34": 34}
 TOKEN_COUNT = 229
@@ -725,7 +725,7 @@ def _expected_pages(root: Path) -> set:
     return set(ROOT_PAGES) | {"type/%s.html" % t["slug"] for t in types}
 
 
-@rule("dist.pages", "dist", "dist/ 恰好 24 页：8 个根页面 + 16 个类型详情页")
+@rule("dist.pages", "dist", "dist/ 恰好 26 页：10 个根页面 + 16 个类型详情页")
 def check_dist_pages(root):
     dist = root / "dist"
     if not dist.exists():
@@ -740,8 +740,8 @@ def check_dist_pages(root):
             v.append("缺页面：%s" % miss)
         if extra:
             v.append("多出页面：%s" % extra)
-    if len(got) != 24:
-        v.append("HTML 数 %d（应 24）" % len(got))
+    if len(got) != 26:
+        v.append("HTML 数 %d（应 26）" % len(got))
     return v
 
 
@@ -845,7 +845,7 @@ def check_dist_assets_root(root):
     got_css = {p.name for p in (dist / "css").glob("*") if p.is_file()} if (dist / "css").exists() else set()
     if got_css != want_css:
         v.append("dist/assets/css 应只有 app.min.css，实际 %s" % sorted(got_css))
-    want_js = {"site.js", "quiz.js", "jungian-quiz.js", "jungian-bank.js"}
+    want_js = {"site.js", "quiz.js", "jungian-quiz.js", "jungian-bank.js", "pair.js", "archive.js"}
     got_js = {p.name for p in (dist / "js").glob("*") if p.is_file()} if (dist / "js").exists() else set()
     if got_js != want_js:
         v.append("dist/assets/js 应只有 %s，实际 %s" % (sorted(want_js), sorted(got_js)))
@@ -869,9 +869,9 @@ def check_dist_assets_root(root):
     return v
 
 
-@rule("dist.js_syntax", "dist", "node --check：site/quiz/jungian-quiz/jungian-bank 源文件 + dist 压缩产物 + titlebar_inject.js", needs="node")
+@rule("dist.js_syntax", "dist", "node --check：6 个运行时源文件 + dist 压缩产物 + titlebar_inject.js", needs="node")
 def check_dist_js_syntax(root):
-    names = ["site.js", "quiz.js", "jungian-quiz.js", "jungian-bank.js"]
+    names = ["site.js", "quiz.js", "jungian-quiz.js", "jungian-bank.js", "pair.js", "archive.js"]
     rels = (["build/assets/js/" + n for n in names] + ["pack/titlebar_inject.js"] +
             ["dist/assets/js/" + n for n in names])
     missing = [r for r in rels if not (root / r).exists()]
@@ -1097,7 +1097,7 @@ def check_promo_structure(root):
     return v
 
 
-@rule("promo.facts", "promo", "宣传片画面里的数字与仓库实测一致（exe MB / 9 套 756 题 / 96·48·30 / 24 页）",
+@rule("promo.facts", "promo", "宣传片画面里的数字与仓库实测一致（exe MB / 9 套 756 题 / 96·48·30 / 26 页）",
       optional=True, requires=("promo-video",))
 def check_promo_facts(root):
     pv = root / "promo-video"
@@ -1128,6 +1128,179 @@ def check_promo_artifact(root):
         return ["成片体积异常：%.2f MB" % (mp4.stat().st_size / 1e6)]
     return []
 
+
+
+# ── 2026-12 自主功能拓展：配对模型与本地数据跨页契约 ─────────────────────────
+@rule("pair.contract", "pair", "配对实验室：参考模型 256 组合覆盖 5 形态且对称无虚假分数；pair.html 内嵌 16×4 数据与 SSR/无 JS 双视图")
+def check_pair_contract(root):
+    v = []
+    root = Path(root)
+    pm_path = root / "build/pair_model.py"
+    js_src = root / "build/assets/js/pair.js"
+    html_path = root / "dist/pair.html"
+    for p in (pm_path, js_src, html_path):
+        if not p.exists():
+            v.append("缺配对功能文件：%s" % p.relative_to(root).as_posix())
+    if v:
+        return v
+
+    spec = importlib.util.spec_from_file_location("_pair_contract_mod", pm_path)
+    pm = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(pm)
+    m = pm.load_model(root)
+    order = m["order"]
+    if len(order) != 16:
+        v.append("功能栈模型类型数 %d（应 16）" % len(order))
+
+    ctx_keys = [c["key"] for c in pm.CONTEXTS]
+    if ctx_keys != ["relationships", "friends", "work", "careers"]:
+        v.append("配对语境键 %s 异常" % ctx_keys)
+
+    shapes_256 = set()
+    for a in order:
+        raa = pm.analyze(m, a, a, "work")
+        if raa["shape"]["key"] != "mirror_self" or raa["same_axes"] != 4 or raa["diff_axes"] != 0:
+            v.append("%s 自配形态/计数异常" % a)
+            break
+        for b in order:
+            r1 = pm.analyze(m, a, b, "relationships")
+            r2 = pm.analyze(m, b, a, "relationships")
+            shapes_256.add(r1["shape"]["key"])
+            if r1["shape"]["key"] not in pm.SHAPE_META:
+                v.append("未知形态键 %s" % r1["shape"]["key"])
+                break
+            if (r1["shape"]["key"] != r2["shape"]["key"] or r1["same_axes"] != r2["same_axes"]
+                    or r1["diff_axes"] != r2["diff_axes"] or r1["shared_count"] != r2["shared_count"]):
+                v.append("配对计数/形态不对称：%s × %s" % (a, b))
+                break
+            if r1["same_axes"] + r1["diff_axes"] != 4:
+                v.append("四字母同向+分歧 != 4：%s × %s" % (a, b))
+                break
+            for bad_k in ("score", "match_rate", "percent", "compatibility_pct"):
+                if bad_k in r1:
+                    v.append("结果混入打分/百分比字段 %s" % bad_k)
+    missing_shapes = set(pm.SHAPE_META) - shapes_256
+    if missing_shapes:
+        v.append("16×16 组合未覆盖全部 5 种结构形态，缺：%s" % sorted(missing_shapes))
+
+    # 网页静态产物：内嵌数据与 Python 参考模型一致、SSR 默认报告与无 JS 对照同在
+    h = html_path.read_text(encoding="utf-8")
+    md = re.search(r'<script type="application/json" id="pair-data">(.*?)</script>', h, re.S)
+    if not md:
+        v.append("pair.html 缺 #pair-data JSON 数据块")
+    else:
+        try:
+            payload = json.loads(md.group(1))
+        except Exception as exc:
+            payload = None
+            v.append("pair.html #pair-data 不是合法 JSON：%s" % exc)
+        if isinstance(payload, dict):
+            if set(payload.get("types", {}).keys()) != set(order) or len(payload.get("types", {})) != 16:
+                v.append("pair.html #pair-data types 不是完整 16 型")
+            pctx = [c.get("key") for c in payload.get("contexts", [])]
+            if pctx != ctx_keys:
+                v.append("pair.html #pair-data contexts 与模型不一致：%s" % pctx)
+            dft = payload.get("default", {})
+            if set(dft) >= {"a", "b", "ctx"} and dft["a"] in m["types"] and dft["b"] in m["types"]:
+                ref = pm.analyze(m, dft["a"], dft["b"], dft["ctx"])
+                lbl = ref["shape"]["label"]
+                # SSR 报告与 JS 渲染共享同一形态标题与计数串
+                needle = "四字母同向 %d / 分歧 %d · 阳面共有功能 %d 个" % (ref["same_axes"], ref["diff_axes"], ref["shared_count"])
+                if lbl not in h:
+                    v.append("pair.html SSR 缺参考模型形态标签「%s」" % lbl)
+                if needle not in h:
+                    v.append("pair.html SSR 可核对计数与参考模型不一致（应含 %r）" % needle)
+                if ref["ex_a"]["lead_zh"] not in h or ref["ex_b"]["lead_zh"] not in h:
+                    v.append("pair.html SSR 缺参考模型 lead_zh 中文要点译文")
+
+    if 'data-view="rel"' not in h:
+        v.append("pair.html 缺静态预渲染报告 data-view=rel")
+    ns = re.findall(r"<noscript>(.*?)</noscript>", h, re.S)
+    if not any('data-view="compare"' in b for b in ns):
+        v.append("pair.html 的 <noscript> 内缺静态并排对照 data-view=compare")
+
+    jtxt = js_src.read_text(encoding="utf-8")
+    fake_pct = re.compile(r"(配对率|适配率|配对成功率|契合度|匹配度)[^0-9<>]{0,6}[0-9]+(?:\.[0-9]+)?\s*%")
+    for label, s in (("pair.html", h), ("pair.js", jtxt)):
+        mfp = fake_pct.search(s)
+        if mfp:
+            v.append("%s 出现百分比配对打分断言：%s" % (label, mfp.group(0)))
+    return v
+
+
+@rule("dist.local_data", "localdata", "本地数据跨页契约：4 个业务键名跨页一致、续答/键盘监听接线、导入 schema 校验、原文跳转链接与主题键隔离")
+def check_dist_local_data(root):
+    v = []
+    root = Path(root)
+    rels = {
+        "pair_src": "build/assets/js/pair.js",
+        "arc_src": "build/assets/js/archive.js",
+        "q_src": "build/assets/js/quiz.js",
+        "j_src": "build/assets/js/jungian-quiz.js",
+        "pair_min": "dist/assets/js/pair.js",
+        "arc_min": "dist/assets/js/archive.js",
+        "q_min": "dist/assets/js/quiz.js",
+        "j_min": "dist/assets/js/jungian-quiz.js",
+        "test_h": "dist/test.html",
+        "jtest_h": "dist/functions-test.html",
+        "arc_h": "dist/archive.html",
+        "method_h": "dist/method.html",
+    }
+    txt = {}
+    for k, rel in rels.items():
+        p = root / rel
+        if not p.exists():
+            v.append("缺文件：%s" % rel)
+            return v
+        txt[k] = p.read_text(encoding="utf-8")
+
+    # 1. 跨页共享的 4 个业务 localStorage 键：pair.js / archive.js / 压缩产物必须同名
+    business_keys = ("wkx2mbti.history.v1", "wkx2mbti.jungian8.v1", "wkx2mbti.clips.v1", "wkx2mbti.pairs.v1")
+    for k in ("pair_src", "pair_min"):
+        if "wkx2mbti.pairs.v1" not in txt[k]:
+            v.append("%s 缺少配对收藏键 wkx2mbti.pairs.v1" % rels[k])
+    for k in ("arc_src", "arc_min"):
+        for bk in business_keys:
+            if bk not in txt[k]:
+                v.append("%s 缺少共享业务键 %s" % (rels[k], bk))
+
+    # 2. 断点续答与键盘快捷键
+    if 'id="resume-banner"' not in txt["test_h"]:
+        v.append("test.html 缺 #resume-banner 容器")
+    if 'id="jt-resume-banner"' not in txt["jtest_h"]:
+        v.append("functions-test.html 缺 #jt-resume-banner 容器")
+    for key, rkey in (("q_src", "wkx2mbti.resume.type.v1"), ("j_src", "wkx2mbti.resume.jungian.v1")):
+        s = txt[key]
+        for token in (rkey, "keydown", "ArrowLeft", "ArrowRight", "clearResume"):
+            if token not in s:
+                v.append("%s 续答/键盘契约缺少 %r" % (key, token))
+    for key in ("q_min", "j_min"):
+        for token in ("wkx2mbti.resume.", "ArrowLeft", "ArrowRight"):
+            if token not in txt[key]:
+                v.append("%s 压缩产物缺少 %r" % (rels[key], token))
+
+    # 3. 档案室备份 schema / 校验导出 / 主题键保护 / method.html 诚实说明
+    for k in ("arc_src", "arc_min"):
+        if "wkx2mbti.backup.v1" not in txt[k]:
+            v.append("%s 缺少备份 schema wkx2mbti.backup.v1" % rels[k])
+        if "localStorage.clear(" in txt[k] or "localStorage.clear (" in txt[k]:
+            v.append("%s 调用 localStorage.clear() 会连主题偏好一起抹掉" % rels[k])
+        if "removeItem(" not in txt[k]:
+            v.append("%s 缺少按键精准 removeItem 清理" % rels[k])
+    for token in ("__arcValidateBackup", "__arcComputeJ8"):
+        if token not in txt["arc_src"]:
+            v.append("archive.js 缺可测纯函数导出 %s" % token)
+    for token in ("wkx2mbti.resume.type.v1", "wkx2mbti.resume.jungian.v1", "wkx2mbti.clips.v1", "archive.html"):
+        if token not in txt["method_h"]:
+            v.append("method.html 隐私/存储说明缺 %s" % token)
+
+    # 4. 16 个类型页均可跳到档案室摘抄区
+    types = loadj(root, "content/types.json")["types"]
+    for t in types:
+        tp = root / "dist/type" / (t["slug"] + ".html")
+        if not tp.exists() or "archive.html#clips" not in tp.read_text(encoding="utf-8"):
+            v.append("类型页 %s 缺跳回本地档案室摘抄链接" % t["slug"])
+    return v
 
 # ── 运行器 ──────────────────────────────────────────────────────────────────
 def _skip_reason(fn, root: Path) -> str | None:

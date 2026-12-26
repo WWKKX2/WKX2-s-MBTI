@@ -30,7 +30,7 @@
 
 ## 这是什么
 
-一个**纯静态**的 MBTI 图鉴站：共 24 个 HTML 页面（首页 1 / 类型总览 1 / 类型详情 16 / 荣格八维 1 / 八维测试 1 / 扩展题库 1 / 测试 1 / 方法论 1 / 404 1），
+一个**纯静态**的 MBTI 图鉴站：共 26 个 HTML 页面（首页 1 / 类型总览 1 / 类型详情 16 / 荣格八维 1 / 八维测试 1 / 扩展题库 1 / 配对实验室 1 / 本地档案室 1 / 测试 1 / 方法论 1 / 404 1），
 不依赖后端、不请求 CDN、不写 Cookie，双击 `dist/index.html` 就能读完全部正文——把 JS 全禁掉也一样完整。
 
 同一份 `dist/` 被 Go 的 `//go:embed` 打进 `MBTI-16.exe`，用 WebView2 起一个独立窗口，
@@ -50,9 +50,14 @@
 | 在线测试 | 简版 OEJTS 32 组双极题，或完整版 82 题（OEJTS 32 + IPIP-50 50 句陈述题，附加情绪稳定性参考分）；每次开始随机打乱题序，一题一屏，本机 JS 计分，不出网 |
 | 结果导出 | 单文件 HTML 报告 + 1080×1350 PNG 分享卡片（十六型测试，均含认知功能栈）；八维自测三档均可导出单文件 HTML 报告（文件名带题量，如 `MBTI-八维-ENFP-96题-报告.html`）；全部在浏览器 Blob 里生成 |
 | 测试历史 | `localStorage` 保留最近 20 条快照（`wkx2mbti.history.v1` 十六型、`wkx2mbti.jungian8.v1` 八维，记录带 `mode` 区分 48/96/Caloz；回看用当时快照，不随改版走样；旧版无 `mode` 的 48 题记录按精简版回看），可单删 / 清空 |
+| 断点续答与键盘 | `test.html` 与 `functions-test.html` 作答中实时把档位、随机题序、已选答案与当前题号写入本机暂存键（`wkx2mbti.resume.type.v1` / `wkx2mbti.resume.jungian.v1`）；中途关窗或刷新后重新打开会出现「继续上次作答」恢复卡，题序与勾选状态严格还原，正常出结果自动清除；答题页支持 `1–9` 直选可见选项、`←` / `→` 翻上一题 / 下一题，开始卡与结果卡下键盘不越界触发 |
+| 段落摘抄 | 16 个类型详情页的中文导读块与 8 个板块中文要点外附「☆ 摘抄」一键收藏；正文任意文字（含英文原文）用鼠标选中后会弹出「☆ 摘抄选中内容」浮动条；全部摘抄写入本机 `wkx2mbti.clips.v1`，在档案室可按关键词 / 类型 / 板块筛选、写自动保存的个人备注、导出 Markdown，点「回到原文」精确滚回对应段落并高亮（英文摘抄自动展开英文正文；在类型页内部点目录锚点不会误退中文速览） |
+| 配对实验室 | `pair.html`：任意两型（16 × 16 = 256 组合，全部在浏览器本地重算）按四字母对照与阳面功能栈（主导 / 辅助 / 第三 / 劣势）推导结构报告，可切换 4 种语境（亲密关系 / 友谊相处 / 职场协作 / 职业方向）查看存档中文导读原文与 8 板块中文要点，另有「逐段并排对照」视图；不输出「配对成功率 / 适配百分比」这类伪数字，只给可核对的计数与原文引文；可导出配对 HTML 报告与 1080×1350 PNG 卡片、收藏组合；默认组合 INTJ × ENFP 由构建期预渲染，无 JS 也能读 |
+| 本地档案室 | `archive.html`：汇总本机十六型四维趋势图、八维雷达图与历次均值增减、段落摘抄与备注、收藏的配对组合；JSON 全量备份与导入恢复（带 schema 校验）；数据全部留在浏览器 `localStorage`，不出网 |
 | 断网可用 | 字体、图形、底图与全部动效脚本本地化，运行时外部请求 **0** 条 |
+| 功能交叉与沟通提示 | `pair.html` 报告含 4×4 阳面功能交叉矩阵（同频 / 同根异向 / 异质三态）、主导互通与优势补位配对、每条都标注触发依据（basis）的沟通提示，以及存档中文要点译文与英文金句出处；URL hash（如 `pair.html#a=INFJ&b=ENTP&ctx=careers`）可直接分享指定组合与语境；Python 参考模型（`build/pair_model.py`）与浏览器 JS 逐字段对账一致 |
 | 无 JS 可读 | 正文为服务端预渲染 HTML，脚本只负责动效与交互 |
-| 单文件 exe | Go 静态二进制 + WebView2，9.87 MB（9,867,776 字节），冷启动约 120–158 ms，关窗即退，单实例锁；无原生标题栏，左上角仿 macOS 红绿灯标题栏 + 圆角边框 |
+| 单文件 exe | Go 静态二进制 + WebView2，10.25 MB（10,253,824 字节），冷启动约 120–158 ms，关窗即退，单实例锁；无原生标题栏，左上角仿 macOS 红绿灯标题栏 + 圆角边框 |
 | 首屏呼吸标题 | 首页「十六型 / 人格图谱」两行大标题由 canvas 粒子点阵拼成（按真实字形栅格化，点间距 ≈2px、点半径 ≈0.7px）：参数照参考页滑杆（密度 4 / 流场 0 / 拖尾 0.42 / 斥力 1.0）——静置时干净的点阵只有整体明暗在约 10s 呼吸，指针靠近按距离推开笔画、离开沿弹簧聚回字形，点击释放一次径向脉冲 + 扩散金环、高速粒子闪金；画布四边比标题外扩 250px（小屏 150px），金环与飞出的粒子完整可见不被裁；配色从亮暗主题 token 读取，`prefers-reduced-motion` / 无 JS / 打印自动回退为普通文字 |
 | 亮暗主题 | 默认暗色「心灵星图」，顶栏太阳 / 月亮按钮切换亮色「晨光纸页」；支持 View Transitions 的浏览器从按钮中心圆形揭示过渡，其余直接切换；偏好写入 `localStorage`（`wkx2mbti.theme`），`<head>` 内联脚本先设 `data-theme` 防闪烁，不跟随系统 |
 | 页面转场 · 加载反馈 | 多页静态站上的连续转场：点击站内链接旧页淡出失焦 → 星盘加载遮罩合上（标注目的地，如「正在前往 · 十六型人格」）→ 到达页引导遮罩自动揭开 + 新页渐清；顶部 2px 加载条按真实加载进度推进；测试题卡步进、开始卡 / 结果卡、题库 tab 切换均有轻入场。`prefers-reduced-motion` 下不拦截点击、不播任何动画；修饰键 / 新标签 / 下载 / 同页锚点原样放行；无 JS 仍整页可读 |
@@ -90,7 +95,7 @@ python -m unittest discover -s build/tests   # 变异测试：逐条注入违规
 ```
 
 `python build/check_repo.py --facts` 输出仓库当前实测数字（页数 / token / exe 字节 / 题库题数），是文档数字的唯一真值。
-`build.py` 构建资源阶段会把 6 份 CSS 合并压缩为单文件 `assets/css/app.min.css`、把 4 个运行时 JS 去注释压缩，字体子集化由 `build/subset_fonts.py` 完成（需 `fonttools` + `brotli`，生成物已入库，日常构建无需安装）。
+`build.py` 构建资源阶段会把 6 份 CSS 合并压缩为单文件 `assets/css/app.min.css`、把 6 个运行时 JS 去注释压缩，字体子集化由 `build/subset_fonts.py` 完成（需 `fonttools` + `brotli`，生成物已入库，日常构建无需安装）。
 
 连 exe 一起重建（Windows，需 Python 3.10+ 与 Go 1.22+）：
 
@@ -98,7 +103,7 @@ python -m unittest discover -s build/tests   # 变异测试：逐条注入违规
 build.bat
 ```
 
-`build.bat` 五步：建站 → `robocopy dist pack\dist /MIR` → `go-winres make`（可选，仅重做图标时）→
+`build.bat` 五步：建站 → `robocopy dist pack\dist /MIR` → `go-winres make`（可选：生成图标 / 版本号 / manifest 资源，并同步到 `pack\` 供 Go 嵌入）→
 `go build -H=windowsgui -s -w` → 打印产物体积。Go 用便携版或 PATH 里的都行，
 `D:\Dev\Go` 这类作者本机路径只作为优先探测项，找不到会自动回落到 `PATH`。
 
@@ -107,16 +112,17 @@ build.bat
 ```
 WKX2-s-MBTI/
 ├─ build/                    构建期代码与站点源资产
-│  ├─ build.py               JSON + 模板 → 24 页 HTML，含死链/无JS/八维/三档八维测试/扩展题库自检
+│  ├─ build.py               JSON + 模板 → 26 页 HTML，含死链/无JS/八维/三档八维测试/扩展题库/配对实验室自检
 │  ├─ check_css.py           设计 token 自检
-│  ├─ check_repo.py          仓库不变量规则（38 条，--list / --facts / --json）
+│  ├─ check_repo.py          仓库不变量规则（40 条，--list / --facts / --json）
 │  ├─ tests/                 check_repo 的测试 + 变异证明
 │  ├─ make_assets.py         16 型 + 8 个八维功能几何 SVG + 品牌标 + favicon
 │  ├─ make_ico.py            exe 图标（多尺寸 ico）
 │  ├─ make_starfield.py      星空底图调色压缩（PNG → 1600 / 800 两档 WebP）
 │  ├─ minify.py              CSS / JS 压缩器（纯标准库，供 build.py 打包产物）
 │  ├─ subset_fonts.py        woff2 字体子集化（fonttools，原始字体存 assets/preview/fonts-full）
-│  └─ assets/                css / js（零第三方运行时） / fonts（子集 woff2） / svg / img
+│  ├─ pair_model.py          配对实验室参考模型：256 组合的结构推导（阳面功能栈 / 共有功能 / 主导互通），build.py 与测试共用
+│  └─ assets/                css / js（零第三方运行时：site · quiz · jungian-quiz · jungian-bank · pair · archive） / fonts（子集 woff2） / svg / img
 ├─ content/                  结构化内容
 │  ├─ types.json             16 型总表：代号 / 别名 / 角色色 / 四维倾向
 │  ├─ types/*.json           每型 8 板块正文（16 份）
@@ -139,7 +145,7 @@ WKX2-s-MBTI/
 │  ├─ titlebar_inject.js     注入 exe 宿主的标题栏 CSS / DOM / JS（红绿灯与缩放热区）
 │  ├─ winres/                图标、版本号、manifest
 │  └─ dist/                  构建时从 ../dist 镜像（.gitignore）
-├─ dist/                     构建产物：24 页 + 资源，74 个文件 / 2.39 MB（跟随仓库，Pages 直接发布它）
+├─ dist/                     构建产物：26 页 + 资源，78 个文件 / 2.75 MB（跟随仓库，Pages 直接发布它）
 ├─ docs/                     文档
 │  ├─ project.md             项目文档：决策表 / 带日期的历史台账（快照，不是当前真值）
 │  ├─ design-system.md       229 个设计 token 与「心灵星图 / 晨光纸页」双主题层说明
@@ -196,4 +202,4 @@ WKX2-s-MBTI/
 
 ---
 
-<sub>English: A fully offline, single-file-distributable MBTI type atlas (24 static pages) with a built-in quiz (quick 32-item OEJTS, or full 82-item OEJTS + IPIP-50, shuffled per attempt), a Jungian 8-function test in three modes (96-item long form = 48 original + 48 Keys2Cognition CPA with Chinese glosses; 48-item original short form; 30-item Michael Caloz original), a searchable 9-set / 756-item extended question bank page (only K2C and Caloz are scored; the other 7 sets are read-only because their scoring keys are not bundled), weighted stack fit to 16 types, local history with legacy v1 compatibility, HTML report export, a Jungian eight cognitive functions module, and a Go + WebView2 Windows shell. No backend, no CDN, zero runtime network requests. Content © 16Personalities; OEJTS items under CC BY-NC-SA 4.0 — non-commercial use only; IPIP items are public domain; third-party Jungian question texts (Sakinorva, Michael Caloz, Keys2Cognition / Radiance House, IDR Labs, APESK, MBTI.Studio, Mistype Investigator) remain © their authors, personal non-commercial use only; original Jungian function texts, 48 short-form items and matching formula are original to this project. Code MIT.</sub>
+<sub>English: A fully offline, single-file-distributable MBTI type atlas (26 static pages) with a built-in quiz (quick 32-item OEJTS, or full 82-item OEJTS + IPIP-50, shuffled per attempt), a Jungian 8-function test in three modes (96-item long form = 48 original + 48 Keys2Cognition CPA with Chinese glosses; 48-item original short form; 30-item Michael Caloz original), a searchable 9-set / 756-item extended question bank page (only K2C and Caloz are scored; the other 7 sets are read-only because their scoring keys are not bundled), weighted stack fit to 16 types, local history with legacy v1 compatibility, HTML report export, automatic resume and keyboard shortcuts, bookmarkable paragraph clips with back-to-source highlighting and personal notes, a pair lab for 256 type pairs with 4x4 function matrix and side-by-side comparison, and a local archive page with JSON backup/restore, a Jungian eight cognitive functions module, and a Go + WebView2 Windows shell. No backend, no CDN, zero runtime network requests. Content © 16Personalities; OEJTS items under CC BY-NC-SA 4.0 — non-commercial use only; IPIP items are public domain; third-party Jungian question texts (Sakinorva, Michael Caloz, Keys2Cognition / Radiance House, IDR Labs, APESK, MBTI.Studio, Mistype Investigator) remain © their authors, personal non-commercial use only; original Jungian function texts, 48 short-form items and matching formula are original to this project. Code MIT.</sub>

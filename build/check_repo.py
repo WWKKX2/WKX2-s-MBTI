@@ -988,7 +988,8 @@ def check_docs_agents(root):
     return v
 
 
-@rule("docs.promo_pointer", "docs", "promo-video/AGENTS.md ≤ 1500 字符；CLAUDE.md 只是一行指向 AGENTS.md 的指针")
+@rule("docs.promo_pointer", "docs", "promo-video/AGENTS.md ≤ 1500 字符；CLAUDE.md 只是一行指向 AGENTS.md 的指针",
+      optional=True, requires=("promo-video",))
 def check_docs_promo_pointer(root, base=None):
     pv = root / "promo-video"
     if not pv.exists():

@@ -169,9 +169,19 @@
     st.textContent = dir ? '*{cursor:' + CURSORS[dir] + '!important}' : '';
   }
 
+  // 主进程（Go，WM_ACTIVATE / sync）是否已经给过激活状态；给过之后 window 的 focus/blur 不再覆盖它（只作兜底）
+  var hostActiveKnown = false;
+
   function setActive(v) {
     if (!doc.documentElement) { return; }
     doc.documentElement.setAttribute('data-mac-active', v ? '1' : '0');
+  }
+
+  // Go 推来的激活状态（唯一权威来源）：记下来，并写入 sessionStorage，下一张页面挂载时先沿用，避免翻页瞬间闪灰
+  function hostSetActive(v) {
+    hostActiveKnown = true;
+    try { sessionStorage.setItem('wkx2mac.active', v ? '1' : '0'); } catch (e) {}
+    setActive(v);
   }
 
   function setZoomed(v) {
@@ -260,11 +270,21 @@
       sendCmd('resize:' + d);
     }, true);
 
-    window.__macSetActive = setActive;
+    window.__macSetActive = hostSetActive;
     window.__macSetZoomed = setZoomed;
-    setActive(doc.hasFocus());
-    window.addEventListener('focus', function () { setActive(true); });
-    window.addEventListener('blur', function () { setActive(false); });
+    /* 初始值：优先沿用上一页主进程给的结论（站内翻页不闪灰），没有再用 document.hasFocus() 兜底；
+       随后立刻向主进程 sync 一次，拿回窗口真实的激活 / 最大化状态 ——
+       站内翻页不会触发新的 WM_ACTIVATE，旧做法只靠 doc.hasFocus() 判激活，因此时准时不准 */
+    var cachedActive = '';
+    try { cachedActive = sessionStorage.getItem('wkx2mac.active') || ''; } catch (e) {}
+    setActive(cachedActive === '1' ? true : cachedActive === '0' ? false : doc.hasFocus());
+    /* 兜底：主进程还没发过状态时才信 window 的 focus/blur。
+       WebView2 里点击页面内容、DOM 焦点在按钮 / 链接间移动、原生拖动 / 缩放循环结束等场景，
+       window focus/blur 可能与窗口真实激活不一致，不能让它覆盖主进程的判定 */
+    window.addEventListener('focus', function () { if (!hostActiveKnown) { setActive(true); } sendCmd('sync'); });
+    window.addEventListener('blur', function () { if (!hostActiveKnown) { setActive(false); } sendCmd('sync'); });
+    doc.addEventListener('visibilitychange', function () { if (!doc.hidden) { sendCmd('sync'); } });
+    sendCmd('sync');
   }
 
   if (doc.readyState === 'loading') {

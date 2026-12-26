@@ -77,7 +77,10 @@ var (
 	procGetCursorPos      = user32.NewProc("GetCursorPos")
 	procIsZoomed          = user32.NewProc("IsZoomed")
 	procGetForegroundWin  = user32.NewProc("GetForegroundWindow")
+	procGetAncestor       = user32.NewProc("GetAncestor")
 	procSetWindowPos      = user32.NewProc("SetWindowPos")
+
+	gaRoot = uintptr(2) // GetAncestor(GA_ROOT)：取父链最顶层的根窗口
 
 	// 圆角（Win10 回退路径：SetWindowRgn + CreateRoundRectRgn）与系统版本判定
 	procGetWindowRect    = user32.NewProc("GetWindowRect")
@@ -232,6 +235,7 @@ func titleBarWndProc(hwnd, msg, wp, lp uintptr) (ret uintptr) {
 			active := wp&0xffff != 0
 			if active != t.active {
 				t.active = active
+				logf("标题栏 WM_ACTIVATE → active=%v", active)
 				t.evalBool("__macSetActive", active)
 			}
 		}
@@ -297,6 +301,39 @@ func (t *titleBar) evalBool(fn string, v bool) {
 	t.w.Dispatch(func() { t.w.Eval(script) })
 }
 
+// activeNow 用系统真值判定本窗口当前是否处于激活态：
+// 焦点落在 WebView2 子窗口上时 GetForegroundWindow 可能返回的是子窗口，先取根窗口再与宿主窗口比较。
+func (t *titleBar) activeNow() bool {
+	fg, _, _ := procGetForegroundWin.Call()
+	if fg == 0 {
+		return false
+	}
+	if fg == t.hwnd {
+		return true
+	}
+	root, _, _ := procGetAncestor.Call(fg, gaRoot)
+	return root == t.hwnd
+}
+
+// syncState 把窗口的系统真值（是否激活 / 是否最大化）重新推给页面。
+// 页面每次（重新）加载都会发 sync：站内翻页不会触发新的 WM_ACTIVATE，只能由页面主动要一次；
+// 激活状态只认系统（WM_ACTIVATE / GetForegroundWindow），不认页面 window 的 focus/blur。
+func (t *titleBar) syncState() {
+	if t == nil || t.hwnd == 0 {
+		return
+	}
+	t.active = t.activeNow()
+	fg, _, _ := procGetForegroundWin.Call()
+	logf("标题栏 sync → active=%v（前台=%#x 宿主=%#x）", t.active, fg, t.hwnd)
+	t.evalBool("__macSetActive", t.active)
+	if z, _, _ := procIsZoomed.Call(t.hwnd); z != 0 {
+		t.zoomed = true
+	} else {
+		t.zoomed = false
+	}
+	t.evalBool("__macSetZoomed", t.zoomed)
+}
+
 // command 由页面 JS 经 w.Bind("__wbWinCmd") 调用（不在 UI 线程，统一 Dispatch 回 UI 线程）。
 func (t *titleBar) command(cmd string) {
 	t.w.Dispatch(func() {
@@ -329,6 +366,9 @@ func (t *titleBar) command(cmd string) {
 			t.systemLoop(htBottomLeft)
 		case "resize:bottom-right":
 			t.systemLoop(htBottomRight)
+		case "sync":
+			// 页面挂载 / 获得焦点 / 失焦时主动来要一次系统真值（翻页不触发 WM_ACTIVATE）
+			t.syncState()
 		}
 	})
 }

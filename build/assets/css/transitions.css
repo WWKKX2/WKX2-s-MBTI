@@ -54,7 +54,7 @@ html.pt-boot::after {
 html.pt-boot::before {
   inset: 0;
   background:
-    radial-gradient(circle at 50% 46%, var(--ds-psyche-glow-violet), transparent 44%),
+    radial-gradient(circle at 50% 46%, var(--ds-psyche-glow-accent), transparent 44%),
     radial-gradient(circle at 50% 46%, var(--ds-psyche-glow-azure), transparent 62%),
     var(--ds-color-bg-page);
   animation: pt-curtain var(--ds-dur-boot) var(--ds-ease) both;
@@ -108,7 +108,7 @@ html.pt-leaving .site-footer {
   pointer-events: none;
   opacity: 0;
   background:
-    radial-gradient(circle at 50% 46%, var(--ds-psyche-glow-violet), transparent 44%),
+    radial-gradient(circle at 50% 46%, var(--ds-psyche-glow-accent), transparent 44%),
     radial-gradient(circle at 50% 46%, var(--ds-psyche-glow-azure), transparent 62%),
     var(--ds-color-bg-page);
   transition: opacity var(--ds-dur-leave) var(--ds-ease);

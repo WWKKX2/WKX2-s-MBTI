@@ -25,7 +25,7 @@
   var LIMITS = { type: 20, j8: 20, clips: 500, pairs: 30 };
   var AXIS_ORDER = ['EI', 'SN', 'TF', 'JP'];
   var AXIS_COLORS = {
-    EI: 'var(--ds-violet-400)',
+    EI: 'var(--ds-accent-400)',
     SN: 'var(--ds-azure-400)',
     TF: 'var(--ds-gold-400)',
     JP: 'var(--ds-teal-400)'

@@ -1,52 +1,57 @@
 /* ============================================================================
    tokens.css — WKX2's MBTI 设计令牌
-   来源：MBTI人格网站模板.html 的 :root（57 个变量，原样保留，值不改）
-        + P2 审计新增（字面量颜色、字阶、动效、布局、16 型代号色）
-   依据：design-audit.md（P2）、wireframe.md（P3）
+   来源：MBTI人格网站模板.html 的 :root（57 个变量）+ P2 审计新增
+        + P3 主题「心灵星图 / 晨光纸页」
+   依据：design-audit.md（P2）、wireframe.md（P3）、design-system.md（§10–§13）
    规则：站点其余 CSS 一律引用本文件的变量，不得出现硬编码颜色。
-   主题：默认暗色「心灵星图」；2026-12-19 启用 [data-theme="light"] 亮色「晨光纸页」，
-        由顶栏切换按钮写入 localStorage（wkx2mbti.theme），不跟随系统 prefers-color-scheme。
+   主题：默认暗色「心灵星图 / Psyche Atlas」——墨青极夜、青瓷星辉、鎏金细线；
+        亮色「晨光纸页 / Morning Paper」——暖纸底、松烟墨字、青瓷古金点缀。
+        由顶栏切换按钮写入 localStorage（wkx2mbti.theme），不跟随系统
+        prefers-color-scheme。
+   2027-01-02 全局换色：原「靛紫 + 藏蓝」色板整体重写为「墨青 + 青瓷 + 鎏金」，
+        原 --ds-violet-500/400/300 与 --ds-psyche-glow-violet 更名为语义中性的
+        --ds-accent-500/400/300 与 --ds-psyche-glow-accent；变量总数仍为 229。
    ========================================================================== */
 
 :root {
-  /* ── 品牌 ───────────────────────────────────────────────────────────── */
-  --ds-color-brand: #6799fe;
-  --ds-color-brand-deep: #fff;            /* 模板原命名：实为主按钮白色填充 */
+  /* ── 品牌（青瓷强调色）───────────────────────────────────────────────── */
+  --ds-color-brand: #6ed3c3;
+  --ds-color-brand-deep: #f4f0e6;         /* 模板原命名：实为主按钮暖白填充 */
 
   /* ── 文字 ───────────────────────────────────────────────────────────── */
-  --ds-color-text-primary: #fff;                            /* 19.80:1 */
-  --ds-color-text-secondary: hsla(0, 0%, 100%, .8);         /* 12.58:1 */
-  --ds-color-text-description: hsla(0, 0%, 100%, .5);       /*  5.29:1 */
-  --ds-color-text-placeholder: hsla(0, 0%, 100%, .3);       /*  2.61:1 仅占位提示 */
+  --ds-color-text-primary: #f4f0e6;                          /* 17.20:1 暖象牙 */
+  --ds-color-text-secondary: rgba(244, 240, 230, .8);        /* 11.07:1 */
+  --ds-color-text-description: rgba(243, 238, 226, .55);     /*  5.63:1 */
+  --ds-color-text-placeholder: rgba(243, 238, 226, .32);     /*  2.63:1 仅占位提示 */
 
   /* ── 背景 ───────────────────────────────────────────────────────────── */
-  --ds-color-bg-page: #0a0a0a;
-  --ds-color-bg-surface-1: hsla(0, 0%, 100%, .06);
-  --ds-color-bg-surface-2: hsla(0, 0%, 100%, .04);
-  --ds-color-bg-surface-3: hsla(0, 0%, 100%, .02);
-  --ds-color-bg-surface-raised: hsla(0, 0%, 100%, .25);
-  --ds-color-bg-overlay: #262626;
+  --ds-color-bg-page: #060d10;
+  --ds-color-bg-surface-1: rgba(206, 236, 229, .06);
+  --ds-color-bg-surface-2: rgba(206, 236, 229, .04);
+  --ds-color-bg-surface-3: rgba(206, 236, 229, .022);
+  --ds-color-bg-surface-raised: rgba(206, 236, 229, .22);
+  --ds-color-bg-overlay: #122127;
   --ds-color-bg-code: rgba(0, 0, 0, .35);
-  --ds-color-bg-hover: hsla(0, 0%, 100%, .06);
+  --ds-color-bg-hover: rgba(206, 236, 229, .06);
 
   /* ── 边框 ───────────────────────────────────────────────────────────── */
-  --ds-color-border-subtle: hsla(0, 0%, 100%, .08);
-  --ds-color-border-default: hsla(0, 0%, 100%, .06);
-  --ds-color-border-divider: hsla(0, 0%, 100%, .25);
-  --ds-color-border-hover: hsla(0, 0%, 100%, .2);
-  --ds-color-border-strong: hsla(0, 0%, 100%, .24);
+  --ds-color-border-subtle: rgba(206, 236, 229, .09);
+  --ds-color-border-default: rgba(206, 236, 229, .06);
+  --ds-color-border-divider: rgba(206, 236, 229, .24);
+  --ds-color-border-hover: rgba(206, 236, 229, .2);
+  --ds-color-border-strong: rgba(206, 236, 229, .26);
 
   /* ── 按钮 ───────────────────────────────────────────────────────────── */
-  --ds-btn-primary-bg: #fff;
-  --ds-btn-primary-text: #0a0a0a;
+  --ds-btn-primary-bg: #f4f0e6;
+  --ds-btn-primary-text: #071114;
   --ds-btn-primary-hover-bg: rgba(0, 0, 0, .2);   /* 全站唯一"反相"态 */
   --ds-btn-secondary-bg: var(--ds-color-bg-surface-1);
-  --ds-btn-secondary-text: #fff;
-  --ds-btn-secondary-border: hsla(0, 0%, 100%, .15);
-  --ds-btn-secondary-hover-bg: hsla(0, 0%, 100%, .2);
-  --ds-btn-secondary-hover-border: hsla(0, 0%, 100%, .6);
-  --ds-btn-ghost-hover-bg: hsla(0, 0%, 100%, .08);
-  --ds-btn-ghost-hover-border: hsla(0, 0%, 100%, .2);
+  --ds-btn-secondary-text: #f4f0e6;
+  --ds-btn-secondary-border: rgba(206, 236, 229, .15);
+  --ds-btn-secondary-hover-bg: rgba(206, 236, 229, .2);
+  --ds-btn-secondary-hover-border: rgba(206, 236, 229, .6);
+  --ds-btn-ghost-hover-bg: rgba(206, 236, 229, .08);
+  --ds-btn-ghost-hover-border: rgba(206, 236, 229, .2);
 
   /* ── 圆角 ───────────────────────────────────────────────────────────── */
   --ds-radius-pill: 100px;
@@ -73,12 +78,12 @@
   /* ── 玻璃与阴影 ─────────────────────────────────────────────────────── */
   --ds-blur-glass: 12px;
   --ds-blur-card: 16px;                /* 卡片玻璃：背后星空被糊成柔光 */
-  --ds-blur-window: 20px;              /* Hero 窗口玻璃：银河透过来一层 */
+  --ds-blur-window: 20px;              /* Hero 窗口玻璃：星野透过来一层 */
   --ds-glass-boost: brightness(1.18) saturate(130%);  /* 暗底玻璃的提亮，让「透过一层」看得出来 */
-  --ds-surface-glass: hsla(0, 0%, 100%, .045);      /* 卡片玻璃底色 */
-  --ds-surface-glass-hover: hsla(0, 0%, 100%, .075); /* 悬停时抬起一层 */
-  --ds-window-glass: rgba(16, 16, 18, .68);          /* 窗口玻璃底色（带一点暗，保代码对比度） */
-  --ds-shadow-card: hsla(0, 0%, 100%, .12) 0 1px 0 0 inset;  /* 顶部高光，非投影 */
+  --ds-surface-glass: rgba(206, 236, 229, .045);      /* 卡片玻璃底色：极淡的薄荷白雾 */
+  --ds-surface-glass-hover: rgba(206, 236, 229, .075);/* 悬停时抬起一层 */
+  --ds-window-glass: rgba(8, 20, 24, .68);            /* 窗口玻璃底色（带一点墨青，保代码对比度） */
+  --ds-shadow-card: rgba(206, 236, 229, .12) 0 1px 0 0 inset;  /* 顶部高光，非投影 */
 
   /* ── 字体栈（中文走系统栈，不下载中文字体）─────────────────────────── */
   --ds-font-body: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -86,59 +91,57 @@
   --ds-font-mono: "Fragment Mono", "Roboto Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --ds-font-sans: var(--ds-font-body);
 
-  /* ── 角色色（模板注释：内容层唯一彩色来源）─────────────────────────── */
-  --role-analysts: #88619a;    /* 3.98:1 ⚠ 仅图形/大字 */
-  --role-diplomats: #33a474;   /* 6.32:1 */
-  --role-sentinels: #4298b4;   /* 6.02:1 */
-  --role-explorers: #e4ae3a;   /* 9.82:1 */
+  /* ── 角色色（内容层彩色来源：紫 / 翠 / 青 / 琥珀）──────────────────── */
+  --role-analysts: #9a7fc2;    /* 5.77:1 */
+  --role-diplomats: #3fa884;   /* 6.66:1 */
+  --role-sentinels: #4c9cc0;   /* 6.36:1 */
+  --role-explorers: #d8a84c;   /* 8.97:1 */
 
   /* ════════════════════════════════════════════════════════════════════
-     以下为 P2 审计新增。模板里这些值以字面量散落在规则体中（共 92 处 /
-     49 种取值），此处集中命名，P6 的组件 CSS 只允许引用变量。
+     以下为 P2 审计新增。模板里这些值以字面量散落在规则体中，此处集中命名，
+     P6 的组件 CSS 只允许引用变量。
      ════════════════════════════════════════════════════════════════════ */
 
-  /* ── 遮罩与纯黑（原 #000 ×6、#000000fc ×2、#000000e8 ×2）───────────── */
+  /* ── 遮罩与纯黑 ─────────────────────────────────────────────────────── */
   --ds-color-absolute-black: #000;
-  --ds-color-mask-soft: #0000006b;     /* Hero 遮罩上段：42% —— 上淡下浓，星云透出来 */
-  --ds-color-mask-strong: #000000eb;   /* Hero 遮罩下段：92% —— 收进页面底色不露边 */
+  --ds-color-mask-soft: #050c0f6b;     /* Hero 遮罩上段：42% —— 上淡下浓，星野透出来 */
+  --ds-color-mask-strong: #050c0feb;   /* Hero 遮罩下段：92% —— 收进墨青底色不露边 */
 
   /* ── 星云渐变 7 阶（深 → 亮，仅用于背景光斑层）─────────────────────── */
-  --ds-nebula-1: #0a0f1a;
-  --ds-nebula-2: #0d1524;
-  --ds-nebula-3: #1a3870;
-  --ds-nebula-4: #274a75;
-  --ds-nebula-5: #2d5f9e;
-  --ds-nebula-6: #35618f;
-  --ds-nebula-7: #4a8ac4;
-  --ds-color-nebula-halo: rgba(120, 160, 220, .25);
+  --ds-nebula-1: #06121a;
+  --ds-nebula-2: #081a22;
+  --ds-nebula-3: #0e2d38;
+  --ds-nebula-4: #143c48;
+  --ds-nebula-5: #1a5460;
+  --ds-nebula-6: #1b5a5c;
+  --ds-nebula-7: #2a8084;
+  --ds-color-nebula-halo: rgba(110, 200, 205, .24);
 
   /* ── 品牌浅色与品牌字色 ─────────────────────────────────────────────── */
-  --ds-color-brand-light: #8fb4ff;     /* 维度条渐变末端 */
-  --ds-color-text-brand: #f9fafb;      /* 品牌字与徽标字，比纯白略暖 */
+  --ds-color-brand-light: #a4e6db;     /* 维度条渐变末端 / 链接强调 */
+  --ds-color-text-brand: #f4f0e6;      /* 品牌字与徽标字 */
 
   /* ── Hero 预览窗（拟物，仅首页使用）─────────────────────────────────── */
-  --ds-window-bg: #101012;
-  --ds-window-main-bg: #0d0d0f;
-  --ds-window-sidebar-bg: hsla(0, 0%, 100%, .045);
+  --ds-window-bg: #0a1519;
+  --ds-window-main-bg: #081216;
+  --ds-window-sidebar-bg: rgba(206, 236, 229, .045);
   --ds-shadow-window: rgba(0, 0, 0, .55);
   --ds-traffic-red: #ff5f57;
   --ds-traffic-yellow: #febc2e;
   --ds-traffic-green: #28c840;
 
   /* ── 代码高亮（仅方法论页的计分方程）───────────────────────────────── */
-  --ds-code-string: #7fd6a4;                       /* 11.37:1 */
-  --ds-code-number: #e4ae3a;                       /* 与角色色同值，语义独立 */
+  --ds-code-string: #86d6b0;                       /* 11.43:1 */
+  --ds-code-number: #e0b774;                       /* 10.44:1 鎏金 */
   --ds-code-key: var(--ds-color-brand-light);
 
   /* ── 零散透明层（按实际语境命名，不做无意义的编号）─────────────────── */
-  --ds-color-grid-line: hsla(0, 0%, 100%, .035);        /* CTA 网格线 */
-  --ds-color-bg-header-scrolled: hsla(0, 0%, 100%, .14);/* 顶栏滚动态底 */
-  --ds-color-border-chip: hsla(0, 0%, 100%, .35);       /* 品牌徽标描边 */
-  --ds-color-text-badge: hsla(0, 0%, 100%, .52);        /* 小徽标文字。模板原值 .45
-                                                          实测仅 4.48:1，未过 AA，
-                                                          上调到 .52 → 5.66:1 */
+  --ds-color-grid-line: rgba(206, 236, 229, .035);      /* CTA 网格线 */
+  --ds-color-bg-header-scrolled: rgba(206, 236, 229, .12);/* 顶栏滚动态底 */
+  --ds-color-border-chip: rgba(206, 236, 229, .35);     /* 品牌徽标描边 */
+  --ds-color-text-badge: rgba(244, 240, 230, .56);      /* 小徽标文字 5.78:1 */
 
-  /* ── 长文强调色（由页面按角色注入，默认品牌蓝）─────────────────────── */
+  /* ── 长文强调色（由页面按角色注入，默认青瓷品牌色）─────────────────── */
   --prose-accent: var(--ds-color-brand);
 
   /* ── 组件私有圆角（模板里未 token 化的 4 个）───────────────────────── */
@@ -210,14 +213,14 @@
   --ds-parallax-hero: 10px;    /* Hero 前景随指针的最大偏移 */
 
   /* ── 全页背景层（让长页面不空、不满黑）─────────────────────────────── */
-  --ds-bg-glow-blue: rgba(45, 95, 158, .16);    /* 主辉光：星云同源蓝 */
-  --ds-bg-glow-deep: rgba(26, 56, 112, .2);     /* 深辉光：星云核心蓝 */
-  --ds-bg-glow-gold: rgba(228, 174, 58, .05);   /* 金辉光：探险家金，呼应"蓝金" */
+  --ds-bg-glow-blue: rgba(46, 130, 140, .16);   /* 主辉光：墨青湖水 */
+  --ds-bg-glow-deep: rgba(22, 78, 90, .2);      /* 深辉光：极夜深处 */
+  --ds-bg-glow-gold: rgba(224, 184, 116, .05);  /* 金辉光：探险家琥珀，呼应「青金」 */
   --ds-bg-vignette: rgba(0, 0, 0, .42);         /* 四角收暗，保住正文对比度 */
   --ds-glare: rgba(255, 255, 255, .07);         /* 3D 卡片眩光峰值 */
-  --ds-star: rgba(190, 214, 255, 1);            /* 星点光晕基色（Canvas 里再乘透明度） */
-  --ds-star-core: rgba(233, 242, 255, 1);       /* 星点核心：接近白，保证「亮」 */
-  --ds-color-mask-side: #00000073;     /* Hero 左侧横向压暗：45%，护住标题对比度 */
+  --ds-star: rgba(190, 232, 226, 1);            /* 星点光晕基色（Canvas 里再乘透明度） */
+  --ds-star-core: rgba(236, 250, 246, 1);       /* 星点核心：接近白，保证「亮」 */
+  --ds-color-mask-side: #050c0f73;     /* Hero 左侧横向压暗：45%，护住标题对比度 */
 
   /* ── 布局（P3 线框定稿的版式约定）──────────────────────────────────── */
   --ds-container: 1200px;
@@ -247,73 +250,71 @@
   --ds-focus-offset: 2px;
 
   /* ── 16 型代号色：同角色内按"向白混合 0/8/16/24%"拉开明度 ────────────
-     色相与饱和度不动，跨角色一眼可分组。
-     ⚠ INTJ #88619a 对底色仅 3.98:1，代号色只用于描边/圆点/≥18px 标题；
-       ≤14px 的类型码文字一律用 --ds-color-text-primary。            */
-  --type-intj: #88619a;
-  --type-intp: #926ea2;
-  --type-entj: #9b7aaa;
-  --type-entp: #a587b2;
-  --type-infj: #33a474;
-  --type-infp: #43ab7f;
-  --type-enfj: #54b38a;
-  --type-enfp: #64ba95;
-  --type-istj: #4298b4;
-  --type-isfj: #51a0ba;
-  --type-estj: #60a8c0;
-  --type-esfj: #6fb1c6;
-  --type-istp: #e4ae3a;
-  --type-isfp: #e6b44a;
-  --type-estp: #e8bb5a;
-  --type-esfp: #eac169;
+     色相与饱和度不动，跨角色一眼可分组；四组对墨青底均 ≥ 5.7:1。          */
+  --type-intj: #9a7fc2;
+  --type-intp: #a289c7;
+  --type-entj: #aa93cc;
+  --type-entp: #b29ed1;
+  --type-infj: #3fa884;
+  --type-infp: #4eaf8e;
+  --type-enfj: #5eb698;
+  --type-enfp: #6dbda2;
+  --type-istj: #4c9cc0;
+  --type-isfj: #5aa4c5;
+  --type-estj: #69acca;
+  --type-esfj: #77b4cf;
+  --type-istp: #d8a84c;
+  --type-isfp: #dbaf5a;
+  --type-estp: #deb669;
+  --type-esfp: #e1bd77;
 
-  /* 分析家组小字兜底色（4.69:1，达 AA）*/
-  --role-analysts-ink: #9674a6;
+  /* 分析家组小字兜底色（7.40:1，达 AA）*/
+  --role-analysts-ink: #ab95d0;
 
-  /* ── 荣格八维功能色：四组功能族沿用角色色系，内倾取深档、外倾取浅档 ──
-     ⚠ --ds-fn-ni #88619a 对底色 3.98:1，只用于图形 / 描边 / ≥18px 大字，
-       小号功能码文字一律用 --ds-color-text-primary。                      */
-  --ds-fn-ni: #88619a;
-  --ds-fn-ne: #a587b2;
-  --ds-fn-si: #4298b4;
-  --ds-fn-se: #6fb1c6;
-  --ds-fn-ti: #e4ae3a;
-  --ds-fn-te: #eac169;
-  --ds-fn-fi: #33a474;
-  --ds-fn-fe: #64ba95;
+  /* ── 荣格八维功能色：四组功能族沿用角色色系，内倾取深档、外倾取浅档 ── */
+  --ds-fn-ni: #9a7fc2;
+  --ds-fn-ne: #b59fd4;
+  --ds-fn-si: #4c9cc0;
+  --ds-fn-se: #7fb9d6;
+  --ds-fn-ti: #d8a84c;
+  --ds-fn-te: #e3bc6f;
+  --ds-fn-fi: #3fa884;
+  --ds-fn-fe: #72c2a1;
 
   /* ════════════════════════════════════════════════════════════════════
-     心灵星图主题（2026-12-19 UI 深化）—— 深夜靛蓝、紫罗兰星云与哑金细线，
-     对应「深夜观心 / 原型星盘」的深度心理学气质；只追加，不改既有 token。
+     心灵星图主题（2026-12-19 建立，2027-01-02 全局换色）——
+     「墨青极夜 · 青瓷星辉 · 鎏金细线」：深墨青夜空（ink 0–3）、
+     青瓷主强调（accent 300–500）、月蓝 / 翠玉 / 鎏金 / 烟玫瑰作次级色，
+     对应「深夜观心 / 原型星盘」的深度心理学气质。
      ════════════════════════════════════════════════════════════════════ */
-  --ds-ink-0: #070912;
-  --ds-ink-1: #0b1022;
-  --ds-ink-2: #121a34;
-  --ds-ink-3: #1b2648;
-  --ds-violet-500: #8b7cf6;
-  --ds-violet-400: #a99bff;
-  --ds-violet-300: #c9c0ff;
-  --ds-azure-400: #6bb6ff;
-  --ds-teal-400: #5fc9c4;
-  --ds-gold-400: #e6c27a;
-  --ds-rose-400: #d98cb7;
-  --ds-psyche-surface: rgba(12, 17, 36, .72);
-  --ds-psyche-surface-strong: rgba(9, 13, 28, .92);
-  --ds-psyche-surface-soft: rgba(18, 26, 52, .48);
-  --ds-psyche-border: rgba(169, 155, 255, .16);
-  --ds-psyche-border-strong: rgba(169, 155, 255, .34);
-  --ds-psyche-hairline: rgba(230, 194, 122, .3);
-  --ds-psyche-glow-violet: rgba(139, 124, 246, .3);
-  --ds-psyche-glow-azure: rgba(107, 182, 255, .22);
-  --ds-psyche-glow-gold: rgba(230, 194, 122, .14);
-  --ds-psyche-ring: rgba(169, 155, 255, .13);
-  --ds-psyche-header: rgba(7, 9, 18, .78);
-  --ds-psyche-star: rgba(201, 192, 255, .92);
-  --ds-btn-primary-from: #5a4bd8;
-  --ds-btn-primary-to: #2f6fd0;
-  --ds-btn-primary-glow: rgba(124, 108, 246, .42);
+  --ds-ink-0: #060d10;
+  --ds-ink-1: #0a1519;
+  --ds-ink-2: #102229;
+  --ds-ink-3: #17323b;
+  --ds-accent-500: #4ebfb0;
+  --ds-accent-400: #7bd7c9;
+  --ds-accent-300: #b2ede3;
+  --ds-azure-400: #8cc3e2;
+  --ds-teal-400: #72d2b0;
+  --ds-gold-400: #e0b774;
+  --ds-rose-400: #d996a7;
+  --ds-psyche-surface: rgba(8, 20, 24, .72);
+  --ds-psyche-surface-strong: rgba(5, 13, 16, .92);
+  --ds-psyche-surface-soft: rgba(16, 35, 40, .48);
+  --ds-psyche-border: rgba(123, 215, 201, .16);
+  --ds-psyche-border-strong: rgba(123, 215, 201, .32);
+  --ds-psyche-hairline: rgba(224, 183, 116, .3);
+  --ds-psyche-glow-accent: rgba(78, 191, 176, .28);
+  --ds-psyche-glow-azure: rgba(140, 195, 226, .18);
+  --ds-psyche-glow-gold: rgba(224, 183, 116, .13);
+  --ds-psyche-ring: rgba(123, 215, 201, .12);
+  --ds-psyche-header: rgba(6, 13, 16, .78);
+  --ds-psyche-star: rgba(196, 234, 226, .92);
+  --ds-btn-primary-from: #1a7f75;
+  --ds-btn-primary-to: #1f5f6e;
+  --ds-btn-primary-glow: rgba(78, 191, 176, .4);
   --ds-btn-primary-sheen: rgba(255, 255, 255, .22);
-  --ds-psyche-shadow: rgba(2, 4, 12, .6);
+  --ds-psyche-shadow: rgba(1, 6, 8, .62);
   --ds-psyche-inner-hi: rgba(255, 255, 255, .08);
 
   /* 衬线字栈：只给英文眉题、序数、题记使用；中文仍走系统无衬线 */
@@ -322,147 +323,147 @@
 
 /* ============================================================================
    亮色主题「晨光纸页 / Morning Paper」—— 默认暗色变量在下方按 data-theme="light" 覆盖。
-   纸色底、墨蓝字、深紫与古金点缀；16 型 / 八维色在亮底上整体压深一档保证可读。
+   暖纸底、松烟墨字、深青瓷与古金点缀；16 型 / 八维色在亮底上整体压深一档保证可读。
    ========================================================================== */
 [data-theme="light"] {
   color-scheme: light;
 
   /* ── 文字 / 品牌 ─────────────────────────────────────────────────────── */
-  --ds-color-brand: #3c5fb8;
-  --ds-color-brand-deep: #fffdf8;
-  --ds-color-text-primary: #1d2136;
-  --ds-color-text-secondary: rgba(29, 33, 54, .78);
-  --ds-color-text-description: rgba(29, 33, 54, .62);
-  --ds-color-text-placeholder: rgba(29, 33, 54, .42);
-  --ds-color-brand-light: #2d4f9e;
-  --ds-color-text-brand: #20233a;
-  --ds-color-text-badge: rgba(29, 33, 54, .56);
-  --ds-color-border-chip: rgba(54, 48, 102, .32);
-  --ds-color-bg-header-scrolled: rgba(255, 253, 247, .86);
-  --ds-color-grid-line: rgba(54, 48, 102, .08);
-  --ds-focus-ring: #5a4ab8;
+  --ds-color-brand: #1e6e65;
+  --ds-color-brand-deep: #fffdf6;
+  --ds-color-text-primary: #1e2a2a;
+  --ds-color-text-secondary: rgba(30, 42, 42, .78);
+  --ds-color-text-description: rgba(30, 42, 42, .62);
+  --ds-color-text-placeholder: rgba(30, 42, 42, .42);
+  --ds-color-brand-light: #1a5f57;
+  --ds-color-text-brand: #1b2727;
+  --ds-color-text-badge: rgba(30, 42, 42, .56);
+  --ds-color-border-chip: rgba(30, 74, 66, .32);
+  --ds-color-bg-header-scrolled: rgba(252, 249, 241, .86);
+  --ds-color-grid-line: rgba(30, 74, 66, .08);
+  --ds-focus-ring: #1c6d64;
 
   /* ── 背景 / 边框 ─────────────────────────────────────────────────────── */
-  --ds-color-bg-page: #f5f2ea;
-  --ds-color-bg-surface-1: rgba(255, 255, 255, .62);
-  --ds-color-bg-surface-2: rgba(255, 255, 255, .46);
-  --ds-color-bg-surface-3: rgba(255, 255, 255, .3);
-  --ds-color-bg-surface-raised: rgba(255, 255, 255, .86);
-  --ds-color-bg-overlay: #fffdf8;
-  --ds-color-bg-code: rgba(29, 33, 54, .07);
-  --ds-color-bg-hover: rgba(34, 38, 74, .06);
-  --ds-color-border-subtle: rgba(54, 48, 102, .14);
-  --ds-color-border-default: rgba(54, 48, 102, .1);
-  --ds-color-border-divider: rgba(54, 48, 102, .2);
-  --ds-color-border-hover: rgba(54, 48, 102, .28);
-  --ds-color-border-strong: rgba(54, 48, 102, .32);
+  --ds-color-bg-page: #f4f0e5;
+  --ds-color-bg-surface-1: rgba(255, 253, 247, .62);
+  --ds-color-bg-surface-2: rgba(255, 253, 247, .46);
+  --ds-color-bg-surface-3: rgba(255, 253, 247, .3);
+  --ds-color-bg-surface-raised: rgba(255, 253, 247, .86);
+  --ds-color-bg-overlay: #fffdf7;
+  --ds-color-bg-code: rgba(30, 42, 42, .07);
+  --ds-color-bg-hover: rgba(30, 70, 64, .06);
+  --ds-color-border-subtle: rgba(30, 74, 66, .14);
+  --ds-color-border-default: rgba(30, 74, 66, .1);
+  --ds-color-border-divider: rgba(30, 74, 66, .2);
+  --ds-color-border-hover: rgba(30, 74, 66, .28);
+  --ds-color-border-strong: rgba(30, 74, 66, .32);
 
-  /* ── 按钮（扁平：墨蓝主按钮 / 纸白次按钮）────────────────────────────── */
-  --ds-btn-primary-bg: #232848;
-  --ds-btn-primary-text: #fbf9f3;
+  /* ── 按钮（扁平：松烟墨主按钮 / 纸白次按钮）──────────────────────────── */
+  --ds-btn-primary-bg: #1f3a36;
+  --ds-btn-primary-text: #f7f3e8;
   --ds-btn-primary-hover-bg: rgba(255, 255, 255, .16);
-  --ds-btn-secondary-bg: rgba(255, 255, 255, .62);
-  --ds-btn-secondary-text: #23263a;
-  --ds-btn-secondary-border: rgba(35, 40, 72, .22);
-  --ds-btn-secondary-hover-bg: rgba(255, 255, 255, .85);
-  --ds-btn-secondary-hover-border: rgba(35, 40, 72, .45);
-  --ds-btn-ghost-hover-bg: rgba(35, 40, 72, .06);
-  --ds-btn-ghost-hover-border: rgba(35, 40, 72, .2);
+  --ds-btn-secondary-bg: rgba(255, 253, 247, .62);
+  --ds-btn-secondary-text: #1e2a2a;
+  --ds-btn-secondary-border: rgba(31, 58, 54, .22);
+  --ds-btn-secondary-hover-bg: rgba(255, 253, 247, .88);
+  --ds-btn-secondary-hover-border: rgba(31, 58, 54, .45);
+  --ds-btn-ghost-hover-bg: rgba(31, 58, 54, .06);
+  --ds-btn-ghost-hover-border: rgba(31, 58, 54, .2);
 
   /* ── 玻璃 / 窗口 / 遮罩 ─────────────────────────────────────────────── */
   --ds-surface-glass: rgba(255, 253, 247, .68);
-  --ds-surface-glass-hover: rgba(255, 253, 247, .86);
+  --ds-surface-glass-hover: rgba(255, 253, 247, .88);
   --ds-window-glass: rgba(255, 253, 247, .82);
-  --ds-window-bg: #fffdf8;
-  --ds-window-main-bg: #fffdf8;
-  --ds-window-sidebar-bg: rgba(29, 33, 54, .04);
-  --ds-shadow-window: rgba(58, 48, 98, .16);
+  --ds-window-bg: #fffdf7;
+  --ds-window-main-bg: #fffdf7;
+  --ds-window-sidebar-bg: rgba(30, 42, 42, .04);
+  --ds-shadow-window: rgba(26, 64, 58, .16);
   --ds-shadow-card: rgba(255, 255, 255, .8) 0 1px 0 0 inset;
   --ds-color-absolute-black: #000;
-  --ds-color-mask-soft: rgba(245, 242, 234, .55);
-  --ds-color-mask-strong: rgba(245, 242, 234, .92);
-  --ds-color-mask-side: rgba(245, 242, 234, 0);
+  --ds-color-mask-soft: rgba(244, 240, 229, .55);
+  --ds-color-mask-strong: rgba(244, 240, 229, .92);
+  --ds-color-mask-side: rgba(244, 240, 229, 0);
 
   /* ── 星云 / 背景光晕 ─────────────────────────────────────────────────── */
-  --ds-nebula-1: #f5f2ea;
-  --ds-nebula-2: #efe9df;
-  --ds-nebula-3: #e4e2f5;
-  --ds-nebula-4: #d9e3f2;
-  --ds-nebula-5: #cfdcee;
-  --ds-nebula-6: #e6d9c2;
-  --ds-nebula-7: #f0e3cc;
-  --ds-color-nebula-halo: rgba(130, 119, 210, .16);
-  --ds-bg-glow-blue: rgba(120, 140, 210, .18);
-  --ds-bg-glow-deep: rgba(150, 128, 220, .14);
-  --ds-bg-glow-gold: rgba(214, 170, 90, .14);
-  --ds-bg-vignette: rgba(92, 78, 140, .1);
+  --ds-nebula-1: #f4f0e5;
+  --ds-nebula-2: #ede8dc;
+  --ds-nebula-3: #dfe9e3;
+  --ds-nebula-4: #d9e5e8;
+  --ds-nebula-5: #cfe0df;
+  --ds-nebula-6: #e9dcc2;
+  --ds-nebula-7: #f1e4ca;
+  --ds-color-nebula-halo: rgba(86, 142, 132, .16);
+  --ds-bg-glow-blue: rgba(96, 152, 152, .16);
+  --ds-bg-glow-deep: rgba(90, 140, 130, .13);
+  --ds-bg-glow-gold: rgba(198, 158, 86, .14);
+  --ds-bg-vignette: rgba(60, 90, 84, .1);
   --ds-glare: rgba(255, 255, 255, .35);
-  --ds-star: rgba(80, 76, 130, .6);
-  --ds-star-core: rgba(60, 56, 110, .9);
+  --ds-star: rgba(50, 88, 80, .55);
+  --ds-star-core: rgba(32, 64, 58, .9);
 
   /* ── 代码高亮 ────────────────────────────────────────────────────────── */
-  --ds-code-string: #176b49;
-  --ds-code-number: #80601a;
-  --ds-code-key: #3c5fb8;
+  --ds-code-string: #1b6b4f;
+  --ds-code-number: #7d5f22;
+  --ds-code-key: #1a5f57;
 
   /* ── 角色色 / 16 型色（亮底压深一档）────────────────────────────────── */
-  --role-analysts: #5f3f75;
-  --role-diplomats: #176b49;
-  --role-sentinels: #236b86;
-  --role-explorers: #7e5f12;
-  --role-analysts-ink: #5f3f75;
+  --role-analysts: #5b4478;
+  --role-diplomats: #1e6a55;
+  --role-sentinels: #23607f;
+  --role-explorers: #7a5a18;
+  --role-analysts-ink: #5b4478;
 
-  --type-intj: #5f3f75;
-  --type-intp: #684777;
-  --type-entj: #704d7f;
-  --type-entp: #785486;
-  --type-infj: #176b49;
-  --type-infp: #207050;
-  --type-enfj: #277759;
-  --type-enfp: #2a7457;
-  --type-istj: #236b86;
-  --type-isfj: #2b718d;
-  --type-estj: #2d7089;
-  --type-esfj: #33768e;
-  --type-istp: #7e5f12;
-  --type-isfp: #866414;
-  --type-estp: #856210;
-  --type-esfp: #8a6710;
+  --type-intj: #5b4478;
+  --type-intp: #654f80;
+  --type-entj: #6f5a88;
+  --type-entp: #796690;
+  --type-infj: #1e6a55;
+  --type-infp: #2c735f;
+  --type-enfj: #397c69;
+  --type-enfp: #468574;
+  --type-istj: #23607f;
+  --type-isfj: #306a87;
+  --type-estj: #3d738e;
+  --type-esfj: #4b7d96;
+  --type-istp: #7a5a18;
+  --type-isfp: #826426;
+  --type-estp: #8a6e34;
+  --type-esfp: #927842;
 
   /* ── 荣格八维功能色（亮底压深一档）──────────────────────────────────── */
-  --ds-fn-ni: #5f3f75;
-  --ds-fn-ne: #735086;
-  --ds-fn-si: #236b86;
-  --ds-fn-se: #2e738e;
-  --ds-fn-ti: #856312;
-  --ds-fn-te: #755408;
-  --ds-fn-fi: #176b49;
-  --ds-fn-fe: #25775a;
+  --ds-fn-ni: #5b4478;
+  --ds-fn-ne: #6c5488;
+  --ds-fn-si: #23607f;
+  --ds-fn-se: #2b6a88;
+  --ds-fn-ti: #7a5a18;
+  --ds-fn-te: #6b4f14;
+  --ds-fn-fi: #1e6a55;
+  --ds-fn-fe: #24705c;
 
-  /* ── 心灵星图主题（亮色：晨光纸页 + 深紫古金）──────────────────────── */
-  --ds-ink-0: #f5f2ea;
-  --ds-ink-1: #efeadf;
-  --ds-ink-2: #e7e0d3;
-  --ds-ink-3: #d9d4e8;
-  --ds-violet-500: #6d59cc;
-  --ds-violet-400: #5742b0;
-  --ds-violet-300: #42308f;
-  --ds-azure-400: #2c6c9c;
-  --ds-teal-400: #267870;
-  --ds-gold-400: #80622a;
-  --ds-rose-400: #a84f7d;
+  /* ── 心灵星图主题（亮色：暖纸底 + 青瓷古金）────────────────────────── */
+  --ds-ink-0: #f4f0e5;
+  --ds-ink-1: #ede8dc;
+  --ds-ink-2: #e3dccd;
+  --ds-ink-3: #d5ddd5;
+  --ds-accent-500: #1c756c;
+  --ds-accent-400: #165e57;
+  --ds-accent-300: #114a45;
+  --ds-azure-400: #2b6078;
+  --ds-teal-400: #1f6f5c;
+  --ds-gold-400: #7d5f22;
+  --ds-rose-400: #964e5c;
   --ds-psyche-surface: rgba(255, 253, 247, .82);
   --ds-psyche-surface-strong: rgba(255, 253, 247, .95);
   --ds-psyche-surface-soft: rgba(255, 255, 255, .58);
-  --ds-psyche-border: rgba(64, 56, 120, .16);
-  --ds-psyche-border-strong: rgba(64, 56, 120, .32);
-  --ds-psyche-hairline: rgba(128, 98, 42, .34);
-  --ds-psyche-glow-violet: rgba(109, 89, 204, .15);
-  --ds-psyche-glow-azure: rgba(86, 140, 190, .13);
+  --ds-psyche-border: rgba(28, 82, 74, .16);
+  --ds-psyche-border-strong: rgba(28, 82, 74, .32);
+  --ds-psyche-hairline: rgba(125, 95, 34, .34);
+  --ds-psyche-glow-accent: rgba(28, 117, 108, .15);
+  --ds-psyche-glow-azure: rgba(72, 132, 152, .13);
   --ds-psyche-glow-gold: rgba(190, 152, 74, .16);
-  --ds-psyche-ring: rgba(80, 68, 150, .14);
-  --ds-psyche-header: rgba(248, 245, 238, .84);
-  --ds-psyche-star: rgba(80, 70, 140, .5);
-  --ds-psyche-shadow: rgba(54, 46, 92, .16);
+  --ds-psyche-ring: rgba(28, 88, 80, .14);
+  --ds-psyche-header: rgba(249, 246, 239, .84);
+  --ds-psyche-star: rgba(28, 82, 74, .5);
+  --ds-psyche-shadow: rgba(24, 64, 58, .16);
   --ds-psyche-inner-hi: rgba(255, 255, 255, .85);
 }

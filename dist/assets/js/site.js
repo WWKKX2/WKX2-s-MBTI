@@ -792,16 +792,16 @@ function lerpRGB(a, b, t) {
 return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 }
 function readColors() {
-var ink = token('--ds-color-text-primary', [244, 239, 228]);
-var violet = token('--ds-violet-300', [201, 192, 255]);
-var azure = token('--ds-azure-400', [107, 182, 255]);
-var gold = token('--ds-gold-400', [230, 194, 122]);
+var ink = token('--ds-color-text-primary', [244, 240, 230]);
+var accent = token('--ds-accent-300', [178, 237, 227]);
+var azure = token('--ds-azure-400', [140, 195, 226]);
+var gold = token('--ds-gold-400', [224, 183, 116]);
 var grad = [];
 for (var i = 0; i < 8; i++) {
 var t = (i + .5) / 8;
-grad.push(t <= .54 ? lerpRGB(violet, azure, t / .54) : lerpRGB(azure, gold, Math.min(1, (t - .54) / .46)));
+grad.push(t <= .54 ? lerpRGB(accent, azure, t / .54) : lerpRGB(azure, gold, Math.min(1, (t - .54) / .46)));
 }
-colors = { ink: ink, violet: violet, azure: azure, gold: gold, grad: grad };
+colors = { ink: ink, accent: accent, azure: azure, gold: gold, grad: grad };
 }
 function isLight() { return doc.documentElement.getAttribute('data-theme') === 'light'; }
 function rgba(c, a) {

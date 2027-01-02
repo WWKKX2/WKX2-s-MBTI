@@ -191,7 +191,19 @@
 ## 12. 2027-01-02 首页滚动叙事：「心灵剖面 / 四象星盘 / 八维星廊」
 
 - 目标：在既有「心灵星图 / 晨光纸页」双主题之上给首页加三段滚动叙事（参考 skill `scroll-motion-web` 的 03 视差 / 05 滚动吸附 / 06 横向滚动配方），不新增页面、不新增 token、不引外部依赖。样式集中在新增的 `build/assets/css/scroll.css`（第 7 份 CSS，合并进 `app.min.css`）。
-- ① 视差「心灵剖面」（`.px`）：240vh 舞台 + `sticky 100svh`。天空渐变 → 星点 SVG → 月轮光晕（`.px-halo`）→ 星座虚线 → 漂浮的八维代号 → 四层山脊（远 70svh / 中 75svh / 近 79svh / 前 84svh，`bottom:-360px` 出血）→ 暗角 → 文案 → 右上深度环 HUD → 滚动提示。视觉语汇延续站点的「星图 + 山脊 + 观星台」：观星台坐在中景山脊上、望向右上方的月轮；四层山脊配色用 `color-mix` 从 `--ds-ink-*` / `--ds-violet-*` 混出（暗色由远到近渐深，亮色由远到近渐紫），每条山脊描 `--px-rim` 细线。位移只走 `translate3d`，`[data-theme="light"] .px` 单独一组 `--px-*` 值。
+- ① 视差「心灵剖面」（`.px`）：240vh 舞台 + `sticky 100svh`。天空渐变 → 星点 SVG → 月轮光晕（`.px-halo`）→ 星座虚线 → 漂浮的八维代号 → 四层山脊（远 70svh / 中 75svh / 近 79svh / 前 84svh，`bottom:-360px` 出血）→ 暗角 → 文案 → 右上深度环 HUD → 滚动提示。视觉语汇延续站点的「星图 + 山脊 + 观星台」：观星台坐在中景山脊上、望向右上方的月轮；四层山脊配色用 `color-mix` 从 `--ds-ink-*` / `--ds-accent-*`（2027-01-02 由 `--ds-violet-*` 更名）混出（暗色由远到近渐深，亮色由远到近渐青瓷），每条山脊描 `--px-rim` 细线。位移只走 `translate3d`，`[data-theme="light"] .px` 单独一组 `--px-*` 值。
 - ② 滚动吸附「四象星盘」（`.snap-shell` / `.snap-slide`）：每屏 100svh，左侧描边大号 + 角色眉题 + 角色名 / 英文 / 说明 / 主导功能胶囊 / 入口按钮，右侧 2×2 类型卡；背景是角色色 `.snap-slide::before/::after` 大环与水印几何（复用 `glyph()`），卡片沿用 `[data-stagger]` 入场。吸附只在桌面（≥980px、no-preference）开整页 `y proximity`，右侧 `.sn-dots` 圆点胶囊（激活项展开角色名）与 `IntersectionObserver` 联动。
-- ③ 横向「八维星廊」（`.hs` / `.hs-card`）：钉住舞台里的横向轨道，intro 卡 → 8 张功能卡（`--fn-color` 染图标 / 顶线 / 关键词胶囊，第 4 / 8 张为强调着色卡 `.hs-card-tint`：玻璃底混入 22% `--fn-color` 并加强边框 / 悬停光晕，文字仍读主题 token——不做反色，暗 / 亮主题下各自成立）→ 收尾 CTA 卡；底部 `01 / 08` 编号与 `scaleX` 进度条。默认是原生 `overflow-x:auto` 横滑带 x-mandatory snap，只有 ≥761px 且 no-preference 才由 JS 接管成 `translate3d` 钉住横移。
+- ③ 横向「八维星廊」（`.hs` / `.hs-card`）：钉住舞台里的横向轨道，intro 卡 → 8 张功能卡（`--fn-color` 染图标 / 顶线 / 关键词胶囊；第 4 / 8 张曾为强调着色卡 `.hs-card-tint`，2027-01-02 全局换色时已取消，8 张统一为同款玻璃卡，见 §13）→ 收尾 CTA 卡；底部 `01 / 08` 编号与 `scaleX` 进度条。默认是原生 `overflow-x:auto` 横滑带 x-mandatory snap，只有 ≥761px 且 no-preference 才由 JS 接管成 `translate3d` 钉住横移。
 - 降级：`@media (max-width:760px)` 缩小山体 / 收文案贴底 / 隐藏 HUD；`@media (prefers-reduced-motion: reduce)` 全部改静态版式、清 `transform`；`@media print` 隐藏舞台装饰、三段还原为纯文字流。
+
+---
+
+## 13. 2027-01-02 全局换色：「墨青极夜 · 青瓷星辉 · 鎏金细线」
+
+- 目标：用户反馈八维星廊两张卡「配色串了」，要求先与其余卡统一，再「整体网页的配色以你的审美重写一下，美化」。全站弃用初版「靛紫 + 藏蓝 + 哑金」，重写为更安静的**深墨青极夜 + 青瓷 + 鎏金细线**；亮色对应**暖纸 + 松烟墨 + 青瓷古金**。变量总数仍 229，颜色仍只在 `tokens.css`。
+- Token 改名（语义中性，1:1 换名不增减）：`--ds-violet-500/400/300` → `--ds-accent-500/400/300`；`--ds-psyche-glow-violet` → `--ds-psyche-glow-accent`。`--ds-azure-400` / `--ds-teal-400` / `--ds-gold-400` / `--ds-rose-400` 保留原名（色相名仍准确）。
+- 暗色「心灵星图」新色板：`--ds-ink-0..3` = `#060d10 / #0a1519 / #102229 / #17323b`；`--ds-accent-500/400/300` = `#4ebfb0 / #7bd7c9 / #b2ede3`；`azure-400 #8cc3e2`、`teal-400 #72d2b0`、`gold-400 #e0b774`、`rose-400 #d996a7`；正文暖象牙 `#f4f0e6`（17.20:1），secondary / description（5.63:1）/ placeholder（2.63:1 仅占位）同色相透明度；玻璃面与描边取墨青底 + 薄荷白细线 `rgba(123,215,201,.16/.32)`；发光取青瓷 / 月蓝 / 鎏金三档。角色 / 16 型 / 八维色保留「紫 / 翠 / 青 / 琥珀」内容分组，按新底重定值（暗色下 16 型色全部 ≥ 5.7:1）。
+- 亮色「晨光纸页」新色板：暖纸底 `#f4f0e5`、松烟墨字 `#1e2a2a`（12.99:1）、青瓷品牌 `#1e6e65`（5.31:1）、`brand-light #1a5f57`、focus `#1c6d64`；主按钮深松烟 `#1f3a36` + 暖白字；星云洗色改淡青瓷 / 淡赭石；16 型 / 八维色压深一档（`#5b4478` 紫、`#1e6a55` 翠、`#23607f` 青、`#7a5a18` 琥珀）。
+- 星野底图与 Hero 粒子：`.hero-bg-img` 滤镜改 `saturate(118%) hue-rotate(-46deg) brightness(.86)`，把蓝紫银河转到青绿与墨青底同源（亮色仍隐藏底图走渐变天光）；`site.js` `readColors()` 粒子渐变改读 `--ds-accent-300 → --ds-azure-400 → --ds-gold-400` 并更新回退 RGB。
+- 星廊统一：删掉 `build.py` 的 `tint` 注入与 `scroll.css` 的 `.hs-card-tint` 规则，Se / Fe 与其他 6 张共用 `.hs-card`。
+- 验证：`check_css.py` 全过（229 token、7 CSS 0 硬编码色、3239 处 `var()` 全解析；亮色品牌 / 品牌浅色 / analysts-ink / code-string 对比度均 ≥ 4.5，16 型色里 ENTP/ENFJ/ENFP/ESFJ/ESTP/ESFP 6 个浅档 <4.5 仅记提示）；`check_repo.py` 40/40；`unittest` 22/22；`p15_probe.js` 25/25；暗 / 亮两主题 13 页无头截图目检（`recolor-shots/`，工作区临时目录）。

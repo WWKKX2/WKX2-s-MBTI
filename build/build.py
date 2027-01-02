@@ -20,6 +20,7 @@ from __future__ import annotations
 import html
 import io
 import json
+import math
 import random
 import re
 import shutil
@@ -474,9 +475,57 @@ PX_FRONT_RIDGE = (
 )
 
 
+def _px_astrolabe_svg() -> str:
+    """星盘：细线刻度环 + 两条偏心轨道 + 金色星核，像一页雕版星图而不是一团发光球。"""
+    ticks = []
+    for deg in range(0, 360, 5):
+        rad = math.radians(deg)
+        r1, r2 = (170, 186) if deg % 15 == 0 else (178, 186)
+        x1, y1 = 200 + r1 * math.sin(rad), 200 - r1 * math.cos(rad)
+        x2, y2 = 200 + r2 * math.sin(rad), 200 - r2 * math.cos(rad)
+        ticks.append("M%.1f %.1fL%.1f %.1f" % (x1, y1, x2, y2))
+    orb = math.radians(-24)
+    px_, py_ = 200 + 150 * math.cos(orb), 200 + 150 * math.sin(orb)
+    parts = [
+        '<svg viewBox="0 0 400 400" aria-hidden="true" focusable="false" fill="none">',
+        '<g stroke="currentColor" stroke-width="1">',
+        '<circle cx="200" cy="200" r="192" opacity=".4"/>',
+        '<circle cx="200" cy="200" r="156" opacity=".5"/>',
+        '<circle cx="200" cy="200" r="120" opacity=".26"/>',
+        '<circle cx="200" cy="200" r="92" stroke-dasharray="1.5 7" opacity=".6"/>',
+        '<path d="M14 200H386M200 14V386" opacity=".22"/>',
+        '<path d="%s" opacity=".62"/>' % "".join(ticks),
+        "</g>",
+        '<g class="px-astro-spin" stroke="currentColor" stroke-width="1" opacity=".55">',
+        '<circle cx="200" cy="200" r="142" stroke-dasharray="46 18 10 18"/>',
+        '<path d="M200 44 195 54H205Z" fill="currentColor" stroke="none"/>',
+        "</g>",
+        '<g class="px-astro-orbit" stroke="currentColor" stroke-width="1" opacity=".62">',
+        '<ellipse cx="200" cy="200" rx="150" ry="54" transform="rotate(-24 200 200)"/>',
+        '<circle cx="%.1f" cy="%.1f" r="3.6" class="px-astro-gold-dot" stroke="none"/>' % (px_, py_),
+        '<circle cx="63" cy="261" r="2" fill="currentColor" stroke="none" opacity=".7"/>',
+        "</g>",
+        '<g fill="currentColor" stroke="none">',
+        '<circle cx="200" cy="8" r="2.8"/><circle cx="392" cy="200" r="2.8"/>',
+        '<circle cx="200" cy="392" r="2.8"/><circle cx="8" cy="200" r="2.8"/>',
+        '<rect x="92" y="102" width="3" height="3" opacity=".8"/>',
+        '<rect x="306" y="238" width="3" height="3" opacity=".7"/>',
+        '<rect x="118" y="292" width="2.6" height="2.6" opacity=".6"/>',
+        '<rect x="286" y="78" width="2.6" height="2.6" class="px-astro-gold-dot"/>',
+        "</g>",
+        '<circle cx="200" cy="200" r="16" class="px-astro-gold-ring"/>',
+        '<circle cx="200" cy="200" r="5.5" class="px-astro-gold-dot"/>',
+        "</svg>",
+    ]
+    return "".join(parts)
+
+
 def _px_ridge_svg(ridge: str, inner: str = "", rim: bool = True) -> str:
     out = ['<svg class="px-ridge" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">',
            '<path class="px-ridge-body" d="%s L1440 520 L0 520 Z"/>' % ridge]
+    # 与山脊同形的等高线：像测绘地图的雕版线，画出山体内部的起伏层次
+    for dy, op in ((22, ".42"), (50, ".3"), (84, ".2")):
+        out.append('<path class="px-contour" d="%s" transform="translate(0 %d)" opacity="%s"/>' % (ridge, dy, op))
     if inner:
         out.append('<g class="px-ridge-body">%s</g>' % inner)
     if rim:
@@ -549,20 +598,20 @@ def _px_parallax_section() -> str:
     # 第四章 · 四象原型：四组角色入口
     role_cells = "".join(
         f'<a class="px-role" href="types.html#role-{r["key"]}" style="--role-color: var(--role-{r["key"]})">'
-        f'<b>{esc(r["name_zh"])}</b><span>{" · ".join(c for c in ORDER if TYPE_BY_CODE[c]["role"] == r["key"])}</span></a>'
+        f'<b>{esc(r["name_zh"])}</b><span>{" ".join(c for c in ORDER if TYPE_BY_CODE[c]["role"] == r["key"])}</span></a>'
         for r in ROLES)
 
     chapter_items = [
-        ("01 · 表层 · SURFACE", "四组偏好，拼出四个字母",
+        ("01 · 表层", "四组偏好，拼出四个字母",
          "注意力投向哪里、如何接收信息、依据什么做决定、怎样安排生活——四组偏好各取一端，拼成最先被看见的四个字母。",
          f'<div class="px-axes">{axis_chips}</div>'),
-        ("02 · 中层 · MIDDLE", "字母背后，是八种认知功能",
+        ("02 · 中层", "字母背后，是八种认知功能",
          "四个字母只是外壳。拆回荣格八维：Ni / Ne / Si / Se 负责感知，Ti / Te / Fi / Fe 负责判断——八种功能，才是十六型背后的运行方式。",
          f'<div class="px-fchips">{fn_chips}</div>'),
-        ("03 · 深层 · DEPTH", "阳面四席，与阴影里的四个位置",
+        ("03 · 深层", "阳面四席，与阴影里的四个位置",
          stack_sentence,
          f'<div class="px-stack">{stack_html}</div>'),
-        ("04 · 原型 · ARCHETYPE", "原型把十六型收拢成四片星域",
+        ("04 · 原型", "原型把十六型收拢成四片星域",
          "分析家、外交家、守护者、探险家——每一片星域各有四种人格，共十六型。沿着下一条山脊，继续看它们的完整档案。",
          f'<div class="px-roles">{role_cells}</div>'),
     ]
@@ -581,8 +630,8 @@ def _px_parallax_section() -> str:
     return f"""<section class="px" data-px aria-label="心灵剖面 · 视差滚动">
   <div class="px-pin" data-px-pin>
     <div class="px-sky" data-k="16" aria-hidden="true"></div>
-    <div class="px-stars" data-k="16" aria-hidden="true">{_px_star_svg()}<i class="px-shoot px-shoot-a"></i><i class="px-shoot px-shoot-b"></i></div>
-    <div class="px-halo" data-px-halo aria-hidden="true"></div>
+    <div class="px-stars" data-k="16" aria-hidden="true">{_px_star_svg()}</div>
+    <div class="px-halo" data-px-halo aria-hidden="true">{_px_astrolabe_svg()}</div>
     <div class="px-const" data-x="240" data-k="26" aria-hidden="true">{PX_CONST_SVG}</div>
     <div class="px-drift" data-x="64" data-k="34" aria-label="荣格八维 · 认知功能星点">{fn_nodes}</div>
     <div class="px-layer px-far" data-k="52" aria-hidden="true">{_px_ridge_svg(PX_FAR_RIDGE)}</div>
@@ -591,7 +640,7 @@ def _px_parallax_section() -> str:
     <div class="px-layer px-front" data-k="184" aria-hidden="true">{_px_front_svg()}</div>
     <div class="px-scrim" aria-hidden="true"></div>
     <div class="px-copy">
-      <span class="px-kicker">DEPTH OF PSYCHE · 心灵剖面</span>
+      <span class="px-kicker">心灵剖面</span>
       <h2 class="px-title"><span class="px-line">向下，看见人格的</span><span class="px-line px-line-accent">深层结构</span></h2>
       <p class="px-lead">四字母只是表面。再往下，是八种认知功能、阴影里的四个位置，以及一套从荣格那里借来的原型语言——滚动，像沿着山脊走向一座观星台。</p>
       <div class="px-story" data-px-story>

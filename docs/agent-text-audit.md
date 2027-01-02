@@ -1,6 +1,6 @@
 # Agent 可见文本审计：哪些文字赚到了它的上下文窗口
 
-> 由 `python build/agent_text_audit.py --write` 生成（2027-01-02 14:54:19），原始数据见 `docs/agent-text-audit.json`。  
+> 由 `python build/agent_text_audit.py --write` 生成（2027-01-02 15:16:33），原始数据见 `docs/agent-text-audit.json`。  
 > token 计量：estimate(ascii/4 + cjk*0.7)（估算）。
 
 ## 一句话结论
@@ -16,9 +16,9 @@
 | `AGENTS.md` | instruction | —（无） | 448 | agent 入口（新建，机器校验命令与路径） |
 | `promo-video/AGENTS.md` | instruction | 2067 | 250 | 宣传片 agent 规则（原 8.2 KB 框架手册） |
 | `promo-video/CLAUDE.md` | instruction | 2066 | 30 | Claude 入口（原与 AGENTS.md 近乎逐字重复） |
-| `README.md` | user+agent | 4413 | 6291 | 功能 / 构建 / 仓库结构 / 数字 |
-| `docs/project.md` | spec+log | 32617 | 39220 | 决策 + 带日期实测台账 + 变更历史 |
-| `docs/design-system.md` | spec+log | 3709 | 5926 | 设计系统与各阶段实测记录 |
+| `README.md` | user+agent | 4413 | 6397 | 功能 / 构建 / 仓库结构 / 数字 |
+| `docs/project.md` | spec+log | 32617 | 40347 | 决策 + 带日期实测台账 + 变更历史 |
+| `docs/design-system.md` | spec+log | 3709 | 6156 | 设计系统与各阶段实测记录 |
 | `docs/wireframe.md` | spec | 11511 | 11511 | 区块与线框 |
 | `docs/design-audit.md` | spec | 6241 | 6241 | 模板解剖（P2） |
 | `docs/visual-assets.md` | spec | 1436 | 1436 | 视觉资产清单 |
@@ -32,7 +32,7 @@
 | `build/assets/fonts/README.md` | reference | 688 | 949 | 字体来源与 OFL |
 | `content/extraction-report.md` | reference | 1803 | 1803 | 抓取抽取报告 |
 | `NOTICE.md` | reference | 983 | 1045 | 版权归属 |
-| **合计（改前已存在的 18 份）** | | **78471** | **85639** | 去掉可执行化/重复后的净变化 |
+| **合计（改前已存在的 18 份）** | | **78471** | **87102** | 去掉可执行化/重复后的净变化 |
 
 - `promo-video/AGENTS.md` 与 `CLAUDE.md` 原本几乎是同一份框架手册：91 行 / 91 行，其中 82 条非空行完全重复 → 现改为「一份项目规则 + 一行指针」。
 - 未纳入语料：`.workbuddy-ai/memory/*`、`16personalities_pages/`、`deepseek_harness/`（个人归档/记忆，不入库）、题库 `raw/` 原站题面与许可原文（数据/法务文本，非指令）。
@@ -151,8 +151,8 @@
 | oejts_items | 32 |
 | ipip_items | 50 |
 | jungian8_items | 48 |
-| exe_bytes | 10344448 |
-| exe_mb | 10.34 |
+| exe_bytes | 10348032 |
+| exe_mb | 10.35 |
 
 > 注：`exe_sha256` 与分块统计在 JSON 里；本文件由脚本生成，不要手改个别数字——重跑 `--write`。
 

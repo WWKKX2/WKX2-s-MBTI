@@ -207,3 +207,14 @@
 - 星野底图与 Hero 粒子：`.hero-bg-img` 滤镜改 `saturate(118%) hue-rotate(-46deg) brightness(.86)`，把蓝紫银河转到青绿与墨青底同源（亮色仍隐藏底图走渐变天光）；`site.js` `readColors()` 粒子渐变改读 `--ds-accent-300 → --ds-azure-400 → --ds-gold-400` 并更新回退 RGB。
 - 星廊统一：删掉 `build.py` 的 `tint` 注入与 `scroll.css` 的 `.hs-card-tint` 规则，Se / Fe 与其他 6 张共用 `.hs-card`。
 - 验证：`check_css.py` 全过（229 token、7 CSS 0 硬编码色、3239 处 `var()` 全解析；亮色品牌 / 品牌浅色 / analysts-ink / code-string 对比度均 ≥ 4.5，16 型色里 ENTP/ENFJ/ENFP/ESFJ/ESTP/ESFP 6 个浅档 <4.5 仅记提示）；`check_repo.py` 40/40；`unittest` 22/22；`p15_probe.js` 25/25；暗 / 亮两主题 13 页无头截图目检（`recolor-shots/`，工作区临时目录）。
+
+---
+
+## 14. 2027-01-02 模块衔接过渡柔化：让滚动舞台从页面底纹里浮现
+
+- 原则：页面底色不是单色而是固定的星图 / 纸面点阵层（`body` 固定渐变 + `.psyche-bg`）。模块边界不用边框线或实色面板去「切」，而是用 **alpha 蒙版渐隐**（透出底纹）或 **在盒内自然衰减到 0 的柔光**；不新增 token，不写颜色字面量。
+- 视差舞台（`.px`）：去掉 `border-block`；`mask-image` 按 `--px-fade-top / --px-fade-bot` 上下渐隐整块舞台（默认 96 / 112px，`.js-motion .px` 170 / 190px，≤760px 64 / 88px，reduced-motion 64 / 72px，print 清蒙版）。钉住舞台 240vh 中只有进入与退出段落在视口内，所以中段画面完整，头尾像山雾一样融进背景；移动端 `.px-copy` 底距抬到 84px 让开底部蒙版。
+- 滚动吸附（`.snap-slide::before`）：角色色光晕叠加顶 / 底各 16% 的 `mask-image`，四屏交接不出现色带台阶。
+- 横向星廊（`.hs`）：取消 `border-block` 与实底 `linear-gradient` 面板；常态只留两团边缘归零的柔和径向光；`.hs.is-pinned` 用沿长盒分布的双侧柔光 + 上下各 `15vh` 的 `mask-image`（小于卡片垂直留白 19vh），进入 / 退出与页面底连续；亮色下卡片直接浮在暖纸点阵上，与其余区块一致。
+- 页脚（`.site-footer`）：`margin-top: 0`、`border-top` 透明，底色 `transparent → ink-1` 缓沉；`::before` 由整宽硬线改为居中 `min(880px, 74%)` 两端渐隐的星平线（opacity .34 / 亮色 .42）。
+- 验证：`p15_probe.js` 25/25；`seam_probe.js` 边界截图暗 / 亮复拍无硬边；`check_css.py` 229 token 0 硬编码色；`check_repo.py` 40/40；`unittest` 22/22。

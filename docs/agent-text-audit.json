@@ -1,12 +1,12 @@
 {
-  "generated": "2027-01-02 14:07:12",
+  "generated": "2027-01-02 14:30:24",
   "tokenizer": "estimate(ascii/4 + cjk*0.7)",
   "tokenizer_exact": false,
   "baseline_zip": "D:\\AI\\Deepseekharness\\_backups\\WKX2s-MBTI_backup_20261226.zip",
   "facts": {
     "pages": 26,
     "dist_files": 78,
-    "dist_bytes": 2956532,
+    "dist_bytes": 2958242,
     "dist_mb": 2.82,
     "tokens": 229,
     "css_files": 7,
@@ -26,9 +26,9 @@
     "oejts_items": 32,
     "ipip_items": 50,
     "jungian8_items": 48,
-    "exe_bytes": 10322944,
+    "exe_bytes": 10324480,
     "exe_mb": 10.32,
-    "exe_sha256": "6F621F90AE33E4B1AF56E1111FA8ABE4232C11AD4E9624852B76D0686641CCDD"
+    "exe_sha256": "51918230B2651DE3E1016F6E4BA820F06938C28C70697687E742C78A086138E0"
   },
   "corpus": [
     {
@@ -81,8 +81,8 @@
       "note": "决策 + 带日期实测台账 + 变更历史",
       "before_tokens": 32617,
       "before_chars": 83276,
-      "after_tokens": 37192,
-      "after_chars": 95453,
+      "after_tokens": 37975,
+      "after_chars": 97416,
       "existed_before": true,
       "exists_after": true
     },
@@ -92,8 +92,8 @@
       "note": "设计系统与各阶段实测记录",
       "before_tokens": 3709,
       "before_chars": 9594,
-      "after_tokens": 4972,
-      "after_chars": 12701,
+      "after_tokens": 5390,
+      "after_chars": 13693,
       "existed_before": true,
       "exists_after": true
     },
@@ -243,8 +243,8 @@
   ],
   "totals": {
     "before_tokens_same_files": 78471,
-    "after_tokens_same_files": 82520,
-    "after_tokens_with_new_agents": 82968,
+    "after_tokens_same_files": 83721,
+    "after_tokens_with_new_agents": 84169,
     "default_loaded_tokens": 448
   },
   "promo_agents_duplication": {
@@ -539,7 +539,7 @@
     "caught": 40,
     "uncaught": [],
     "skipped": [],
-    "seconds": 4.2,
+    "seconds": 3.4,
     "results": [
       {
         "id": "data.types",

@@ -846,14 +846,17 @@ a.chip:hover {
   -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;
 }
 .site-footer {
-  background: linear-gradient(180deg, transparent 0%, var(--ds-ink-1) 100%);
-  border-top-color: var(--ds-psyche-border);
+  /* 与结尾 CTA 连续过渡：不再贴一条整宽分隔线，底色自透明缓缓沉入页脚底，顶部只留一束居中渐隐的星平线 */
+  margin-top: 0;
+  border-top-color: transparent;
+  background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--ds-ink-1) 58%, transparent) 42%, var(--ds-ink-1) 100%);
 }
 .site-footer::before {
   content: "";
-  position: absolute; left: 0; right: 0; top: -1px; height: 1px;
-  background: linear-gradient(90deg, transparent, var(--ds-gold-400) 30%, var(--ds-accent-400) 70%, transparent);
-  opacity: .45;
+  position: absolute; left: 50%; top: 0; width: min(880px, 74%); height: 1px;
+  transform: translateX(-50%);
+  background: linear-gradient(90deg, transparent, var(--ds-gold-400) 32%, var(--ds-accent-400) 68%, transparent);
+  opacity: .34;
 }
 .footer-col h4 { font-family: var(--ds-font-serif); letter-spacing: .22em; color: var(--ds-gold-400); opacity: .78; }
 .footer-col a:hover { color: var(--ds-accent-300); }

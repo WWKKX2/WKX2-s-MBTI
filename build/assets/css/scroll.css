@@ -18,11 +18,26 @@
   --px-sky-top: var(--ds-ink-3);
   --px-sky-mid: var(--ds-ink-1);
   --px-sky-bot: var(--ds-ink-0);
+  --px-fade-top: 96px;
+  --px-fade-bot: 112px;
   position: relative;
   height: var(--px-h);
   overflow: clip;
   background: var(--px-sky-bot);
-  border-block: 1px solid var(--ds-psyche-border);
+  /* 上下边缘羽化：用蒙版把整块舞台（天空、山脊、星点）渐隐到页面固定星图/纸面底纹，
+     不再用边框线或底色硬切，进入与离开都像从背景里浮现 / 沉下去 */
+  -webkit-mask-image: linear-gradient(to bottom,
+    transparent 0,
+    var(--ds-color-absolute-black) var(--px-fade-top),
+    var(--ds-color-absolute-black) calc(100% - var(--px-fade-bot)),
+    transparent 100%);
+  mask-image: linear-gradient(to bottom,
+    transparent 0,
+    var(--ds-color-absolute-black) var(--px-fade-top),
+    var(--ds-color-absolute-black) calc(100% - var(--px-fade-bot)),
+    transparent 100%);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
 }
 [data-theme="light"] .px {
   --px-far: color-mix(in srgb, var(--ds-accent-400) 24%, var(--ds-ink-3));
@@ -34,7 +49,7 @@
   --px-sky-mid: color-mix(in srgb, var(--ds-ink-0) 62%, var(--ds-ink-2) 38%);
   --px-sky-bot: var(--ds-ink-2);
 }
-.js-motion .px { height: 240vh; }
+.js-motion .px { height: 240vh; --px-fade-top: 170px; --px-fade-bot: 190px; }
 .px-pin { position: relative; height: 100%; overflow: clip; }
 .js-motion .px-pin { position: sticky; top: 0; height: 100vh; height: 100svh; }
 
@@ -178,6 +193,19 @@
   background:
     radial-gradient(52% 68% at 84% 26%, color-mix(in srgb, var(--role-color) 20%, transparent), transparent 70%),
     radial-gradient(42% 56% at 4% 92%, color-mix(in srgb, var(--role-color) 12%, transparent), transparent 72%);
+  /* 角色色光晕在滑屏上下边缘渐隐，四屏相接处不出现色带台阶 */
+  -webkit-mask-image: linear-gradient(to bottom,
+    transparent 0,
+    var(--ds-color-absolute-black) 16%,
+    var(--ds-color-absolute-black) 84%,
+    transparent 100%);
+  mask-image: linear-gradient(to bottom,
+    transparent 0,
+    var(--ds-color-absolute-black) 16%,
+    var(--ds-color-absolute-black) 84%,
+    transparent 100%);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
 }
 .snap-slide::after {
   content: ""; position: absolute; right: -12vw; top: 50%; z-index: -1; pointer-events: none;
@@ -300,13 +328,13 @@ html.snap-on .snap-shell.is-live .sn-dots { opacity: 1; pointer-events: auto; }
 }
 
 /* ══ 3. 横向滚动 · 八维星廊（首页荣格八维横幅 → 钉住横向轨道）══════════════ */
+/* 不再铺整块面板：去掉上下边框与实底渐变，只留四周自然淡出的柔光；
+   钉住模式再加长上下蒙版，让星廊从页面背景里渐显、渐隐，而不是一块贴上去的底板 */
 .hs {
   position: relative; overflow: clip;
-  border-block: 1px solid var(--ds-psyche-border);
   background:
-    radial-gradient(46% 76% at 12% 18%, var(--ds-psyche-glow-accent), transparent 72%),
-    radial-gradient(42% 70% at 88% 82%, var(--ds-psyche-glow-azure), transparent 72%),
-    linear-gradient(168deg, var(--ds-psyche-surface-strong) 0%, var(--ds-psyche-surface-soft) 100%);
+    radial-gradient(58% 48% at 50% 52%, var(--ds-psyche-glow-accent), transparent 72%),
+    radial-gradient(46% 44% at 78% 46%, var(--ds-psyche-glow-azure), transparent 72%);
 }
 .hs-pin { position: relative; overflow: clip; }
 .hs-track {
@@ -408,6 +436,23 @@ html.snap-on .snap-shell.is-live .sn-dots { opacity: 1; pointer-events: auto; }
 .hs-actions { margin-top: auto; padding-top: var(--ds-space-5); display: flex; flex-wrap: wrap; gap: var(--ds-space-3); }
 
 /* 钉住模式（site.js 在宽屏 + 允许动效时加 .is-pinned，并把 .hs 高度设为 innerHeight + 轨道行程） */
+.hs.is-pinned {
+  background:
+    radial-gradient(46% 76% at 12% 18%, var(--ds-psyche-glow-accent), transparent 72%),
+    radial-gradient(42% 70% at 88% 82%, var(--ds-psyche-glow-azure), transparent 72%);
+  -webkit-mask-image: linear-gradient(to bottom,
+    transparent 0,
+    var(--ds-color-absolute-black) 15vh,
+    var(--ds-color-absolute-black) calc(100% - 15vh),
+    transparent 100%);
+  mask-image: linear-gradient(to bottom,
+    transparent 0,
+    var(--ds-color-absolute-black) 15vh,
+    var(--ds-color-absolute-black) calc(100% - 15vh),
+    transparent 100%);
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%;
+}
 .hs.is-pinned .hs-pin {
   position: sticky; top: 0; height: 100vh; height: 100svh;
   display: flex; align-items: center; overflow: clip;
@@ -443,10 +488,10 @@ html.snap-on .snap-shell.is-live .sn-dots { opacity: 1; pointer-events: auto; }
 
 /* ══ 4. 小屏 / 减少动效 / 打印 ═════════════════════════════════════════════ */
 @media (max-width: 760px) {
-  .js-motion .px { height: 200vh; }
-  .px { --px-h: clamp(520px, 82svh, 720px); }
+  .js-motion .px { height: 200vh; --px-fade-top: 88px; --px-fade-bot: 104px; }
+  .px { --px-h: clamp(520px, 82svh, 720px); --px-fade-top: 64px; --px-fade-bot: 88px; }
   .px-copy {
-    left: var(--ds-gutter); right: var(--ds-gutter); top: auto; bottom: 52px;
+    left: var(--ds-gutter); right: var(--ds-gutter); top: auto; bottom: 84px;
     transform: none; width: auto;
   }
   .px-title { font-size: clamp(30px, 8.4vw, 44px); }
@@ -472,12 +517,13 @@ html.snap-on .snap-shell.is-live .sn-dots { opacity: 1; pointer-events: auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .px, .js-motion .px { height: var(--px-h); }
+  .px, .js-motion .px { height: var(--px-h); --px-fade-top: 64px; --px-fade-bot: 72px; }
   .px-pin, .js-motion .px-pin { position: relative; height: 100%; }
   .px [data-k], .px [data-x], .px-halo, .px-title { transform: none !important; }
   .px-cue, .px-cue span, .hs-hint::after { animation: none; }
   .sn-dot i, .sn-dot span, .sn-dots { transition: none; }
   .hs-track { scroll-behavior: auto; }
+  .hs.is-pinned { -webkit-mask-image: none; mask-image: none; }
   .hs.is-pinned .hs-pin { position: static; height: auto; display: block; }
   .hs.is-pinned .hs-track {
     width: auto; overflow-x: auto; scroll-snap-type: x mandatory;
@@ -488,7 +534,7 @@ html.snap-on .snap-shell.is-live .sn-dots { opacity: 1; pointer-events: auto; }
 }
 
 @media print {
-  .px, .js-motion .px { height: auto; background: none; border: 0; }
+  .px, .js-motion .px { height: auto; background: none; border: 0; -webkit-mask-image: none; mask-image: none; }
   .px-pin { position: relative; height: auto; }
   .px-sky, .px-stars, .px-halo, .px-const, .px-drift, .px-layer, .px-scrim,
   .px-hud, .px-cue, .sn-dots, .snap-glyph, .snap-slide::before, .snap-slide::after, .hs-hud { display: none; }
@@ -498,7 +544,7 @@ html.snap-on .snap-shell.is-live .sn-dots { opacity: 1; pointer-events: auto; }
   html.snap-on { scroll-snap-type: none; }
   .snap-slide { min-height: 0; height: auto; display: block; padding: 18px 0; }
   .snap-num { position: static; font-size: 40px; -webkit-text-stroke: 0; color: var(--ds-color-text-description); }
-  .hs { height: auto !important; background: none; border: 0; }
+  .hs, .hs.is-pinned { height: auto !important; background: none; border: 0; -webkit-mask-image: none; mask-image: none; }
   .hs.is-pinned .hs-pin { position: static; height: auto; display: block; }
   .hs.is-pinned .hs-track, .hs-track {
     width: auto !important; overflow: visible !important; transform: none !important;

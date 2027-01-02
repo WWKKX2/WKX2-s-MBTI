@@ -1,11 +1,11 @@
 # Agent 可见文本审计：哪些文字赚到了它的上下文窗口
 
-> 由 `python build/agent_text_audit.py --write` 生成（2027-01-02 14:07:12），原始数据见 `docs/agent-text-audit.json`。  
+> 由 `python build/agent_text_audit.py --write` 生成（2027-01-02 14:30:24），原始数据见 `docs/agent-text-audit.json`。  
 > token 计量：estimate(ascii/4 + cjk*0.7)（估算）。
 
 ## 一句话结论
 
-默认进上下文的 agent 文本从 **不存在 AGENTS.md → 只能整读 README + 135 KB 的 project.md**，变成 **只读 1 份 448 token 的 `AGENTS.md`**；规则全部下放给 `build/check_repo.py` 的 40 条可执行不变量，其中 40/40 条在沙盒里注入违规后被当场抓住（4.2 秒）。数值类事实改由 `python build/check_repo.py --facts` 按需输出（129 token），不再抄进正文。
+默认进上下文的 agent 文本从 **不存在 AGENTS.md → 只能整读 README + 135 KB 的 project.md**，变成 **只读 1 份 448 token 的 `AGENTS.md`**；规则全部下放给 `build/check_repo.py` 的 40 条可执行不变量，其中 40/40 条在沙盒里注入违规后被当场抓住（3.4 秒）。数值类事实改由 `python build/check_repo.py --facts` 按需输出（129 token），不再抄进正文。
 
 **新规则回放到改动前的备份快照上有 12 条 FAIL**：`css.hardcoded`、`css.external`、`dist.pages`、`dist.assets_mirror`、`dist.js_syntax`、`repo.ci`、`docs.agents`、`docs.promo_pointer`、`docs.readme_facts`、`promo.facts`、`pair.contract`、`dist.local_data`。其中 `docs.readme_facts`、`promo.facts` 是文字里的数字当时已经和实物对不上（旧文本本身就错，见 3.2）；`docs.agents`、`docs.promo_pointer`、`repo.ci` 是缺契约（没有根 AGENTS.md、宣传片 AGENTS 是 8 KB 框架手册且与 CLAUDE.md 重复、CI 没跑这些检查）。
 
@@ -17,8 +17,8 @@
 | `promo-video/AGENTS.md` | instruction | 2067 | 250 | 宣传片 agent 规则（原 8.2 KB 框架手册） |
 | `promo-video/CLAUDE.md` | instruction | 2066 | 30 | Claude 入口（原与 AGENTS.md 近乎逐字重复） |
 | `README.md` | user+agent | 4413 | 6154 | 功能 / 构建 / 仓库结构 / 数字 |
-| `docs/project.md` | spec+log | 32617 | 37192 | 决策 + 带日期实测台账 + 变更历史 |
-| `docs/design-system.md` | spec+log | 3709 | 4972 | 设计系统与各阶段实测记录 |
+| `docs/project.md` | spec+log | 32617 | 37975 | 决策 + 带日期实测台账 + 变更历史 |
+| `docs/design-system.md` | spec+log | 3709 | 5390 | 设计系统与各阶段实测记录 |
 | `docs/wireframe.md` | spec | 11511 | 11511 | 区块与线框 |
 | `docs/design-audit.md` | spec | 6241 | 6241 | 模板解剖（P2） |
 | `docs/visual-assets.md` | spec | 1436 | 1436 | 视觉资产清单 |
@@ -32,7 +32,7 @@
 | `build/assets/fonts/README.md` | reference | 688 | 949 | 字体来源与 OFL |
 | `content/extraction-report.md` | reference | 1803 | 1803 | 抓取抽取报告 |
 | `NOTICE.md` | reference | 983 | 1045 | 版权归属 |
-| **合计（改前已存在的 18 份）** | | **78471** | **82520** | 去掉可执行化/重复后的净变化 |
+| **合计（改前已存在的 18 份）** | | **78471** | **83721** | 去掉可执行化/重复后的净变化 |
 
 - `promo-video/AGENTS.md` 与 `CLAUDE.md` 原本几乎是同一份框架手册：91 行 / 91 行，其中 82 条非空行完全重复 → 现改为「一份项目规则 + 一行指针」。
 - 未纳入语料：`.workbuddy-ai/memory/*`、`16personalities_pages/`、`deepseek_harness/`（个人归档/记忆，不入库）、题库 `raw/` 原站题面与许可原文（数据/法务文本，非指令）。
@@ -88,7 +88,7 @@
 
 ### 3.1 变异测试：规则不是摆设
 
-在仓库的临时沙盒副本上，对每条规则执行其变异（改坏 JSON 字段 / 翻转系数 / 注入外链 / 删页面 / 篡改数字…），要求「未变异时 PASS、注入后 FAIL、还原后再 PASS」。本次本地结果：**40/40 条被抓住**，0 条因缺可选依赖跳过，未抓到 0 条，耗时 4.2 秒。
+在仓库的临时沙盒副本上，对每条规则执行其变异（改坏 JSON 字段 / 翻转系数 / 注入外链 / 删页面 / 篡改数字…），要求「未变异时 PASS、注入后 FAIL、还原后再 PASS」。本次本地结果：**40/40 条被抓住**，0 条因缺可选依赖跳过，未抓到 0 条，耗时 3.4 秒。
 
 复现：`python -m unittest discover -s build/tests -v`（CI 同款步骤，见 `.github/workflows/ci.yml`）。
 
@@ -151,7 +151,7 @@
 | oejts_items | 32 |
 | ipip_items | 50 |
 | jungian8_items | 48 |
-| exe_bytes | 10322944 |
+| exe_bytes | 10324480 |
 | exe_mb | 10.32 |
 
 > 注：`exe_sha256` 与分块统计在 JSON 里；本文件由脚本生成，不要手改个别数字——重跑 `--write`。

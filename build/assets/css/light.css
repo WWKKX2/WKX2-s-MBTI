@@ -146,7 +146,7 @@
 [data-theme="light"] .doc-article blockquote {
   background: var(--ds-color-bg-surface-1);
 }
-[data-theme="light"] .site-footer::before { opacity: .5; }
+[data-theme="light"] .site-footer::before { opacity: .42; }
 
 /* ── 顶栏主题切换按钮 ───────────────────────────────────────────────────── */
 .theme-toggle {

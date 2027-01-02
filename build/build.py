@@ -20,6 +20,7 @@ from __future__ import annotations
 import html
 import io
 import json
+import random
 import re
 import shutil
 import sys
@@ -413,6 +414,221 @@ def render_blocks(blocks: list[dict]) -> str:
     return "\n      ".join(out)
 
 
+# ── 首页 · 滚动叙事（P15：视差 / 滚动吸附 / 横向滚动）────────────────────────
+def _px_pines(trees: list[tuple[float, float, float]]) -> str:
+    """松树剪影路径：每棵两层叠三角，base 落在山脊线下沿，与山体同色自然融合。"""
+    out = []
+    for x, base, h in trees:
+        out.append(
+            "M%.0f %.0f L%.0f %.0f L%.0f %.0f Z M%.0f %.0f L%.0f %.0f L%.0f %.0f Z" % (
+                x - 9, base, x, base - h, x + 9, base,
+                x - 6, base - 16, x, base - h - 14, x + 6, base - 16))
+    return "".join(out)
+
+
+def _px_star_svg() -> str:
+    rng = random.Random(1507)
+    pts = []
+    for _ in range(54):
+        pts.append('<circle cx="%.1f" cy="%.1f" r="%s" opacity="%.2f"/>' % (
+            rng.uniform(0, 1600), rng.uniform(0, 780),
+            rng.choice(["0.9", "1.1", "1.3", "1.6", "2"]), rng.uniform(0.3, 0.95)))
+    for _ in range(6):
+        pts.append('<rect x="%.1f" y="%.1f" width="3.2" height="3.2" opacity="%.2f"/>' % (
+            rng.uniform(40, 1560), rng.uniform(30, 620), rng.uniform(0.5, 0.9)))
+    return ('<svg class="px-stars-svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMin slice" '
+            'aria-hidden="true" focusable="false"><g fill="currentColor">' + "".join(pts) + "</g></svg>")
+
+
+PX_CONST_SVG = (
+    '<svg viewBox="0 0 1440 520" preserveAspectRatio="xMidYMin slice" fill="none" aria-hidden="true" focusable="false">'
+    '<g stroke="currentColor" stroke-width="1" stroke-dasharray="4 7" opacity=".8">'
+    '<path d="M118 138 228 82 326 148 438 96 548 166"/>'
+    '<path d="M1010 128 1132 70 1252 140 1366 96"/>'
+    '<path d="M620 74 704 118 796 78"/></g>'
+    '<g stroke="currentColor" stroke-width="1" opacity=".42">'
+    '<circle cx="326" cy="148" r="54"/><circle cx="1132" cy="70" r="34"/><circle cx="704" cy="118" r="22"/></g>'
+    '<g fill="currentColor" stroke="none">'
+    '<rect x="116" y="136" width="4" height="4"/><rect x="226" y="80" width="4" height="4"/>'
+    '<rect x="324" y="146" width="4" height="4"/><rect x="436" y="94" width="4" height="4"/>'
+    '<rect x="546" y="164" width="4" height="4"/><rect x="1008" y="126" width="4" height="4"/>'
+    '<rect x="1130" y="68" width="4" height="4"/><rect x="1250" y="138" width="4" height="4"/>'
+    '<rect x="1364" y="94" width="4" height="4"/><rect x="702" y="116" width="4" height="4"/></g></svg>'
+)
+
+PX_FAR_RIDGE = (
+    "M0 250 C110 222 190 168 290 176 C390 184 444 236 540 232 C640 228 700 142 806 132 "
+    "C900 124 952 198 1046 214 C1138 230 1216 186 1300 170 C1360 160 1410 176 1440 182"
+)
+PX_MID_RIDGE = (
+    "M0 330 C110 292 200 244 300 258 C404 272 468 334 580 322 C686 310 760 228 870 222 "
+    "C980 216 1046 288 1144 308 C1240 328 1316 280 1392 266 C1420 262 1436 270 1440 272"
+)
+PX_NEAR_RIDGE = (
+    "M0 392 C96 356 186 322 292 336 C400 350 468 414 588 396 C696 380 776 318 884 324 "
+    "C986 330 1060 388 1160 398 C1256 408 1340 360 1440 342"
+)
+PX_FRONT_RIDGE = (
+    "M0 470 C160 440 260 408 380 424 C500 440 580 480 720 474 C860 468 960 410 1090 408 "
+    "C1220 406 1320 452 1440 448"
+)
+
+
+def _px_ridge_svg(ridge: str, inner: str = "", rim: bool = True) -> str:
+    out = ['<svg class="px-ridge" viewBox="0 0 1440 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false">',
+           '<path class="px-ridge-body" d="%s L1440 520 L0 520 Z"/>' % ridge]
+    if inner:
+        out.append('<g class="px-ridge-body">%s</g>' % inner)
+    if rim:
+        out.append('<path class="px-rim" d="%s"/>' % ridge)
+    out.append("</svg>")
+    return "".join(out)
+
+
+def _px_mid_svg() -> str:
+    pines = _px_pines([(352, 292, 44), (382, 296, 30), (1020, 320, 44), (1050, 324, 28), (1290, 306, 38), (1320, 310, 26)])
+    observatory = (
+        '<rect x="784" y="176" width="60" height="54" rx="2"/>'
+        '<path d="M778 176 A36 36 0 0 1 850 176 Z"/>'
+        '<path d="M842 162 L880 130 L888 140 L852 172 Z"/>'
+        '<circle cx="885" cy="135" r="4.5"/>'
+        '<rect x="812" y="150" width="3" height="20" rx="1.5" class="px-window"/>'
+        '<rect x="790" y="196" width="6" height="10" rx="1" class="px-window" opacity=".8"/>'
+    )
+    return _px_ridge_svg(PX_MID_RIDGE, '<path d="%s"/>%s' % (pines, observatory))
+
+
+def _px_near_svg() -> str:
+    pines = _px_pines([(140, 380, 62), (176, 384, 42), (812, 366, 60), (848, 370, 40), (1216, 420, 56), (1250, 422, 36)])
+    return _px_ridge_svg(PX_NEAR_RIDGE, '<path d="%s"/>' % pines)
+
+
+def _px_front_svg() -> str:
+    pines = _px_pines([(268, 492, 128), (298, 496, 178), (334, 494, 142), (366, 498, 100),
+                       (1100, 488, 108), (1134, 490, 168), (1174, 488, 138), (1206, 490, 96)])
+    return _px_ridge_svg(PX_FRONT_RIDGE, '<path d="%s"/>' % pines, rim=False)
+
+
+def _px_parallax_section() -> str:
+    drift = "".join("<span>%s</span>" % f["id"] for f in FUNCTIONS)
+    return f"""<section class="px" data-px aria-label="心灵剖面 · 视差滚动">
+  <div class="px-pin" data-px-pin>
+    <div class="px-sky" data-k="16" aria-hidden="true"></div>
+    <div class="px-stars" data-k="16" aria-hidden="true">{_px_star_svg()}</div>
+    <div class="px-halo" data-px-halo aria-hidden="true"></div>
+    <div class="px-const" data-x="240" data-k="26" aria-hidden="true">{PX_CONST_SVG}</div>
+    <div class="px-drift" data-x="210" data-k="34" aria-hidden="true">{drift}</div>
+    <div class="px-layer px-far" data-k="52" aria-hidden="true">{_px_ridge_svg(PX_FAR_RIDGE)}</div>
+    <div class="px-layer px-mid" data-k="96" aria-hidden="true">{_px_mid_svg()}</div>
+    <div class="px-layer px-near" data-k="140" aria-hidden="true">{_px_near_svg()}</div>
+    <div class="px-layer px-front" data-k="184" aria-hidden="true">{_px_front_svg()}</div>
+    <div class="px-scrim" aria-hidden="true"></div>
+    <div class="px-copy">
+      <span class="px-kicker">DEPTH OF PSYCHE · 心灵剖面</span>
+      <h2 class="px-title"><span class="px-line">向下，看见人格的</span><span class="px-line px-line-accent">深层结构</span></h2>
+      <p class="px-lead">四字母只是表面。再往下，是八种认知功能、阴影里的四个位置，以及一套从荣格那里借来的原型语言——滚动，像沿着山脊走向一座观星台。</p>
+    </div>
+    <div class="px-hud" aria-hidden="true">
+      <svg class="px-dial" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle class="px-dial-bg" cx="22" cy="22" r="18"/><circle class="px-dial-fg" data-px-dial cx="22" cy="22" r="18" pathLength="100"/></svg>
+      <div class="px-hud-txt"><b data-px-pct>00%</b><span data-px-read>远 0 · 中 0 · 近 0 · 前 0 px</span></div>
+    </div>
+    <div class="px-cue" aria-hidden="true">继续下滑<span>↓</span></div>
+  </div>
+</section>"""
+
+
+def _index_roles_snap() -> str:
+    slides = []
+    dots = []
+    for i, role in enumerate(ROLES, 1):
+        key = role["key"]
+        members = [TYPE_BY_CODE[c] for c in ORDER if TYPE_BY_CODE[c]["role"] == key]
+        cards = "".join(type_card(m, "") for m in members)
+        doms = " · ".join(esc(TYPE_FUNCTIONS["types"][m["code"]]["stack"][0]) for m in members)
+        slides.append(f"""<article class="snap-slide" data-snap-slide style="--role-color: var(--role-{key})">
+  {glyph(members[0], "", "snap-glyph")}
+  <div class="snap-inner container">
+    <div class="snap-copy">
+      <span class="snap-num" aria-hidden="true">{i:02d}</span>
+      <span class="snap-kicker">ROLE {i:02d} / 04 · 四象星盘</span>
+      <h3 class="snap-title">{esc(role['name_zh'])}<span class="snap-en">{esc(role['name_en'])}</span></h3>
+      <p class="snap-note">{esc(ROLE_NOTE[key])}</p>
+      <p class="snap-doms"><span>主导功能</span>{doms}</p>
+      <a class="btn btn-secondary btn-sm snap-more" href="types.html#role-{key}">查看{esc(role['name_zh'])} 4 型 →</a>
+    </div>
+    <div class="snap-cards" data-stagger>{cards}</div>
+  </div>
+</article>""")
+        dots.append(f'<button type="button" class="sn-dot" data-snap-i="{i - 1}" style="--role-color: var(--role-{key})" aria-label="跳到{esc(role["name_zh"])}"><span>{esc(role["name_zh"])}</span><i aria-hidden="true"></i></button>')
+    return f"""<section class="section-tight snap-shell" id="roles" aria-label="十六型图谱 · 四象星盘">
+  <div class="container">
+    <div class="section-head">
+      <h2>十六型图谱</h2>
+      <a class="more" href="types.html">查看全部 →</a>
+    </div>
+  </div>
+  <div class="snap-deck" data-snap-deck>
+    {''.join(slides)}
+  </div>
+  <aside class="sn-dots" data-snap-dots aria-label="四组角色滑屏导航">{''.join(dots)}</aside>
+</section>"""
+
+
+def _index_functions_rail() -> str:
+    cards = []
+    for i, f in enumerate(FUNCTIONS, 1):
+        kws = "".join("<span>%s</span>" % esc(k) for k in f["keywords"])
+        inv = " hs-card-inv" if i % 4 == 0 else ""
+        cards.append(f"""<a class="hs-card hs-fn{inv}" href="functions.html#fn-{f['slug']}" style="--fn-color: {func_var(f['id'])}">
+  <span class="hs-step"><b>{i:02d}</b> / 08 · {esc(FUNC_GROUP_NAME[f['group']])}</span>
+  {function_glyph(f['id'], 'hs-glyph')}
+  <span class="hs-code">{f['id']}</span>
+  <h3 class="hs-zh">{esc(f['name_zh'])}</h3>
+  <span class="hs-en">{esc(f['name_en'])}</span>
+  <p class="hs-tag">{esc(f['tagline'])}</p>
+  <div class="hs-kw">{kws}</div>
+  <span class="hs-go" aria-hidden="true">展开详解 →</span>
+</a>""")
+    intro = """<div class="hs-card hs-intro">
+  <span class="hs-kicker">JUNGIAN FUNCTIONS · 荣格八维</span>
+  <h3 class="hs-title">十六型背后的八种认知功能</h3>
+  <p>把四个字母拆回八种心理功能——Ni 与 Ne、Si 与 Se、Ti 与 Te、Fi 与 Fe，看清每一型的功能排序（主导、辅助、第三、劣势与阴影），也看懂测试结果从哪里来。</p>
+  <span class="hs-hint">沿星廊横移，逐一看八种功能</span>
+</div>"""
+    end = """<div class="hs-card hs-end">
+  <span class="hs-kicker">GO DEEPER · 继续探索</span>
+  <h3 class="hs-title">把八种功能，放回你的类型里</h3>
+  <p>做完八维自测，会得到一份八种功能的得分排序与 16 型拟合；也可以先读八维详解或翻扩展题库，对照每一型的阳面与阴影功能栈。</p>
+  <div class="hs-actions">
+    <a class="btn btn-primary btn-sm" href="functions-test.html">开始八维自测 · 96 题 →</a>
+    <a class="btn btn-secondary btn-sm" href="functions.html">查看荣格八维 →</a>
+    <a class="btn btn-ghost btn-sm" href="functions-bank.html">扩展题库 · 756 题</a>
+  </div>
+</div>"""
+    return f"""<section class="section-tight" aria-label="荣格八维 · 认知星廊">
+  <div class="container">
+    <div class="section-head">
+      <h2>荣格八维</h2>
+      <a class="more" href="functions.html">查看八维详解 →</a>
+    </div>
+  </div>
+  <div class="hs" data-hs>
+    <div class="hs-pin">
+      <div class="hs-track" data-hs-track>
+        {intro}
+        {''.join(cards)}
+        {end}
+      </div>
+      <div class="hs-hud" aria-hidden="true">
+        <span class="hs-count"><b data-hs-num>01</b> / 08</span>
+        <span class="hs-bar"><i data-hs-bar></i></span>
+        <span class="hs-tip">向下滚动 · 星廊横移</span>
+      </div>
+    </div>
+  </div>
+</section>"""
+
+
 # ── 首页 ──────────────────────────────────────────────────────────────────
 def page_index() -> str:
     hero_t = TYPE_BY_CODE["INTJ"]
@@ -434,20 +650,6 @@ def page_index() -> str:
       <p>{esc(d)}</p>
     </div>""" for (t, d), icon in zip(features, ICONS))
 
-    groups = []
-    for role in ROLES:
-        members = [TYPE_BY_CODE[c] for c in ORDER if TYPE_BY_CODE[c]["role"] == role["key"]]
-        cards = "".join(type_card(m, "") for m in members)
-        groups.append(f"""<div class="role-group">
-    <div class="role-head">
-      <span class="role-line" style="--role-color: var(--role-{role['key']})" aria-hidden="true"></span>
-      <h3>{esc(role['name_zh'])}</h3>
-      <span class="en">{esc(role['name_en'])}</span>
-      <span class="count">04</span>
-    </div>
-    <div class="type-grid" data-stagger>{cards}</div>
-  </div>""")
-
     first = QUIZ_DOC["items"][0]
     scale = "".join(f'<label><input type="radio" name="demo" value="{v}" disabled><span class="dot"></span></label>'
                     for v in range(1, 6))
@@ -458,10 +660,6 @@ def page_index() -> str:
       <div class="axis-poles"><span class="pole">{esc(la)} {esc(a)}</span><span class="arrow" aria-hidden="true"></span><span class="pole">{esc(lb)} {esc(b)}</span></div>
       <p class="axis-desc">{esc(desc)}</p>
     </div>""" for key, a, la, b, lb, desc in AXIS_ROW)
-
-    fn_chips = "".join(
-        f'<a class="chip" href="functions.html#fn-{f["slug"]}" style="--fn-color: {func_var(f["id"])}"><b>{f["id"]}</b>{esc(f["name_zh"])}</a>'
-        for f in FUNCTIONS)
 
     hero_stack = "".join(
         f'<span class="window-stack-item" style="--fn-color: {func_var(fid)}"><i>{esc(FUNC_POS_NAME[k].replace("功能", ""))}</i><b>{fid}</b></span>'
@@ -520,15 +718,9 @@ def page_index() -> str:
   </div>
 </section>
 
-<section class="section-tight">
-  <div class="container">
-    <div class="section-head">
-      <h2>十六型图谱</h2>
-      <a class="more" href="types.html">查看全部 →</a>
-    </div>
-    {''.join(groups)}
-  </div>
-</section>
+{_px_parallax_section()}
+
+{_index_roles_snap()}
 
 <section class="section-tight">
   <div class="container">
@@ -561,21 +753,7 @@ def page_index() -> str:
   </div>
 </section>
 
-<section class="section-tight">
-  <div class="container">
-    <div class="card fn-banner enter" data-tilt>
-      <span class="section-kicker">JUNGIAN FUNCTIONS</span>
-      <h2>荣格八维：十六型背后的八种认知功能</h2>
-      <p>把四个字母拆回八种心理功能——Ni 与 Ne、Si 与 Se、Ti 与 Te、Fi 与 Fe，看清每一型的功能排序（主导、辅助、第三、劣势与阴影），也看懂测试结果从哪里来。</p>
-      <div class="chips">{fn_chips}</div>
-      <div class="fn-banner-actions">
-        <a class="btn btn-primary btn-sm" href="functions-test.html">开始八维自测 · 96 题 →</a>
-        <a class="btn btn-secondary btn-sm" href="functions.html">查看荣格八维 →</a>
-        <a class="btn btn-ghost btn-sm" href="functions-bank.html">扩展题库 · 756 题</a>
-      </div>
-    </div>
-  </div>
-</section>
+{_index_functions_rail()}
 
 <section class="section">
   <div class="container" style="text-align:center">
@@ -1923,6 +2101,7 @@ CSS_BUNDLE_ORDER = [
     ("css", "theme.css"),
     ("css", "light.css"),
     ("css", "transitions.css"),
+    ("css", "scroll.css"),
 ]
 JS_FILES = ["site.js", "quiz.js", "jungian-quiz.js", "jungian-bank.js", "pair.js", "archive.js"]
 

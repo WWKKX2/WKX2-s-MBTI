@@ -47,7 +47,7 @@ ROOT_PAGES = ["index.html", "types.html", "functions.html", "functions-test.html
 BANK_SETS = {"sakinorva256": 256, "sakinorva96": 96, "caloz": 30, "mistype": 80, "k2c": 48,
              "idrlabs": 48, "apesk": 92, "jungus72": 72, "jungus34": 34}
 TOKEN_COUNT = 229
-CSS_FILES = ["components.css", "light.css", "theme.css", "tokens.css", "transitions.css", "typography.css"]
+CSS_FILES = ["components.css", "light.css", "scroll.css", "theme.css", "tokens.css", "transitions.css", "typography.css"]
 # 运行时由 site.js 写入元素内联 style 的变量（CSS 里均带缺省值）：
 #   --bx / --by 按钮径向扩散原点；--gx / --gy 卡片眩光位置；--i 交错入场序号
 INLINE_VARS = {"--card-accent", "--role-color", "--bx", "--by", "--gx", "--gy", "--i", "--btn-fill-d", "--wb-tb-h"}

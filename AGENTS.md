@@ -17,7 +17,7 @@
 - 文案 / 题库 / 八维数据：`content/`、`quiz/`；结构约束在 `data.*`、`score.*` 规则
 - 样式：`build/assets/css/`（颜色只允许在 `build/assets/css/tokens.css` 定义）；约束在 `css.*`
 - 页面与产物：只改 `build/` 与 `content/`，`dist/` 一律由 `python build/build.py` 重新生成
-- 资源打包：`build/build.py` 用 `build/minify.py` 把 6 份 CSS 合成压缩为 `dist/assets/css/app.min.css`、压缩 4 个运行时 JS；`dist/assets` 不是 `build/assets` 的原样镜像（由 `dist.assets_mirror` 看守）；字体子集用 `build/subset_fonts.py`（原始字体在 `build/assets/preview/fonts-full/`）
+- 资源打包：`build/build.py` 用 `build/minify.py` 把 7 份 CSS 合成压缩为 `dist/assets/css/app.min.css`、压缩 4 个运行时 JS；`dist/assets` 不是 `build/assets` 的原样镜像（由 `dist.assets_mirror` 看守）；字体子集用 `build/subset_fonts.py`（原始字体在 `build/assets/preview/fonts-full/`）
 - 数字不要抄进文档：`python build/check_repo.py --facts` 是唯一真值；`README.md` 的关键数字由 docs.readme_facts 看守
 - 宣传片（本地工程、不入库）：`promo-video/AGENTS.md`
 

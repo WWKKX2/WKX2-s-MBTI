@@ -1,15 +1,15 @@
 {
-  "generated": "2026-12-26 22:21:19",
-  "tokenizer": "tiktoken/cl100k_base",
-  "tokenizer_exact": true,
+  "generated": "2027-01-02 13:30:49",
+  "tokenizer": "estimate(ascii/4 + cjk*0.7)",
+  "tokenizer_exact": false,
   "baseline_zip": "D:\\AI\\Deepseekharness\\_backups\\WKX2s-MBTI_backup_20261226.zip",
   "facts": {
     "pages": 26,
     "dist_files": 78,
-    "dist_bytes": 2887598,
-    "dist_mb": 2.75,
+    "dist_bytes": 2957347,
+    "dist_mb": 2.82,
     "tokens": 229,
-    "css_files": 6,
+    "css_files": 7,
     "woff2": 8,
     "svg": 27,
     "types": 16,
@@ -26,9 +26,9 @@
     "oejts_items": 32,
     "ipip_items": 50,
     "jungian8_items": 48,
-    "exe_bytes": 10253824,
-    "exe_mb": 10.25,
-    "exe_sha256": "8E25493422138D291A677673E82264A37BB873B9CD80C589CC431A1E19CF362C"
+    "exe_bytes": 10323456,
+    "exe_mb": 10.32,
+    "exe_sha256": "132419487B285EEE7FB0C9AFED7A8CECB1832424A4C000829DD94DEC18478A92"
   },
   "corpus": [
     {
@@ -37,7 +37,7 @@
       "note": "agent 入口（新建，机器校验命令与路径）",
       "before_tokens": 0,
       "before_chars": 0,
-      "after_tokens": 663,
+      "after_tokens": 448,
       "after_chars": 1216,
       "existed_before": false,
       "exists_after": true
@@ -46,9 +46,9 @@
       "file": "promo-video/AGENTS.md",
       "role": "instruction",
       "note": "宣传片 agent 规则（原 8.2 KB 框架手册）",
-      "before_tokens": 1890,
+      "before_tokens": 2067,
       "before_chars": 8228,
-      "after_tokens": 400,
+      "after_tokens": 250,
       "after_chars": 638,
       "existed_before": true,
       "exists_after": true
@@ -57,9 +57,9 @@
       "file": "promo-video/CLAUDE.md",
       "role": "instruction",
       "note": "Claude 入口（原与 AGENTS.md 近乎逐字重复）",
-      "before_tokens": 1890,
+      "before_tokens": 2066,
       "before_chars": 8222,
-      "after_tokens": 28,
+      "after_tokens": 30,
       "after_chars": 120,
       "existed_before": true,
       "exists_after": true
@@ -68,10 +68,10 @@
       "file": "README.md",
       "role": "user+agent",
       "note": "功能 / 构建 / 仓库结构 / 数字",
-      "before_tokens": 6884,
+      "before_tokens": 4413,
       "before_chars": 10869,
-      "after_tokens": 8996,
-      "after_chars": 13739,
+      "after_tokens": 6150,
+      "after_chars": 14553,
       "existed_before": true,
       "exists_after": true
     },
@@ -79,10 +79,10 @@
       "file": "docs/project.md",
       "role": "spec+log",
       "note": "决策 + 带日期实测台账 + 变更历史",
-      "before_tokens": 54864,
+      "before_tokens": 32617,
       "before_chars": 83276,
-      "after_tokens": 58671,
-      "after_chars": 89124,
+      "after_tokens": 36422,
+      "after_chars": 93375,
       "existed_before": true,
       "exists_after": true
     },
@@ -90,10 +90,10 @@
       "file": "docs/design-system.md",
       "role": "spec+log",
       "note": "设计系统与各阶段实测记录",
-      "before_tokens": 6618,
+      "before_tokens": 3709,
       "before_chars": 9594,
-      "after_tokens": 6681,
-      "after_chars": 9617,
+      "after_tokens": 4322,
+      "after_chars": 11031,
       "existed_before": true,
       "exists_after": true
     },
@@ -101,9 +101,9 @@
       "file": "docs/wireframe.md",
       "role": "spec",
       "note": "区块与线框",
-      "before_tokens": 13543,
+      "before_tokens": 11511,
       "before_chars": 25859,
-      "after_tokens": 13543,
+      "after_tokens": 11511,
       "after_chars": 25859,
       "existed_before": true,
       "exists_after": true
@@ -112,9 +112,9 @@
       "file": "docs/design-audit.md",
       "role": "spec",
       "note": "模板解剖（P2）",
-      "before_tokens": 10906,
+      "before_tokens": 6241,
       "before_chars": 16909,
-      "after_tokens": 10906,
+      "after_tokens": 6241,
       "after_chars": 16909,
       "existed_before": true,
       "exists_after": true
@@ -123,9 +123,9 @@
       "file": "docs/visual-assets.md",
       "role": "spec",
       "note": "视觉资产清单",
-      "before_tokens": 2430,
+      "before_tokens": 1436,
       "before_chars": 3398,
-      "after_tokens": 2430,
+      "after_tokens": 1436,
       "after_chars": 3398,
       "existed_before": true,
       "exists_after": true
@@ -134,9 +134,9 @@
       "file": "docs/brief.md",
       "role": "spec",
       "note": "需求原点",
-      "before_tokens": 2176,
+      "before_tokens": 1355,
       "before_chars": 2622,
-      "after_tokens": 2176,
+      "after_tokens": 1355,
       "after_chars": 2622,
       "existed_before": true,
       "exists_after": true
@@ -145,9 +145,9 @@
       "file": "promo-video/SPEC.md",
       "role": "spec",
       "note": "宣传片分镜与规格",
-      "before_tokens": 2411,
+      "before_tokens": 1358,
       "before_chars": 3012,
-      "after_tokens": 2411,
+      "after_tokens": 1358,
       "after_chars": 3012,
       "existed_before": true,
       "exists_after": true
@@ -156,9 +156,9 @@
       "file": "promo-video/STORYLINES.md",
       "role": "spec",
       "note": "三条候选故事线",
-      "before_tokens": 1146,
+      "before_tokens": 681,
       "before_chars": 1257,
-      "after_tokens": 1146,
+      "after_tokens": 681,
       "after_chars": 1257,
       "existed_before": true,
       "exists_after": true
@@ -167,9 +167,9 @@
       "file": "promo-video/REVIEW.md",
       "role": "spec",
       "note": "宣传片验收记录",
-      "before_tokens": 3745,
+      "before_tokens": 2217,
       "before_chars": 5356,
-      "after_tokens": 3745,
+      "after_tokens": 2217,
       "after_chars": 5356,
       "existed_before": true,
       "exists_after": true
@@ -178,9 +178,9 @@
       "file": "quiz/README.md",
       "role": "reference",
       "note": "题库来源 / 计分 / 许可",
-      "before_tokens": 2614,
+      "before_tokens": 1555,
       "before_chars": 3518,
-      "after_tokens": 2614,
+      "after_tokens": 1555,
       "after_chars": 3518,
       "existed_before": true,
       "exists_after": true
@@ -189,9 +189,9 @@
       "file": "quiz/jungian-functions/README.md",
       "role": "reference",
       "note": "八维题库整理说明",
-      "before_tokens": 4060,
+      "before_tokens": 2606,
       "before_chars": 6752,
-      "after_tokens": 4060,
+      "after_tokens": 2606,
       "after_chars": 6752,
       "existed_before": true,
       "exists_after": true
@@ -200,9 +200,9 @@
       "file": "quiz/问卷-中文版.md",
       "role": "reference",
       "note": "纸质问卷版",
-      "before_tokens": 2249,
+      "before_tokens": 1165,
       "before_chars": 2643,
-      "after_tokens": 2249,
+      "after_tokens": 1165,
       "after_chars": 2643,
       "existed_before": true,
       "exists_after": true
@@ -211,9 +211,9 @@
       "file": "build/assets/fonts/README.md",
       "role": "reference",
       "note": "字体来源与 OFL",
-      "before_tokens": 1042,
+      "before_tokens": 688,
       "before_chars": 1921,
-      "after_tokens": 1426,
+      "after_tokens": 949,
       "after_chars": 2697,
       "existed_before": true,
       "exists_after": true
@@ -222,9 +222,9 @@
       "file": "content/extraction-report.md",
       "role": "reference",
       "note": "抓取抽取报告",
-      "before_tokens": 2856,
+      "before_tokens": 1803,
       "before_chars": 5663,
-      "after_tokens": 2856,
+      "after_tokens": 1803,
       "after_chars": 5663,
       "existed_before": true,
       "exists_after": true
@@ -233,19 +233,19 @@
       "file": "NOTICE.md",
       "role": "reference",
       "note": "版权归属",
-      "before_tokens": 1485,
+      "before_tokens": 983,
       "before_chars": 2411,
-      "after_tokens": 1568,
+      "after_tokens": 1045,
       "after_chars": 2577,
       "existed_before": true,
       "exists_after": true
     }
   ],
   "totals": {
-    "before_tokens_same_files": 122809,
-    "after_tokens_same_files": 125906,
-    "after_tokens_with_new_agents": 126569,
-    "default_loaded_tokens": 663
+    "before_tokens_same_files": 78471,
+    "after_tokens_same_files": 81096,
+    "after_tokens_with_new_agents": 81544,
+    "default_loaded_tokens": 448
   },
   "promo_agents_duplication": {
     "agents_lines": 91,
@@ -539,7 +539,7 @@
     "caught": 40,
     "uncaught": [],
     "skipped": [],
-    "seconds": 3.4,
+    "seconds": 3.7,
     "results": [
       {
         "id": "data.types",
@@ -846,8 +846,10 @@
       "id": "css.hardcoded",
       "area": "css",
       "title": "tokens.css 之外不得出现硬编码颜色",
-      "status": "pass",
-      "violations": []
+      "status": "fail",
+      "violations": [
+        "缺 CSS 文件 scroll.css"
+      ]
     },
     {
       "id": "css.closure",
@@ -860,8 +862,10 @@
       "id": "css.external",
       "area": "css",
       "title": "CSS 不得含 http(s) 外链、前导 / 绝对路径、@import",
-      "status": "pass",
-      "violations": []
+      "status": "fail",
+      "violations": [
+        "缺 build/assets/css/scroll.css"
+      ]
     },
     {
       "id": "css.self_check",
@@ -1060,40 +1064,40 @@
   ],
   "task_packs": {
     "新会话入门（先读什么）": {
-      "before_tokens": 61748,
-      "after_files_tokens": 663,
-      "after_output_tokens": 1834,
-      "after_tokens": 2497,
+      "before_tokens": 37030,
+      "after_files_tokens": 448,
+      "after_output_tokens": 1256,
+      "after_tokens": 1704,
       "after_inputs": [
         "AGENTS.md",
         "check_repo 输出:facts,list"
       ]
     },
     "改样式 / 设计 token": {
-      "before_tokens": 68366,
-      "after_files_tokens": 663,
-      "after_output_tokens": 393,
-      "after_tokens": 1056,
+      "before_tokens": 40739,
+      "after_files_tokens": 448,
+      "after_output_tokens": 256,
+      "after_tokens": 704,
       "after_inputs": [
         "AGENTS.md",
         "check_repo 输出:list_css,facts"
       ]
     },
     "改计分 / 题库 / 八维数据": {
-      "before_tokens": 68422,
-      "after_files_tokens": 663,
-      "after_output_tokens": 753,
-      "after_tokens": 1416,
+      "before_tokens": 41191,
+      "after_files_tokens": 448,
+      "after_output_tokens": 476,
+      "after_tokens": 924,
       "after_inputs": [
         "AGENTS.md",
         "check_repo 输出:facts,list_data_score"
       ]
     },
     "改宣传片（promo-video）": {
-      "before_tokens": 11082,
-      "after_files_tokens": 400,
-      "after_output_tokens": 135,
-      "after_tokens": 535,
+      "before_tokens": 8389,
+      "after_files_tokens": 250,
+      "after_output_tokens": 91,
+      "after_tokens": 341,
       "after_inputs": [
         "promo-video/AGENTS.md",
         "check_repo 输出:list_promo"
@@ -1101,7 +1105,7 @@
     }
   },
   "outputs": {
-    "facts_tokens": 234,
-    "list_tokens": 1600
+    "facts_tokens": 129,
+    "list_tokens": 1127
   }
 }

@@ -31,6 +31,7 @@
   var header = doc.querySelector('.site-header');
   var progress = doc.querySelector('[data-progress]');
   var heroDepth = null;
+  var scrollHooks = [];
   var scrollMax = 0;
   var scrollMeasured = false;
   var headerState = false;
@@ -42,6 +43,9 @@
     scrollMax = Math.max(0, el.scrollHeight - el.clientHeight);
     lastProgress = -1;
     if (heroDepth) { heroDepth.measure(); }
+    for (var hi = 0; hi < scrollHooks.length; hi++) {
+      if (scrollHooks[hi].measure) { scrollHooks[hi].measure(); }
+    }
   }
   function paintScroll() {
     scrollQueued = false;
@@ -61,6 +65,9 @@
       }
     }
     if (heroDepth) { heroDepth.update(y); }
+    for (var hj = 0; hj < scrollHooks.length; hj++) {
+      if (scrollHooks[hj].update) { scrollHooks[hj].update(y); }
+    }
   }
   function queueScroll() {
     if (!scrollMeasured) { measureScroll(); }
@@ -605,6 +612,9 @@
       el.classList.remove('is-tilting');
       el.style.transform = '';
     });
+    for (var hr = 0; hr < scrollHooks.length; hr++) {
+      if (scrollHooks[hr].reset) { scrollHooks[hr].reset(); }
+    }
   };
   if (reducedMQ.addEventListener) { reducedMQ.addEventListener('change', onReducedChange); }
 
@@ -1565,5 +1575,245 @@
     }
     window.addEventListener('hashchange', flashHashTarget);
     window.setTimeout(flashHashTarget, 160);
+  })();
+
+  /* ── 首页滚动叙事（P15：视差滚动 / 滚动吸附 / 横向滚动）──────────────────
+     全部挂在 scrollHooks 上：与顶栏、进度条、Hero 景深共用同一条 passive scroll →
+     rAF（paintScroll），不另起滚动监听、不常驻空转；逐帧只写 transform /
+     strokeDashoffset / textContent。无 JS、窄屏与 reduced-motion 退化为静态版式。 */
+  (function () {
+    function mqListen(mq, fn) {
+      if (mq.addEventListener) { mq.addEventListener('change', fn); }
+      else if (mq.addListener) { mq.addListener(fn); }
+    }
+    function pad2(n) { return n < 10 ? '0' + n : String(n); }
+    function signed(n) { return (n >= 0 ? '+' : '') + Math.round(n); }
+
+    /* 1) 视差滚动 · 心灵剖面：多层 [data-k] / [data-x] 按滚动进度错速位移，
+          深空圆环、标题与四层山脊各自不同系数；右上 HUD 实时显示深度环与四层读数。 */
+    (function () {
+      var px = doc.querySelector('[data-px]');
+      if (!px) { return; }
+      var pin = px.querySelector('[data-px-pin]');
+      var layers = toArray('[data-k], [data-x]', pin);
+      var halo = px.querySelector('[data-px-halo]');
+      var title = px.querySelector('.px-title');
+      var dial = px.querySelector('[data-px-dial]');
+      var pctEl = px.querySelector('[data-px-pct]');
+      var readEl = px.querySelector('[data-px-read]');
+      var pxTop = 0, pxTotal = 1, pxLast = -1;
+
+      function measurePx() {
+        var r = px.getBoundingClientRect();
+        pxTop = r.top + (window.scrollY || window.pageYOffset || 0);
+        pxTotal = Math.max(1, px.offsetHeight - window.innerHeight);
+        pxLast = -1;
+      }
+      function resetPx() {
+        layers.forEach(function (el) { el.style.transform = ''; });
+        if (halo) { halo.style.transform = ''; }
+        if (title) { title.style.transform = ''; }
+        if (dial) { dial.style.strokeDashoffset = '100'; }
+        pxLast = -1;
+      }
+      function updatePx(y) {
+        if (REDUCED || !MOTION) { return; }
+        if (y + window.innerHeight < pxTop || y > pxTop + px.offsetHeight) { return; }
+        var p = clamp((y - pxTop) / pxTotal, 0, 1);
+        if (Math.abs(p - pxLast) < 0.0001) { return; }
+        pxLast = p;
+        var e2 = (p - 0.5) * 2;
+        for (var i = 0; i < layers.length; i++) {
+          var el = layers[i];
+          var ky = parseFloat(el.getAttribute('data-k')) || 0;
+          var kx = parseFloat(el.getAttribute('data-x')) || 0;
+          var ty = -e2 * ky, tx = e2 * kx;
+          el.style.transform = kx
+            ? 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0)'
+            : 'translate3d(0,' + ty.toFixed(1) + 'px,0)';
+        }
+        if (halo) { halo.style.transform = 'translate3d(' + (-e2 * 34).toFixed(1) + 'px,' + (-e2 * 86).toFixed(1) + 'px,0)'; }
+        if (title) { title.style.transform = 'translate3d(0,' + (-e2 * 22).toFixed(1) + 'px,0)'; }
+        if (dial) { dial.style.strokeDashoffset = (100 - p * 100).toFixed(2); }
+        if (pctEl) { pctEl.textContent = pad2(Math.round(p * 100)) + '%'; }
+        if (readEl) {
+          readEl.textContent = '远 ' + signed(e2 * 52) + ' · 中 ' + signed(e2 * 96) + ' · 近 ' + signed(e2 * 140) + ' · 前 ' + signed(e2 * 184) + ' px';
+        }
+      }
+      scrollHooks.push({ measure: measurePx, update: updatePx, reset: resetPx });
+    })();
+
+    /* 2) 滚动吸附 · 四象星盘：整页 scroll-snap-type: y proximity 只在宽屏 + 允许动效时开，
+          四个 100svh 滑屏各自吸附；右侧玻璃圆点随视口中央的滑屏切换并支持点击跳转。 */
+    (function () {
+      var shell = doc.querySelector('.snap-shell');
+      if (!shell) { return; }
+      var slides = toArray('[data-snap-slide]', shell);
+      var dots = toArray('.sn-dot', shell);
+      if (!slides.length) { return; }
+      var root = doc.documentElement;
+      var snapMQ = window.matchMedia('(min-width: 980px) and (prefers-reduced-motion: no-preference)');
+      var active = -2;
+      var setActive = function (idx) {
+        if (idx === active) { return; }
+        active = idx;
+        for (var i = 0; i < dots.length; i++) {
+          if (i === idx) { dots[i].setAttribute('aria-current', 'true'); }
+          else { dots[i].removeAttribute('aria-current'); }
+        }
+        shell.classList.toggle('is-live', idx >= 0 && root.classList.contains('snap-on'));
+      };
+      var syncMode = function () {
+        var on = snapMQ.matches;
+        root.classList.toggle('snap-on', on);
+        if (!on) { setActive(-1); }
+      };
+      mqListen(snapMQ, syncMode);
+      syncMode();
+      if ('IntersectionObserver' in window) {
+        var ratios = {};
+        var snapIO = new IntersectionObserver(function (entries) {
+          for (var i = 0; i < entries.length; i++) {
+            var idx = parseInt(entries[i].target.getAttribute('data-snap-idx'), 10);
+            ratios[idx] = entries[i].isIntersecting ? entries[i].intersectionRatio : 0;
+          }
+          var best = -1, bestR = 0.0001;
+          for (var k = 0; k < slides.length; k++) {
+            if ((ratios[k] || 0) > bestR) { bestR = ratios[k]; best = k; }
+          }
+          setActive(best);
+        }, { rootMargin: '-36% 0px -36% 0px', threshold: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3] });
+        slides.forEach(function (s, i) {
+          s.setAttribute('data-snap-idx', String(i));
+          snapIO.observe(s);
+        });
+      }
+      dots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          var idx = parseInt(dot.getAttribute('data-snap-i'), 10) || 0;
+          var s = slides[idx];
+          if (!s) { return; }
+          var y = Math.round(s.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0));
+          if (REDUCED) { window.scrollTo(0, y); }
+          else { window.scrollTo({ top: y, behavior: 'smooth' }); }
+        });
+      });
+      scrollHooks.push({
+        reset: function () {
+          root.classList.remove('snap-on');
+          shell.classList.remove('is-live');
+          setActive(-1);
+        }
+      });
+    })();
+
+    /* 3) 横向滚动 · 八维星廊：外层拉高为 视口高 + 轨道行程，内层 sticky 钉住，
+          轨道随页面垂直进度 translate3d 横移；≤760px 或 reduced-motion 不加 .is-pinned，
+          保持原生横滑 + x 方向吸附。 */
+    (function () {
+      var hs = doc.querySelector('[data-hs]');
+      if (!hs) { return; }
+      var pin = hs.querySelector('.hs-pin');
+      var track = hs.querySelector('[data-hs-track]');
+      if (!pin || !track) { return; }
+      var fnCards = toArray('.hs-fn', track);
+      var numEl = hs.querySelector('[data-hs-num]');
+      var barEl = hs.querySelector('[data-hs-bar]');
+      var hsMQ = window.matchMedia('(min-width: 761px) and (prefers-reduced-motion: no-preference)');
+      var hsMax = 0, hsTop = 0, hsLast = -1, hsCenters = [], hsQueued = false, hsNumCur = '';
+
+      function setNum(idx) {
+        var n = pad2(clamp(idx + 1, 1, Math.max(1, fnCards.length)));
+        if (n !== hsNumCur) { hsNumCur = n; if (numEl) { numEl.textContent = n; } }
+      }
+      function measureHs() {
+        if (!hs.classList.contains('is-pinned')) { return; }
+        hsTop = hs.getBoundingClientRect().top + (window.scrollY || window.pageYOffset || 0);
+        hsLast = -1;
+      }
+      function layoutHs() {
+        hsQueued = false;
+        if (!hsMQ.matches) {
+          hs.classList.remove('is-pinned');
+          hs.style.height = '';
+          track.style.transform = '';
+          hsMax = 0; hsLast = -1; hsCenters = [];
+          return;
+        }
+        if (!hs.classList.contains('is-pinned')) { hs.classList.add('is-pinned'); }
+        track.style.transform = '';
+        hsMax = Math.max(0, Math.round(track.scrollWidth - window.innerWidth));
+        hsCenters = fnCards.map(function (c) {
+          var r = c.getBoundingClientRect();
+          return r.left + r.width / 2;
+        });
+        var h = Math.round(window.innerHeight + hsMax) + 'px';
+        if (hs.style.height !== h) { hs.style.height = h; }
+        measureHs();
+        measureScroll();
+        queueScroll();
+      }
+      function scheduleHs() {
+        if (hsQueued) { return; }
+        hsQueued = true;
+        requestAnimationFrame(layoutHs);
+      }
+      function resetHs() {
+        hs.classList.remove('is-pinned');
+        hs.style.height = '';
+        track.style.transform = '';
+        if (barEl) { barEl.style.transform = 'scaleX(0)'; }
+        hsMax = 0; hsLast = -1; hsCenters = [];
+        scheduleHs();
+      }
+      function updateHs(y) {
+        if (!hsMax || !hs.classList.contains('is-pinned') || REDUCED) { return; }
+        var p = clamp((y - hsTop) / hsMax, 0, 1);
+        if (Math.abs(p - hsLast) < 0.0001) { return; }
+        hsLast = p;
+        track.style.transform = 'translate3d(' + (-p * hsMax).toFixed(1) + 'px,0,0)';
+        if (barEl) { barEl.style.transform = 'scaleX(' + p.toFixed(4) + ')'; }
+        if (fnCards.length) {
+          var center = p * hsMax + window.innerWidth / 2;
+          var best = 0, bestD = Infinity;
+          for (var i = 0; i < hsCenters.length; i++) {
+            var d = Math.abs(hsCenters[i] - center);
+            if (d < bestD) { bestD = d; best = i; }
+          }
+          setNum(best);
+        }
+      }
+      mqListen(hsMQ, function () {
+        if (!hsMQ.matches) {
+          hs.classList.remove('is-pinned');
+          hs.style.height = '';
+          track.style.transform = '';
+          hsMax = 0;
+        }
+        scheduleHs();
+      });
+      window.addEventListener('resize', scheduleHs);
+      window.addEventListener('load', scheduleHs);
+      if (doc.fonts && doc.fonts.ready && doc.fonts.ready.then) {
+        doc.fonts.ready.then(scheduleHs).catch(function () {});
+      }
+      if ('ResizeObserver' in window) {
+        try { new ResizeObserver(scheduleHs).observe(track); } catch (e) { /* 退化为 load / resize 重算 */ }
+      }
+      track.addEventListener('focusin', function (e) {
+        if (!hsMax || !hs.classList.contains('is-pinned')) { return; }
+        var card = e.target && e.target.closest ? e.target.closest('.hs-card') : null;
+        if (!card) { return; }
+        var r = card.getBoundingClientRect();
+        if (r.left >= 0 && r.right <= window.innerWidth) { return; }
+        var y = window.scrollY || window.pageYOffset || 0;
+        var p = clamp((y - hsTop) / hsMax, 0, 1);
+        var naturalCenter = r.left + r.width / 2 + p * hsMax;
+        var np = clamp((naturalCenter - window.innerWidth / 2) / hsMax, 0, 1);
+        window.scrollTo(0, Math.round(hsTop + np * hsMax));
+      });
+      scrollHooks.push({ measure: measureHs, update: updateHs, reset: resetHs });
+      scheduleHs();
+    })();
   })();
 })();

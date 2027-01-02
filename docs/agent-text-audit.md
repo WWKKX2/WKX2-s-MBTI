@@ -1,38 +1,38 @@
 # Agent 可见文本审计：哪些文字赚到了它的上下文窗口
 
-> 由 `python build/agent_text_audit.py --write` 生成（2026-12-26 22:21:19），原始数据见 `docs/agent-text-audit.json`。  
-> token 计量：tiktoken/cl100k_base。
+> 由 `python build/agent_text_audit.py --write` 生成（2027-01-02 13:30:49），原始数据见 `docs/agent-text-audit.json`。  
+> token 计量：estimate(ascii/4 + cjk*0.7)（估算）。
 
 ## 一句话结论
 
-默认进上下文的 agent 文本从 **不存在 AGENTS.md → 只能整读 README + 135 KB 的 project.md**，变成 **只读 1 份 663 token 的 `AGENTS.md`**；规则全部下放给 `build/check_repo.py` 的 40 条可执行不变量，其中 40/40 条在沙盒里注入违规后被当场抓住（3.4 秒）。数值类事实改由 `python build/check_repo.py --facts` 按需输出（234 token），不再抄进正文。
+默认进上下文的 agent 文本从 **不存在 AGENTS.md → 只能整读 README + 135 KB 的 project.md**，变成 **只读 1 份 448 token 的 `AGENTS.md`**；规则全部下放给 `build/check_repo.py` 的 40 条可执行不变量，其中 40/40 条在沙盒里注入违规后被当场抓住（3.7 秒）。数值类事实改由 `python build/check_repo.py --facts` 按需输出（129 token），不再抄进正文。
 
-**新规则回放到改动前的备份快照上有 10 条 FAIL**：`dist.pages`、`dist.assets_mirror`、`dist.js_syntax`、`repo.ci`、`docs.agents`、`docs.promo_pointer`、`docs.readme_facts`、`promo.facts`、`pair.contract`、`dist.local_data`。其中 `docs.readme_facts`、`promo.facts` 是文字里的数字当时已经和实物对不上（旧文本本身就错，见 3.2）；`docs.agents`、`docs.promo_pointer`、`repo.ci` 是缺契约（没有根 AGENTS.md、宣传片 AGENTS 是 8 KB 框架手册且与 CLAUDE.md 重复、CI 没跑这些检查）。
+**新规则回放到改动前的备份快照上有 12 条 FAIL**：`css.hardcoded`、`css.external`、`dist.pages`、`dist.assets_mirror`、`dist.js_syntax`、`repo.ci`、`docs.agents`、`docs.promo_pointer`、`docs.readme_facts`、`promo.facts`、`pair.contract`、`dist.local_data`。其中 `docs.readme_facts`、`promo.facts` 是文字里的数字当时已经和实物对不上（旧文本本身就错，见 3.2）；`docs.agents`、`docs.promo_pointer`、`repo.ci` 是缺契约（没有根 AGENTS.md、宣传片 AGENTS 是 8 KB 框架手册且与 CLAUDE.md 重复、CI 没跑这些检查）。
 
 ## 1. 语料账本：改前 vs 改后
 
 | 文件 | 角色 | 改前 token | 改后 token | 说明 |
 |---|---|---:|---:|---|
-| `AGENTS.md` | instruction | —（无） | 663 | agent 入口（新建，机器校验命令与路径） |
-| `promo-video/AGENTS.md` | instruction | 1890 | 400 | 宣传片 agent 规则（原 8.2 KB 框架手册） |
-| `promo-video/CLAUDE.md` | instruction | 1890 | 28 | Claude 入口（原与 AGENTS.md 近乎逐字重复） |
-| `README.md` | user+agent | 6884 | 8996 | 功能 / 构建 / 仓库结构 / 数字 |
-| `docs/project.md` | spec+log | 54864 | 58671 | 决策 + 带日期实测台账 + 变更历史 |
-| `docs/design-system.md` | spec+log | 6618 | 6681 | 设计系统与各阶段实测记录 |
-| `docs/wireframe.md` | spec | 13543 | 13543 | 区块与线框 |
-| `docs/design-audit.md` | spec | 10906 | 10906 | 模板解剖（P2） |
-| `docs/visual-assets.md` | spec | 2430 | 2430 | 视觉资产清单 |
-| `docs/brief.md` | spec | 2176 | 2176 | 需求原点 |
-| `promo-video/SPEC.md` | spec | 2411 | 2411 | 宣传片分镜与规格 |
-| `promo-video/STORYLINES.md` | spec | 1146 | 1146 | 三条候选故事线 |
-| `promo-video/REVIEW.md` | spec | 3745 | 3745 | 宣传片验收记录 |
-| `quiz/README.md` | reference | 2614 | 2614 | 题库来源 / 计分 / 许可 |
-| `quiz/jungian-functions/README.md` | reference | 4060 | 4060 | 八维题库整理说明 |
-| `quiz/问卷-中文版.md` | reference | 2249 | 2249 | 纸质问卷版 |
-| `build/assets/fonts/README.md` | reference | 1042 | 1426 | 字体来源与 OFL |
-| `content/extraction-report.md` | reference | 2856 | 2856 | 抓取抽取报告 |
-| `NOTICE.md` | reference | 1485 | 1568 | 版权归属 |
-| **合计（改前已存在的 18 份）** | | **122809** | **125906** | 去掉可执行化/重复后的净变化 |
+| `AGENTS.md` | instruction | —（无） | 448 | agent 入口（新建，机器校验命令与路径） |
+| `promo-video/AGENTS.md` | instruction | 2067 | 250 | 宣传片 agent 规则（原 8.2 KB 框架手册） |
+| `promo-video/CLAUDE.md` | instruction | 2066 | 30 | Claude 入口（原与 AGENTS.md 近乎逐字重复） |
+| `README.md` | user+agent | 4413 | 6150 | 功能 / 构建 / 仓库结构 / 数字 |
+| `docs/project.md` | spec+log | 32617 | 36422 | 决策 + 带日期实测台账 + 变更历史 |
+| `docs/design-system.md` | spec+log | 3709 | 4322 | 设计系统与各阶段实测记录 |
+| `docs/wireframe.md` | spec | 11511 | 11511 | 区块与线框 |
+| `docs/design-audit.md` | spec | 6241 | 6241 | 模板解剖（P2） |
+| `docs/visual-assets.md` | spec | 1436 | 1436 | 视觉资产清单 |
+| `docs/brief.md` | spec | 1355 | 1355 | 需求原点 |
+| `promo-video/SPEC.md` | spec | 1358 | 1358 | 宣传片分镜与规格 |
+| `promo-video/STORYLINES.md` | spec | 681 | 681 | 三条候选故事线 |
+| `promo-video/REVIEW.md` | spec | 2217 | 2217 | 宣传片验收记录 |
+| `quiz/README.md` | reference | 1555 | 1555 | 题库来源 / 计分 / 许可 |
+| `quiz/jungian-functions/README.md` | reference | 2606 | 2606 | 八维题库整理说明 |
+| `quiz/问卷-中文版.md` | reference | 1165 | 1165 | 纸质问卷版 |
+| `build/assets/fonts/README.md` | reference | 688 | 949 | 字体来源与 OFL |
+| `content/extraction-report.md` | reference | 1803 | 1803 | 抓取抽取报告 |
+| `NOTICE.md` | reference | 983 | 1045 | 版权归属 |
+| **合计（改前已存在的 18 份）** | | **78471** | **81096** | 去掉可执行化/重复后的净变化 |
 
 - `promo-video/AGENTS.md` 与 `CLAUDE.md` 原本几乎是同一份框架手册：91 行 / 91 行，其中 82 条非空行完全重复 → 现改为「一份项目规则 + 一行指针」。
 - 未纳入语料：`.workbuddy-ai/memory/*`、`16personalities_pages/`、`deepseek_harness/`（个人归档/记忆，不入库）、题库 `raw/` 原站题面与许可原文（数据/法务文本，非指令）。
@@ -88,7 +88,7 @@
 
 ### 3.1 变异测试：规则不是摆设
 
-在仓库的临时沙盒副本上，对每条规则执行其变异（改坏 JSON 字段 / 翻转系数 / 注入外链 / 删页面 / 篡改数字…），要求「未变异时 PASS、注入后 FAIL、还原后再 PASS」。本次本地结果：**40/40 条被抓住**，0 条因缺可选依赖跳过，未抓到 0 条，耗时 3.4 秒。
+在仓库的临时沙盒副本上，对每条规则执行其变异（改坏 JSON 字段 / 翻转系数 / 注入外链 / 删页面 / 篡改数字…），要求「未变异时 PASS、注入后 FAIL、还原后再 PASS」。本次本地结果：**40/40 条被抓住**，0 条因缺可选依赖跳过，未抓到 0 条，耗时 3.7 秒。
 
 复现：`python -m unittest discover -s build/tests -v`（CI 同款步骤，见 `.github/workflows/ci.yml`）。
 
@@ -96,6 +96,8 @@
 
 | 规则 | 改动前快照上的结果 | 抓到的问题 |
 |---|---|---|
+| `css.hardcoded` | FAIL | 缺 CSS 文件 scroll.css |
+| `css.external` | FAIL | 缺 build/assets/css/scroll.css |
 | `dist.pages` | FAIL | 缺页面：['archive.html', 'pair.html']；HTML 数 24（应 26） |
 | `dist.assets_mirror` | FAIL | dist/assets/css 应只有 app.min.css，实际 ['components.css', 'light.css', 'theme.css', 'tokens.css', 'transitions.css', 'typography.css']；dist/assets/js 应只有 ['archive.js', 'jungian-bank.js', 'jungian-quiz.js', 'pair.js', 'quiz.js', 'site.js']，实际 ['jungian-bank.js', 'jungian-quiz.js', 'quiz.js', 'site.js']；dist/assets/js/jungian-bank.js 未压缩（2320 ≥ 源 2320）；dist/assets/js/jungian-bank.js 仍含块注释 |
 | `dist.js_syntax` | FAIL | 缺 JS 文件：['build/assets/js/pair.js', 'build/assets/js/archive.js', 'dist/assets/js/pair.js', 'dist/assets/js/archive.js'] |
@@ -109,18 +111,18 @@
 
 具体到数字：旧 README 写「82 个文件 / 2.92 MB」（实测 83 个 / 2.97 MB）、目录注释写「225 个设计 token」（实测 229）；旧宣传片画面写「10.42 MB」（当前 exe 10,475,520 字节 = 10.48 MB）。这些都在本次被 lint 抓住并改正，此后由 CI 看守。
 
-另有 30 条规则在旧快照上已经 PASS：它们守住的是既有事实（24 页、零外链、零死链、无硬编码颜色、Go 外壳策略等），只是此前靠人肉和零散脚本检查，现在收拢成同一入口。
+另有 28 条规则在旧快照上已经 PASS：它们守住的是既有事实（24 页、零外链、零死链、无硬编码颜色、Go 外壳策略等），只是此前靠人肉和零散脚本检查，现在收拢成同一入口。
 
 ### 3.3 上下文成本：四个典型任务改前要读多少、改后要读多少
 
 | 任务 | 改前（整读这些文档） | 改后（AGENTS.md + 命令输出） | 省下 |
 |---|---:|---:|---:|
-| 新会话入门（先读什么） | 61748 token | 2497 token（文件 663 + 输出 1834） | **59251 token（96%）** |
-| 改样式 / 设计 token | 68366 token | 1056 token（文件 663 + 输出 393） | **67310 token（98%）** |
-| 改计分 / 题库 / 八维数据 | 68422 token | 1416 token（文件 663 + 输出 753） | **67006 token（98%）** |
-| 改宣传片（promo-video） | 11082 token | 535 token（文件 400 + 输出 135） | **10547 token（95%）** |
+| 新会话入门（先读什么） | 37030 token | 1704 token（文件 448 + 输出 1256） | **35326 token（95%）** |
+| 改样式 / 设计 token | 40739 token | 704 token（文件 448 + 输出 256） | **40035 token（98%）** |
+| 改计分 / 题库 / 八维数据 | 41191 token | 924 token（文件 448 + 输出 476） | **40267 token（98%）** |
+| 改宣传片（promo-video） | 8389 token | 341 token（文件 250 + 输出 91） | **8048 token（96%）** |
 
-「改后」的 token 里包含真实运行 `python build/check_repo.py --facts`（234 token）和 `--list` 的输出（全文 1600 token，按区域过滤后更少）。
+「改后」的 token 里包含真实运行 `python build/check_repo.py --facts`（129 token）和 `--list` 的输出（全文 1127 token，按区域过滤后更少）。
 
 ### 3.4 哪些文字仍然值得占上下文（留下来的理由）
 
@@ -137,9 +139,9 @@
 |---|---|
 | pages | 26 |
 | dist_files | 78 |
-| dist_mb | 2.75 |
+| dist_mb | 2.82 |
 | tokens | 229 |
-| css_files | 6 |
+| css_files | 7 |
 | woff2 | 8 |
 | svg | 27 |
 | types | 16 |
@@ -149,8 +151,8 @@
 | oejts_items | 32 |
 | ipip_items | 50 |
 | jungian8_items | 48 |
-| exe_bytes | 10253824 |
-| exe_mb | 10.25 |
+| exe_bytes | 10323456 |
+| exe_mb | 10.32 |
 
 > 注：`exe_sha256` 与分块统计在 JSON 里；本文件由脚本生成，不要手改个别数字——重跑 `--write`。
 

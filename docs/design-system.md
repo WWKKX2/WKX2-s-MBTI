@@ -185,3 +185,13 @@
 - 视觉层：新增 `build/assets/css/light.css`（约 4 KB，0 硬编码颜色，加载在 `theme.css` 之后）：亮色下隐藏白色星点 canvas、暗色星尘与颗粒；首页 Hero 的暗色银河图 `display:none`，改为日光纸页渐变天光（保留 `.hero-bg` 底部多段 `mask-image` 羽化，与下方纸面无缝衔接）；`.hero-mask` 去掉左侧暗雾，标题去掉暗底阴影；星盘曼陀罗降权；卡片 / 功能条 / 测试卡阴影收轻；量表选中星体改为深墨紫珠；顶栏新增 36px 圆按钮 `.theme-toggle`（太阳 / 月亮双 SVG 按主题切换显隐）。
 - 切换逻辑：`build.py` 在 `<head>` 内联脚本中先读 `localStorage['wkx2mbti.theme']`（`light` / `dark`，缺省 `dark`）写 `<html data-theme>` 再加载样式防闪烁；`site.js` 末尾绑定 `[data-theme-toggle]` 点击切换、写入存储、同步 `aria-label` / `title` / `aria-pressed` 与 `<meta name="color-scheme">`，并监听 `storage` 事件做跨标签页同步。
 - 验证：`check_css.py` 全过（225 token、5 份 CSS 0 硬编码色、2049 处 `var()` 全解析）；`build.py` 8 项自检通过（24 页、死链 0 / 1929 条、HTML 1680.8 KB + 资源 1310.4 KB = 2.92 MB / 82 文件）；Chromium CDP 1440 / 390 亮色与暗色各九页截图无溢出、控制台 0 报错；`cdp_theme_verify.js` 17 项全过（默认暗色、点击切亮、localStorage、刷新保持、跨页保持、meta 同步、切回暗色）；旧 `cdp_verify.js` 与 `cdp_verify_jungian_bank.js` 回归 `errors=[]`；`build.bat` 重建 `MBTI-16.exe` 10,397,696 字节（9.92 MB），`dist` 与 `pack/dist` 82 文件哈希 0 差异。
+
+---
+
+## 12. 2027-01-02 首页滚动叙事：「心灵剖面 / 四象星盘 / 八维星廊」
+
+- 目标：在既有「心灵星图 / 晨光纸页」双主题之上给首页加三段滚动叙事（参考 skill `scroll-motion-web` 的 03 视差 / 05 滚动吸附 / 06 横向滚动配方），不新增页面、不新增 token、不引外部依赖。样式集中在新增的 `build/assets/css/scroll.css`（第 7 份 CSS，合并进 `app.min.css`）。
+- ① 视差「心灵剖面」（`.px`）：240vh 舞台 + `sticky 100svh`。天空渐变 → 星点 SVG → 月轮光晕（`.px-halo`）→ 星座虚线 → 漂浮的八维代号 → 四层山脊（远 70svh / 中 75svh / 近 79svh / 前 84svh，`bottom:-360px` 出血）→ 暗角 → 文案 → 右上深度环 HUD → 滚动提示。视觉语汇延续站点的「星图 + 山脊 + 观星台」：观星台坐在中景山脊上、望向右上方的月轮；四层山脊配色用 `color-mix` 从 `--ds-ink-*` / `--ds-violet-*` 混出（暗色由远到近渐深，亮色由远到近渐紫），每条山脊描 `--px-rim` 细线。位移只走 `translate3d`，`[data-theme="light"] .px` 单独一组 `--px-*` 值。
+- ② 滚动吸附「四象星盘」（`.snap-shell` / `.snap-slide`）：每屏 100svh，左侧描边大号 + 角色眉题 + 角色名 / 英文 / 说明 / 主导功能胶囊 / 入口按钮，右侧 2×2 类型卡；背景是角色色 `.snap-slide::before/::after` 大环与水印几何（复用 `glyph()`），卡片沿用 `[data-stagger]` 入场。吸附只在桌面（≥980px、no-preference）开整页 `y proximity`，右侧 `.sn-dots` 圆点胶囊（激活项展开角色名）与 `IntersectionObserver` 联动。
+- ③ 横向「八维星廊」（`.hs` / `.hs-card`）：钉住舞台里的横向轨道，intro 卡 → 8 张功能卡（`--fn-color` 染图标 / 顶线 / 关键词胶囊，第 4 / 8 张反色卡：`background: var(--ds-color-text-primary); color: var(--ds-color-bg-page)` 两主题都高对比）→ 收尾 CTA 卡；底部 `01 / 08` 编号与 `scaleX` 进度条。默认是原生 `overflow-x:auto` 横滑带 x-mandatory snap，只有 ≥761px 且 no-preference 才由 JS 接管成 `translate3d` 钉住横移。
+- 降级：`@media (max-width:760px)` 缩小山体 / 收文案贴底 / 隐藏 HUD；`@media (prefers-reduced-motion: reduce)` 全部改静态版式、清 `transform`；`@media print` 隐藏舞台装饰、三段还原为纯文字流。

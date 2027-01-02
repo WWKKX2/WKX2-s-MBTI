@@ -57,14 +57,15 @@
 | 断网可用 | 字体、图形、底图与全部动效脚本本地化，运行时外部请求 **0** 条 |
 | 功能交叉与沟通提示 | `pair.html` 报告含 4×4 阳面功能交叉矩阵（同频 / 同根异向 / 异质三态）、主导互通与优势补位配对、每条都标注触发依据（basis）的沟通提示，以及存档中文要点译文与英文金句出处；URL hash（如 `pair.html#a=INFJ&b=ENTP&ctx=careers`）可直接分享指定组合与语境；Python 参考模型（`build/pair_model.py`）与浏览器 JS 逐字段对账一致 |
 | 无 JS 可读 | 正文为服务端预渲染 HTML，脚本只负责动效与交互 |
-| 单文件 exe | Go 静态二进制 + WebView2，10.25 MB（10,253,824 字节），冷启动约 120–158 ms，关窗即退，单实例锁；无原生标题栏，左上角仿 macOS 红绿灯标题栏 + 圆角边框 |
+| 单文件 exe | Go 静态二进制 + WebView2，10.32 MB（10,323,456 字节），冷启动约 120–158 ms，关窗即退，单实例锁；无原生标题栏，左上角仿 macOS 红绿灯标题栏 + 圆角边框 |
 | 首屏呼吸标题 | 首页「十六型 / 人格图谱」两行大标题由 canvas 粒子点阵拼成（按真实字形栅格化，点间距 ≈2px、点半径 ≈0.7px）：参数照参考页滑杆（密度 4 / 流场 0 / 拖尾 0.42 / 斥力 1.0）——静置时干净的点阵只有整体明暗在约 10s 呼吸，指针靠近按距离推开笔画、离开沿弹簧聚回字形，点击释放一次径向脉冲 + 扩散金环、高速粒子闪金；画布四边比标题外扩 250px（小屏 150px），金环与飞出的粒子完整可见不被裁；配色从亮暗主题 token 读取，`prefers-reduced-motion` / 无 JS / 打印自动回退为普通文字 |
 | 亮暗主题 | 默认暗色「心灵星图」，顶栏太阳 / 月亮按钮切换亮色「晨光纸页」；支持 View Transitions 的浏览器从按钮中心圆形揭示过渡，其余直接切换；偏好写入 `localStorage`（`wkx2mbti.theme`），`<head>` 内联脚本先设 `data-theme` 防闪烁，不跟随系统 |
 | 页面转场 · 加载反馈 | 多页静态站上的连续转场：点击站内链接旧页淡出失焦 → 星盘加载遮罩合上（标注目的地，如「正在前往 · 十六型人格」）→ 到达页引导遮罩自动揭开 + 新页渐清；顶部 2px 加载条按真实加载进度推进；测试题卡步进、开始卡 / 结果卡、题库 tab 切换均有轻入场。`prefers-reduced-motion` 下不拦截点击、不播任何动画；修饰键 / 新标签 / 下载 / 同页锚点原样放行；无 JS 仍整页可读 |
+| 滚动叙事（首页三段） | ① **视差「心灵剖面」**：240vh 钉住舞台（sticky 100svh），四层山脊（远 / 中 / 近 / 前，各带独立视差系数）+ 星点、星座虚线、月轮光晕、漂浮的八维代号随滚动反向错位，中央山脊上是一座会随进度「拉近」的观星台，右上 HUD 实时显示深度环与四层位移读数（px）；② **整页滚动吸附「四象星盘」**：原「十六型图谱」升级为 4 屏整页滑屏（分析家 / 外交家 / 守护者 / 探险家），桌面端 `scroll-snap-type: y proximity` 轻吸附对齐屏首，右侧固定圆点胶囊按 `IntersectionObserver` 高亮当前屏、点击平滑滚到对应屏，每屏描边大号 + 角色色星环 + 4 张类型卡错峰入场；③ **横向滚动「荣格八维星廊」**：八维横幅升级为钉住舞台的横向轨道（intro 卡 + 8 张功能卡 + 收尾 CTA 卡，第 4 / 8 张反色卡），垂直滚动换算为 `translate3d` 横移，底部编号 01–08 与进度条联动，键盘 Tab 聚焦屏幕外卡片会自动滚入视口。三段共用既有的单条 passive scroll → rAF 调度，静止即停表；小屏（<980px 吸附、<761px 横移）、`prefers-reduced-motion` 退化为静态版式或原生横滑，无 JS 完整可读，打印样式隐藏舞台装饰 |
 
 设计语言照用户提供的暗色模板重建，并深化为「心灵星图 / Psyche Atlas」深度心理学主题；2026-12-19 追加亮色「晨光纸页 / Morning Paper」（`light.css` + `[data-theme="light"]` token 覆盖）：229 个 `--ds-*` 设计变量、8 个本地 woff2 字体（按站点实际用字做子集化，235 KB → 96 KB）、
-27 个自制几何 SVG（16 型图形 + 8 个八维功能图形 + 品牌标 / favicon / 星云，全部 `currentColor`，不引用任何第三方插画）。动效全部原生实现（零第三方运行时）：IntersectionObserver 入场、单 rAF 指针交互（3D 倾斜 / 磁吸 / 视差）、Canvas 星点与呼吸粒子标题，`prefers-reduced-motion` / 无 JS / 打印三路降级。
-亮色「晨光纸页」背景叠加纸面点阵与坐标细格、内联星座连线与方点星标、左右同心星环及 `multiply` 细纸纹（纯静态 CSS / SVG，零运行时开销、亮色 token 保持 229 个不变）；首页所有卡片（Hero 预览窗、4 张特色卡、16 张类型卡、4 张理论速查卡、演示题卡、八维横幅，共 27 张 `[data-tilt]`）统一使用同一套倾角、抬升、眩光与 rAF 补间，并在入场结束后清理 `transform` 过渡避免滞后。页眉、移动菜单与页脚提供作者主页链接 `https://wwkkx2.github.io`（仅用户点击时在新标签页打开的 `<a href>` 导航；页面加载仍然 0 外部资源请求，`dist.offline` 白名单只放行这一条精确 `<a href>` 并拒绝同域资源引用）。
+27 个自制几何 SVG（16 型图形 + 8 个八维功能图形 + 品牌标 / favicon / 星云，全部 `currentColor`，不引用任何第三方插画）。动效全部原生实现（零第三方运行时）：IntersectionObserver 入场、单 rAF 指针交互（3D 倾斜 / 磁吸 / 视差）、Canvas 星点与呼吸粒子标题、首页三段滚动叙事（视差 / 滚动吸附 / 横向星廊，见上表；新增 `scroll.css` 一份样式与 `site.js` 末尾的 P15 模块，与顶栏 / 进度条 / Hero 共用同一条 scroll → rAF 钩子），`prefers-reduced-motion` / 无 JS / 打印三路降级。
+亮色「晨光纸页」背景叠加纸面点阵与坐标细格、内联星座连线与方点星标、左右同心星环及 `multiply` 细纸纹（纯静态 CSS / SVG，零运行时开销、亮色 token 保持 229 个不变）；首页所有卡片（Hero 预览窗、4 张特色卡、16 张类型卡（已迁入四象星盘滑屏）、4 张理论速查卡、演示题卡，共 26 张 `[data-tilt]`）统一使用同一套倾角、抬升、眩光与 rAF 补间，并在入场结束后清理 `transform` 过渡避免滞后。页眉、移动菜单与页脚提供作者主页链接 `https://wwkkx2.github.io`（仅用户点击时在新标签页打开的 `<a href>` 导航；页面加载仍然 0 外部资源请求，`dist.offline` 白名单只放行这一条精确 `<a href>` 并拒绝同域资源引用）。
 
 ![16 型几何图形](docs/assets/type-glyphs.png)
 
@@ -95,7 +96,7 @@ python -m unittest discover -s build/tests   # 变异测试：逐条注入违规
 ```
 
 `python build/check_repo.py --facts` 输出仓库当前实测数字（页数 / token / exe 字节 / 题库题数），是文档数字的唯一真值。
-`build.py` 构建资源阶段会把 6 份 CSS 合并压缩为单文件 `assets/css/app.min.css`、把 6 个运行时 JS 去注释压缩，字体子集化由 `build/subset_fonts.py` 完成（需 `fonttools` + `brotli`，生成物已入库，日常构建无需安装）。
+`build.py` 构建资源阶段会把 7 份 CSS 合并压缩为单文件 `assets/css/app.min.css`、把 6 个运行时 JS 去注释压缩，字体子集化由 `build/subset_fonts.py` 完成（需 `fonttools` + `brotli`，生成物已入库，日常构建无需安装）。
 
 连 exe 一起重建（Windows，需 Python 3.10+ 与 Go 1.22+）：
 
@@ -145,7 +146,7 @@ WKX2-s-MBTI/
 │  ├─ titlebar_inject.js     注入 exe 宿主的标题栏 CSS / DOM / JS（红绿灯与缩放热区）
 │  ├─ winres/                图标、版本号、manifest
 │  └─ dist/                  构建时从 ../dist 镜像（.gitignore）
-├─ dist/                     构建产物：26 页 + 资源，78 个文件 / 2.75 MB（跟随仓库，Pages 直接发布它）
+├─ dist/                     构建产物：26 页 + 资源，78 个文件 / 2.82 MB（跟随仓库，Pages 直接发布它）
 ├─ docs/                     文档
 │  ├─ project.md             项目文档：决策表 / 带日期的历史台账（快照，不是当前真值）
 │  ├─ design-system.md       229 个设计 token 与「心灵星图 / 晨光纸页」双主题层说明
@@ -165,8 +166,8 @@ WKX2-s-MBTI/
 |---|---|---|
 | 站点生成 | Python 3 标准库 | 零第三方依赖，幂等重建，自检不过就报错 |
 | 前端 | 原生 HTML / CSS / JS | 多页静态生成，不用 SPA 路由，`file://`、本地服务、exe 三种宿主行为一致 |
-| 动效 | 原生 rAF + IntersectionObserver + CSS 转场（`transitions.css`） | 零第三方库（已移除 116 KB 的 GSAP / ScrollTrigger）：入场观察器、3D 倾斜 / 磁吸 / 视差共用一个按需启停的 rAF 循环，静止即停表；页面间转场、加载条、题卡 / 结果卡步进走 CSS 关键帧 + `site.js` 点击委托；`prefers-reduced-motion` 与不支持时整体降级 |
-| 构建优化 | 纯标准库压缩 + 字体子集 + WebP 重压 | CSS 6 合 1 压缩、JS 去注释压缩、woff2 子集化、星空底图 1600 / 800 两档 CSS 背景（亮色主题不下载底图）；改动前后对比见 [docs/performance.md](docs/performance.md) |
+| 动效 | 原生 rAF + IntersectionObserver + CSS 转场（`transitions.css` · `scroll.css`） | 零第三方库（已移除 116 KB 的 GSAP / ScrollTrigger）：入场观察器、3D 倾斜 / 磁吸 / 视差共用一个按需启停的 rAF 循环，静止即停表；首页视差 / 滚动吸附 / 横向星廊三段滚动叙事通过 `scrollHooks` 挂进同一条 passive scroll → rAF；页面间转场、加载条、题卡 / 结果卡步进走 CSS 关键帧 + `site.js` 点击委托；`prefers-reduced-motion` 与不支持时整体降级 |
+| 构建优化 | 纯标准库压缩 + 字体子集 + WebP 重压 | CSS 7 合 1 压缩、JS 去注释压缩、woff2 子集化、星空底图 1600 / 800 两档 CSS 背景（亮色主题不下载底图）；改动前后对比见 [docs/performance.md](docs/performance.md) |
 | 外壳 | Go 1.22+、`jchv/go-webview2` | 静态二进制 + `//go:embed`，无需 C 编译器 |
 | CI/CD | GitHub Actions | push 校验 dist 与源码同步；dist 变更自动发布 Pages |
 

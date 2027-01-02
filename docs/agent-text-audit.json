@@ -1,12 +1,12 @@
 {
-  "generated": "2027-01-02 13:30:49",
+  "generated": "2027-01-02 13:43:44",
   "tokenizer": "estimate(ascii/4 + cjk*0.7)",
   "tokenizer_exact": false,
   "baseline_zip": "D:\\AI\\Deepseekharness\\_backups\\WKX2s-MBTI_backup_20261226.zip",
   "facts": {
     "pages": 26,
     "dist_files": 78,
-    "dist_bytes": 2957347,
+    "dist_bytes": 2957364,
     "dist_mb": 2.82,
     "tokens": 229,
     "css_files": 7,
@@ -28,7 +28,7 @@
     "jungian8_items": 48,
     "exe_bytes": 10323456,
     "exe_mb": 10.32,
-    "exe_sha256": "132419487B285EEE7FB0C9AFED7A8CECB1832424A4C000829DD94DEC18478A92"
+    "exe_sha256": "A39AB2C4A24AD97FEFA9C733E0F148BAF8EEA7DE8203246D9719F69DC60F1F98"
   },
   "corpus": [
     {
@@ -70,8 +70,8 @@
       "note": "功能 / 构建 / 仓库结构 / 数字",
       "before_tokens": 4413,
       "before_chars": 10869,
-      "after_tokens": 6150,
-      "after_chars": 14553,
+      "after_tokens": 6154,
+      "after_chars": 14559,
       "existed_before": true,
       "exists_after": true
     },
@@ -81,8 +81,8 @@
       "note": "决策 + 带日期实测台账 + 变更历史",
       "before_tokens": 32617,
       "before_chars": 83276,
-      "after_tokens": 36422,
-      "after_chars": 93375,
+      "after_tokens": 36588,
+      "after_chars": 93787,
       "existed_before": true,
       "exists_after": true
     },
@@ -92,8 +92,8 @@
       "note": "设计系统与各阶段实测记录",
       "before_tokens": 3709,
       "before_chars": 9594,
-      "after_tokens": 4322,
-      "after_chars": 11031,
+      "after_tokens": 4338,
+      "after_chars": 11035,
       "existed_before": true,
       "exists_after": true
     },
@@ -243,8 +243,8 @@
   ],
   "totals": {
     "before_tokens_same_files": 78471,
-    "after_tokens_same_files": 81096,
-    "after_tokens_with_new_agents": 81544,
+    "after_tokens_same_files": 81282,
+    "after_tokens_with_new_agents": 81730,
     "default_loaded_tokens": 448
   },
   "promo_agents_duplication": {
@@ -539,7 +539,7 @@
     "caught": 40,
     "uncaught": [],
     "skipped": [],
-    "seconds": 3.7,
+    "seconds": 3.6,
     "results": [
       {
         "id": "data.types",

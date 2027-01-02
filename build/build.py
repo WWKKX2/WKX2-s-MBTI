@@ -578,8 +578,8 @@ def _index_functions_rail() -> str:
     cards = []
     for i, f in enumerate(FUNCTIONS, 1):
         kws = "".join("<span>%s</span>" % esc(k) for k in f["keywords"])
-        inv = " hs-card-inv" if i % 4 == 0 else ""
-        cards.append(f"""<a class="hs-card hs-fn{inv}" href="functions.html#fn-{f['slug']}" style="--fn-color: {func_var(f['id'])}">
+        tint = " hs-card-tint" if i % 4 == 0 else ""
+        cards.append(f"""<a class="hs-card hs-fn{tint}" href="functions.html#fn-{f['slug']}" style="--fn-color: {func_var(f['id'])}">
   <span class="hs-step"><b>{i:02d}</b> / 08 · {esc(FUNC_GROUP_NAME[f['group']])}</span>
   {function_glyph(f['id'], 'hs-glyph')}
   <span class="hs-code">{f['id']}</span>

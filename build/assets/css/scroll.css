@@ -376,19 +376,19 @@ html.snap-on .snap-shell.is-live .sn-dots { opacity: 1; pointer-events: auto; }
   color: color-mix(in srgb, var(--fn-color, var(--ds-violet-400)) 52%, var(--ds-color-text-primary));
 }
 
-/* 反色卡（亮暗两套主题都保持高对比） */
-.hs-card-inv {
-  background: var(--ds-color-text-primary); color: var(--ds-color-bg-page); border-color: transparent;
-  box-shadow: 0 24px 60px var(--ds-psyche-shadow);
+/* 第 4 / 8 张功能卡：随主题 token 着功能强调色（不反色，亮暗两套各自成立） */
+.hs-card-tint {
+  background:
+    radial-gradient(104% 82% at 100% 0%, color-mix(in srgb, var(--fn-color, var(--ds-violet-400)) 38%, transparent), transparent 70%),
+    linear-gradient(160deg, color-mix(in srgb, var(--fn-color, var(--ds-violet-400)) 22%, var(--ds-psyche-surface-strong)) 0%, var(--ds-psyche-surface-soft) 100%);
+  border-color: color-mix(in srgb, var(--fn-color, var(--ds-violet-400)) 42%, var(--ds-psyche-border-strong));
 }
-.hs-card-inv::before { opacity: .9; }
-.hs-card-inv:hover { border-color: transparent; box-shadow: 0 28px 68px var(--ds-psyche-shadow), 0 0 44px color-mix(in srgb, var(--fn-color, var(--ds-violet-400)) 30%, transparent); }
-.hs-card-inv .hs-step, .hs-card-inv .hs-en, .hs-card-inv .hs-tag, .hs-card-inv .hs-kw span {
-  color: color-mix(in srgb, var(--ds-color-bg-page) 72%, transparent);
+.hs-card-tint::before { opacity: 1; }
+.hs-card-tint:hover {
+  border-color: color-mix(in srgb, var(--fn-color, var(--ds-violet-400)) 68%, var(--ds-psyche-border-strong));
+  box-shadow: 0 26px 64px var(--ds-psyche-shadow), 0 0 46px color-mix(in srgb, var(--fn-color, var(--ds-violet-400)) 30%, transparent), inset 0 1px 0 var(--ds-psyche-inner-hi);
 }
-.hs-card-inv .hs-step b, .hs-card-inv .hs-go { color: color-mix(in srgb, var(--fn-color, var(--ds-violet-400)) 44%, var(--ds-color-bg-page)); }
-.hs-card-inv .hs-kw span { border-color: color-mix(in srgb, var(--ds-color-bg-page) 26%, transparent); background: transparent; }
-.hs-card-inv .hs-glyph { color: var(--fn-color, var(--ds-violet-400)); opacity: 1; }
+.hs-card-tint .hs-glyph { filter: drop-shadow(0 0 14px color-mix(in srgb, var(--fn-color, var(--ds-violet-400)) 48%, transparent)); }
 
 /* 引言卡 / 收尾卡 */
 .hs-intro { background: linear-gradient(160deg, var(--ds-psyche-surface-strong) 0%, var(--ds-psyche-surface-soft) 100%); }

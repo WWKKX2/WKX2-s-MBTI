@@ -1394,18 +1394,76 @@ var title = px.querySelector('.px-title');
 var dial = px.querySelector('[data-px-dial]');
 var pctEl = px.querySelector('[data-px-pct]');
 var readEl = px.querySelector('[data-px-read]');
-var pxTop = 0, pxTotal = 1, pxLast = -1;
+var chapters = toArray('[data-px-chapter]', px);
+var steps = toArray('[data-px-step]', px);
+var fnNodes = toArray('[data-px-fn]', px);
+var fnChips = toArray('[data-px-chip]', px);
+var CH_AT = [0.26, 0.52, 0.78];
+var STEP_AT = [0.13, 0.39, 0.65, 0.89];
+var pxTop = 0, pxTotal = 1, pxLast = -1, pxMeasured = false, pxDamp = 1;
+var curP = 0.5, curCh = -1, curLit = -1;
+var ptrX = 0, ptrY = 0, ptrTX = 0, ptrTY = 0, ptrRAF = 0, ptrLast = 0;
 function measurePx() {
 var r = px.getBoundingClientRect();
 pxTop = r.top + (window.scrollY || window.pageYOffset || 0);
 pxTotal = Math.max(1, px.offsetHeight - window.innerHeight);
+pxDamp = window.innerWidth < 760 ? 0.45 : 1;
 pxLast = -1;
+pxMeasured = true;
+}
+function applyPx(p, ex, ey) {
+var e2 = (p - 0.5) * 2;
+for (var i = 0; i < layers.length; i++) {
+var el = layers[i];
+var ky = parseFloat(el.getAttribute('data-k')) || 0;
+var kx = parseFloat(el.getAttribute('data-x')) || 0;
+var ty = -e2 * ky + ey * ky * 0.075;
+var tx = e2 * kx * pxDamp + ex * (kx || ky) * 0.075;
+el.style.transform = !kx && Math.abs(tx) < 0.05
+? 'translate3d(0,' + ty.toFixed(1) + 'px,0)'
+: 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0)';
+}
+if (halo) {
+halo.style.transform = 'translate3d(' + (-e2 * 34 - ex * 30).toFixed(1) + 'px,'
++ (-e2 * 86 - ey * 22).toFixed(1) + 'px,0)';
+}
+if (title) {
+title.style.transform = 'translate3d(' + (ex * 4).toFixed(1) + 'px,'
++ (-e2 * 22 + ey * 3).toFixed(1) + 'px,0)';
+}
+if (dial) { dial.style.strokeDashoffset = (100 - p * 100).toFixed(2); }
+if (pctEl) { pctEl.textContent = pad2(Math.round(p * 100)) + '%'; }
+if (readEl) {
+readEl.textContent = '远 ' + signed(e2 * 52) + ' · 中 ' + signed(e2 * 96) + ' · 近 ' + signed(e2 * 140) + ' · 前 ' + signed(e2 * 184) + ' px';
+}
+}
+function setChapter(ch) {
+if (ch === curCh) { return; }
+curCh = ch;
+for (var c = 0; c < chapters.length; c++) {
+if (c === ch) { chapters[c].classList.add('is-active'); }
+else { chapters[c].classList.remove('is-active'); }
+}
+for (var s = 0; s < steps.length; s++) {
+if (s === ch) { steps[s].setAttribute('aria-current', 'true'); }
+else { steps[s].removeAttribute('aria-current'); }
+}
+}
+function setLit(n) {
+if (n === curLit) { return; }
+curLit = n;
+for (var f = 0; f < fnNodes.length; f++) { fnNodes[f].classList.toggle('is-lit', f < n); }
+for (var g = 0; g < fnChips.length; g++) { fnChips[g].classList.toggle('is-lit', g < n); }
 }
 function resetPx() {
 layers.forEach(function (el) { el.style.transform = ''; });
 if (halo) { halo.style.transform = ''; }
 if (title) { title.style.transform = ''; }
 if (dial) { dial.style.strokeDashoffset = '100'; }
+if (ptrRAF) { cancelAnimationFrame(ptrRAF); ptrRAF = 0; }
+ptrX = ptrTX = ptrY = ptrTY = 0;
+curCh = -1; curLit = -1;
+setChapter(0); setLit(0);
 pxLast = -1;
 }
 function updatePx(y) {
@@ -1414,24 +1472,50 @@ if (y + window.innerHeight < pxTop || y > pxTop + px.offsetHeight) { return; }
 var p = clamp((y - pxTop) / pxTotal, 0, 1);
 if (Math.abs(p - pxLast) < 0.0001) { return; }
 pxLast = p;
-var e2 = (p - 0.5) * 2;
-for (var i = 0; i < layers.length; i++) {
-var el = layers[i];
-var ky = parseFloat(el.getAttribute('data-k')) || 0;
-var kx = parseFloat(el.getAttribute('data-x')) || 0;
-var ty = -e2 * ky, tx = e2 * kx;
-el.style.transform = kx
-? 'translate3d(' + tx.toFixed(1) + 'px,' + ty.toFixed(1) + 'px,0)'
-: 'translate3d(0,' + ty.toFixed(1) + 'px,0)';
+curP = p;
+applyPx(p, ptrX, ptrY);
+setChapter(p < CH_AT[0] ? 0 : p < CH_AT[1] ? 1 : p < CH_AT[2] ? 2 : 3);
+var lit = 0;
+if (p >= CH_AT[0]) {
+lit = p < CH_AT[1] ? Math.min(8, Math.floor((p - CH_AT[0]) / (CH_AT[1] - CH_AT[0]) * 8) + 1) : 8;
 }
-if (halo) { halo.style.transform = 'translate3d(' + (-e2 * 34).toFixed(1) + 'px,' + (-e2 * 86).toFixed(1) + 'px,0)'; }
-if (title) { title.style.transform = 'translate3d(0,' + (-e2 * 22).toFixed(1) + 'px,0)'; }
-if (dial) { dial.style.strokeDashoffset = (100 - p * 100).toFixed(2); }
-if (pctEl) { pctEl.textContent = pad2(Math.round(p * 100)) + '%'; }
-if (readEl) {
-readEl.textContent = '远 ' + signed(e2 * 52) + ' · 中 ' + signed(e2 * 96) + ' · 近 ' + signed(e2 * 140) + ' · 前 ' + signed(e2 * 184) + ' px';
+setLit(lit);
 }
+function ptrFrame(ts) {
+ptrRAF = 0;
+if (REDUCED || !MOTION || !pxMeasured) { ptrLast = 0; return; }
+var dt = ptrLast ? Math.min(80, Math.max(8, ts - ptrLast)) : 16.7;
+ptrLast = ts;
+var k = 1 - Math.pow(0.86, dt / 16.7);
+ptrX += (ptrTX - ptrX) * k;
+ptrY += (ptrTY - ptrY) * k;
+var settled = Math.abs(ptrX - ptrTX) < 0.002 && Math.abs(ptrY - ptrTY) < 0.002;
+if (settled) { ptrX = ptrTX; ptrY = ptrTY; }
+var y = window.scrollY || window.pageYOffset || 0;
+if (y + window.innerHeight > pxTop && y < pxTop + px.offsetHeight) { applyPx(curP, ptrX, ptrY); }
+if (!settled) { ptrRAF = requestAnimationFrame(ptrFrame); } else { ptrLast = 0; }
 }
+function wakePtr() {
+if (!ptrRAF && !REDUCED && MOTION) { ptrLast = 0; ptrRAF = requestAnimationFrame(ptrFrame); }
+}
+if (MOTION) {
+px.addEventListener('pointermove', function (e) {
+if (e.pointerType === 'touch') { return; }
+ptrTX = clamp((e.clientX / window.innerWidth - 0.5) * 2, -1, 1);
+ptrTY = clamp((e.clientY / window.innerHeight - 0.5) * 2, -1, 1);
+wakePtr();
+}, { passive: true });
+px.addEventListener('pointerleave', function () { ptrTX = 0; ptrTY = 0; wakePtr(); });
+}
+steps.forEach(function (btn) {
+btn.addEventListener('click', function () {
+var idx = clamp(parseInt(btn.getAttribute('data-px-step'), 10) || 0, 0, STEP_AT.length - 1);
+if (!pxMeasured) { measurePx(); }
+var y = Math.round(pxTop + pxTotal * STEP_AT[idx]);
+if (!MOTION || REDUCED) { window.scrollTo(0, y); }
+else { window.scrollTo({ top: y, behavior: 'smooth' }); }
+});
+});
 scrollHooks.push({ measure: measurePx, update: updatePx, reset: resetPx });
 })();
 (function () {

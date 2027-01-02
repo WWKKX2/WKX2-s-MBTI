@@ -510,14 +510,81 @@ def _px_front_svg() -> str:
 
 
 def _px_parallax_section() -> str:
-    drift = "".join("<span>%s</span>" % f["id"] for f in FUNCTIONS)
+    # 八维星点：原漂浮代号升级为可逐颗点亮、也可点开详解的 8 个认知功能节点
+    fn_nodes = "".join(
+        f'<a class="px-fn" data-px-fn href="functions.html#fn-{f["slug"]}" style="--fn-color: {func_var(f["id"])}">'
+        f'<i class="px-fn-dot" aria-hidden="true"></i><b>{f["id"]}</b><span>{esc(f["name_zh"])}</span></a>'
+        for f in FUNCTIONS)
+
+    # 第一章 · 四字母：四组对轴胶囊（左极取外向 / 直觉 / 思考 / 计划一端）
+    axis_chips = "".join(
+        f'<span class="px-axis"><b>{lb}</b><i>{esc(lb_zh)}</i><u aria-hidden="true"></u>'
+        f'<i>{esc(la_zh)}</i><b>{la}</b></span>'
+        for _key, la_zh, la, lb_zh, lb, _desc in AXIS_ROW)
+
+    # 第二章 · 八维：八枚功能小签（随进度逐颗点亮，与天上星点同步）
+    fn_chips = "".join(
+        f'<span class="px-fchip" data-px-chip style="--fn-color: {func_var(f["id"])}">'
+        f'<b>{f["id"]}</b><i>{esc(f["short_zh"])}</i></span>'
+        for f in FUNCTIONS)
+
+    # 第三章 · 功能栈与阴影：以 INTJ 为例的阳面四席 / 阴影四位
+    intj_tf = TYPE_FUNCTIONS["types"]["INTJ"]
+    pos_short = {k: FUNC_POS_NAME[k].replace("功能", "") for k in STACK_KEYS + SHADOW_KEYS}
+
+    def _px_slots(codes, keys, shadow=False):
+        cls = "px-stack-row px-stack-shadow" if shadow else "px-stack-row"
+        tag = "阴影" if shadow else "阳面"
+        slots = "".join(
+            f'<span class="px-slot" style="--fn-color: {func_var(c)}"><em>{pos_short[k]}</em><b>{c}</b></span>'
+            for c, k in zip(codes, keys))
+        return f'<div class="{cls}"><span class="px-stack-tag">{tag}</span>{slots}</div>'
+
+    stack_html = _px_slots(intj_tf["stack"], STACK_KEYS) + _px_slots(intj_tf["shadow"], SHADOW_KEYS, shadow=True)
+    stack_sentence = (
+        "以 INTJ 为例：" + "、".join(f"{pos_short[k]} {c}" for c, k in zip(intj_tf["stack"], STACK_KEYS))
+        + " 站在阳面；" + "、".join(f"{pos_short[k]} {c}" for c, k in zip(intj_tf["shadow"], SHADOW_KEYS))
+        + " 沉在阴影里。")
+
+    # 第四章 · 四象原型：四组角色入口
+    role_cells = "".join(
+        f'<a class="px-role" href="types.html#role-{r["key"]}" style="--role-color: var(--role-{r["key"]})">'
+        f'<b>{esc(r["name_zh"])}</b><span>{" · ".join(c for c in ORDER if TYPE_BY_CODE[c]["role"] == r["key"])}</span></a>'
+        for r in ROLES)
+
+    chapter_items = [
+        ("01 · 表层 · SURFACE", "四组偏好，拼出四个字母",
+         "注意力投向哪里、如何接收信息、依据什么做决定、怎样安排生活——四组偏好各取一端，拼成最先被看见的四个字母。",
+         f'<div class="px-axes">{axis_chips}</div>'),
+        ("02 · 中层 · MIDDLE", "字母背后，是八种认知功能",
+         "四个字母只是外壳。拆回荣格八维：Ni / Ne / Si / Se 负责感知，Ti / Te / Fi / Fe 负责判断——八种功能，才是十六型背后的运行方式。",
+         f'<div class="px-fchips">{fn_chips}</div>'),
+        ("03 · 深层 · DEPTH", "阳面四席，与阴影里的四个位置",
+         stack_sentence,
+         f'<div class="px-stack">{stack_html}</div>'),
+        ("04 · 原型 · ARCHETYPE", "原型把十六型收拢成四片星域",
+         "分析家、外交家、守护者、探险家——每一片星域各有四种人格，共十六型。沿着下一条山脊，继续看它们的完整档案。",
+         f'<div class="px-roles">{role_cells}</div>'),
+    ]
+    chapters = "".join(
+        f'<div class="px-chapter{" is-active" if i == 0 else ""}" data-px-chapter>'
+        f'<span class="px-ch-x">{k}</span><h3 class="px-ch-t">{esc(t)}</h3>'
+        f'<p class="px-ch-p">{esc(p)}</p>{vis}</div>'
+        for i, (k, t, p, vis) in enumerate(chapter_items))
+
+    steps = ""
+    for i, label in enumerate(["四字母", "八维", "功能栈", "四象"]):
+        cur = ' aria-current="true"' if i == 0 else ""
+        steps += (f'<button type="button" class="px-step" data-px-step="{i}"{cur}>'
+                  f'<b>{i + 1:02d}</b><span>{label}</span></button>')
+
     return f"""<section class="px" data-px aria-label="心灵剖面 · 视差滚动">
   <div class="px-pin" data-px-pin>
     <div class="px-sky" data-k="16" aria-hidden="true"></div>
-    <div class="px-stars" data-k="16" aria-hidden="true">{_px_star_svg()}</div>
+    <div class="px-stars" data-k="16" aria-hidden="true">{_px_star_svg()}<i class="px-shoot px-shoot-a"></i><i class="px-shoot px-shoot-b"></i></div>
     <div class="px-halo" data-px-halo aria-hidden="true"></div>
     <div class="px-const" data-x="240" data-k="26" aria-hidden="true">{PX_CONST_SVG}</div>
-    <div class="px-drift" data-x="210" data-k="34" aria-hidden="true">{drift}</div>
+    <div class="px-drift" data-x="64" data-k="34" aria-label="荣格八维 · 认知功能星点">{fn_nodes}</div>
     <div class="px-layer px-far" data-k="52" aria-hidden="true">{_px_ridge_svg(PX_FAR_RIDGE)}</div>
     <div class="px-layer px-mid" data-k="96" aria-hidden="true">{_px_mid_svg()}</div>
     <div class="px-layer px-near" data-k="140" aria-hidden="true">{_px_near_svg()}</div>
@@ -527,6 +594,10 @@ def _px_parallax_section() -> str:
       <span class="px-kicker">DEPTH OF PSYCHE · 心灵剖面</span>
       <h2 class="px-title"><span class="px-line">向下，看见人格的</span><span class="px-line px-line-accent">深层结构</span></h2>
       <p class="px-lead">四字母只是表面。再往下，是八种认知功能、阴影里的四个位置，以及一套从荣格那里借来的原型语言——滚动，像沿着山脊走向一座观星台。</p>
+      <div class="px-story" data-px-story>
+        <nav class="px-steps" aria-label="心灵剖面章节">{steps}</nav>
+        <div class="px-chapters">{chapters}</div>
+      </div>
     </div>
     <div class="px-hud" aria-hidden="true">
       <svg class="px-dial" viewBox="0 0 44 44" aria-hidden="true" focusable="false"><circle class="px-dial-bg" cx="22" cy="22" r="18"/><circle class="px-dial-fg" data-px-dial cx="22" cy="22" r="18" pathLength="100"/></svg>

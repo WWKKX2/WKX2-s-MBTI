@@ -62,7 +62,23 @@
     linear-gradient(180deg, var(--px-sky-top) 0%, var(--px-sky-mid) 58%, var(--px-sky-bot) 100%);
 }
 .px-stars { position: absolute; inset: -60px; pointer-events: none; color: var(--ds-psyche-star); will-change: transform; }
-.px-stars-svg { position: absolute; left: 0; top: 0; width: 100%; height: 76%; display: block; }
+.px-stars-svg { position: absolute; left: 0; top: 0; width: 100%; height: 76%; display: block; animation: px-twinkle 8s var(--ds-ease) infinite alternate; }
+/* 偶尔划过的流星：细长的金青光线，只在右上半区掠过，不打扰左侧文案 */
+.px-shoot {
+  position: absolute; width: 130px; height: 1px; pointer-events: none; opacity: 0;
+  background: linear-gradient(90deg, var(--ds-gold-400), var(--ds-accent-300) 38%, transparent);
+  filter: drop-shadow(0 0 6px var(--ds-accent-300));
+  animation: px-shoot 12s var(--ds-ease) infinite;
+}
+.px-shoot-a { left: 68%; top: 12%; }
+.px-shoot-b { left: 90%; top: 30%; width: 92px; animation-duration: 16s; animation-delay: 6.5s; }
+@keyframes px-twinkle { from { opacity: .76; } to { opacity: 1; } }
+@keyframes px-shoot {
+  0%, 83% { opacity: 0; transform: translate3d(0, 0, 0) rotate(-20deg); }
+  84.5% { opacity: .9; }
+  89% { opacity: 0; transform: translate3d(-300px, 109px, 0) rotate(-20deg); }
+  100% { opacity: 0; transform: translate3d(-300px, 109px, 0) rotate(-20deg); }
+}
 .px-halo {
   position: absolute; top: 11%; right: 15%; width: clamp(190px, 25vw, 350px); aspect-ratio: 1;
   border-radius: 50%; pointer-events: none; will-change: transform;
@@ -76,23 +92,69 @@
 .px-halo::before {
   content: ""; position: absolute; inset: 21%; border-radius: 50%;
   border: 1px dashed var(--ds-psyche-hairline); opacity: .75;
+  animation: px-halo-spin 80s linear infinite;
 }
 .px-halo::after {
   content: ""; position: absolute; inset: 34%; border-radius: 50%;
   background: radial-gradient(circle, var(--ds-gold-400) 0%, transparent 68%); opacity: .38;
+  animation: px-halo-breathe 6.5s var(--ds-ease) infinite alternate;
 }
+@keyframes px-halo-spin { to { transform: rotate(360deg); } }
+@keyframes px-halo-breathe { from { opacity: .28; transform: scale(.93); } to { opacity: .62; transform: scale(1.07); } }
 .px-const { position: absolute; left: -8%; top: 0; width: 116%; height: 64%; pointer-events: none; color: var(--ds-accent-300); opacity: .34; will-change: transform; }
 .px-const svg { width: 100%; height: 100%; display: block; }
 .px-drift {
-  position: absolute; left: -6%; top: 20%; width: 112%; display: flex; justify-content: space-between;
-  padding: 0 4vw; pointer-events: none; will-change: transform;
-  font-family: var(--ds-font-serif); font-size: clamp(12px, 1.1vw, 16px); letter-spacing: .14em;
-  color: color-mix(in srgb, var(--ds-accent-300) 62%, transparent);
+  position: absolute; left: 0; top: 17%; width: 100%; z-index: 5; display: flex; justify-content: space-between;
+  align-items: flex-start; padding: 0 clamp(16px, 4.5vw, 72px); pointer-events: none; will-change: transform;
 }
-.px-drift span { display: inline-flex; align-items: center; gap: 7px; }
-.px-drift span::before { content: ""; width: 4px; height: 4px; background: currentColor; transform: rotate(45deg); opacity: .8; }
-.px-drift span:nth-child(even) { transform: translateY(22px); }
-.px-drift span:nth-child(3n) { transform: translateY(-14px); }
+/* 八维星点：未点亮时是淡青小字，随滚动逐颗点亮成各自功能色，悬浮浮出中文名，点击进对应功能详解 */
+.px-fn {
+  position: relative; pointer-events: auto; display: inline-flex; align-items: center; gap: 6px;
+  padding: 4px 8px; border-radius: 999px; border: 1px solid transparent;
+  text-decoration: none; white-space: nowrap;
+  font-family: var(--ds-font-serif); font-size: clamp(12px, 1vw, 15px); letter-spacing: .12em;
+  color: color-mix(in srgb, var(--ds-accent-300) 48%, transparent);
+  transition: color var(--ds-dur-base) var(--ds-ease), border-color var(--ds-dur-base) var(--ds-ease),
+              background-color var(--ds-dur-base) var(--ds-ease), box-shadow var(--ds-dur-base) var(--ds-ease);
+  animation: px-fn-float 7s var(--ds-ease) infinite alternate;
+}
+.px-fn:nth-child(2) { margin-top: 26px; animation-delay: -1.2s; }
+.px-fn:nth-child(3) { margin-top: -8px; animation-delay: -2.6s; }
+.px-fn:nth-child(4) { margin-top: 34px; animation-delay: -3.4s; }
+.px-fn:nth-child(5) { margin-top: 4px; animation-delay: -4.5s; }
+.px-fn:nth-child(6) { margin-top: 30px; animation-delay: -2s; }
+.px-fn:nth-child(7) { margin-top: -6px; animation-delay: -5.2s; }
+.px-fn:nth-child(8) { margin-top: 24px; animation-delay: -3.8s; }
+.px-fn-dot {
+  width: 6px; height: 6px; flex: none; border-radius: 50%; background: currentColor; opacity: .5;
+  transition: opacity var(--ds-dur-base) var(--ds-ease), box-shadow var(--ds-dur-base) var(--ds-ease);
+}
+.px-fn b { font-family: var(--ds-font-display); font-weight: var(--ds-weight-semibold); font-size: 1.08em; letter-spacing: .02em; }
+/* 中文名做成绝对定位的小气泡，悬浮时浮出而不挤动其他星点 */
+.px-fn span {
+  position: absolute; left: 50%; top: calc(100% + 5px); z-index: 2;
+  padding: 3px 9px; border-radius: 999px; white-space: nowrap;
+  font-family: var(--ds-font-body); font-size: 11px; letter-spacing: .08em; line-height: 1.5;
+  color: var(--fn-color); background: var(--ds-psyche-surface-strong);
+  border: 1px solid color-mix(in srgb, var(--fn-color) 44%, transparent);
+  box-shadow: 0 8px 22px var(--ds-psyche-shadow);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translate(-50%, -4px);
+  transition: opacity var(--ds-dur-fast) var(--ds-ease), transform var(--ds-dur-base) var(--ds-ease),
+              visibility 0s linear var(--ds-dur-base);
+}
+.px-fn.is-lit { color: var(--fn-color); }
+.px-fn.is-lit .px-fn-dot { opacity: 1; box-shadow: 0 0 0 4px color-mix(in srgb, var(--fn-color) 20%, transparent), 0 0 16px var(--fn-color); }
+.px-fn:hover, .px-fn:focus-visible {
+  color: var(--fn-color); border-color: color-mix(in srgb, var(--fn-color) 44%, transparent);
+  background: var(--ds-psyche-surface); box-shadow: 0 10px 26px var(--ds-psyche-shadow);
+}
+.px-fn:hover span, .px-fn:focus-visible span {
+  opacity: 1; visibility: visible; transform: translate(-50%, 0);
+  transition: opacity var(--ds-dur-fast) var(--ds-ease), transform var(--ds-dur-base) var(--ds-ease), visibility 0s;
+}
+.px-fn:focus-visible { outline: var(--ds-focus-width) solid var(--ds-focus-ring); outline-offset: 2px; }
+@keyframes px-fn-float { from { transform: translate3d(0, -4px, 0); } to { transform: translate3d(0, 5px, 0); } }
 
 /* 山脊四层：远 / 中 / 近 / 前（图层高度 = 可见山体 + 360px 底部出血，防上移露边） */
 .px-layer {
@@ -115,7 +177,8 @@
 .px-near .px-ridge-body { fill: var(--px-near); }
 .px-front .px-ridge-body { fill: var(--px-front); }
 .px-rim { fill: none; stroke: var(--px-rim); stroke-width: 1.2; vector-effect: non-scaling-stroke; }
-.px-window { fill: var(--ds-gold-400); filter: drop-shadow(0 0 5px var(--ds-gold-400)); }
+.px-window { fill: var(--ds-gold-400); filter: drop-shadow(0 0 5px var(--ds-gold-400)); animation: px-window-pulse 4.8s var(--ds-ease) infinite alternate; }
+@keyframes px-window-pulse { from { opacity: .7; } to { opacity: 1; } }
 
 /* 遮罩 / 文案层 */
 .px-scrim {
@@ -152,6 +215,118 @@
   font-size: var(--ds-text-body); line-height: var(--ds-leading-body);
   color: var(--ds-color-text-secondary);
 }
+
+/* 四层深度章节：静态 / 打印只留上面那段导语；允许动效时由滚动进度驱动换章 */
+.px-story { display: none; }
+.js-motion .px-lead { display: none; }
+.js-motion .px-story { display: block; margin-top: var(--ds-space-4); pointer-events: auto; }
+.px-steps { display: flex; flex-wrap: wrap; gap: 6px; }
+.px-step {
+  display: inline-flex; align-items: baseline; gap: 6px; padding: 6px 11px; border-radius: 999px;
+  border: 1px solid var(--ds-psyche-border);
+  background: color-mix(in srgb, var(--ds-psyche-surface) 46%, transparent);
+  font-family: var(--ds-font-body); font-size: var(--ds-text-xs); letter-spacing: .08em;
+  color: var(--ds-color-text-description); cursor: pointer;
+  transition: color var(--ds-dur-fast) var(--ds-ease), border-color var(--ds-dur-fast) var(--ds-ease),
+              background-color var(--ds-dur-fast) var(--ds-ease), box-shadow var(--ds-dur-fast) var(--ds-ease);
+}
+.px-step b { font-family: var(--ds-font-mono); font-weight: 400; color: var(--ds-gold-400); font-variant-numeric: tabular-nums; }
+.px-step:hover { color: var(--ds-color-text-primary); border-color: var(--ds-psyche-border-strong); }
+.px-step[aria-current="true"] {
+  color: var(--ds-color-text-primary);
+  border-color: color-mix(in srgb, var(--ds-gold-400) 52%, var(--ds-psyche-border-strong));
+  background: var(--ds-psyche-surface);
+  box-shadow: 0 0 22px color-mix(in srgb, var(--ds-psyche-glow-gold) 70%, transparent);
+}
+.px-step:focus-visible { outline: var(--ds-focus-width) solid var(--ds-focus-ring); outline-offset: 2px; }
+.js-motion .px-chapters { display: grid; margin-top: var(--ds-space-3); }
+.js-motion .px-chapter {
+  grid-area: 1 / 1; min-width: 0; opacity: 0; visibility: hidden; pointer-events: none;
+  transform: translate3d(0, 14px, 0); will-change: opacity, transform;
+  transition: opacity .32s var(--ds-ease), transform .55s var(--ds-ease), visibility 0s linear .32s;
+}
+.js-motion .px-chapter.is-active {
+  opacity: 1; visibility: visible; pointer-events: auto; transform: none;
+  transition: opacity .5s var(--ds-ease), transform .6s var(--ds-ease), visibility 0s;
+}
+.px-ch-x {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--ds-font-serif); font-size: var(--ds-text-xs); letter-spacing: .2em;
+  color: color-mix(in srgb, var(--ds-gold-400) 72%, var(--ds-color-text-primary));
+}
+.px-ch-x::before { content: ""; width: 16px; height: 1px; background: currentColor; opacity: .7; }
+.px-ch-t {
+  margin-top: 6px; font-family: var(--ds-font-display); font-weight: var(--ds-weight-semibold);
+  font-size: clamp(20px, 1.85vw, 26px); line-height: 1.22; letter-spacing: -.01em;
+  color: var(--ds-color-text-primary);
+}
+.px-ch-p {
+  margin-top: 8px; max-width: 34em; font-size: var(--ds-text-sm); line-height: var(--ds-leading-sm);
+  color: var(--ds-color-text-secondary);
+}
+/* 第一章 · 四组对轴胶囊 */
+.px-axes { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 7px; }
+.px-axis {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 11px; border-radius: 999px;
+  border: 1px solid var(--ds-psyche-border); background: var(--ds-psyche-surface-soft);
+  font-family: var(--ds-font-mono); font-size: var(--ds-text-xs);
+  color: var(--ds-color-text-description);
+}
+.px-axis b { font-family: var(--ds-font-display); font-weight: var(--ds-weight-semibold); font-size: 14px; color: var(--ds-color-text-primary); }
+.px-axis i { font-style: normal; font-family: var(--ds-font-body); font-size: 11px; letter-spacing: .04em; }
+.px-axis u { text-decoration: none; width: 16px; height: 1px; background: linear-gradient(90deg, var(--ds-accent-400), var(--ds-gold-400)); opacity: .75; }
+/* 第二章 · 八枚功能小签（与星点同步点亮） */
+.px-fchips { margin-top: 12px; display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; max-width: 440px; }
+.px-fchip {
+  display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px;
+  border-radius: 12px; border: 1px solid var(--ds-psyche-border);
+  background: color-mix(in srgb, var(--ds-psyche-surface) 42%, transparent);
+  font-family: var(--ds-font-display); font-size: 14px; font-weight: var(--ds-weight-semibold);
+  color: var(--ds-color-text-placeholder);
+  transition: color .4s var(--ds-ease), border-color .4s var(--ds-ease), background-color .4s var(--ds-ease), box-shadow .4s var(--ds-ease);
+}
+.px-fchip i { font-style: normal; font-family: var(--ds-font-body); font-size: 10px; font-weight: 400; letter-spacing: .02em; }
+.px-fchip.is-lit {
+  color: var(--fn-color);
+  border-color: color-mix(in srgb, var(--fn-color) 46%, transparent);
+  background: color-mix(in srgb, var(--fn-color) 10%, var(--ds-psyche-surface));
+  box-shadow: 0 0 18px color-mix(in srgb, var(--fn-color) 16%, transparent);
+}
+/* 第三章 · 阳面四席 / 阴影四位 */
+.px-stack { margin-top: 12px; display: grid; gap: 6px; max-width: 450px; }
+.px-stack-row { display: grid; grid-template-columns: auto repeat(4, minmax(0, 1fr)); gap: 6px; align-items: stretch; }
+.px-stack-tag {
+  display: flex; align-items: center; padding-right: 2px;
+  font-family: var(--ds-font-serif); font-size: 11px; letter-spacing: .16em;
+  color: var(--ds-color-text-description); white-space: nowrap;
+}
+.px-slot {
+  display: flex; flex-direction: column; gap: 2px; padding: 6px 8px; border-radius: 10px; min-width: 0;
+  border: 1px solid var(--ds-psyche-border); background: color-mix(in srgb, var(--ds-psyche-surface) 84%, transparent);
+}
+.px-slot em { font-style: normal; font-family: var(--ds-font-body); font-size: 10px; letter-spacing: .1em; color: var(--ds-color-text-secondary); }
+.px-slot b { font-family: var(--ds-font-display); font-size: 16px; font-weight: var(--ds-weight-semibold); color: var(--fn-color); }
+.px-stack-shadow .px-slot { border-style: dashed; background: color-mix(in srgb, var(--ds-psyche-surface-soft) 62%, transparent); }
+.px-stack-shadow .px-slot b { opacity: .66; }
+/* 第四章 · 四象星域入口 */
+.px-roles { margin-top: 12px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; max-width: 460px; }
+.px-role {
+  position: relative; display: flex; flex-direction: column; gap: 2px; padding: 8px 11px 8px 14px;
+  border-radius: 12px; overflow: hidden; text-decoration: none;
+  border: 1px solid var(--ds-psyche-border); background: color-mix(in srgb, var(--ds-psyche-surface) 84%, transparent);
+  color: var(--ds-color-text-primary);
+  transition: border-color var(--ds-dur-base) var(--ds-ease), background-color var(--ds-dur-base) var(--ds-ease),
+              transform var(--ds-dur-fast) var(--ds-ease), box-shadow var(--ds-dur-base) var(--ds-ease);
+}
+.px-role::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: var(--role-color); opacity: .85; }
+.px-role b { font-size: var(--ds-text-sm); font-weight: var(--ds-weight-medium); }
+.px-role span { font-family: var(--ds-font-mono); font-size: 10px; letter-spacing: .04em; color: var(--ds-color-text-secondary); white-space: nowrap; }
+.px-role:hover, .px-role:focus-visible {
+  border-color: color-mix(in srgb, var(--role-color) 52%, var(--ds-psyche-border-strong));
+  background: var(--ds-psyche-surface); transform: translateY(-2px);
+  box-shadow: 0 10px 24px var(--ds-psyche-shadow);
+}
+.px-role:focus-visible { outline: var(--ds-focus-width) solid var(--ds-focus-ring); outline-offset: 2px; }
 
 /* 滚动联动 HUD：深度环 + 四层位移读数 */
 .px-hud {
@@ -488,14 +663,31 @@ html.snap-on .snap-shell.is-live .sn-dots { opacity: 1; pointer-events: auto; }
 
 /* ══ 4. 小屏 / 减少动效 / 打印 ═════════════════════════════════════════════ */
 @media (max-width: 760px) {
-  .js-motion .px { height: 200vh; --px-fade-top: 88px; --px-fade-bot: 104px; }
-  .px { --px-h: clamp(520px, 82svh, 720px); --px-fade-top: 64px; --px-fade-bot: 88px; }
+  .js-motion .px { height: 200vh; --px-fade-top: 88px; --px-fade-bot: 76px; }
+  .px { --px-h: clamp(520px, 82svh, 720px); --px-fade-top: 64px; --px-fade-bot: 72px; }
   .px-copy {
     left: var(--ds-gutter); right: var(--ds-gutter); top: auto; bottom: 84px;
     transform: none; width: auto;
   }
-  .px-title { font-size: clamp(30px, 8.4vw, 44px); }
+  .px-title { font-size: clamp(28px, 8vw, 42px); }
   .px-lead { font-size: var(--ds-text-sm); line-height: 1.75; max-width: 36ch; }
+  .px-story { margin-top: 10px; }
+  .px-steps { gap: 4px; }
+  .px-step { padding: 5px 8px; font-size: 11px; gap: 4px; }
+  .px-chapters { margin-top: 8px; }
+  .px-ch-t { font-size: 19px; }
+  .px-ch-p { font-size: 12px; line-height: 1.7; }
+  .px-fchips { max-width: none; gap: 4px; }
+  .px-fchip { padding: 4px 1px; border-radius: 9px; font-size: 12px; }
+  .px-fchip i { font-size: 9px; }
+  .px-stack { max-width: none; gap: 5px; }
+  .px-stack-row { gap: 4px; }
+  .px-slot { padding: 4px 6px; border-radius: 8px; }
+  .px-slot em { font-size: 9px; letter-spacing: .04em; }
+  .px-slot b { font-size: 14px; }
+  .px-roles { max-width: none; gap: 5px; }
+  .px-role { padding: 6px 8px 6px 11px; border-radius: 10px; }
+  .px-role span { font-size: 9px; letter-spacing: 0; }
   .px-scrim {
     background: linear-gradient(0deg,
       color-mix(in srgb, var(--ds-ink-0) 90%, transparent) 0%,
@@ -509,7 +701,10 @@ html.snap-on .snap-shell.is-live .sn-dots { opacity: 1; pointer-events: auto; }
   .px-near { --px-layer-h: 76svh; }
   .px-front { --px-layer-h: 84svh; }
   .px-halo { right: 6%; top: 9%; width: clamp(150px, 40vw, 230px); }
-  .px-drift { top: 15%; font-size: 10px; }
+  .px-drift { top: 11%; flex-wrap: wrap; justify-content: center; gap: 2px 6px; padding: 0 var(--ds-gutter); }
+  .px-fn { font-size: 10px; padding: 2px 4px; gap: 4px; margin-top: 0 !important; }
+  .px-fn-dot { width: 5px; height: 5px; }
+  .px-fn span { display: none; }
   .px-const { height: 50%; }
   .snap-glyph { left: -8%; bottom: -4%; width: clamp(180px, 52vw, 280px); }
   .snap-slide { padding-bottom: var(--ds-space-7); }
@@ -521,6 +716,10 @@ html.snap-on .snap-shell.is-live .sn-dots { opacity: 1; pointer-events: auto; }
   .px-pin, .js-motion .px-pin { position: relative; height: 100%; }
   .px [data-k], .px [data-x], .px-halo, .px-title { transform: none !important; }
   .px-cue, .px-cue span, .hs-hint::after { animation: none; }
+  .px-fn, .px-stars-svg, .px-window, .px-halo::before, .px-halo::after { animation: none; }
+  .px-shoot { display: none; }
+  .js-motion .px-story { display: none; }
+  .js-motion .px-lead { display: block; }
   .sn-dot i, .sn-dot span, .sn-dots { transition: none; }
   .hs-track { scroll-behavior: auto; }
   .hs.is-pinned { -webkit-mask-image: none; mask-image: none; }
@@ -536,11 +735,12 @@ html.snap-on .snap-shell.is-live .sn-dots { opacity: 1; pointer-events: auto; }
 @media print {
   .px, .js-motion .px { height: auto; background: none; border: 0; -webkit-mask-image: none; mask-image: none; }
   .px-pin { position: relative; height: auto; }
-  .px-sky, .px-stars, .px-halo, .px-const, .px-drift, .px-layer, .px-scrim,
+  .px-sky, .px-stars, .px-halo, .px-const, .px-drift, .px-shoot, .px-layer, .px-scrim,
   .px-hud, .px-cue, .sn-dots, .snap-glyph, .snap-slide::before, .snap-slide::after, .hs-hud { display: none; }
   .px-copy { position: static; transform: none; width: auto; pointer-events: auto; padding: 16px 0; }
   .px-title { color: var(--ds-color-text-primary); }
-  .px-lead { color: var(--ds-color-text-secondary); }
+  .px-lead, .js-motion .px-lead { display: block; color: var(--ds-color-text-secondary); }
+  .px-story, .js-motion .px-story { display: none; }
   html.snap-on { scroll-snap-type: none; }
   .snap-slide { min-height: 0; height: auto; display: block; padding: 18px 0; }
   .snap-num { position: static; font-size: 40px; -webkit-text-stroke: 0; color: var(--ds-color-text-description); }
